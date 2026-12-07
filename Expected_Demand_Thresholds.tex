@@ -1,0 +1,131 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Exact Finite-Market Guarantees for Expected-Demand Thresholds},pdfauthor={Maximilien Laval-Mullen (project lead)}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\Bin}{Bin}
+\DeclareMathOperator{\Bern}{Bern}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\title{Exact Finite-Market Guarantees for\\Expected-Demand Thresholds}
+\author{Maximilien Laval-Mullen\\{\small Project lead; AI contribution disclosed below}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider independent, possibly nonidentically distributed values that arrive in uniformly random order. A static rule accepts at most \(k\) values and sets its threshold so that the expected number of qualifying values is \(s\). We determine its exact worst-case ratio to the average of the best \(\ell\) values, for every finite market size and every target \(s\). The answer is the smaller of an explicit binomial utilization term and an admission term obtained by a finite minimization over shifted binomial laws. A constant-value market and a market with one exceptionally valuable applicant make the two bounds sharp.
+\end{abstract}
+
+\section{Problem and result}
+A rule that calibrates a posted threshold to expected demand uses only one number to choose the threshold. Arnosti and Ma established a sharp size-uniform guarantee for the target \(s=k\) when the two capacities are equal, and studied the distinction between calibrating demand and calibrating utilization \cite{am}. Molina et al.\ study the unequal-capacity benchmark \cite{mglp}. The first question in the concluding section of the Evidence Press candidate manuscript asks for the exact finite value of the expected-demand rule \cite{ep}. We give that value for arbitrary \(s\) and both capacities. The guarantee is for a fixed demand target across markets of a given size, not for a rule that chooses a new target after inspecting every distribution.
+
+Let \(n\ge 1\), \(1\le k,\ell\le n\), and let \(X_1,\ldots,X_n\) be independent nonnegative integrable random variables. They arrive in an independent uniform permutation. The rule with threshold \(t\ge0\) and tie probability \(\eta\in[0,1]\) accepts the first \(k\) qualifiers. A value strictly above \(t\) qualifies; a value equal to \(t\) qualifies with probability \(\eta\), using independent coins. Write \(W\) for the expected accepted value divided by \(k\), and \(H\) for the expected sum of the largest \(\ell\) values divided by \(\ell\). We take the infimum of \(W/H\) over laws with \(H>0\). Expected demand \(s\) counts all qualifiers, including those arriving after capacity is filled.
+
+For \(j\ge0\), set
+\[
+ u(j)=\frac{\min(j,k)}{k},
+ \qquad
+ a(j)=\min\!\left\{1,\frac{k}{j+1}\right\},
+ \qquad
+ U(s)=\E\!\left[u\!\left(\Bin(n,s/n)\right)\right].
+\]
+Writing \(m=n-1\), for \(0\le v\le m\) define
+\[
+ L(v)=
+ \min_{\substack{r_i\in[0,1]\\\sum_{i=1}^{m} r_i=v}}
+ \E\!\left[a\!\left(\sum_{i=1}^{m}\Bern(r_i)\right)\right],
+\]
+where the Bernoulli variables are independent. An empty sum is zero.
+
+\begin{theorem}\label{thm:main}
+For \(s\in[0,n]\), the exact worst-case ratio is
+\begin{equation}\label{eq:main}
+ \boxed{\quad
+ \min\!\left\{U(s),\frac{\ell}{k}L\!\left(\min(s,n-1)\right)\right\}.
+ \quad}
+\end{equation}
+The minimum defining \(L(v)\) can equivalently be taken over laws
+\[
+ j+\Bin\!\left(b,\frac{v-j}{b}\right),
+ \qquad j,b\in\mathbb Z_{\ge0},\quad j+b\le m,\quad 0\le v-j\le b.
+\]
+When \(b=0\), the only feasible case is \(v=j\), and the law is the constant \(j\).
+\end{theorem}
+
+\section{Lower bound}
+For \(0<s<n\), a threshold exists: take a quantile of the mixture of the \(n\) laws whose strict and weak upper tails bracket \(s/n\), then fill the jump by choosing the tie probability. For \(s=n\), all values qualify; for \(s=0\), the rule rejects all, with \(t=+\infty\) allowed. Moreover, all pairs \((t,\eta)\) with the same expected demand for fixed laws produce the same qualifier set almost surely under a coupling that reuses tie uniforms. Indeed, changing the threshold or tie probability makes the coupled sets nested, and nested finite sets with the same expected cardinality agree almost surely. Thus no choice between calibrated thresholds changes the ratio.
+
+Let \(p_i\) be the qualifying probability of applicant \(i\), let \(D\) count all qualifiers, and let \(D_{-i}\) count the qualifying rivals of applicant \(i\). A qualifying applicant with \(d\) qualifying rivals has admission probability \(a(d)\), because the relative order of those \(d+1\) applicants is uniform. For a finite threshold put \(e_i=\E[(X_i-t)_+]\). Splitting each accepted value into its threshold and excess terms gives the familiar two-coefficient bound \cite{am,ep}:
+\begin{align}
+ W &= t \E[u(D)] + \frac1k \sum_{i=1}^{n} e_i \E[a(D_{-i})], \label{eq:decomp}\\
+ H &\le t+\frac1\ell\sum_{i=1}^{n}e_i. \label{eq:cap}
+\end{align}
+In \eqref{eq:decomp}, a positive excess implies qualification, and the rival count is independent of that applicant's value. In \eqref{eq:cap}, each of the top \(\ell\) values is bounded by \(t\) plus its positive excess. Taking the minimum of the two coefficient bounds therefore suffices.
+
+\begin{lemma}\label{lem:counts}
+With expected demand \(s\), one has \(\E[u(D)]\ge U(s)\) and \(\E[a(D_{-i})]\ge L(\min(s,n-1))\) for every \(i\).
+\end{lemma}
+
+\begin{proof}
+For the first inequality, condition on the sum \(C\) of all Bernoulli variables except two, with parameters \(p\) and \(q\). At fixed \(p+q\), the conditional expectation of \(u\) is affine in \(pq\), with coefficient
+\[
+ u(C+2)-2u(C+1)+u(C)\le 0.
+\]
+Averaging the parameters maximizes their product and cannot increase the expectation. Repeatedly averaging a maximum and a minimum parameter preserves the mean and reduces the sum of squared deviations from that mean by half the squared range. The range thus tends to zero. Continuity of the Bernoulli-sum expectation gives the first inequality.
+
+For the second, the rival mean \(s-p_i\) is at most \(\min(s,n-1)\). Increase rival parameters coordinatewise until their sum is exactly \(\min(s,n-1)\). Coupling Bernoulli variables with the same uniforms can only increase the sum, and \(a\) is nonincreasing. The definition of \(L\) gives the claim.
+\end{proof}
+
+Applying Lemma~\ref{lem:counts} in \eqref{eq:decomp} and \eqref{eq:cap} gives the lower bound in \eqref{eq:main}. When \(s=0\) both sides of \eqref{eq:main} are zero; all remaining cases permit a finite threshold.
+
+\section{Sharpness and evaluation}
+The lower branch \(U(s)\) is attained on the market where every value is deterministically \(1\). The rule qualifies each applicant independently with probability \(s/n\), while the prophet average is \(1\).
+
+For the admission branch, first suppose \(0<s\le m\). Choose a minimizing vector \(r\) for \(L(s)\). For \(0<\varepsilon<\min(1,s)\), let each ordinary applicant independently have value \(2\) or \(0\), with probability \((1-\varepsilon/s)r_i\) of value \(2\). The remaining applicant has value \(M>2\) with probability \(\varepsilon\), and value \(0\) otherwise, independently. Threshold \(1\) gives expected demand \(s\). Let \(K_\varepsilon\) be the qualifying ordinary count. As \(M\to\infty\) with \(\varepsilon\) fixed,
+\[
+ \frac{W}{H}\longrightarrow\frac{\ell}{k}\E[a(K_\varepsilon)] .
+\]
+In fact, the leading contributions are \(\varepsilon M\E[a(K_\varepsilon)]/k\) and \(\varepsilon M/\ell\), respectively; the bounded ordinary values contribute bounded amounts. Now let \(\varepsilon\downarrow0\), so that the ordinary parameters converge to \(r\). The limit is \((\ell/k)L(s)\). If \(m<s\le n\), take all \(m\) ordinary applicants deterministically equal to \(2\) and use spike probability \(s-m\). The same \(M\)-limit then gives \((\ell/k)a(m)\), the desired value because \(L(m)=a(m)\). These constructions show that the infimum is no larger than either coefficient. For \(s=0\) the zero ratio is immediate.
+
+For completeness, the finite reduction for \(L\) is the classical fixed-mean Bernoulli extremal argument of Hoeffding \cite{hoeffding}; see also Arnosti and Ma \cite{am}. Pick a minimizing vector with the fewest coordinates strictly between zero and one, which exists by compactness and continuity. If two such coordinates \(p,q\) differ, conditioning on the other trials makes the objective affine in \(pq\) at fixed \(p+q\). The product changes to first order under \((p,q)\mapsto(p+x,q-x)\), so interior optimality forces the affine slope to be zero. Move the pair along that line until one coordinate reaches zero or one. This preserves the objective and contradicts the minimal number of interior coordinates. All interior coordinates are therefore equal, and the sum has the asserted shifted binomial law.
+
+\section{Choosing a target}
+\(U(s)\) is nondecreasing by coupling the binomial trials. \(L(v)\) is nonincreasing by the coordinatewise coupling in Lemma~\ref{lem:counts}. It is continuous: a feasible vector at one mean can be changed coordinatewise to a vector at a nearby mean with total absolute change equal to the mean difference. Using the same uniforms, the probability that any trial outcome changes is at most that difference. This bounds the difference of the minima, since \(0\le a\le1\). At \(s=0\) the utilization coefficient is zero; at \(s=n\) it is one and the admission coefficient is \(\ell/n\). Any crossing of the two coefficients therefore gives a best fixed target. At rational \(s\), both coefficients can be evaluated by finite rational arithmetic.
+
+For example, when \(n=3\) and \(k=\ell=2\), the two coefficients are
+\[
+ U(s)=\frac{s}{2}-\frac{s^3}{54},
+ \qquad
+ L(\min(s,2))=1-\frac{\min(s,2)^2}{12}.
+\]
+For the second identity, minimize admission by maximizing the product of the two rival probabilities at their given sum. At the natural target \(s=2\), the sharp ratio is \(2/3\). The crossing is near \(s=1.7002\) and gives a ratio near \(0.7591\).
+
+\paragraph{Scope and contributions.}
+The result applies to independent nonnegative values and uniform random order. It does not determine the best adaptive rule or the best threshold chosen separately for each market. The project lead specified the research brief and intended dissemination. OpenAI's ChatGPT generated the argument, ran the internal checks, and drafted the manuscript. The proof has not been externally refereed or formally verified.
+
+\begin{thebibliography}{9}
+\bibitem{am} N. Arnosti and W. Ma.
+Tight guarantees for static threshold policies in the prophet secretary problem.
+\emph{Operations Research}, 71(5):1777--1788, 2023.
+\href{https://doi.org/10.1287/opre.2022.2419}{doi:10.1287/opre.2022.2419}.
+
+\bibitem{hoeffding} W. Hoeffding.
+On the distribution of the number of successes in independent trials.
+\emph{Annals of Mathematical Statistics}, 27(3):713--721, 1956.
+
+\bibitem{mglp} M. Molina, N. Gast, P. Loiseau, and V. Perchet.
+Prophet inequalities: Competing with the top \(\ell\) items is easy.
+\emph{Proc.\ SODA}, 2025.
+\href{https://doi.org/10.1137/1.9781611978322.38}{doi:10.1137/1.9781611978322.38}.
+
+\bibitem{ep} Anonymous.
+Sharp finite-market prophet inequalities for a single threshold.
+Evidence Press, unrefereed candidate, v0.1.0, 2026.
+\href{https://doi.org/10.5281/zenodo.24506643}{doi:10.5281/zenodo.24506643}.
+\end{thebibliography}
+\end{document}
+
