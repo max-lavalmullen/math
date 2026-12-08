@@ -21,6 +21,9 @@ Welcome to `max-lavalmullen/math`, a growing collection of mathematical notes an
 - **Beta Tails at Fixed Mean and a Sharp Equal-Stakes Binomial Bound** — [PDF](./Beta_Tails_and_Equal_Stakes.pdf) · [LaTeX](./Beta_Tails_and_Equal_Stakes.tex)  
   Classifies when a beta tail is monotone in concentration and uses the result to prove the proposed equal-stakes binomial bound for nonreciprocal thresholds.
 
+- **Competitive Equilibrium Across One Additive Order Wall** — [PDF](./adjacent-order-markets.pdf) · [LaTeX](./adjacent-order-markets.tex)  
+  Proves equilibrium at every unequal budget pair when two additive bundle rankings differ by one exchange, and characterizes the equal-budget case.
+
 ## Notes and Corrections
 
 Each individual note lays out its own assumptions, notation, and credits. Since these are personal working write-ups rather than formal publications, small typos or gaps can happen. If you spot a mistake or want to suggest a clearer step, corrections are always welcome via GitHub Issues.
