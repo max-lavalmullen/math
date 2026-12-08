@@ -1,0 +1,576 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=.93in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Uniqueness of Wasserstein Harmonic Maps with Partly Absolutely Continuous Boundary Data},pdfauthor={Maximilien Laval-Mullen (project lead)}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\Dir}{\operatorname{Dir}}
+\newcommand{\divy}{\operatorname{div}_y}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\TV}{\operatorname{TV}}
+\title{Uniqueness of Wasserstein Harmonic Maps\\with Partly Absolutely Continuous Boundary Data}
+\author{Maximilien Laval-Mullen\\[2pt]\small Project lead}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A Dirichlet-energy minimizer with values in the quadratic Wasserstein
+space over a compact convex Euclidean set is unique if its boundary
+law is absolutely continuous on a set of positive surface measure.
+The law may be singular on the rest of the boundary; no density or
+Boltzmann entropy bound is needed. The proof first shows that
+the squared distinguishability of two minimizers is constant in the
+interior. It uses a logarithmic bound on the kinetic defect of
+Gaussian smoothing and a dyadic renormalization argument for their
+common velocity. A boundary maximum principle for bounded power
+entropy then makes the boundary trace strong enough to force that
+constant to vanish.
+\end{abstract}
+
+\noindent\textbf{Contributions.}
+Maximilien Laval-Mullen commissioned and directed the research project.
+OpenAI Dot developed and checked the proof and prepared the manuscript.
+This manuscript has not been independently peer reviewed.
+
+\section{Statement and setting}
+
+Let \(\Omega\subset\R^d\) be a bounded connected domain with
+Lipschitz boundary, and let
+\(D\subset\R^q\) be compact and convex with nonempty interior.
+We use Lavenant's Dirichlet energy for maps into
+\((\cP(D),W_2)\), which agrees with the metric Sobolev energy in
+this setting \cite[Theorem 3.26]{Lav}. The boundary trace is a
+probability law \(g_\xi\) for surface-almost every \(\xi\in\partial\Omega\).
+
+\begin{theorem}\label{thm:main}
+Let \(g\) be the trace of a finite-energy map. If
+\[
+ \mathcal H^{d-1}\bigl(\{\xi\in\partial\Omega:
+                     g_\xi\ll\cL^q\}\bigr)>0,
+\]
+then the minimizer with trace \(g\) is unique up to equality
+almost everywhere in \(\Omega\).
+\end{theorem}
+
+Existence for a trace with a finite-energy extension follows from
+\cite[Theorem 4.3]{Lav}; in particular the theorem applies to Lipschitz
+boundary data. The question of uniqueness under absolute continuity
+of the boundary laws, possibly only on a positive fraction of the
+boundary, was raised just after that theorem. The general singular
+case is different, even on a disk (Section~\ref{sec:example}).
+There is no assumption of a shared copula, elliptically contoured
+data, bounded densities, or finite boundary Boltzmann entropy.
+
+We use the following equivalent formulation
+\cite[Definition 3.7 and Proposition 3.9]{Lav}. For a map \(x\mapsto\mu_x\),
+there are minimal velocities \(v_\alpha(x,y)\), \(1\le\alpha\le d\),
+satisfying
+\begin{equation}\label{eq:ce}
+ \partial_\alpha\mu+\divy(v_\alpha\mu)=0,\qquad
+ \Dir(\mu)=\tfrac12\sum_{\alpha=1}^d
+               \int_\Omega\int_D |v_\alpha|^2\,d\mu_x\,dx.
+\end{equation}
+Here \(x\) is the source variable and \(y\) is the target variable.
+The continuity equations are distributional in \(\Omega\times\R^q\)
+after extension by zero in the target coordinate; this is the
+no-flux convention in \cite{Lav}. Any admissible velocity gives an
+upper bound on the Dirichlet energy via its kinetic integral.
+We use the standard metric trace, equivalently the boundary term
+of \cite[Theorem 3.27 and Proposition 6.6]{Lav}. In particular,
+in Lipschitz boundary graph charts, a metric Sobolev map has
+an absolutely continuous representative with the given endpoint
+trace on almost every inward vertical segment
+\cite[Section 1.12]{KS}. All equalities of maps in this note
+are understood almost everywhere unless stated otherwise.
+
+\section{Common velocity for two minimizers}
+
+The common-velocity viewpoint is already used for the
+elliptically contoured case in \cite[Section 7.3]{Lav}. Here
+we use equality in kinetic convexity without requiring a smooth
+velocity or a dual optimizer. Suppose \(\mu^1,\mu^2\)
+are minimizers of the same problem, with minimal velocities \(v_\alpha^1,v_\alpha^2\). Set
+\[
+ \mu=\tfrac12(\mu^1+\mu^2),\qquad
+ \sigma=\tfrac12\mu^1,\qquad
+ j_\alpha=\tfrac12(v_\alpha^1\mu^1+v_\alpha^2\mu^2).
+\]
+Linearity gives the continuity equation for \((\mu,j_\alpha)\).
+The mixture has the same trace by the squared Wasserstein
+distance bound obtained from mixing two couplings to \(g_\xi\).
+Writing \(v_\alpha=dj_\alpha/d\mu\), kinetic Jensen gives
+\[
+ \tfrac12\sum_\alpha\int |v_\alpha|^2\,d\mu\,dx
+ \le \tfrac12\{\Dir(\mu^1)+\Dir(\mu^2)\}.
+\]
+All inequalities are equalities by minimality, so \(\mu\) is a
+minimizer and \(v_\alpha\) is its minimal velocity. Equality in
+the squared-norm Jensen inequality means that each \(v_\alpha^i\)
+agrees with \(v_\alpha\) almost everywhere with respect to
+\(dx\,d\mu_x^i\). Thus \(\sigma\) has flux \(v_\alpha\sigma\)
+and solves the same continuity equations with the common velocity.
+
+Put \(h(x,\cdot)=d\sigma_x/d\mu_x\) (one may first take the
+Radon--Nikodym derivative of the joint measures in \((x,y)\)).
+Then \(0\le h\le1\) and \(\int h\,d\mu_x=1/2\). We will show that
+\begin{equation}\label{eq:H0}
+ H_0(x)=\int h(x,y)^2\,d\mu_x(y)
+\end{equation}
+is constant on \(\Omega\). The assertion is not automatic for a
+rough common velocity; it will use the fact that \(\mu\) minimizes
+energy. If \(H_0=1/4\), equality in Jensen gives \(h=1/2\)
+almost everywhere with respect to \(dx\,d\mu_x\), hence
+\(\mu^1=\mu^2\).
+
+\section{A logarithmic kinetic defect bound}
+
+Let \(P_s\) denote convolution in \(\R^q\) by a Gaussian of
+covariance \(2sI\). For \(s>0\) write
+\[
+ \rho_s=P_s\mu,\quad j_{\alpha,s}=P_s(v_\alpha\mu),\qquad
+ K_\alpha(x,s)=\int |v_\alpha|^2\,d\mu_x
+                -\int_{\R^q}\frac{|j_{\alpha,s}|^2}{\rho_s}\,dy .
+\]
+All of these expressions are at a given \(x\). The defect is
+nonnegative and nondecreasing in \(s\), by conditional Jensen
+and the heat semigroup. More explicitly, let \(Y\sim\mu_x\)
+and \(Z=Y+\sqrt{2s}\,N\) for an independent standard Gaussian
+\(N\). The defect equals
+\(\mathbb E[\lvert v_\alpha(Y)-\mathbb E[v_\alpha(Y)\mid Z]\rvert^2]\).
+Adding independent Gaussian noise can only increase this
+prediction error.
+
+\begin{lemma}\label{lem:defect}
+For every open \(U\Subset\Omega\) there is \(C_U<\infty\) such that
+\[
+ \int_U\sum_\alpha K_\alpha(x,s)\,dx
+          \le C_U s(1+|\log s|),\qquad 0<s<1/2 .
+\]
+No absolute continuity of \(\mu_x\) is required.
+\end{lemma}
+
+\begin{proof}
+Take \(0\le f\le1\) smooth, compactly supported in \(\Omega\), and
+equal to one on \(U\). Set \(\tau=\varepsilon f^2\).
+Smooth the laws by the variable time \(\widetilde\mu_x=P_{\tau(x)}\mu_x\)
+in the ambient Euclidean space. On \(\{\tau>0\}\) an admissible flux is
+\[
+ \widetilde j_\alpha=j_{\alpha,\tau}
+                              -(\partial_\alpha\tau)\nabla_y\rho_\tau.
+\]
+On \(\{\tau=0\}\) use the old measure and flux. To see the
+distributional continuity equation including across \(\{\tau=0\}\),
+test the old equation with \(P_{\tau(x)}\psi(x,\cdot)\).
+Differentiating this test gives \((\partial_\alpha\tau)P_\tau\Delta_y\psi\);
+the heat semigroup acting on a smooth test and its time derivative
+extend continuously to time zero. The old solution and its flux are
+supported in \(D\), so the composed test can be cut off outside a
+fixed neighborhood of \(D\) before this calculation. The formula
+now follows by integration by parts in \(y\).
+
+On \(\{\tau>0\}\) the Fisher information satisfies
+\[
+ I(\rho_\tau)=\int_{\R^q}
+                 |\nabla_y\log\rho_\tau|^2\rho_\tau\,dy
+                 \le \frac{q}{2\tau}.
+\]
+Indeed the score of the convolution is the conditional
+expectation of \(-(Z-Y)/(2\tau)\) given \(Z\).
+As \(|\nabla\tau|^2/\tau=4\varepsilon|\nabla f|^2\),
+the smoothed flux has finite action by Jensen and this Fisher bound.
+
+The smoothing need not stay in \(D\). Let \(\pi\) be the nearest
+point projection onto \(D\). Its pushforward of \(\widetilde\mu\)
+has Dirichlet energy at most the ambient action of the displayed flux.
+One direct justification is to mollify \(\pi\) in \(y\) with
+a compactly supported smooth approximate identity. The smooth
+approximations still take values in the convex set \(D\), have
+Lipschitz constant at most one, and converge uniformly to \(\pi\).
+Pushforward of the continuity equation by each approximation
+gives a flux whose action cannot increase, by the chain rule
+and conditional Jensen. In testing this pushforward on the
+ambient space, remove a target cutoff using finite mass and
+integrable flux. Then use lower semicontinuity of the
+\(D\)-valued energy. The limiting projected map equals the
+original map in a collar of \(\partial\Omega\), so it is a
+valid competitor; the smooth approximations themselves are
+not used as trace-preserving competitors.
+
+For \(f>0\) put \(B(x)=\Ent(\rho_\tau)=\int\rho_\tau\log\rho_\tau\,dy\).
+The flux equation yields
+\[
+ \partial_\alpha B
+  =\int \widetilde j_\alpha\cdot\nabla_y\log\rho_\tau\,dy .
+\]
+For justification on compact subsets of \(\{f>0\}\), the heat times
+are bounded above and below by positive numbers. On compact
+target sets the convolved density is bounded away from zero and
+its weak source derivative is locally in \(L^2\) by the
+flux equation and finite kinetic energy. The scalar Sobolev
+chain rule applies, and the target cutoff can then be removed:
+the compact support before convolution gives uniform Gaussian
+tails, \(\log\rho_\tau\) grows at most quadratically and its
+score at most linearly in \(y\) there. The cross term is integrable
+up to the edge of \(\{f>0\}\) by Cauchy--Schwarz and
+\(|\nabla\tau|^2 I(\rho_\tau)\le 2q\varepsilon|\nabla f|^2\).
+
+Subtract the old action from the action of the smoothed flux.
+Expanding the squared norm gives, pointwise in the source
+after integrating in the target and summing directions,
+\begin{equation}\label{eq:heatdiff}
+ -\tfrac12\sum_\alpha K_\alpha(x,\tau)
+       -\nabla\tau\cdot\nabla B-\tfrac12|\nabla\tau|^2 I(\rho_\tau).
+\end{equation}
+On \(\{f=0\}\) the action difference is zero.
+We may integrate the middle term by parts on \(\{f>0\}\).
+In fact \(|B|\le C+\frac q2|\log\tau|\), using the maximum
+Gaussian density for the upper bound and a bounded second moment
+for the lower bound. A smooth nonnegative \(f\) with bounded
+Hessian satisfies \(|\nabla f|^2\le C f\) by Taylor's inequality,
+so \(|\Delta(f^2)|\le C f\). Testing first with a smooth
+cutoff vanishing on \(\{f\le\delta\}\) and equal to one on
+\(\{f\ge2\delta\}\), the cutoff derivative times \(\nabla\tau\)
+is \(O(\varepsilon\delta)\) on the cutoff band. Its integral
+against \(B\) tends to zero. Dominated convergence gives
+\(-\int\nabla\tau\cdot\nabla B=\int\Delta\tau\,B\).
+In particular this integral is at most
+\(C\varepsilon(1+|\log\varepsilon|)\).
+Minimality, the projection bound, and \eqref{eq:heatdiff} now
+give \(\tfrac12\int_{\{f>0\}}\sum_\alpha K_\alpha(x,\tau)\,dx
+\le C\varepsilon(1+|\log\varepsilon|)\). On \(U\), \(\tau=\varepsilon\).
+\end{proof}
+
+\section{The label statistic is constant}
+
+For constant heat time \(s>0\) set
+\[
+ p_s=P_s\sigma,\quad h_s=p_s/\rho_s,\quad H_s(x)=\int h_s^2\rho_s\,dy,
+ \quad c_{\alpha,s}=P_s(v_\alpha\sigma)-h_s j_{\alpha,s}.
+\]
+The two smoothed continuity equations and the quotient chain
+rule give the distributional identity in \(x\),
+\begin{equation}\label{eq:x-renorm}
+ \partial_\alpha H_s=2\int_{\R^q}\nabla_y h_s\cdot c_{\alpha,s}\,dy .
+\end{equation}
+For fixed \(s>0\), at bounded \(y\), \(\rho_s\) is bounded below
+uniformly in \(x\) and the convolved source derivatives lie in
+\(L^2\) on compact sets, as in the preceding argument. Thus the
+scalar quotient rule can first be applied with compact target
+cutoffs. Moreover \(\nabla_y h_s\) is a conditional covariance
+of \(h(Y)\) with \(Y/(2s)\) given \(Z=Y+\sqrt{2s}N\), so is bounded
+uniformly in \(y\) at fixed \(s\). Along with \(0\le h_s\le1\)
+and the integrable fluxes, this permits removing the cutoffs.
+Similarly \(c_{\alpha,s}/\rho_s\) is the conditional covariance
+of \(h(Y)\) with \(v_\alpha(Y)\). Since the conditional variance
+of \(h(Y)\in[0,1]\) is at most \(1/4\), it follows that
+\begin{equation}\label{eq:cov}
+ \int_{\R^q}\frac{|c_{\alpha,s}|^2}{\rho_s}\,dy\le K_\alpha(x,s)/4 .
+\end{equation}
+
+On the other hand, with \(x\) fixed, the two heat equations give
+\begin{equation}\label{eq:heatD}
+ -\frac{dH_s(x)}{ds}=2\int_{\R^q}\rho_s|\nabla_y h_s|^2\,dy .
+\end{equation}
+This follows by differentiating \(p_s^2/\rho_s\) and integrating
+by parts, first with a target cutoff; all terms have integrable
+Gaussian tails for positive heat times in a compact interval.
+As \(s\downarrow0\), \(H_s(x)\to H_0(x)\). Indeed
+\(h_s(Z)=\mathbb E[h(Y)\mid Z]\), and its squared prediction
+error for \(h(Y)\) is \(H_0-H_s\). Approximate \(h(Y)\) in
+\(L^2(\mu_x)\) by bounded uniformly continuous functions of \(Y\).
+Each such function evaluated at \(Z\) converges in \(L^2\)
+to its value at \(Y\). The optimal prediction error therefore
+tends to zero. This argument does not assume a density of
+\(\mu_x\) or \(\sigma_x\).
+
+Fix \(U\Subset\Omega\), put \(I_k=[2^{-k-1},2^{-k}]\),
+and let \(d_k=\int_{I_k}\int_U\int_{\R^q}\rho_s|\nabla_y h_s|^2\,dy\,dx\,ds\).
+By \eqref{eq:heatD}, \(\sum_k d_k<\infty\).
+There is a sequence \(k_j\to\infty\) with
+\((1+k_j)d_{k_j}\to0\); otherwise summability contradicts
+divergence of the harmonic series. For the average \(\bar H_k\)
+of \(H_s\) over \(I_k\), \eqref{eq:x-renorm}, \eqref{eq:cov},
+Cauchy--Schwarz and Lemma~\ref{lem:defect} give
+\[
+ \|\partial_\alpha\bar H_k\|_{L^1(U)}
+ \le |I_k|^{-1}
+       \left(\int_{I_k}\int_U K_\alpha(x,s)\,dx\,ds\right)^{1/2}
+       d_k^{1/2}
+ \le C_U\sqrt{(1+k)d_k}.
+\]
+The first inequality also shows that the distributional derivative
+is represented by an integrable function. Since \(H_s\to H_0\)
+in \(L^1(U)\) by bounded convergence, the averages converge there
+to \(H_0\). Passing along \(k_j\) gives
+\(\partial_\alpha H_0=0\) distributionally on \(U\).
+This holds for each \(U\Subset\Omega\); connectedness makes
+\(H_0\) a single constant almost everywhere. This is the
+only use of the logarithmic endpoint of the defect estimate.
+
+\section{Strong traces on the absolutely continuous part}
+
+We need an entropy finite even when boundary data have
+arbitrarily high densities or a singular part. Take
+\(\beta=1-1/(2q)\in(0,1)\), and use the bounded power energy
+\[
+ \mathcal E(\lambda)=-\int_D r^\beta\,dy,
+     \qquad \lambda=r\cL^q+\lambda^\perp.
+\]
+The singular part has recession coefficient zero.
+This is the lower semicontinuous relaxation of the internal
+energy with integrand \(-r^\beta\), convex along generalized
+geodesics: the McCann expression is
+\(-s^{q(1-\beta)}\), convex and nonincreasing.
+See \cite[Proposition 9.3.9 and Remark 9.3.10]{AGS}.
+Restricting the functional by adding the indicator of
+\(\cP(D)\) preserves generalized-geodesic convexity in the
+ambient Wasserstein space, because both endpoints lie in
+\(D\) and their interpolation stays in \(D\). The restricted
+functional is proper, lower semicontinuous, bounded from
+below, and has compact sublevels. It therefore generates
+an \(\mathrm{EVI}_0\) flow on \(\cP(D)\) by
+\cite[Theorem 11.2.1]{AGS}.
+
+Write \(G(\xi)=\mathcal E(g_\xi)\) and let \(P_\Omega G\)
+be its harmonic extension. We need the boundary comparison
+\begin{equation}\label{eq:hbound}
+       \mathcal E(\mu^i_x)\le P_\Omega G(x)\quad\text{for a.e. }x
+\end{equation}
+for each minimizer. For smooth source domains this is directly
+the boundary maximum principle of \cite[Theorem 2.4]{LMTV}.
+For a Lipschitz source, we give the bounded-energy version
+of the same comparison without taking a classical normal
+derivative of the Poisson test function.
+
+\begin{lemma}\label{lem:comparison}
+Let \(w\) be a minimizer with trace \(g\) as above, and
+let the bounded lower semicontinuous energy \(\mathcal E\)
+generate an \(\mathrm{EVI}_0\) semigroup \(S_t\) on \(\cP(D)\).
+Then \(\mathcal E(w)\le P_\Omega(\mathcal E(g))\) almost everywhere.
+\end{lemma}
+
+\begin{proof}
+Let \(\psi\ge0\) be smooth with compact support in \(\Omega\).
+Solve \(-\Delta\xi=\psi\) weakly with \(\xi\in H^1_0(\Omega)\).
+Comparison with a quadratic supersolution on an enclosing
+ball gives \(0\le\xi\le C_\psi\).
+For \(\lambda,\delta>0\), put \(\varphi=\lambda\xi\),
+\(w_\delta=S_{\delta+\varphi}w\), and \(B_\delta=\mathcal E(w_\delta)\).
+On flow times bounded away from zero, the speed and the slope
+of \(\mathcal E\) along the flow are bounded uniformly in the
+initial law: this follows from the EVI regularization estimates
+and compactness of the target (see \cite[Section 3]{LMTV}).
+The contraction property and the slope bound show
+\[
+ W_2(w_\delta(x),w_\delta(x'))
+ \le W_2(w(x),w(x'))+C_\delta|\varphi(x)-\varphi(x')|,
+ \qquad
+ |B_\delta(x)-B_\delta(x')|\le C_\delta W_2(w_\delta(x),w_\delta(x')).
+\]
+In particular \(w_\delta\) is metric Sobolev, \(B_\delta\in H^1\),
+and their traces are \(S_\delta g\) and \(\mathcal E(S_\delta g)\).
+The trace statements follow along vertical graph segments by
+contractivity, time continuity, and the uniform positive-time
+slope bound.
+
+The two-point EVI inequality of \cite[Lemma 3.1]{LMTV}
+gives
+\[
+ \tfrac12 W_2^2(w_\delta(x),w_\delta(x'))
+ +(\varphi(x)-\varphi(x'))(B_\delta(x)-B_\delta(x'))
+ \le \tfrac12 W_2^2(w(x),w(x')).
+\]
+After integrating the metric difference quotients it follows that
+\begin{equation}\label{eq:weak-evi}
+       \Dir(w_\delta)+\int_\Omega\nabla\varphi\cdot\nabla B_\delta
+                   \le\Dir(w).
+\end{equation}
+For the scalar product limit here, extend the two \(H^1\)
+functions from the Lipschitz source to \(\R^d\), use strong
+\(L^2\) convergence of their directional difference quotients,
+and integrate directions in the unit ball; the indicators
+\(x,x+\varepsilon z\in\Omega\) converge almost everywhere in
+the integration over \(x\in\Omega\). The two metric terms
+are exactly the approximating energies under the isotropic
+normalization of \cite[Lemma 3.1 and Proposition 4.3]{LMTV}.
+
+Let \(B_\delta^h\) be the scalar weak harmonic extension
+of the trace of \(B_\delta\). Because
+\(B_\delta-B_\delta^h\in H^1_0(\Omega)\)
+and \(\int\nabla\xi\cdot\nabla B_\delta^h=0\), we have
+\[
+ \int\nabla\varphi\cdot\nabla B_\delta
+             =\lambda\int\psi(B_\delta-B_\delta^h).
+\]
+For a bounded \(H^1\) trace its weak harmonic extension is its
+Poisson integral. To see the identification with the bounded
+data representation, approximate an \(H^1\) extension by
+uniformly bounded continuous Sobolev extensions converging in
+\(H^1\) (extend and mollify, then clip). Trace convergence and
+absolute continuity of harmonic measure give convergence of
+their Poisson integrals along a subsequence. The weak harmonic
+extensions converge in \(H^1\), and hence pointwise in the
+interior by the harmonic mean-value property. This identifies
+the two limits. We use the absolute continuity and boundary
+convergence results for harmonic measure on Lipschitz domains
+\cite{Dahlberg,DahlbergPoisson,HuntWheeden}; for an interval this is elementary.
+
+Now let \(\delta\downarrow0\).
+For every initial law, continuity of the flow, lower
+semicontinuity, and decrease of \(\mathcal E\) along the flow
+give \(\mathcal E(S_{\delta+t}\mu)\to\mathcal E(S_t\mu)\)
+for \(t\ge0\). The scalar integrals therefore converge by
+boundedness, including the Poisson integrals of the
+boundary data \(\mathcal E(S_\delta g)\).
+Lower semicontinuity of the metric Dirichlet energy in \eqref{eq:weak-evi}
+gives \(S_{\varphi}w\) finite energy. Its trace is \(g\):
+the contraction of \(S_{\varphi}\), the zero trace of
+\(\varphi\) along vertical segments, and time continuity at
+zero give this directly. Minimality now eliminates the
+Dirichlet terms in \eqref{eq:weak-evi}. Divide by \(\lambda\), and let
+\(\lambda\downarrow0\), again using boundedness and right
+continuity of energy at time zero. This yields
+\(\int\psi[\mathcal E(w)-P_\Omega(\mathcal E(g))]\le0\)
+for every such \(\psi\), proving the comparison.
+\end{proof}
+
+We next record why convergence of this particular entropy
+at an absolutely continuous limit is enough.
+
+\begin{lemma}\label{lem:tv}
+Let \(\lambda_n\) be probabilities supported in a fixed compact
+subset of \(\R^q\), weakly converging to \(\lambda=r\cL^q\).
+If the absolutely continuous densities \(r_n\) of \(\lambda_n\)
+satisfy \(\int r_n^\beta\to\int r^\beta\), \(0<\beta<1\),
+then \(\|\lambda_n-\lambda\|_{\TV}\to0\).
+\end{lemma}
+
+\begin{proof}
+Partition an enclosing cube into dyadic cells \(C_j\) of volumes
+\(v_j\). Since \(\lambda\) is absolutely continuous,
+the cell masses \(p_{n,j}=\lambda_n(C_j)\) converge to
+\(p_j=\lambda(C_j)\) at each fixed partition. The partition
+deficit
+\[
+ D_n=\sum_j v_j^{1-\beta}p_{n,j}^\beta-\int r_n^\beta
+\]
+is nonnegative by concavity and converges to
+\(D=\int r_{\rm cell}^\beta-\int r^\beta\), where \(r_{\rm cell}\)
+is the cell-average density of \(\lambda\).
+As the mesh tends to zero, \(r_{\rm cell}\to r\) in \(L^1\)
+and \(D\to0\) (use \(|u^\beta-v^\beta|\le|u-v|^\beta\)).
+
+In a cell of positive mass, normalize the restricted
+\(\lambda_n\) to a probability \(P\) and let \(Q\) be uniform
+on the cell. Its contribution to \(D_n\) equals
+\(v_j^{1-\beta}p_{n,j}^\beta\) times one minus the affinity
+\(\int (dP_{\rm ac}/dQ)^\beta\,dQ\).
+For each \(\eta>0\), affinity stays below \(1-c_\beta(\eta)\)
+if \(\|P-Q\|_{\TV}\ge\eta\), where \(c_\beta(\eta)>0\).
+To see this, take a set realizing the total variation distance
+and apply H\"older to the density on the set and its complement.
+The bound is the Bernoulli affinity at the two corresponding
+masses, which is uniformly below one on the compact set
+where the difference in masses is at least \(\eta\).
+This also covers singular parts because using total \(P\)-mass
+rather than its absolutely continuous part can only increase
+the bound.
+
+Fix \(M>0\). On cells with \(p_j/v_j\le M\), eventually
+\(p_{n,j}/v_j\le2M\), so their total mass with normalized
+variation at least \(\eta\) is at most
+\((2M)^{1-\beta}D_n/c_\beta(\eta)\).
+The other good cells contribute at most \(\eta\) to the total
+variation under cell uniformization. The limiting mass on
+cells with \(p_j/v_j>M\) is at most \(2\int_{\{r>M/2\}}r\),
+uniformly over partitions: split the integral of \(r\)
+over the union of those cells at density \(M/2\).
+Consequently the distance from \(\lambda_n\) to its
+cell-uniformization is bounded in the limit by the sum
+of these three estimates. The uniformizations of
+\(\lambda_n\) converge in variation to that of \(\lambda\)
+for each fixed partition, and those of \(\lambda\)
+converge in variation to \(\lambda\) as the mesh tends to zero.
+Choose \(\eta\) small, then \(M\) large, then the mesh
+fine, and finally \(n\) large. This proves the result.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Use Lipschitz boundary graph charts and inward vertical segments.
+Along almost every such segment, both maps have the common
+metric trace \(g_\xi\), the almost-everywhere statements
+\eqref{eq:hbound} and \eqref{eq:H0} with its constant value
+hold for almost every point on the segment, and \(P_\Omega G\)
+approaches \(G(\xi)\) by the almost-everywhere boundary limit of
+the Poisson integral of bounded boundary data. The vertical
+segments in graph coordinates are nontangential; the Poisson
+boundary convergence holds surface-almost everywhere
+\cite{Dahlberg,DahlbergPoisson,HuntWheeden}. In one source dimension the
+harmonic extension is linear. Choose a boundary point with all these properties
+where \(g_\xi\) is absolutely continuous, possible by the
+positive-measure assumption. Take points on that segment tending
+to \(\xi\) where the two inequalities and constancy hold.
+Both laws converge weakly to \(g_\xi\), and their power energies
+converge to \(\mathcal E(g_\xi)\) by lower semicontinuity and
+\eqref{eq:hbound}. Lemma~\ref{lem:tv} upgrades each convergence
+to total variation. Hence \(\mu^1_x\) and their equal mixture
+\(\mu_x\) approach one another in variation along these points.
+In turn
+\(\int(h-1/2)^2\,d\mu_x\le\frac12\int|h-1/2|\,d\mu_x\to0\).
+Thus the interior constant in \eqref{eq:H0} is \(1/4\), as required.
+\end{proof}
+
+\section{What fails for a singular trace}\label{sec:example}
+
+On the unit disk, take nonnegative nonzero smooth boundary
+bumps with disjoint supports and values in \([0,1]\); let \(u,v\)
+be their harmonic extensions. In \(D=[-1,1]^2\) consider
+\[
+ \mu^\pm_x=\tfrac12\delta_{(u(x),\,\pm v(x))}
+                      +\tfrac12\delta_{(-u(x),\,\mp v(x))}.
+\]
+At each boundary point at least one bump is zero, so both
+maps have the same trace. Inside the disk both harmonic
+extensions are positive and the two maps are different.
+They minimize: the map from a law to the vector of its two
+coordinate root-mean-square values is \(1\)-Lipschitz
+into \(\R^2\), by the reverse triangle inequality on each
+coordinate in any coupling. The projected Dirichlet integral
+of \((u,v)\) is therefore a lower bound for every competitor.
+The displayed maps attain it by transporting the two atoms
+along their labelled coordinate trajectories. The interior
+label statistic is constant but not \(1/4\); at the boundary
+weak convergence cannot be upgraded to variation. In particular
+constancy alone does not imply uniqueness for a singular trace.
+
+\begin{thebibliography}{9}
+\bibitem{AGS} L. Ambrosio, N. Gigli, and G. Savar\'e,
+\emph{Gradient Flows in Metric Spaces and in the Space of Probability
+Measures}, second ed., Birkh\"auser, 2008.
+\bibitem{Lav} H. Lavenant, Harmonic mappings valued in the Wasserstein
+space, \emph{J. Funct. Anal.} 277 (2019), no. 3, 688--785.
+\href{https://doi.org/10.1016/j.jfa.2019.05.003}{doi:10.1016/j.jfa.2019.05.003};
+\href{https://arxiv.org/abs/1712.07528}{arXiv:1712.07528}.
+\bibitem{LMTV} H. Lavenant, L. Monsaingeon, L. Tamanini, and
+D. Vorotnikov, Convex functions defined on metric spaces are pulled
+back to subharmonic ones by harmonic maps,
+\emph{Calc. Var. Partial Differential Equations} 63 (2024), article 54.
+\href{https://doi.org/10.1007/s00526-024-02662-3}{doi:10.1007/s00526-024-02662-3}.
+\bibitem{Dahlberg} B. E. J. Dahlberg, On estimates for harmonic measure,
+\emph{Arch. Ration. Mech. Anal.} 65 (1977), 275--288.
+\bibitem{DahlbergPoisson} B. E. J. Dahlberg, On the Poisson integral
+for Lipschitz and \(C^1\)-domains, \emph{Studia Math.} 66 (1979), 13--24.
+\href{https://doi.org/10.4064/sm-66-1-13-24}{doi:10.4064/sm-66-1-13-24}.
+\bibitem{HuntWheeden} R. A. Hunt and R. L. Wheeden, Positive harmonic
+functions on Lipschitz domains, \emph{Trans. Amer. Math. Soc.}
+147 (1970), 507--527.
+\bibitem{KS} N. J. Korevaar and R. M. Schoen, Sobolev spaces and harmonic
+maps for metric space targets, \emph{Comm. Anal. Geom.} 1 (1993), 561--659.
+\end{thebibliography}
+\end{document}

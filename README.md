@@ -15,6 +15,9 @@ Welcome to `max-lavalmullen/math`, a growing collection of mathematical notes an
 - **Two Least-Favorable Signal Strengths in Sequential Robust Learning** — [PDF](./Sequential_Robust_Learning.pdf) · [LaTeX](./Sequential_Robust_Learning.tex)  
   For repeated forecasts of one binary state with persistent unknown signal accuracy, proves a two-point least-favorable prior and shows that optimizing jointly over dates strictly improves on repeating the fixed-date minimax rule.
 
+- **Uniqueness of Wasserstein Harmonic Maps with Partly Absolutely Continuous Boundary Data** — [PDF](./Wasserstein_Harmonic_Map_Uniqueness.pdf) · [LaTeX](./Wasserstein_Harmonic_Map_Uniqueness.tex)  
+  Proves uniqueness on connected Lipschitz source domains when the boundary laws have densities on a subset of positive surface measure, even if the other boundary laws are singular.
+
 ## Notes and Corrections
 
 Each individual note lays out its own assumptions, notation, and credits. Since these are personal working write-ups rather than formal publications, small typos or gaps can happen. If you spot a mistake or want to suggest a clearer step, corrections are always welcome via GitHub Issues.
