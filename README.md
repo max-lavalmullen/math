@@ -4,7 +4,7 @@ Welcome to `max-lavalmullen/math`, a growing collection of mathematical notes an
 
 ## Proof Index
 
-- **Exact Finite-Market Guarantees for Expected-Demand Thresholds** — [PDF](./Expected_Demand_Thresholds.pdf) · [LaTeX](./Expected_Demand_Thresholds.tex)  
+- **Exact Finite-Market Guarantees for Expected-Demand Thresholds** — [PDF](./Expected_Demand_Thresholds.pdf) · [LaTeX](./Expected_Demand_Thresholds.tex) · [Lean 4](./MathProofs/ExpectedDemandThresholds.lean)  
   Determines the sharp finite-market guarantee for a static selection rule calibrated to a target expected number of qualifying observations when independent, possibly nonidentical values arrive in random order.
 - **Proof of the Four-Element Pairwise-Independent Correlation Gap** — [PDF](./correlation-gap-n4-proof.pdf) · [LaTeX](./correlation-gap-n4-proof.tex)  
   Establishes the exact correlation gap under pairwise independence for ground sets of four elements.
@@ -26,7 +26,7 @@ Welcome to `max-lavalmullen/math`, a growing collection of mathematical notes an
 
 ## Lean 4 verification
 
-The Lean file linked above checks the equilibrium theorem (including the equal-budget criterion) and both directions of the sharp pricing obstruction. It uses Lean 4.22.0 and the Mathlib revision pinned in `lake-manifest.json`. With [Elan](https://github.com/leanprover/elan) installed, run `lake exe cache get` and `lake build` from the repository root. The theorem audits report only Lean’s standard `propext`, `Classical.choice`, and `Quot.sound` axioms.
+The Lean links mark papers with machine-checked proofs. The expected-demand formalization checks the exact worst-case ratio, both sharpness constructions, calibration, random arrival, and target optimization. The disjoint-bundle formalization checks the equilibrium theorem (including the equal-budget criterion) and both directions of the sharp pricing obstruction. The other entries have not yet been verified in Lean. The proofs use Lean 4.22.0 and the Mathlib revision pinned in `lake-manifest.json`. With [Elan](https://github.com/leanprover/elan) installed, run `lake exe cache get` and `lake build` from the repository root. The theorem audits report only Lean’s standard `propext`, `Classical.choice`, and `Quot.sound` axioms.
 
 ## Notes and Corrections
 
