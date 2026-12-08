@@ -18,6 +18,9 @@ Welcome to `max-lavalmullen/math`, a growing collection of mathematical notes an
 - **Uniqueness of Wasserstein Harmonic Maps with Partly Absolutely Continuous Boundary Data** — [PDF](./Wasserstein_Harmonic_Map_Uniqueness.pdf) · [LaTeX](./Wasserstein_Harmonic_Map_Uniqueness.tex)  
   Proves uniqueness on connected Lipschitz source domains when the boundary laws have densities on a subset of positive surface measure, even if the other boundary laws are singular.
 
+- **Beta Tails at Fixed Mean and a Sharp Equal-Stakes Binomial Bound** — [PDF](./Beta_Tails_and_Equal_Stakes.pdf) · [LaTeX](./Beta_Tails_and_Equal_Stakes.tex)  
+  Classifies when a beta tail is monotone in concentration and uses the result to prove the proposed equal-stakes binomial bound for nonreciprocal thresholds.
+
 ## Notes and Corrections
 
 Each individual note lays out its own assumptions, notation, and credits. Since these are personal working write-ups rather than formal publications, small typos or gaps can happen. If you spot a mistake or want to suggest a clearer step, corrections are always welcome via GitHub Issues.

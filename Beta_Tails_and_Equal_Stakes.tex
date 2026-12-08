@@ -1,0 +1,386 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=.94in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Beta Tails at Fixed Mean and a Sharp Equal-Stakes Binomial Bound},pdfauthor={Maximilien Laval-Mullen (project lead)}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\Beta}{\operatorname{Beta}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\title{Beta Tails at Fixed Mean\\and a Sharp Equal-Stakes Binomial Bound}
+\author{Maximilien Laval-Mullen\\[2pt]\small Project lead}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a beta distribution whose two shape parameters are multiplied by the
+same positive factor, we classify the entire dependence of a fixed
+distribution-function value on that factor. The mean and \(1/2\)
+delimit the region where monotonicity fails. In that region there is
+exactly one critical point, a strict maximum or minimum. This resolves
+the midpoint question of Portnoy, Torrado, and Veerman. A shifted
+version of the mean-tail calculation also proves the conjectured
+extension of the Chaundy--Bullard binomial inequality posed by
+Fokkink, Meester, and Pelekis.
+\end{abstract}
+
+\noindent\textbf{Contributions.}
+Maximilien Laval-Mullen commissioned and directed the research project.
+OpenAI Dot developed and checked the proof and prepared the manuscript.
+This manuscript has not been independently peer reviewed.
+
+\section{Results}
+
+For \(a,b>0\), \(k>0\), and \(x\in(0,1)\), write
+\[
+ F_k(x)=\Pr\{X_k\le x\},\qquad
+ X_k\sim\Beta(ka,kb),\qquad m=\frac{a}{a+b}.
+\]
+The mean \(m\) does not depend on \(k\).
+Portnoy, Torrado, and Veerman \cite[Section 5]{PTV} ask whether
+\(F_k(1/2)\) decreases in \(k\) when \(a>b\). They cite
+Alam's earlier technical report \cite{Alam} for the connection to
+ranking and selection. One-parameter-at-a-time comparisons, such as
+those of Arab, Oliveira, and Wiklund \cite{AOW}, do not directly give
+the sign when both shape parameters vary together.
+
+\begin{theorem}\label{thm:beta}
+For \(m\ne 1/2\), the map \(k\mapsto F_k(x)\) is strictly decreasing
+for \(0<x\le\min(m,1/2)\) and strictly increasing for
+\(\max(m,1/2)\le x<1\).
+For \(1/2<x<m\) it has exactly one critical point, a nondegenerate
+maximum. For \(m<x<1/2\) it has exactly one critical point, a
+nondegenerate minimum. If \(m=1/2\), it strictly decreases below
+\(1/2\), strictly increases above \(1/2\), and equals \(1/2\) at
+\(x=1/2\) for all \(k\).
+\end{theorem}
+
+In the equal-stakes problem of Fokkink, Meester, and Pelekis
+\cite[Section 7]{FMP}, a success at threshold \(t\in(0,1]\)
+is best pursued, for any fixed required number \(j\) of successes,
+with \(\lfloor j/t\rfloor\) trials. They ask whether \(j=1\)
+maximizes the resulting tail whenever the interval from the trial
+probability \(p\) to \(t\) contains the reciprocal of an integer.
+
+\begin{theorem}\label{thm:bin}
+Let \(0<t\le1\), \(j\) be a positive integer, and \(0\le p\le1\).
+If \(p\le1/N\le t\) for some positive integer \(N\), then
+\[
+ \Pr\{\Bin(\lfloor j/t\rfloor,p)\ge j\}
+       \le 1-(1-p)^{\lfloor 1/t\rfloor}.
+\]
+\end{theorem}
+
+Theorem~\ref{thm:bin} concerns equal stakes only. It does not
+make the reduction from arbitrary weights to equal weights in
+Cs\'oka's conjecture, and does not settle the weighted
+mean-exceedance conjecture of Milojevi\'c and Sudakov \cite{MS}.
+
+\section{A likelihood comparison at the midpoint}
+
+We repeatedly use the following elementary fact: if the likelihood
+ratio of a second density to a first is increasing, the expectation
+of any bounded decreasing function is no larger under the second.
+This follows by writing the difference as a covariance under the
+first density. The covariance has the required sign by integrating
+the product of the two differences at independent sample points.
+The inequality is strict when the likelihood ratio is strictly
+increasing and the function genuinely decreases on a set of positive
+measure.
+
+Suppose \(a>b\), and put \(d=(a-b)/2>0\). With the logit
+\(z=\log(x/(1-x))\), the transformed density is proportional to
+\[
+  \exp(-k V(z)+k d z),\qquad V(z)=(a+b)\log\cosh(z/2).
+\]
+Here \(V\) is even and strictly convex. Substitute \(y=k|z|\)
+into the left and right integrals to see that the odds of the
+left half are
+\[
+ \frac{F_k(1/2)}{1-F_k(1/2)}
+   =\frac{\displaystyle\int_0^\infty e^{-kV(y/k)-d y}\,dy}
+          {\displaystyle\int_0^\infty e^{-kV(y/k)+d y}\,dy}.
+\]
+This ratio is the expectation of \(e^{-2dy}\) under the normalized
+denominator density. When \(k_2>k_1\), the log derivative in \(y\)
+of the likelihood ratio of these denominator densities is
+\[
+ V'(y/k_1)-V'(y/k_2)>0\qquad (y>0).
+\]
+Consequently the odds, and hence \(F_k(1/2)\), decrease strictly.
+For a threshold \(x<1/2\), condition first on \(z<0\).
+The conditional distribution of \(|z|\) has density proportional
+to \(\exp(-k[V(v)+dv])\) on \(v>0\), so its upper tail at a
+positive \(v\) decreases in \(k\) by the same likelihood comparison.
+Multiplying by the left-half probability proves strict decrease for
+all \(x<1/2\). When \(a=b\), the conditional comparison is still
+strict for \(x<1/2\) while the half probability is constant.
+Reflection gives the corresponding claims above \(1/2\)
+when \(a\le b\).
+
+\section{A likelihood comparison at the mean}
+
+Suppose \(a\le b\). Let \(A=b/a\ge1\), so \(m=1/(A+1)\).
+It is useful to allow an extra fixed shape shift \(\delta\ge0\)
+on the right parameter, using \(\Beta(ka,kb+\delta)\) with
+the \emph{same} reference point \(m\).
+For the two points \(x_-=m(1-u)\) and \(x_+=m(1+v)\)
+on the opposite sides of \(m\), define
+\[
+ L(u)=-\log(1-u)-A\log(1+u/A),\qquad
+ R(v)=-\log(1+v)-A\log(1-v/A)
+\]
+on \(0<u<1\), \(0<v<A\), respectively. Both increase from
+zero to infinity. We match the levels \(L(u)=R(v)=s\),
+so \(u=u(s)\) and \(v=v(s)\). This identifies the two sides of
+each level of \(x(1-x)^A\).
+
+\begin{lemma}\label{lem:branches}
+For \(A>1\) the ratio \(v(s)/u(s)\) increases strictly
+from \(1\) to \(A\). For \(A=1\) the ratio is one.
+\end{lemma}
+\begin{proof}
+For \(A=1\), \(L=R\). Otherwise
+\[
+ L'(u)=\frac{(A+1)u}{(1-u)(A+u)},\qquad
+ R'(v)=\frac{(A+1)v}{(1+v)(A-v)} .
+\]
+These formulas give \(L(u)>R(u)\) for \(0<u<1\), hence at matching
+levels \(v/u>1\). For a fixed \(r>1\), the derivative of
+\(R(ru)-L(u)\) has the sign of
+\[
+ r^2(1-u)(A+u)-(1+ru)(A-ru)
+   =(r+1)\bigl[A(r-1)-(A-1)ru\bigr].
+\]
+It is positive initially, and can change sign only from
+positive to negative within the common domain.
+Since \(R(ru)-L(u)\) starts at zero, any positive zero has
+strictly negative derivative there. At a matched pair put
+\(r=v/u\). The derivative in \(r\) of \(R(ru)-L(u)\) is
+strictly positive. Implicit differentiation then proves that
+\(r\) increases with \(u\), hence with \(s\).
+The equal leading quadratic terms of \(L\) and \(R\) give the
+limit at zero; as \(s\to\infty\) the branches tend to \(1\)
+and \(A\).
+\end{proof}
+
+Under the level transformation,
+\[
+ s=-\log\!\left(\frac{x(1-x)^A}{m(1-m)^A}\right),
+ \qquad
+ \frac{ds}{dx}=\frac{(A+1)x-1}{x(1-x)} .
+\]
+Thus the left and right branch densities in \(s\), up to a
+common normalizing factor, are
+\[
+ e^{-ka s}\frac{(1-x_-(s))^\delta}{u(s)}
+       \quad\text{and}\quad
+ e^{-ka s}\frac{(1-x_+(s))^\delta}{v(s)} .
+\]
+Their ratio at a fixed level \(s\) is
+\begin{equation}\label{eq:branch}
+    \frac{v(s)}{u(s)}
+       \left(\frac{A+u(s)}{A-v(s)}\right)^\delta .
+\end{equation}
+It increases strictly unless \(A=1,\delta=0\).
+The total left-right odds are the expectation of this ratio under
+the normalized right-branch density. Increasing \(k\) tilts that
+density strictly toward smaller \(s\), since it multiplies it by
+a decreasing exponential. The expectation therefore decreases,
+also for the unbounded ratio in \eqref{eq:branch}: the two odds
+integrals are finite at every \(k>0\), so the covariance argument
+or truncation applies. With a threshold \(x<m\) one additionally
+requires the left level \(s\) to be larger than the fixed positive
+level at \(x\). Under the normalized left-branch density, the
+probability of that event decreases strictly under the same tilt.
+We obtain the following version for later use.
+
+\begin{lemma}\label{lem:shift}
+If \(0<a\le b\) and \(\delta\ge0\), then
+\[
+ k\longmapsto
+   \Pr\{\Beta(ka,kb+\delta)\le a/(a+b)\}
+\]
+is decreasing, strictly unless \(a=b\) and \(\delta=0\).
+For any threshold strictly below \(a/(a+b)\) it is strictly
+decreasing.
+\end{lemma}
+
+Lemma~\ref{lem:shift} with \(\delta=0\) and reflection establish
+the missing exterior monotonicity statements of
+Theorem~\ref{thm:beta}.
+
+\section{The two central endpoints and the unique turning point}
+
+It remains to consider \(m>1/2\) and \(1/2<x<m\); reflection
+handles the other case. Use the level transformation above for the
+reflected variable \(1-X_k\), whose two rates are \(b\) and \(a\),
+with \(b<a\). Let \(s_x>0\) denote the level corresponding to
+\(1-x\) on the upper branch. In this representation the event
+\(X_k\le x\) is the \emph{right} branch at levels \(s\ge s_x\).
+For a fixed level \(s\), that branch has fraction
+\(\{1+r(s)\}^{-1}\), where \(r=v/u\) for the reflected variable.
+Let \(J(s)=1/u(s)+1/v(s)>0\) and
+\[
+ g_x(s)=\frac{\mathbf 1_{\{s\ge s_x\}}}{1+r(s)} .
+\]
+Then \(F_k(x)\) is the mean of \(g_x\) under density proportional
+to \(e^{-kb s}J(s)\). The function \(g_x\) is zero below \(s_x\);
+above \(s_x\) it decreases strictly to \(1-m\).
+In particular, for each level \(\ell>0\),
+\(J(s)[g_x(s)-\ell]\) has at most two changes of sign.
+It has at most one if \(\ell\le 1-m\).
+Here \(J(s)=O(s^{-1/2})\) at zero and is bounded at infinity
+by the endpoint behavior of the branches.
+
+We use the elementary variation bound for Laplace transforms.
+If a nonzero function with \(j\) sign changes has absolutely
+convergent Laplace transforms with all polynomial factors for
+positive arguments, its transform has at most \(j\) zeros,
+counting multiplicity, on the positive real axis. For \(j=0\)
+the transform has constant strict sign. For the induction, multiply
+the transform by \(e^{s_0 z}\), where \(s_0\) is its integrand's
+first sign-change location and \(z\) is the transform argument.
+The derivative, apart from that positive factor, is the transform
+of \(-(s-s_0)\) times the original function, whose sign changes
+have decreased by one. Apply Rolle's theorem, including multiplicity,
+on intervals inside \((0,\infty)\). This also proves that no
+transform in the induction is identically zero.
+Applying it to the numerator of \(F_k(x)-\ell\) gives the bounds
+of one or two zeros just described.
+
+As \(k\downarrow0\) the expansion at fixed \(x\in(0,1)\) is
+\begin{equation}\label{eq:small}
+ F_k(x)=1-m + k\,\frac{ab}{a+b}\log\frac{x}{1-x}+O(k^2).
+\end{equation}
+Indeed, separate the incomplete beta integral into
+\(\int_0^x t^{ka-1}\,dt\) and the remainder with factor
+\((1-t)^{kb-1}-1\). The first term is \(1/(ka)+\log x+O(k)\);
+the remainder is \(-\log(1-x)+O(k)\), by an integrable bound
+on the \(k\)-derivative at small \(k\) on \(0<t<x<1\).
+The reciprocal full beta integral is \(kab/(a+b)+O(k^3)\),
+as the linear terms cancel in the gamma expansions.
+At the other endpoint \(F_k(x)\to0\) as \(k\to\infty\) because
+the fixed-mean beta variance tends to zero. In our central
+interval \(\log(x/(1-x))>0\), so \(F_k(x)\) starts above
+its initial limit for small positive \(k\) and attains an
+interior maximum above that limit.
+
+The zero bound implies that each nonempty strict superlevel
+set is an interval. Indeed, if two points above a level were
+separated by a point at or below it, take a slightly larger
+level below both high values and different from \(1-m\).
+If the new level is above \(1-m\), the endpoints at zero
+and infinity are below it, giving at least four crossings.
+If below \(1-m\), the valley, recovery, and final decline give
+at least three. Both violate the corresponding zero bound.
+Since \(F_k(x)\) is real analytic and nonconstant, it follows
+that the maximizer is unique and that the function is strictly
+increasing before it and strictly decreasing after it.
+At the maximum the zero at its own height has multiplicity two
+by the bound, so the second derivative is negative. Away from
+the maximum, an interior stationary point would be a sign-changing
+zero of odd multiplicity at least three at its own height,
+again impossible. This proves Theorem~\ref{thm:beta}.
+
+\begin{corollary}
+If \(m\ne1/2\) and \(k_2>k_1>0\), the unique crossing of
+\(F_{k_2}\) and \(F_{k_1}\) in \((0,1)\) lies strictly between \(m\)
+and \(1/2\).
+\end{corollary}
+\begin{proof}
+The ratio of the two beta densities is proportional to
+\([x^a(1-x)^b]^{k_2-k_1}\). It strictly increases then decreases
+and tends to zero at both ends, so the density difference has
+signs \(-,+,-\). The CDF difference begins negative and ends
+positive before returning to zero, with just one crossing
+in the interval of positive density difference. This also
+recovers the uniqueness of the crossing in \cite[Theorem 4.3]{PTV}.
+The strict signs at the two reference points follow from
+Theorem~\ref{thm:beta}.
+\end{proof}
+
+\section{The equal-stakes binomial inequality}
+
+Write \(T_{n,j}(p)=\Pr\{\Bin(n,p)\ge j\}\), and
+\(b_0=\lfloor 1/t\rfloor\). If \(t=1\), the result is just
+\(p^j\le p\), so assume \(t<1\). Under \(p\le1/N\le t\),
+we have \(b_0\le N\).
+
+If \(b_0=N\), then \(t=1/N\), and the number of trials is
+exactly \(n=Nj\). Put \(p_0=1/N\).
+The binomial-beta identity
+\[
+ T_{n,j}(p)=\Pr\{\Beta(j,n-j+1)\le p\}
+\]
+and Lemma~\ref{lem:shift} with the parameters \(a=1\),
+\(b=N-1\), \(\delta=1\), at \(k=j\) and \(k=1\), give
+\(T_{n,j}(p_0)\le T_{b_0,1}(p_0)\). This recovers the
+reciprocal case of Chaundy--Bullard \cite{CB} at the endpoint.
+
+If \(b_0<N\), then \(\lfloor j/t\rfloor\le (b_0+1)j-1\).
+Enlarge the trial count to \(n=(b_0+1)j-1\) and use
+\(p_0=1/(b_0+1)\ge p\).
+The same identity and Lemma~\ref{lem:shift}, now with
+\(a=1\), \(b=b_0\), \(\delta=0\), yield
+\(T_{n,j}(p_0)\le T_{b_0,1}(p_0)\).
+The one-fewer-trial envelope matters for nonreciprocal \(t\);
+the earlier extension with trial count \(Nj+m\), \(m\ge0\),
+of Fokkink, Papavassiliou, and Pelekis \cite{FPP}
+does not supply this comparison at \(m=-1\).
+
+To transfer either endpoint comparison to smaller \(p\), note
+that the ratio of the derivatives of \(T_{n,j}\) and
+\(T_{b_0,1}\) is a positive constant times
+\[
+       p^{j-1}(1-p)^{n-j-b_0+1}.
+\]
+In both cases \(n-b_0=(j-1)/p_0\), so the ratio increases
+on \((0,p_0]\), strictly when \(j>1\).
+The ratio of the original tails is a weighted average of this
+derivative ratio over \([0,p]\), since both tails vanish at
+\(p=0\). It therefore increases up to \(p_0\) and is bounded
+there by one. Finally undo the trial-count enlargement by
+monotonicity in the number of trials.
+
+For \(0<p<1\) and \(j\ge2\), the comparison is strict except
+when \(b_0=1\), \(p=1/2\), and the trial count is \(2j-1\);
+that equality is binomial symmetry. The endpoints \(p=0\)
+and \(t=p=1\) give equality. The nonreciprocal uniform
+range is also sharp if no restriction \(p\le t\) is added:
+on any interval \((1/(b_0+1),1/b_0)\), if
+\(1/(b_0+1)<p<1\), choose \(t\) in the interval below \(p\);
+the left side then tends to one as \(j\to\infty\) by the law
+of large numbers. Even if \(p\le t\) is kept, the unrestricted
+version is false: at \(p=t=2/5\), two successes in five trials
+have probability \(2072/3125\), which exceeds \(16/25\),
+the one-success probability in two trials.
+
+\begin{thebibliography}{9}
+\bibitem{Alam} K. Alam, \emph{A note on the incomplete beta function},
+Clemson University Technical Report 316, 1979 (as cited in \cite{PTV}).
+\bibitem{AOW} I. Arab, P. E. Oliveira, and T. Wiklund,
+Convex transform order of Beta distributions with some consequences,
+\emph{Statistica Neerlandica} 75 (2021), 238--256.
+\href{https://doi.org/10.1111/stan.12233}{doi:10.1111/stan.12233}.
+\bibitem{CB} T. W. Chaundy and J. E. Bullard, John Smith's problem,
+\emph{Math. Gazette} 44 (1960), 253--260.
+\bibitem{FMP} R. Fokkink, L. Meester, and C. Pelekis,
+Optimizing stakes in simultaneous bets, \emph{ALEA} 20 (2023),
+153--165. \href{https://alea.impa.br/articles/v20/20-07.pdf}{Full text}.
+\bibitem{FPP} R. Fokkink, S. Papavassiliou, and C. Pelekis,
+Some inequalities on binomial and Poisson probabilities,
+\href{https://arxiv.org/abs/2011.11795}{arXiv:2011.11795};
+journal version \emph{Probab. Math. Statist.} 42 (2022), 133--141.
+\bibitem{MS} A. Milojevi\'c and B. Sudakov,
+On the probability a weighted Bernoulli sum exceeds its mean,
+2026. \href{https://arxiv.org/abs/2606.30287}{arXiv:2606.30287}.
+\bibitem{PTV} S. Portnoy, N. Torrado, and J. J. P. Veerman,
+The bunching and monotonicity properties of families of probability
+distributions, 2024. \href{https://arxiv.org/abs/2406.02894}{arXiv:2406.02894}.
+\end{thebibliography}
+\end{document}
