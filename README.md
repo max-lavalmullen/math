@@ -1,0 +1,14 @@
+# math
+
+Welcome to `max-lavalmullen/math`, a growing collection of mathematical notes and proofs written up as I explore questions that catch my curiosity. Each entry pairs an accessible PDF for reading with its editable LaTeX source so every detail stays easy to check or edit.
+
+## Proof Index
+
+- **Exact Finite-Market Guarantees for Expected-Demand Thresholds** — [PDF](./Expected_Demand_Thresholds.pdf) · [LaTeX](./Expected_Demand_Thresholds.tex)  
+  Determines the sharp finite-market guarantee for a static selection rule calibrated to a target expected number of qualifying observations when independent, possibly nonidentical values arrive in random order.
+- **Proof of the Four-Element Pairwise-Independent Correlation Gap** — [PDF](./correlation-gap-n4-proof.pdf) · [LaTeX](./correlation-gap-n4-proof.tex)  
+  Establishes the exact correlation gap under pairwise independence for ground sets of four elements.
+
+## Notes and Corrections
+
+Each individual note lays out its own assumptions, notation, and credits. Since these are personal working write-ups rather than formal publications, small typos or gaps can happen. If you spot a mistake or want to suggest a clearer step, corrections are always welcome via GitHub Issues.
