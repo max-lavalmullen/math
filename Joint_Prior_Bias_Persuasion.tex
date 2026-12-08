@@ -1,0 +1,393 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[top=0.78in,bottom=0.78in,left=0.87in,right=0.87in]{geometry}
+\linespread{0.95}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Pointwise and Worst-Case Regret in Persuasion with an Unknown Prior and Receiver Bias},pdfauthor={Maximilien Laval-Mullen (project lead)}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\Reg}{\operatorname{Reg}}
+\title{Pointwise and Worst-Case Regret in Persuasion\\with an Unknown Prior and Receiver Bias}
+\author{Maximilien Laval-Mullen\\ {\small Research project lead}}
+\date{December 7, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In repeated persuasion with both the prior and the receiver's bias unknown,
+we prove that one policy achieves logarithmic regret on each fixed regular
+finite instance, while every policy has square-root worst-case regret on
+a single compact three-state family. For the upper bound, the sender learns
+the receiver's action regions in signal likelihood coordinates. It certifies
+inner approximations by querying their vertices and comparing their total
+volume with the simplex. There is no need to identify the prior and bias
+separately. In the lower bound, the same signal always produces the same
+action across the family, but the optimal signaling scheme changes with the
+prior. The fixed-instance constants therefore cannot be made uniform.
+\end{abstract}
+
+\section{Model and results}
+Let \(i\in\{1,\dots,n\}\) index states and \(a\in A\) index actions,
+where \(A\) is finite. The prior \(\mu\) has full support, and states are
+drawn independently from \(\mu\). Each round the sender commits to a
+signal kernel before seeing the current state. It then sees that state,
+samples a signal using the kernel, and observes the receiver's action.
+The receiver knows \(\mu\), starts with the Bayesian posterior \(\nu\)
+under the committed kernel, and maximizes expected receiver payoff under
+\((1-\alpha)\mu+\alpha\nu\). Both \(\mu\) and the fixed
+\(\alpha\in(0,1]\) are unknown to the sender. Payoffs
+\(u_R(a,i),u_S(a,i)\) are bounded and known. Regret is expected cumulative
+payoff loss relative to the full-information one-round optimum repeated
+\(T\) times. The policy knows \(T\).
+
+We use the relevant-action tie convention of
+Pan et al.~\cite[Sec.~4]{pan}: call an action relevant if it is uniquely
+optimal at some posterior, and select only relevant actions when there is
+a tie, favoring the sender among those actions. We assume the rule is
+well defined at every posterior. We also assume a unique receiver-best
+action at the prior. These regularity conditions are fixed properties
+of an instance, not quantitative margins supplied to the policy.
+
+\begin{theorem}\label{thm:main}
+One policy has expected regret \(O_I(\log(2T))\) for each fixed instance
+\(I\) satisfying the model above. Conversely, there is a compact family
+with three states, two actions, and fixed payoff tables, satisfying the
+same assumptions, on which the minimax expected regret is
+\(\Theta(\sqrt T)\). In particular the logarithmic guarantee is not
+uniform, even over that compact family.
+\end{theorem}
+
+Pan et al.~\cite[Sec.~5 and App.~F.2]{pan} pose the logarithmic upper-bound
+question for jointly unknown prior and bias. Their Section~3 explicitly
+distinguishes pointwise rates. Our two results answer these two readings
+differently. The likelihood-coordinate representation and the idea of a
+lower bound with identical action feedback have precedents in
+Bacchiocchi et al.~\cite[Secs.~3--5]{clue}, who study an unknown prior
+and unknown receiver utilities. Here the receiver payoff table is fixed
+and known even in the lower bound; only the prior and the scalar bias
+change. Our upper bound uses approximate, certified cells, without a
+bit bound on the unknown parameters. For related membership-query work
+with bounded rational precision, see Goldberg and Kwek~\cite{goldberg}.
+It is a regret and query guarantee,
+not a claim of efficient dimension scaling or a uniform minimax upper
+bound for the general model.
+
+\section{Learning the receiver's cells}
+Let \(X=\{q\in\mathbb R^n:q_i\ge0,\ \sum_iq_i=1\}\) and \(d=n-1\).
+A signal whose likelihood vector is proportional to \(q\) induces the
+Bayesian posterior with coordinates \(\mu_iq_i/(\mu\cdot q)\).
+Multiplying the receiver's objective by the positive denominator gives
+the linear score \(w_a\cdot q\), with
+\[
+ w_{a,i}=\mu_i\big[\alpha u_R(a,i)
+            +(1-\alpha)\textstyle\sum_j\mu_j u_R(a,j)\big].
+\]
+No estimate of \(\mu\) or \(\alpha\) is needed to evaluate an action label.
+Play a two-signal kernel sending the test signal with probability \(q_i\)
+in state \(i\), and repeat it until the test signal occurs. Its probability
+per trial is \(\mu\cdot q\ge\min_i\mu_i\), so each label costs at most
+\(1/\min_i\mu_i\) rounds in expectation. In the one-state case there is
+nothing to learn, so take \(d\ge1\) below.
+
+For each relevant action \(a\), let \(C_a\) be its closed weak-best cell.
+It has nonempty interior relative to the affine hull of \(X\): a strict
+winning point remains strict under small perturbations into the
+interior of \(X\). Its interior points are strictly winning, since
+every comparison inequality for a relevant action is strict somewhere.
+The cells have pairwise disjoint interiors and cover \(X\). A point
+labeled \(a\) lies in \(C_a\), even when its comparisons tie. For a ray
+from a strict \(a\)-point to a point beyond the cell, membership in
+\(C_a\) is an interval. Along that ray the observed label is \(a\)
+before the exit and not \(a\) after it, with either allowed at the exit.
+
+\begin{lemma}\label{lem:learn}
+For every sufficiently large \(T\) on each fixed instance, there is
+an adaptive procedure, using \(O_I(\log(2T))\) label queries, that returns
+one nonempty convex polytope \(Q_a\) of strictly winning likelihoods for
+each relevant \(a\), with
+\[
+  \max_a d_H(Q_a,C_a)=O_I(T^{-(d+1)/d}).
+\]
+Here distance and \(d\)-dimensional volume are relative to the affine
+hull of \(X\).
+\end{lemma}
+\begin{proof}
+Use rational affine coordinates on \(X\), and a fixed enumeration of
+finite rational templates. A template names a subset of actions and,
+for each named action, a rational interior seed and a finite collection
+of groups of \(d\) rational chords from the seed. Each group purports to
+locate one nonsimplex facet at \(d\) affinely independent crossings.
+Query one fixed likelihood at the start of every attempted template,
+so even templates that fail all subsequent checks have a round cost.
+Check the seed label and that each chord ends at a different label
+(or outside \(X\), a known negative). Bisect to a chord-parameter
+accuracy \(T^{-(d+3)}\). Fit an affine hyperplane through each group
+of outputs, or reject a degenerate fit. Orient each resulting halfspace
+toward the seed and normalize its normal to have maximum coordinate
+magnitude one. An ambiguous orientation can be rejected. Intersect
+the halfspaces, shifted inward by \(T^{-(d+2)}\), with the simplex
+inequalities tightened inward by the same tolerance in normalized
+coordinates. Reject empty or lower-dimensional candidates.
+
+The certificate is as follows. Query every vertex of each candidate
+polytope, demanding its claimed label, and demand that the sum of
+candidate volumes be at least
+\(\operatorname{vol}(X)-T^{-(d+1)}\). There is only one candidate per
+label. The certificate does not assume that a template's inferred faces
+are correct. Actual labels at its vertices and convexity imply inclusion
+in \(C_a\), and the disjointness of true interiors makes the certified
+volume sum an honest measure of coverage.
+
+There is a fixed template that passes for all sufficiently large \(T\).
+For each cell choose a rational strict interior seed. For each
+nonsimplex facet choose \(d\) affinely independent crossings in its
+relative interior, with rational chords from the seed and endpoints
+past the facet within \(X\). This is possible by taking transverse
+chords through small neighborhoods of chosen relative interior points,
+then approximating the endpoints by rational points. A facet not
+contained in a simplex face has relative interior points in
+\(\operatorname{int}X\). Along these fixed chords bisection is valid.
+Every fitted normalized halfspace has coefficient error
+\(O_I(T^{-(d+3)})\), by continuous locally Lipschitz dependence of a plane
+on affinely independent points and the positive conditioning of the
+fixed fit. The bigger inward tolerance makes every candidate vertex a
+strict winner. A contraction of \(C_a\) toward its seed by
+\(O_I(T^{-(d+2)})\) lies in the candidate: the seed has a strictly
+positive margin at each of its finitely many facets, and all points
+under consideration lie in bounded \(X\). Consequently the lost volume
+is \(O_I(T^{-(d+2)})\), within the certificate tolerance for large \(T\).
+The index of this successful template is fixed for the instance.
+Every earlier template has a fixed number of chords and a fixed bound
+on its candidate vertex counts, and the bisection costs \(O(\log(2T))\)
+per chord.
+
+For any passing template, all labels are relevant and each \(C_a\)
+loses volume at most \(T^{-(d+1)}\). For sufficiently large \(T\)
+this precludes missing any full-dimensional cell. To see the distance
+bound, put a fixed interior ball in \(C_a\); for any \(x\in C_a\),
+a homothetic copy of that ball centered toward \(x\), of radius
+proportional to \(r\), lies in \(C_a\cap B(x,r)\) for small \(r\).
+This intersection has volume at least \(c_a r^d\), uniformly in \(x\).
+For \(r<d(x,Q_a)\) the intersection is missing from the candidate.
+It follows that every point of \(C_a\) is within
+\(O_I(T^{-(d+1)/d})\) of its certified inner polytope. These certified
+polytopes can include tie points. Contract each toward its own
+interior point by fraction \(T^{-(d+2)}\) to obtain the claimed
+strictly winning sets, changing the distance bound only by a
+smaller-order term.
+\end{proof}
+
+\section{From cell error to logarithmic regret}
+A direct scheme is a nonnegative matrix \(x\) of likelihoods with columns
+\(x_a\) and row sums \(1\). Let \(P\) be the polytope that restricts
+each column to the cone over \(C_a\), and write
+\(c_{i,a}=\mu_i u_S(a,i)\), so the scheme objective is \(c\cdot x\).
+Any actual scheme aggregates into such a matrix by merging signals
+with the same actual response, without changing expected payoff.
+An oracle optimizing over actual schemes therefore cannot exceed the
+linear optimum on \(P\).
+
+There is a matrix \(y\in P\) with every column of positive mass and a
+strictly interior normalized likelihood. Let \(a_0\) be the unique
+prior-best action. The normalized all-ones vector induces the prior,
+strictly within \(C_{a_0}\). Place a small positive multiple of a
+strict interior likelihood in each other column. The residual, which
+is close to the all-ones vector, goes in the default column and is
+strictly winning for \(a_0\). It follows that every \(x\in P\) is
+approached by genuinely implementable schemes
+\((1-\lambda)x+\lambda y\) as \(\lambda\downarrow0\).
+In particular the weak LP gives the actual oracle value as a supremum.
+
+Let \(P_T\) use the learned cones over \(Q_a\).
+Then \(P_T\subseteq P\) and its schemes are genuinely implementable.
+For compact convex \(Q\subseteq C\) at Hausdorff distance at most
+\(\epsilon\), every point with an affine ball of radius \(\epsilon\)
+inside \(C\) lies in \(Q\): for every unit direction the support value
+of \(Q\) is at least that of \(C\) minus \(\epsilon\), and separation by
+supporting halfspaces proves inclusion. In \((1-\lambda)x+\lambda y\),
+each normalized column is a convex mixture with weight at least
+\(\lambda\min_a\sum_i y_{ia}/n\) on the normalized strict reference
+column. Its normalized point therefore has a ball of radius at least
+\(c_I\lambda\) contained in \(C_a\). The estimate of
+Lemma~\ref{lem:learn} implies that for all large \(T\) one can take
+\(\lambda=1/T\), since \(T^{-(d+1)/d}=o(1/T)\).
+Thus the mixtures lie in \(P_T\) and uniformly approximate all of \(P\)
+to \(O_I(1/T)\), with exact row sums throughout. The learner needs
+neither \(y\) nor the constant \(c_I\); it can check whether the
+computed \(P_T\) is nonempty and continue the template search if not.
+
+On an exploitation round use the empirical prior from all earlier
+observed states to form \(\widehat c\), and maximize
+\(\widehat c\cdot x\) on \(P_T\). Let \(F\) be the true optimal face
+of \(P\). If every vertex is optimal there is no exploitation regret.
+Otherwise the true gap \(g\) between the optimum and the best vertex
+outside \(F\) is strictly positive. On a fixed neighborhood of the
+true \(c\), every empirical value of a vertex in \(F\) exceeds the
+empirical value of every vertex outside \(F\) by at least \(g/2\).
+Let \(v\) be an empirically best vertex in \(F\). An \(O_I(1/T)\)-close
+feasible mixture for \(v\) shows the chosen optimizer has empirical
+gap versus \(v\) of at most \(O_I(1/T)\). In any decomposition of
+the optimizer into true vertices, the weight on vertices outside
+\(F\) is thus \(O_I(1/T)/g\). This bounds its true one-round regret
+by \(O_I(1/T)\), without needing to distinguish tied optimal vertices.
+
+The probability that an empirical objective leaves the fixed
+neighborhood decays exponentially in the number of earlier states
+by Hoeffding's inequality. Bound the joint event of exploitation
+and bad estimation by this unconditional probability: there is no
+conditioning on when the exploration terminated. Consequently total
+expected exploitation regret is bounded independently of the horizon.
+Expected exploration regret is \(O_I(\log(2T))\) by the label count,
+the uniform bound on expected waiting time for each label, and bounded
+round payoffs. Truncation at \(T\) only reduces exploration cost; if a
+small horizon never yields a certificate, use the probes up to the
+horizon. Each such fixed small horizon can be absorbed into the
+instance constant. This proves the first part of Theorem~\ref{thm:main}.
+
+
+\section{A family with identical receiver responses}
+Both payoffs for action \(0\) are zero. For action \(1\), the receiver's
+payoffs are \(d=(2,-1,-2)\) and the sender's are \(s=(1/3,2/3,1)\).
+The hidden parameter is \(b\in[9/10,11/10]\). Set
+\[
+ c=(1,-4,-4),\qquad
+ h_i=\frac{c_i}{d_i-b},\qquad Z=\sum_i h_i,\qquad \mu_i=\frac{h_i}{Z},
+ \qquad m=\mu\cdot d,\qquad \alpha=\frac{-m}{b-m}.
+\]
+We have \(h=(1/(2-b),4/(1+b),4/(2+b))\), \(1<Z<5\),
+and \(\mu_i>1/6\), since \(h_i\geq 10/11\) and \(Z<5\).
+Also \(m=b-7/Z<0\). It follows that action \(0\) is the unique
+prior-optimal action and that \(0<\alpha<1\); by continuity on the compact
+interval, \(\alpha\) is uniformly separated from the endpoints. Both
+actions have strict response regions: revealing state \(1\) induces
+action \(1\), and revealing state \(2\) induces action \(0\).
+
+For a signal with likelihood vector \(\ell\) and positive probability,
+the difference in the receiver's two expected payoffs is
+\[
+ (1-\alpha)m + \alpha\frac{\sum_i\mu_i d_i\ell_i}{\mu\cdot\ell}
+ =\frac{\alpha}{Z}\frac{c\cdot\ell}{\mu\cdot\ell}.
+\]
+The receiver therefore chooses action \(1\) exactly when
+\(c\cdot\ell\geq 0\), independently of \(b\). Equality induces action \(1\)
+because the sender strictly prefers it at every posterior.
+For a general measurable signal, take the likelihood coordinates to be
+the densities of the conditional signal laws with respect to their sum.
+The same calculation holds almost everywhere.
+
+\paragraph{The oracle.}
+For any scheme, write \(x_i=\Pr(a=1\mid i)\), the probability that the
+receiver chooses action \(1\) conditional on state \(i\). Integrating the
+receiver's inequality over signals on which it takes action \(1\) gives
+\(c\cdot x\geq 0\), so \(x_2+x_3\leq x_1/4\leq 1/4\).
+The objective is \(\sum_i\mu_i s_i x_i\). Its upper bound over these
+constraints is attained by \(x_1=1\) and assigning the remaining capacity
+\(1/4\) to a state \(j\in\{2,3\}\) that maximizes \(\mu_j s_j\).
+This vector is implementable: send the first of two messages with
+probabilities \(x_i\); its receiver constraint binds, and the second
+message strictly induces action \(0\) because \(\sum_i c_i(1-x_i)=-7\).
+The difference relevant to the oracle is
+\[
+ D(b)=\mu_3s_3-\mu_2s_2=\frac{4(b-1)}{3Z(b+1)(b+2)}.
+\]
+Thus the optimal state is \(3\) for \(b>1\) and \(2\) for \(b<1\);
+either is optimal at equality. Furthermore \(|D(b)|\geq |b-1|/25\)
+since \(3Z(b+1)(b+2)<100\) throughout the interval.
+
+\section{Lower bound}
+Fix any adaptive, possibly randomized policy. For a horizon \(T\ge1\), let
+\(\delta=1/(100\sqrt T)\) and \(b_\pm=1\pm\delta\). Conditional on the sequence
+of states up to the preceding round, the law of a history, including the
+policy's randomization and current choice of scheme, is specified by a
+kernel independent of \(b\). Indeed the only parameter-dependent input is
+the distribution of the states: given the history and scheme, the signal
+sampling law is chosen by the policy and the response to each signal is
+the same in both instances. Let \(P_\pm^k\) be the induced distributions
+just before the state of round \(k\) is sampled. By data processing,
+\[
+  \TV(P_+^k,P_-^k)
+  \leq \TV\big(\mu_+^{\otimes(k-1)},\mu_-^{\otimes(k-1)}\big).
+\]
+All \(|h_i'|\le2\), \(|Z'|\le5\), and \(Z\ge1\); differentiating \(h_i/Z\)
+gives \(|\mu_i'|\le7\). Thus \(|\mu_{+,i}-\mu_{-,i}|\le14\delta\).
+Using \(\mu_{-,i}\ge1/6\) gives
+\[
+ \KL(\mu_+\Vert\mu_-)
+ \le \sum_i\frac{(\mu_{+,i}-\mu_{-,i})^2}{\mu_{-,i}}
+ \le3528\delta^2.
+\]
+By product additivity and Pinsker's inequality, the history distance is
+at most \(42\sqrt{k-1}\,\delta\le0.42\).
+
+For any selected scheme in round \(k\), let \(f=4x_3\in[0,1]\).
+If \(b=b_+\), the one-round regret is at least \(D(b_+)(1/4-x_3)\):
+this follows by replacing \(x_1\) by \(1\) and using
+\(x_2\le 1/4-x_3\) in the payoff upper bound.
+If \(b=b_-\), the corresponding bound is
+\(|D(b_-)|(1/4-x_2)\ge |D(b_-)|x_3\).
+Consequently the sum of the two expected per-round regrets is at least
+\[
+ \frac{\delta}{100}\big(\mathbb{E}_{P_+^k}[1-f]
+                         +\mathbb{E}_{P_-^k}[f]\big)
+ \ \ge\ \frac{\delta}{100}\big(1-\TV(P_+^k,P_-^k)\big)
+ \ \ge\ \frac{\delta}{200}.
+\]
+After summing over rounds, at least one of the instances has
+\[
+  \Reg_T \ \ge\ \frac{T\delta}{400}
+       =\frac{\sqrt T}{40000}.
+\]
+The common response rule and oracle feasibility hold across the whole
+compact family. The choice of two parameters depending on \(T\) is what
+makes this a minimax lower bound.
+
+\section{Matching upper bound for the exhibited family}
+The policy knows the family but not \(b\). With \(n\) past states,
+estimate \(D\) using the empirical mean of
+\[
+ s_3\mathrm{I}_{\{\mathrm{state}=3\}}
+   -s_2\mathrm{I}_{\{\mathrm{state}=2\}}.
+\]
+Use the implementable state-\(3\) scheme when the estimate is nonnegative
+and the state-\(2\) scheme otherwise. These are feasible for all parameters.
+On a wrong decision, the regret is \(|D|/4\), and \(|D|\) is no larger
+than the absolute estimation error. The summands lie in
+\([-2/3,1]\), so the expected error is at most \(1/\sqrt n\) by
+Cauchy--Schwarz and the variance bound. Adding the first-round regret
+and summing \(n^{-1/2}/4\) proves \(O(\sqrt T)\).
+
+This is a matching rate only for this family. For each fixed \(b\ne1\)
+in this family, the error probability instead decays exponentially in
+\(nD(b)^2\) by Hoeffding's inequality, giving bounded cumulative regret
+with a gap-dependent constant; at \(b=1\) either scheme is optimal.
+The lower bound is therefore a uniform obstruction, not a pointwise
+one. Section~3 establishes the logarithmic pointwise guarantee on the
+regular finite model.
+
+
+\paragraph{Contribution and review.}
+Maximilien Laval-Mullen directed the project and requested the
+fixed-instance follow-up. OpenAI's Dot developed and checked the proofs
+and prepared this note. The note has not been externally refereed.
+
+\begin{thebibliography}{9}
+\bibitem{pan}
+Y.~Pan, S.~Zhao, M.~Tambe, and Y.~Chen.
+\newblock Learning to Persuade a Biased Receiver.
+\newblock \href{https://arxiv.org/html/2605.15331v1}{arXiv:2605.15331v1}, 2026.
+
+\bibitem{clue}
+F.~Bacchiocchi, M.~Bollini, M.~Castiglioni, A.~Marchesi, and N.~Gatti.
+\newblock Online Bayesian Persuasion Without a Clue.
+\newblock \href{https://arxiv.org/abs/2411.06141}{arXiv:2411.06141}, 2024.
+
+\bibitem{goldberg}
+P.~W.~Goldberg and S.~A.~Kwek.
+\newblock The Precision of Query Points as a Resource for Learning Convex
+Polytopes with Membership Queries.
+\newblock In \emph{Proceedings of COLT}, 2000.
+\end{thebibliography}
+\end{document}
+
