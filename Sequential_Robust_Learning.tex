@@ -1,0 +1,808 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Two Least-Favorable Signal Strengths in Sequential Robust Learning},pdfauthor={Maximilien Laval-Mullen (project lead)}}
+\usepackage{booktabs}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\PhiB}{\overline{\Phi}}
+\title{Two Least-Favorable Signal Strengths\\in Sequential Robust Learning}
+\author{Maximilien Laval-Mullen\\[2pt]\small Project lead}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A decision maker repeatedly forecasts one binary state from signals of
+unknown accuracy. The accuracy is chosen once and held fixed, and the
+benchmark is an oracle that knows it. We characterize the long-horizon
+minimax average squared regret: the least-favorable prior places mass on
+exactly two signal strengths, one uninformative and one local to it.
+In the Gaussian limit the informative strength is between \(2.211\)
+and \(2.212\) in our normalization, and the informative mass is between
+\(0.47865\) and \(0.47877\). Explicit interval bounds certify the
+global risk inequality, rather than just the first-order conditions.
+For all sufficiently long finite horizons the least-favorable prior also
+has exactly two atoms. Optimizing jointly over dates is strictly better
+than repeating the fixed-date minimax forecast.
+\end{abstract}
+
+\noindent\textbf{Contribution statement.}
+Maximilien Laval-Mullen commissioned and directed the project.
+OpenAI Dot derived and checked the arguments and prepared the manuscript
+and the computational certificate. This manuscript has not been
+independently peer reviewed.
+
+\section{Model and result}
+
+Let \(\theta\in\{-1,1\}\) be fair. Given \((\theta,x)\), the observations
+\(Y_i\in\{-1,1\}\) are independent with
+\(\Pr(Y_i=\theta\mid\theta,x)=(1+x)/2\), where \(x\in[0,1]\).
+Nature chooses one \(x\), before any observations. The forecaster knows
+the horizon \(T\) and, after observing \(Y_1,\ldots,Y_t\), reports a
+probability that \(\theta=1\). There is no feedback on the state during
+the horizon. Subtracting \(1/2\), write the forecast as \(d_t\) and the
+oracle's posterior as \(d_{x,t}\). We study
+\[
+V_T=\inf_{d_1,\ldots,d_T}\sup_{x\in[0,1]}
+       \frac{1}{T}\sum_{t=1}^T\E_x\big[(d_{x,t}-d_t)^2\big].
+\tag{1}
+\]
+This is excess expected squared forecast loss relative to the oracle,
+by conditional squared-loss projection. We allow Nature to mix in
+the dual, but not to switch \(x\) over time or after observing a history.
+Conditional on the count, the order of the bits is uniform for all
+\((\theta,x)\); replacing a randomized or order-dependent forecast by its
+count-conditional mean only improves (1). Thus at each date the count
+is sufficient, even in this sequential problem.
+
+Che, Li, and Luo \cite{CLL} study the terminal-date version and ask
+about a sequential extension in their conclusion. Their Gaussian
+experiment is closely related: their local parameter \(c\) at the
+terminal date corresponds to \(a/2\) below. The key difference is that
+our forecaster commits to predictions at \emph{all} dates against
+one common accuracy. Neither a series of fresh worst-case accuracies
+nor interim reoptimization against a rectangular set of priors
+describes this game. For related questions about consistency of ex
+ante and interim criteria, see Lim and Park \cite{LP}. The minimax
+and Bayesian duality used below is standard; it does not by itself give
+the support of the optimum.
+
+Write \(a=\sqrt T\,x\) and \(s=t/T\). In the limiting experiment
+\(Z\mid\theta,a,s\sim N(\theta a\sqrt s,1)\). For \(s>0\), put
+\(k=a\sqrt s\,z\), with \(\phi\) the standard normal density. The
+marginal density and centered oracle posterior are
+\[
+m_a(s,z)=\phi(z)e^{-a^2s/2}\cosh k,\qquad
+D_a(s,z)=\tfrac12\tanh k .
+\tag{2}
+\]
+For a probability \(\mu\) on \([0,\infty)\), use \(d_\mu =
+\int m_a D_a\,d\mu/\int m_a\,d\mu\), and define
+\[
+R(a,d)=\int_0^1\int_\R m_a(s,z)(D_a(s,z)-d(s,z))^2\,dz\,ds,\qquad
+F(\mu)=\int R(a,d_\mu)\,d\mu(a).
+\tag{3}
+\]
+Only the date marginals enter (3). It is not assumed that signals at
+different observation times are independent.
+
+\begin{theorem}\label{thm:main}
+The limit of \(V_T\) is \(V=\sup_\mu F(\mu)\). Its unique maximizing prior
+is \(\mu_*=(1-w_*)\delta_0+w_*\delta_{b_*}\), where
+\[
+2.211<b_*<2.212,\qquad .47865<w_*<.47877,\qquad
+ .02850<V<.02857 .
+\]
+The constants are the unique solution in these intervals to the risk
+equalization and interior stationarity equations (7) below. The
+forecast \(d_{\mu_*}\) is minimax in the limiting experiment. For all
+sufficiently large \(T\) the finite game has a unique least-favorable
+prior, supported on \(\{0,b_T/\sqrt T\}\) in the \(x\)-coordinate,
+with \(b_T\to b_*\) and informative mass \(w_T\to w_*\).
+\end{theorem}
+
+\section{Convergence to the sequential Gaussian experiment}
+
+For finite \(T\), write \(F_T(\mu)\) for the Bayes average regret of
+a prior on \(a\in[0,\sqrt{T}]\). The Bayes action at every count is the
+conditional mean of the oracle posterior, hence is itself the state
+posterior under the mixture. Convex compact minimax \cite{Sion}
+gives \(V_T=\max_\mu F_T(\mu)\). The forecaster's action set can be
+taken to be the finite product of probability intervals, and the
+risk is continuous in \(a\), including the noiseless endpoint:
+counts having zero probability contribute zero there. This verifies
+the continuity needed for existence and minimax.
+
+Fix \(a\) in a compact set and \(s=t/T\ge\delta>0\). For
+\(Z_t=\sum_{i\le t}Y_i/\sqrt t\), its conditional law converges
+to \(N(\theta a\sqrt s,1)\). This convergence is uniform on compact
+sets in the following useful sense: if \(a_T\to a\) and \(s_T\to
+s\ge\delta\), the centered triangular-array CLT applies to uniformly
+bounded bits, their variance tends to one, and the mean of \(Z_t\)
+tends to \(\theta a\sqrt s\). The relative likelihood of a count
+under \((\theta,a)\) to fair bits is
+\[
+\exp\left\{\frac{t}{2}\log(1-a^2/T)+
+      \theta\sqrt t\,z\,\operatorname{atanh}(a/\sqrt T)\right\}.
+\tag{4}
+\]
+This converges uniformly on compact \(a,z\) and on
+\(\delta\le s\le1\) to \(e^{-a^2s/2+\theta a\sqrt{s}z}\).
+The oracle and any compactly supported mixture posterior therefore
+converge uniformly on bounded \(z\); the Gaussian mixture
+denominator is positive and bounded away from zero on these compact
+sets. Tightness of the observation laws and bounded loss allow
+integration. Riemann sums away from zero converge by continuity,
+and the contribution of the first \(\delta T\) dates is at most
+\(\delta\). For any fixed compactly supported prior \(\mu\), this
+gives \(F_T(\mu)\to F(\mu)\). Truncating a probability changes
+its Bayes risk by at most its distance in total variation, since
+all the losses are bounded by one. Consequently
+\(\liminf_T V_T\ge\sup_\mu F(\mu)\).
+
+For the other direction, along an arbitrary subsequence take finite
+optimal priors \(\mu_T\) with a weak limit on the one-point
+compactification of \([0,\infty)\). Write \(\nu\) for the finite part
+and \(c=\nu([0,\infty))\). Fix \(\delta>0\) and \(M>0\).
+On dates \(s\ge\delta\), use the Gaussian posterior of \(\nu/c\)
+on \(\{|z|\le M\}\) if \(c>0\) (use \(1/2\) otherwise), and predict
+the majority state off this set. For real Gaussian observations the
+forecast is continuous except at \(\pm M\); the conditional laws
+have no atoms there. Posterior continuity on the compact set in
+\((s,z)\) follows from dominated convergence in (2), without a
+bounded-support assumption on \(\nu\). Formula (4), the CLT, and the
+subsequence criterion above give uniform convergence of the risks
+of this test rule for bounded \(a\) and \(s\ge\delta\).
+
+For \(a\sqrt\delta>M\), Hoeffding's inequality \cite{Hoeffding}
+gives probability at most
+\(\exp(-(a\sqrt\delta-M)^2/2)\) of the central set, uniformly
+in \(T,s\ge\delta\). Off that set squared regret is at most the
+conditional probability that the majority state is wrong, so
+its integrated contribution is at most \(\exp(-a^2\delta/2)\).
+The same estimates hold for the Gaussian model. These bounds
+justify both passing Riemann sums on compact \(a\)-sets and treating
+infinite strength as contributing zero for this test rule. More
+explicitly, the date-averaged truncated risk on \([\delta,1]\)
+converges uniformly on compact \(a\)-sets to a continuous function
+and is uniformly small outside sufficiently large compact sets.
+Thus its integral converges under \(\mu_T\) weakly on the
+compactification. Allowing at most \(\delta\) for early dates, then
+letting \(M\to\infty\) and \(\delta\downarrow0\), gives
+\[
+\limsup_T F_T(\mu_T)\le
+\begin{cases}
+c F(\nu/c),&c>0,\\
+0,&c=0 .
+\end{cases}
+\tag{5}
+\]
+A mixture of zero and any positive finite \(a\) gives positive
+Bayes regret, because the two oracle posteriors differ on a set
+of positive mass where both marginal densities are positive.
+Combining (5) and the lower bound proves convergence, excludes
+escape of optimal prior mass, and shows that every limit of
+finite optimizers is a maximizing probability for (3).
+
+\section{The two-point saddle}
+
+For the prior \((1-w)\delta_0+w\delta_b\) the forecast in (3) is
+\[
+d_{b,w}(s,z)=
+\frac{\sinh(b\sqrt s\,z)}
+ {2\{\cosh(b\sqrt s\,z)+e_{b,w}(s)\}},
+\qquad e_{b,w}(s)=\frac{1-w}{w}e^{b^2s/2}.
+\tag{6}
+\]
+Write \(J(a;b,w)=R(a,d_{b,w})\). We look for
+\[
+J(b;b,w)=J(0;b,w),\qquad J_a(b;b,w)=0 .
+\tag{7}
+\]
+In the second equation only the evaluation strength \(a\)
+is differentiated; the forecast is held fixed. For each \(b>0\)
+there is a unique \(w(b)\in(0,1)\) solving the first equation.
+Indeed, for the two-point prior the Bayes risk is a strictly
+concave differentiable function of \(w\), with derivative
+\(J(b;b,w)-J(0;b,w)\). To see strictness and differentiability
+directly, at any \((s,z)\) write \(m_0,m_b\) for the two
+densities, \(p=1-w\), and \(D_b\) for the nonzero oracle there.
+The Bayes contribution is
+\(\frac{p w m_0m_b}{p m_0+w m_b}D_b^2\).
+Its second derivative in \(w\) is
+\(-2m_0^2m_b^2D_b^2/(p m_0+w m_b)^3\). On compact subsets of
+\(0<w<1\) the derivatives admit integrable bounds proportional
+to \(m_0+m_b\). The one-sided slopes at zero and one are positive
+and negative, respectively: using (6), the limiting forecast is
+the oracle at the atom that receives all the weight, and the
+other atom has strictly positive regret. Continuity of \(w(b)\)
+follows from continuity and strict sign change of the derivative.
+
+Appendix~\ref{app:certificate} verifies all of the following
+bounds on \(B=[2.211,2.212]\), \(W=[.47865,.47877]\):
+\[
+\begin{array}{ll}
+ w(b)\in W\ (b\in B), & J_a(b;b,w(b))\text{ has signs }+,-\text{ at the two endpoints},\\
+ J(0;b,w)>.02850, & J_a(a;b,w)<0\quad(0\le a\le .2),\\
+ J_{aa}(a;b,w)<0\quad(1.8\le a\le2.7),&
+ J(a;b,w)<.02769\quad(a\in[.2,1.8]\cup[2.7,5.5]).
+\end{array}
+\tag{8}
+\]
+By the intermediate value theorem there is a root \((b_*,w_*)\)
+of (7). On \([0,.2]\) the risk strictly decreases from its
+value at zero; on \([1.8,2.7]\) it is strictly concave with unique
+maximizer \(b_*\). The intervals in (8) exclude contact elsewhere up
+through \(5.5\). To exclude \emph{all} \(a\ge5.5\), expected
+squared state-prediction error upper-bounds oracle regret; this
+error for (6) is nonincreasing in \(a\). In fact
+\(d_{b,w}(s,z)\) is odd and increasing in \(z\), by differentiation
+in (6). Conditional on the positive state, shift \(Z\) to the right
+using \(Z=N+a\sqrt s\) with common \(N\sim N(0,1)\). Then
+\((1/2-d_{b,w})^2\) decreases pointwise, and the negative state
+follows by symmetry. The state-error upper bound at \(5.5\)
+is less than \(.02467\) by the certificate. Hence the only
+contacts at the game value are \(0,b_*\).
+
+This proves a saddle: the forecast is Bayes under the stated
+prior, and its risk is everywhere at most its Bayes risk.
+Any maximizing prior must be supported on its two strict
+contacts, since evaluating this forecast under any other
+prior that charges the complement gives risk strictly below
+\(V\). Strict concavity of the two-point Bayes objective fixes
+its weight. Any other root in \(B\times W\) would satisfy the
+same global risk test and hence give the same prior. This proves
+the limiting assertions of Theorem~\ref{thm:main}.
+
+\section{Exact support for large finite horizons}
+
+Let \(\mu_T\) be any scaled finite least-favorable prior. By (5)
+and uniqueness, \(\mu_T\Rightarrow\mu_*\). We first strengthen
+tightness to localization of its \emph{entire} support. For
+large \(T\) it gives a fixed mass \(\eta>0\) to some
+\([\ell,L]\subset(0,\infty)\) around \(b_*\). For \(z\ge0\) and
+\(s\ge\delta\), formula (4) implies that the negative-state
+relative likelihood is at most one for every \(a\), and the
+positive-state relative likelihood for \(a\in[\ell,L]\)
+is at least \(\exp(-L^2+\ell\sqrt\delta\,z)\), for
+\(T\ge2L^2\). The endpoint of the finite parameter range is
+handled by continuity. Hence the mixture forecast's probability
+of the negative state is at most
+\(\eta^{-1}\exp(L^2-\ell\sqrt\delta\,z)\).
+The symmetric bound holds for negative \(z\).
+Under a true strength \(a\), \(Z_t\) has conditional mean
+\(\theta a\sqrt s\) with Hoeffding tails, so expected squared
+state error and thus oracle regret tend uniformly to zero
+for \(a\to\infty\) on \(s\ge\delta\). Taking \(\delta\) small
+first, there is a fixed \(A\) beyond which the averaged risk
+is less than \(V/2\) for all large \(T\).
+
+Every finite-history forecast under \(\mu_T\) is uniquely
+Bayes, since its mass on interior accuracies gives positive
+probability to every history. By finite minimax this forecast is
+minimax, and the support must lie on its risk contacts.
+As \(V_T\to V>0\), all contacts are eventually in \([0,A]\).
+There, (4), the weak convergence of \(\mu_T\), and the same
+compact-set CLT used above show that its risk profile
+\(J_T(a)\) converges uniformly to \(J(a;b_*,w_*)\). To justify
+the posterior convergence directly, (4) is uniform on
+bounded \((a,z)\) for \(s\ge\delta\), its mixture limit has
+denominator bounded away from zero on compact \((s,z)\),
+and all the support is in \([0,A]\). Losses are bounded; the
+initial \(\delta T\) terms are uniformly negligible.
+By (8), all contacts are therefore in small neighborhoods
+of zero and \(b_*\).
+
+To count the contacts, write \(z\) for the standardized count
+under fair bits at date \(t\), and \(d_T\) for the mixture's
+centered forecast at that count. Its risk contribution for a
+trial strength \(a\) can be written as the fair-bit expectation of
+\[
+(1-a^2/T)^{t/2}
+\left\{\frac{\cosh k-\sech k}{4}
+    +d_T^2\cosh k-d_T\sinh k\right\},
+\quad
+ k=\sqrt{t}\,z\,\operatorname{atanh}(a/\sqrt T).
+\tag{9}
+\]
+On a sufficiently small complex disk around \(b_*>0\), for
+all large \(T\) the argument \(k\) obeys
+\(|\operatorname{Im} k|\le\rho|\operatorname{Re} k|\)
+with a fixed finite \(\rho\), since
+\(\sqrt T\operatorname{atanh}(a/\sqrt T)\to a\)
+uniformly there. On such a sector \(|\cosh k|\) is bounded
+below by a positive constant: use
+\(|\cosh(v+iw)|^2=\sinh^2v+\cos^2w\), splitting small and
+large \(|v|\). The other factors in (9) are bounded by
+\(C e^{C|z|}\). Fair-bit standardized counts have uniformly
+sub-Gaussian tails (their moment-generating function is
+bounded by \(e^{\lambda^2/2}\)). Thus these analytic risks
+are locally uniformly bounded. Uniform real convergence,
+Montel's theorem, the identity theorem and the Cauchy formula
+then give convergence of second derivatives in a neighborhood
+of \(b_*\). It follows that \(J_T\) is strictly concave there
+for all sufficiently large \(T\).
+
+Near zero, use real derivatives of (9) instead. On a fixed
+small real interval in \(a\), all second derivatives are
+bounded in absolute value after expectation by a constant
+uniform in \(T,t\): the factors from differentiating \(k\)
+are at most \(C|z|\), real \(|\sech k|\le1\) and its first two
+derivatives are bounded, and the differentiated prefactor
+is bounded since \(t/T\le1\). The first derivative at zero is
+the date average of \(-\E_0[\sqrt{s}\, z d_T]\). The compact
+posterior approximation and uniform sub-Gaussian moment bounds
+give its convergence to \(J_a(0;b_*,w_*)<0\); dates \(s<\delta\)
+contribute at most \(\sqrt{\delta}/2\). Hence \(J_T\) is
+strictly decreasing in a fixed right neighborhood of zero.
+There is at most one contact in each of the two neighborhoods.
+Weak convergence to \(\mu_*\) forces positive mass in both,
+so the contacts and support are exactly \(0,b_T\). All optimal
+priors give the same unique minimax forecast, hence the same
+contacts. Its first-date centered forecast after a positive
+bit is \(w_T b_T/(2\sqrt T)\); this identifies the weight.
+This proves uniqueness for large \(T\) and completes
+Theorem~\ref{thm:main}.
+
+\section{Why separately minimizing at each date costs more}
+
+\begin{proposition}
+Let \(V_{\rm one}\) be the one-date Gaussian minimax regret,
+with a single observation \(Z\sim N(\theta a,1)\) and the same
+oracle benchmark. Then \(0<V<V_{\rm one}\). Moreover,
+using its minimax forecast \(d^{\rm one}(z)\) at every
+standardized observation time has cumulative worst-case
+Gaussian regret strictly larger than \(V\). The analogous
+sequence of finite fixed-date minimax rules has a limiting
+inferior worst-case average regret strictly larger than \(V\).
+\end{proposition}
+\begin{proof}
+The compactification and test-rule argument for (5) works
+verbatim at \(s=1\) alone: use a cutoff \(M\), no early dates,
+and the same CLT for the finite terminal count. It shows that
+finite static values converge to a positive maximizing
+Gaussian Bayes value, with tight limiting optimal priors.
+A maximizing prior in the Gaussian model gives a minimax
+forecast: against a new atom \(a\), the right derivative of
+the Bayes value when adding small weight there is its risk at
+\(a\) minus its value. To verify this derivative, squeeze the
+difference quotient by using the old and the new Bayes
+responses; the new response converges pointwise to the old
+one since the observation density under the old prior is
+positive. Dominated convergence applies. The derivative is
+nonpositive at the maximum, so the forecast is minimax, and
+the strict quadratic Bayes minimum with positive observation
+density makes it unique almost everywhere.
+
+The one-date value at any Gaussian \(s>0\) is \(V_{\rm one}\)
+by rescaling \(a\). At each date the Bayes value under \(\mu_*\)
+is at most \(V_{\rm one}\), but as \(s\downarrow0\) it tends
+to zero (use the constant forecast \(1/2\) and dominated
+convergence). Integration gives \(V<V_{\rm one}\).
+
+If the time-repeated \(d^{\rm one}\) achieved cumulative value
+\(V\), its quadratic risk under \(\mu_*\) would equal the
+Bayes minimum. Positivity of the mixture observation density
+then forces \(d^{\rm one}(z)=d_{\mu_*}(s,z)\) for almost all
+\((s,z)\). By Fubini, for almost every \(z\) take a sequence
+of such \(s\) tending to zero. Formula (6) forces
+\(d^{\rm one}(z)=0\), impossible because a one-date maximizing
+prior has positive informative mass and its posterior is
+nonzero for \(z\ne0\).
+
+Finally, for finite static minimax forecasts at date \(t\), any
+subsequence of scaled optimal priors has a further subsequence
+converging to a Gaussian maximizing prior, by the one-date
+version of (5). Their posteriors converge on bounded count
+values to the unique \(d^{\rm one}\). The only additional
+bound needed to drop unbounded prior strengths is a uniform
+upper bound on (4) for \(s=1,\,|z|\le M\): even over the
+unrestricted Bernoulli parameter the maximal likelihood ratio
+is \(\exp(t\,D(\hat p\Vert1/2))\), with \(\hat p=(1+z/\sqrt t)/2\),
+and this is uniformly bounded there for large \(t\) by Taylor's
+theorem. Tightness therefore makes the large-\(a\) remainder
+negligible. Because the Gaussian posterior is unique,
+this convergence holds for the whole sequence of forecasts.
+For any fixed common local strength \(a\), the finite repeated
+static rule's average regret tends to the risk of the
+Gaussian repeated forecast at that \(a\), by the CLT away
+from zero time and bounded losses. Taking the supremum over
+fixed \(a\) now gives the strict limiting-inferior comparison.
+\end{proof}
+
+\paragraph{A finite-horizon illustration.}
+For a single observation the fixed-date minimax positive
+centered forecast is \(1/4\) \cite{CLL}. At two observations it
+is \(1-1/\sqrt2\) on unanimous positive bits and zero on a tie.
+Indeed if the unanimous forecast is \(b\), the two-date
+\emph{terminal} risk is
+\(R_2(x)=x^2/[2(1+x^2)]-bx+b^2(1+x^2)/2\).
+The inequality \(x^2/(1+x^2)\le x/2\) bounds this risk by
+its endpoint chord, and equalizing endpoint risks gives the
+claimed \(b\), which is Bayes under an endpoint mixture.
+No single prior on \(x\) rationalizes both these terminal
+forecasts: the first would require \(\E[x]=1/2\), but the
+Bayesian unanimous forecast at date two is then
+\(\E[x]/(1+\E[x^2])\ge1/3\), strictly larger than
+\(1-1/\sqrt2\).
+
+\appendix
+\section{Global numerical certificate}\label{app:certificate}
+
+The following details specify the interval check of (7)--(8).
+All constants in the certificate table are outward rounded.
+The computation uses only elementary functions on compact
+intervals; the tail beyond \(a=5.5\) is handled analytically
+in Section~3. The interval tests are sufficient for the saddle
+and do not use the output of an unconstrained optimizer.
+
+\paragraph{Integrands.}
+Use \(u=\sqrt{s}\), symmetry in \(z\), and integrate on
+\(0\le u\le1,\ 0\le z\le14\). Put \(f_\pm=\phi(z\mp au)\)
+and
+\[
+\begin{split}
+ K_0&=f_++f_-,\\
+ K_1&=u\{(z-au)f_+-(z+au)f_-\},\\
+ K_2&=u^2\{((z-au)^2-1)f_++((z+au)^2-1)f_-\},\\
+ D&=\tfrac12\tanh(auz)-d_{b,w}(u^2,z),\\
+ D_1&=\tfrac12 uz\,\sech^2(auz),\qquad
+ D_2=-(uz)^2\sech^2(auz)\tanh(auz).
+\end{split}
+\]
+The integrands for \(J,J_a,J_{aa}\), including the time
+Jacobian, are respectively
+\[
+ 2uK_0D^2,\quad
+ 2u(K_1D^2+2K_0DD_1),\quad
+ 2u\{K_2D^2+4K_1DD_1+2K_0(D_1^2+DD_2)\}.
+\tag{10}
+\]
+The state-error test uses \(2u\{f_+(1/2-d)^2+f_-(1/2+d)^2\}\).
+On the omitted tail, with \(t=z-5.5\ge8.5\), \(f_\pm\le\phi(t)\);
+the absolute value of each integrand is at most
+\(30(t+11)^2\phi(t)\), by the derivative formulas in (10).
+Thus the integrated tail is less than \(2\cdot10^{-12}\),
+using \(\int_c^\infty t^2\phi(t)\,dt=c\phi(c)+\PhiB(c)\)
+and \(\PhiB(c)\le\phi(c)/c\).
+
+\paragraph{Quadrature, bounds and outward rounding.}
+Use 16-point Gauss--Legendre quadrature on each of 56 equal
+\(u\)-panels and 64 equal \(z\)-panels. On complex disks of
+radius \(r_u=.01\) in \(u\) with \(z\) real, or \(r_z=.125\)
+in \(z\) with \(u\) real, these integrands are holomorphic.
+In either disk \(|\operatorname{Im}(auz)|<.78\),
+\(|\operatorname{Im}(buz)|<.33\), and the phase of
+\(e_{b,w}(u^2)\) is less than \(.06\), for the real parameter
+boxes in the check. Therefore the real part of the forecast's
+denominator is at least \(\cos(.33)\cosh(\operatorname{Re}(buz))\).
+For bounds one can use
+\(|u|\le1.01,\ |uz|<15,\ |z\pm au|<20,\ |f_\pm|<.41\),
+\(|\tanh(auz)|<2,\ |\sech^2(auz)|<3,\ |d|<1\).
+They give moduli at most \(20,1000,40000,20\) for the four
+integrands including \(2u\). Cauchy's formula and the usual
+Gauss error formula \cite{DLMF} give, for a panel of length
+\(h\) and radius \(r\), error at most
+\[
+ \frac{h\,M}{33\binom{32}{16}^{2}}(h/r)^{32}
+\]
+when the disk bound is \(M\). To combine the two directions,
+use positivity of quadrature weights and their exact sums,
+so that the two area-scaled error bounds add. Including the
+tail, the absolute slacks used for \(J,J_a,J_{aa}\), and the
+state-error test are \(6\cdot10^{-9},\,3\cdot10^{-7},\,10^{-5},
+\,6\cdot10^{-9}\), respectively.
+
+For reproducibility, the quadrature can be implemented as
+follows. Generate \(P_{16}\) by the Legendre recurrence and
+bracket each of its sixteen roots by decimal grid points
+\(10^{-32}\) apart with exact opposite polynomial signs.
+Compute weight \(2/[(1-r^2)P_{16}'(r)^2]\) by enclosing
+\(P_{16}'(r)\) using its midpoint value and
+\(\sum_j j(j-1)|[x^j]P_{16}|\) as a bound on \(P_{16}''\).
+The check used binary64 nodes and weights widened to enclose
+these rational bounds, and ordinary interval operations.
+For stable nonnegative real \(a,u,z\), write
+\(\tanh k=(1-X)/(1+X),\ \sech^2 k=4X/(1+X)^2\) with
+\(X=e^{-2k}\); use \(L=e^{-buz}\) in (6) to obtain
+\(d=(1-L^2)/[2(1+L^2+2e_{b,w}L)]\).
+For a fast certified exponential, evaluate the degree 24
+Taylor polynomial at \(y=x/128\) at each interval endpoint,
+widen by \(1.01\cdot10^{-13}\), and square seven times.
+Here \(|y|<2\); the Taylor tail is less than
+\(8\cdot2^{25}/25!\), and at most 96 binary64 roundings per
+monomial give error bounded by \(\gamma_{96}e^2\),
+where \(\gamma_n=n\,2^{-53}/(1-n\,2^{-53})\).
+The seven squarings can be widened by a relative
+\(2\cdot10^{-14}>\gamma_{127}\), also leaving room for rounding
+the widened endpoints. In the check, ordinary arithmetic
+interval endpoints were widened using \(2^{-50}|x|+2^{-950}\)
+after each operation; no contraction or fast-math transformations
+were used. The Gaussian normalizer is enclosed by widening
+\(0.3989422804014327\) with the same rule.
+Numerical margins in the table below include the quadrature
+slacks. The LaTeX source contains the complete verification code in
+an unprinted appendix after the document body.
+
+\paragraph{Finite list of boxes.}
+For each row, subdivide the indicated interval uniformly into
+the stated number of cells, evaluate (10) by interval arithmetic
+over each cell with the other parameters at their bounding
+intervals, then take the worst bound over the cells.
+For the gap \(G=J(b;b,w)-J(0;b,w)\), one may evaluate the
+two integrals separately, even when \(b\) ranges over a cell.
+
+\begin{center}
+\begin{tabular}{@{}p{.49\linewidth}rl@{}}
+\toprule
+Test & Cells & Verified bound\\
+\midrule
+\(G\) at \(w=.47865,\ b\in B\)&8& \(>1.65\cdot10^{-6}\)\\
+\(G\) at \(w=.47877,\ b\in B\)&8& \(<-1.26\cdot10^{-6}\)\\
+\(J(0;b,w)\) on \(B\times W\)&1& \((.0285010,.0285642)\)\\
+\(J_a\) over \(a\in[0,.2]\)&4& \(<-.05264\)\\
+\(J_{aa}\) over \(a\in[1.8,2.7]\)&30& \(<-.00527\)\\
+\(J\) over \(a\in[.2,1.8]\) and \([2.7,5.5]\)&32 each& \(<.0276890\)\\
+Squared state error at \(a=5.5\)&1& \(<.0246681\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+For the signs at the two ends of the profile \(w(b)\), at
+\(b=2.211\) test \(w\) at the endpoints of
+\([.4787015,.4787024]\); \(G\) is, respectively,
+greater than \(7.18\cdot10^{-8}\) and less than
+\(-7.89\cdot10^{-8}\). Throughout that interval \(J_a(b;b,w)>
+7.70\cdot10^{-6}\). At \(b=2.212\) use
+\([.4787196,.4787206]\); the gap signs are bounded by
+\(G>7.88\cdot10^{-8}\) and \(G<-9.13\cdot10^{-8}\),
+respectively, and \(J_a(b;b,w)<-1.71\cdot10^{-5}\) throughout.
+These strict signs prove the root and its global optimality
+with no assumption that the two-point ansatz was exhaustive.
+
+\begin{thebibliography}{9}
+\bibitem{CLL} Y. Che, L. Li, and T. Luo,
+\emph{Learning Against Nature: Minimax Regret and the Price of Robustness},
+2026. \href{https://arxiv.org/abs/2602.15246}{arXiv:2602.15246}.
+\bibitem{LP} C. Lim and Y. Park,
+\emph{Dynamically Consistent Statistical Decisions},
+2026. \href{https://arxiv.org/abs/2607.10519}{arXiv:2607.10519}.
+\bibitem{Sion} M. Sion, On general minimax theorems,
+\emph{Pacific J. Math.} 8 (1958), 171--176.
+\bibitem{Hoeffding} W. Hoeffding, Probability inequalities for sums
+of bounded random variables, \emph{J. Amer. Statist. Assoc.}
+58 (1963), 13--30.
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/3.5}{Section 3.5, Quadrature}.
+\end{thebibliography}
+\end{document}
+
+% Reproduction: extract the four file blocks below by removing the initial "% " from each payload line.
+% Requires IEEE-754 binary64 with round-to-nearest, C++17, Python3; mpmath only proposes exact-rationally verified nodes.
+% python gen_rule.py > rule.h  # optional regeneration and exact verification
+% g++ -std=c++17 -O3 -ffp-contract=off -fno-fast-math verify.cpp -o verify
+% python check.py roots && python check.py near && python check.py far
+% BEGIN FILE gen_rule.py
+% """Verify Gauss-Legendre nodes and weights using only rational arithmetic."""
+% from fractions import Fraction as F
+% from decimal import Decimal
+% import mpmath as mp
+% mp.mp.dps=75
+% n=16
+% x,w=mp.gauss_quadrature(n,"legendre") # proposals, not trusted
+% poly0=[F(1)]
+% poly1=[F(0),F(1)]
+% for k in range(1,n):
+%     poly=[F(0)]*(k+2)
+%     for i,c in enumerate(poly1,1): poly[i]+=F(2*k+1,k+1)*c
+%     for i,c in enumerate(poly0): poly[i]-=F(k,k+1)*c
+%     poly0,poly1=poly1,poly
+% P=poly1
+% def ev(P,x):
+%     y=F(0)
+%     for c in P[::-1]: y=y*x+c
+%     return y
+% dP=[i*c for i,c in enumerate(P) if i]
+% M=sum(i*(i-1)*abs(c) for i,c in enumerate(P))
+% nodes=[]
+% for j in range(n):
+%     k=int(mp.floor(x[j]*10**32)); lo,hi=F(k,10**32),F(k+1,10**32)
+%     assert ev(P,lo)*ev(P,hi)<0
+%     assert not nodes or nodes[-1][1]<lo
+%     mid=(lo+hi)/2; dlo=abs(ev(dP,mid))-M*(hi-lo)/2; dhi=abs(ev(dP,mid))+M*(hi-lo)/2
+%     assert dlo>0 and lo*hi>0
+%     p,q=sorted([lo*lo,hi*hi])
+%     wl,wh=2/((1-p)*dhi*dhi),2/((1-q)*dlo*dlo)
+%     nodes.append((lo,hi,wl,wh))
+% print('// Each real value enclosed by widening the rounded decimal center by 2 ulps.')
+% print('const double NODES[16]={')
+% def dbl(a,b):
+%     m=float((a+b)/2)
+%     import math
+%     assert F(math.nextafter(m,-math.inf))<=a<=b<=F(math.nextafter(m,math.inf))
+%     return repr(m)
+% print(', '.join(dbl(lo,hi) for lo,hi,wl,wh in nodes)+'};')
+% print('const double WEIGHTS[16]={')
+% print(', '.join(dbl(wl,wh) for lo,hi,wl,wh in nodes)+'};')
+% END FILE gen_rule.py
+% BEGIN FILE rule.h
+% // Each real value enclosed by widening the rounded decimal center by 2 ulps.
+% const double NODES[16]={
+% -0.9894009349916499, -0.9445750230732326, -0.8656312023878318, -0.755404408355003, -0.6178762444026438, -0.45801677765722737, -0.2816035507792589, -0.09501250983763744, 0.09501250983763744, 0.2816035507792589, 0.45801677765722737, 0.6178762444026438, 0.755404408355003, 0.8656312023878318, 0.9445750230732326, 0.9894009349916499};
+% const double WEIGHTS[16]={
+% 0.027152459411754096, 0.062253523938647894, 0.09515851168249279, 0.12462897125553388, 0.14959598881657674, 0.16915651939500254, 0.18260341504492358, 0.1894506104550685, 0.1894506104550685, 0.18260341504492358, 0.16915651939500254, 0.14959598881657674, 0.12462897125553388, 0.09515851168249279, 0.062253523938647894, 0.027152459411754096};
+% END FILE rule.h
+% BEGIN FILE verify.cpp
+% #include <algorithm>
+% #include <array>
+% #include <cmath>
+% #include <cstdio>
+% #include <cstdlib>
+% #include <stdexcept>
+% #include <vector>
+% #include <string>
+% #include "rule.h"
+% 
+% struct I {
+%  double l,h; I(double a=0):l(a),h(a){} I(double a,double b):l(a),h(b){}
+% };
+% static inline double pad(double x){return std::abs(x)*0x1p-50+0x1p-950;}
+% static inline I out(double a,double b){return {a-pad(a),b+pad(b)};}
+% static inline I rounded(double a){return out(a,a);}
+% static inline I operator+(I a,I b){return out(a.l+b.l,a.h+b.h);}
+% static inline I operator-(I a,I b){return out(a.l-b.h,a.h-b.l);}
+% static inline I operator-(I a){return {-a.h,-a.l};}
+% static inline I operator*(I a,I b){
+%  double p=a.l*b.l,q=a.l*b.h,r=a.h*b.l,s=a.h*b.h;
+%  return out(std::min({p,q,r,s}),std::max({p,q,r,s}));}
+% static inline I operator/(I a,I b){
+%  if(b.l<=0)throw std::logic_error("nonpositive divisor");
+%  return a*out(1/b.h,1/b.l);
+% }
+% static inline I sq(I a){
+%   const double p=a.l*a.l,q=a.h*a.h;
+%   return out((a.l<=0&&a.h>=0)?0:std::min(p,q),std::max(p,q));
+% }
+% // Exact y=x/128. Horner polynomial of degree 24 in y. For |y|<2:
+% // Taylor tail <= 8*2^25/25! < 2e-17;
+% // at most 96 roundings on a monomial, sum of absolute terms <=e^2,
+% // so gamma_96 e^2 < 8e-14. Widen P by 1e-13, repeat 7 squarings.
+% static inline double smallpoly(double y){
+%   double q=1;
+%   for(int k=24;k>=1;--k)q=1+(y*(1.0/k))*q;
+%   return q;
+% }
+% static inline I expi(I a){
+%  if(!(a.l> -256 && a.h<256))throw std::logic_error("exp domain");
+%  double l=smallpoly(a.l*0x1p-7)-1.01e-13,h=smallpoly(a.h*0x1p-7)+1.01e-13;
+%  // x^128 from 7 positive squarings; rounding relative error bounded by gamma_127.
+%  for(int k=0;k<7;k++){l*=l;h*=h;}
+%  return {l-l*2e-14,h+h*2e-14};
+% }
+% static std::vector<std::pair<I,I>> rule(int panels, I upper){
+%  std::vector<std::pair<I,I>> ans;
+%  I half=upper/I(2*panels);
+%  for(int j=0;j<panels;j++)for(int k=0;k<16;k++)
+%    ans.emplace_back(half*(I(2*j+1)+rounded(NODES[k])),half*rounded(WEIGHTS[k]));
+%  return ans;
+% }
+% static const auto us=rule(56,I(1)),zs=rule(64,I(14));
+% static const I normal=rounded(0.3989422804014327);
+% static I calc(I a,I b,I w,int order){
+%  // order = 0,1,2 for regret & derivatives; 3 for squared error to actual state.
+%  I one=1, half=.5, sum=0;
+%  for(auto [u,wu]:us){
+%   I base=I(2)*u*wu, uu=sq(u), au=a*u, bu=b*u;
+%   I E=(one-w)/w*expi(half*sq(bu));
+%   I rowsum=0;
+%   for(auto [z,wz]:zs){
+%    I q1=z-au,q2=z+au, f1=normal*expi(-half*sq(q1)), f2=normal*expi(-half*sq(q2));
+%    I l=expi(-bu*z), l2=sq(l), d=half*(one-l2)/(one+l2+I(2)*E*l);
+%    I term;
+%    if(order==3){term=f1*sq(half-d)+f2*sq(half+d);}
+%    else{
+%     I uz=u*z, x=expi(-I(2)*a*uz), tt=(one-x)/(one+x), d0=half*tt-d, K0=f1+f2;
+%     if(order==0)term=K0*sq(d0);
+%     else{
+%      I K1=u*(q1*f1-q2*f2), g=I(4)*x/sq(one+x), d1=half*uz*g;
+%      if(order==1)term=K1*sq(d0)+I(2)*K0*d0*d1;
+%      else{
+%         I K2=uu*((sq(q1)-one)*f1+(sq(q2)-one)*f2), d2=-sq(uz)*g*tt;
+%         term=K2*sq(d0)+I(4)*K1*d0*d1+I(2)*K0*(sq(d1)+d0*d2);
+%      }
+%     }
+%    }
+%    rowsum=rowsum+wz*term;
+%   }
+%   sum=sum+base*rowsum;
+%  }
+%  // Quadrature and Gaussian tail bounds separately justified in derivation.
+%  const double slack[]={6e-9,3e-7,1e-5,6e-9};
+%  return sum+I(-slack[order],slack[order]);
+% }
+% static void print(I x){std::printf("[%.14g, %.14g]\n",x.l,x.h);}
+% int main(int argc,char**argv){
+%  if(argc==8){
+%    print(calc(out(std::stod(argv[2]),std::stod(argv[3])),out(std::stod(argv[4]),std::stod(argv[5])),out(std::stod(argv[6]),std::stod(argv[7])),std::stoi(argv[1])));
+%    return 0;
+%  }
+%  return 2;
+% }
+% END FILE verify.cpp
+% BEGIN FILE check.py
+% from concurrent.futures import ThreadPoolExecutor
+% from pathlib import Path
+% import subprocess, ast, sys, time
+% from fractions import Fraction as F
+% here=Path(__file__).resolve().parent
+% def enclose(mode, ar, br, wr):
+%     args=[str(float(x)) for pair in [ar,br,wr] for x in pair]
+%     return ast.literal_eval(subprocess.check_output([here/'verify',str(mode),*args],text=True))
+% b0,b1=F('2.211'),F('2.212')
+% B=(b0,b1)
+% W=(F('.47865'),F('.47877'))
+% def gap(B,w):
+%     lo,hi=enclose(0,B,B,(w,w))
+%     l0,h0=enclose(0,(0,0),B,(w,w))
+%     # 1e-14 widening covers subtraction and decimal print round.
+%     return lo-h0-1e-14,hi-l0+1e-14
+% def endpoint(bb,wl,wh,sgn):
+%     bl=(bb,bb)
+%     L=gap(bl,wl)
+%     H=gap(bl,wh)
+%     assert L[0]>0>H[1],('profile',bb,wl,wh,L,H)
+%     D=enclose(1,bl,bl,(wl,wh))
+%     assert sgn*D[0]>1e-14 and sgn*D[1]>1e-14,('profile prime',bb,D)
+%     return L,H,D
+% units=8
+% def adaptive(space,f,n=12):
+%     output=[]
+%     with ThreadPoolExecutor(max_workers=units) as ex:
+%         for depth in range(n+1):
+%             failed=[]
+%             for pair,answer in zip(space,ex.map(f,space)):
+%                 valid,bounds=answer
+%                 if valid: output.append((pair,bounds))
+%                 else: failed.append(pair)
+%             print('scan',depth,len(space),'certified',len(space)-len(failed),'remaining',len(failed),flush=True)
+%             if not failed: return output
+%             space=[sub for l,h in failed for sub in [(l,(l+h)/2),((l+h)/2,h)]]
+%         raise RuntimeError(('too deep',space[:10]))
+% def wag(BB):
+%     L=gap(BB,W[0]); H=gap(BB,W[1])
+%     return L[0]>1e-14>H[1] and H[1]<-1e-14,(L,H)
+% def explore(mode,regions,upper):
+%     def passes(A):
+%         result=enclose(mode,A,B,W)
+%         return result[1]<upper-1e-14,result
+%     res=adaptive(regions,passes)
+%     print('extrema',mode,len(res),max((entry[1][1],entry[0]) for entry in res),flush=True)
+% def points(a,b,n):
+%     a,b=F(a),F(b)
+%     return [(a+(b-a)*i/n,a+(b-a)*(i+1)/n) for i in range(n)]
+% if sys.argv[1]=='roots':
+%     for data in [(b0,F('.4787015'),F('.4787024'),1),(b1,F('.4787196'),F('.4787206'),-1)]:
+%         print('endpoint',endpoint(*data),flush=True)
+%     out=adaptive([B],wag)
+%     print('weight bounds',min(x[1][0][0] for x in out),max(x[1][1][1] for x in out),flush=True)
+%     V=enclose(0,(0,0),B,W)
+%     print('value lower',V,flush=True)
+%     assert V[0]>.0284+1e-14
+%     E=enclose(3,(5.5,5.5),B,W)
+%     print('truth-prediction upper',E,flush=True)
+%     assert E[1]<.0284-1e-14
+% elif sys.argv[1]=='near':
+%     explore(1,points('0','.2',4),0.)
+%     explore(2,points('1.8','2.7',30),0.)
+% elif sys.argv[1]=='far':
+%     explore(0,points('.2','1.8',32)+points('2.7','5.5',32),.0284)
+% END FILE check.py

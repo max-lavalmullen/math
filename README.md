@@ -12,6 +12,9 @@ Welcome to `max-lavalmullen/math`, a growing collection of mathematical notes an
 - **Pointwise and Worst-Case Regret in Persuasion with an Unknown Prior and Receiver Bias** — [PDF](./Joint_Prior_Bias_Persuasion.pdf) · [LaTeX](./Joint_Prior_Bias_Persuasion.tex)  
   Gives a logarithmic regret guarantee for each fixed regular finite instance, and proves that worst-case regret is at least order √T even on a compact three-state family.
 
+- **Two Least-Favorable Signal Strengths in Sequential Robust Learning** — [PDF](./Sequential_Robust_Learning.pdf) · [LaTeX](./Sequential_Robust_Learning.tex)  
+  For repeated forecasts of one binary state with persistent unknown signal accuracy, proves a two-point least-favorable prior and shows that optimizing jointly over dates strictly improves on repeating the fixed-date minimax rule.
+
 ## Notes and Corrections
 
 Each individual note lays out its own assumptions, notation, and credits. Since these are personal working write-ups rather than formal publications, small typos or gaps can happen. If you spot a mistake or want to suggest a clearer step, corrections are always welcome via GitHub Issues.
