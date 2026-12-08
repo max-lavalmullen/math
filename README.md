@@ -21,8 +21,12 @@ Welcome to `max-lavalmullen/math`, a growing collection of mathematical notes an
 - **Beta Tails at Fixed Mean and a Sharp Equal-Stakes Binomial Bound** — [PDF](./Beta_Tails_and_Equal_Stakes.pdf) · [LaTeX](./Beta_Tails_and_Equal_Stakes.tex)  
   Classifies when a beta tail is monotone in concentration and uses the result to prove the proposed equal-stakes binomial bound for nonreciprocal thresholds.
 
-- **Competitive Equilibrium with Disjoint Bundle Exchanges** — [PDF](./adjacent-order-markets.pdf) · [LaTeX](./adjacent-order-markets.tex)  
+- **Competitive Equilibrium with Disjoint Bundle Exchanges** — [PDF](./adjacent-order-markets.pdf) · [LaTeX](./adjacent-order-markets.tex) · [Lean 4](./MathProofs/DisjointBundleExchange.lean)  
   Extends the one-wall proof to several disjoint families of bundles, classifies equal-budget existence, and identifies exactly which unequal budget shares can defeat pricing on the common face.
+
+## Lean 4 verification
+
+The Lean file linked above checks the equilibrium theorem (including the equal-budget criterion) and both directions of the sharp pricing obstruction. It uses Lean 4.22.0 and the Mathlib revision pinned in `lake-manifest.json`. With [Elan](https://github.com/leanprover/elan) installed, run `lake exe cache get` and `lake build` from the repository root. The theorem audits report only Lean’s standard `propext`, `Classical.choice`, and `Quot.sound` axioms.
 
 ## Notes and Corrections
 
