@@ -18,15 +18,15 @@ Welcome to `max-lavalmullen/math`, a growing collection of mathematical notes an
 - **Uniqueness of Wasserstein Harmonic Maps with Partly Absolutely Continuous Boundary Data** — [PDF](./Wasserstein_Harmonic_Map_Uniqueness.pdf) · [LaTeX](./Wasserstein_Harmonic_Map_Uniqueness.tex)  
   Proves uniqueness on connected Lipschitz source domains when the boundary laws have densities on a subset of positive surface measure, even if the other boundary laws are singular.
 
-- **Beta Tails at Fixed Mean and a Sharp Equal-Stakes Binomial Bound** — [PDF](./Beta_Tails_and_Equal_Stakes.pdf) · [LaTeX](./Beta_Tails_and_Equal_Stakes.tex)  
-  Classifies when a beta tail is monotone in concentration and uses the result to prove the proposed equal-stakes binomial bound for nonreciprocal thresholds.
+- **Beta Tails at Fixed Mean and a Sharp Equal-Stakes Binomial Bound** — [PDF](./Beta_Tails_and_Equal_Stakes.pdf) · [LaTeX](./Beta_Tails_and_Equal_Stakes.tex) · [Lean 4](./MathProofs/BetaPaperAudit.lean)  
+  Classifies when a beta tail is monotone in concentration and proves the equal-stakes binomial bound whenever the interval from the trial probability to the threshold contains the reciprocal of a positive integer.
 
 - **Competitive Equilibrium with Disjoint Bundle Exchanges** — [PDF](./adjacent-order-markets.pdf) · [LaTeX](./adjacent-order-markets.tex) · [Lean 4](./MathProofs/DisjointBundleExchange.lean)  
   Extends the one-wall proof to several disjoint families of bundles, classifies equal-budget existence, and identifies exactly which unequal budget shares can defeat pricing on the common face.
 
 ## Lean 4 verification
 
-The Lean links mark papers with machine-checked proofs. The expected-demand formalization checks the exact worst-case ratio, both sharpness constructions, calibration, random arrival, and target optimization. The disjoint-bundle formalization checks the equilibrium theorem (including the equal-budget criterion) and both directions of the sharp pricing obstruction. The other entries have not yet been verified in Lean. The proofs use Lean 4.22.0 and the Mathlib revision pinned in `lake-manifest.json`. With [Elan](https://github.com/leanprover/elan) installed, run `lake exe cache get` and `lake build` from the repository root. The theorem audits report only Lean’s standard `propext`, `Classical.choice`, and `Quot.sound` axioms.
+The Lean links mark papers with machine-checked proofs. The expected-demand formalization checks the exact worst-case ratio, both sharpness constructions, calibration, random arrival, and target optimization. The disjoint-bundle formalization checks the equilibrium theorem (including the equal-budget criterion) and both directions of the sharp pricing obstruction. The beta-tail formalization checks the full concentration classification, the unique crossing, the quadratic remainder estimate at small concentration, and the binomial bound with equality and sharpness. The other entries have not yet been verified in Lean. The proofs use Lean 4.22.0 and the Mathlib revision pinned in `lake-manifest.json`. With [Elan](https://github.com/leanprover/elan) installed, run `lake exe cache get` and `lake build` from the repository root. The theorem audits report only Lean’s standard `propext`, `Classical.choice`, and `Quot.sound` axioms.
 
 ## Notes and Corrections
 
