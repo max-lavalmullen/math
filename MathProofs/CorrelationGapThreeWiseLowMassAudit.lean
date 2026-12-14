@@ -1,0 +1,18 @@
+import MathProofs.CorrelationGapAlmostIndependentUnionOptimal
+import MathProofs.CorrelationGapAlmostIndependentCylinders
+import MathProofs.CorrelationGapAlmostIndependentTwoTests
+import MathProofs.CorrelationGapThreeWiseFourLowMassTheorem
+
+open MathProofs.CorrelationGapAlmostIndependent
+open MathProofs.CorrelationGapThreeWiseFour
+
+#print axioms same_proper_moments_iff
+#print axioms almostIndependent_iff_proper_cylinders
+#print axioms attaining_shift
+#print axioms sharp_retention_profile
+#print axioms proper_retention_minimum
+#print axioms sharp_retention_two_tests
+#print axioms full_test_le_proper_test
+#print axioms sharp_retention_union_only
+#print axioms sharp_four_fixed_mass
+#print axioms sharp_four_low_mass

@@ -1,0 +1,183 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.03in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\title{The Low-Mass Correlation Gap under Almost-Full Independence}
+\author{Maximilien Laval-Mullen\\\small Project lead}
+\date{December 2026}
+\hypersetup{pdftitle={The Low-Mass Correlation Gap under Almost-Full Independence},pdfauthor={Maximilien Laval-Mullen}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For fixed Bernoulli marginals of total at most one, we show that the
+full union indicator is always a worst monotone submodular objective
+under \((n-1)\)-wise independence. The same law maximizes the union
+probability and certifies the bound simultaneously for every objective.
+For four coordinates
+with prescribed total \(s\), the sharp retained fraction is
+\(1-3s/8+s^2/16\), giving gap \(16/11\) over the full low-mass region.
+Lean~4 verifies both results.
+\end{abstract}
+
+\section{The full union is extremal at fixed marginals}
+Let \(I\) have \(n\ge2\) elements, let \(x_i\in[0,1]\), and suppose
+\(s=\sum_{i\in I} x_i\in(0,1]\). A random set \(S\subseteq I\) has
+marginals \(x\) if \(\Pp(i\in S)=x_i\). We call the law almost fully
+independent if each proper collection of membership indicators is
+mutually independent. For a nonnegative, monotone, submodular objective
+\(f:2^I\to\mathbb R\), write \(U_f\) for its maximum expectation at
+the prescribed marginals and \(V_f\) for the maximum with the added
+independence requirement. The worst retained fraction is the largest
+\(r\) such that \(V_f\ge rU_f\) for all these objectives. Both maxima
+exist, since the feasible sets are nonempty compact polytopes.
+The usual correlation gap is the reciprocal of the retained fraction.
+
+Let \(P\) be the independent law, with mass \(p(S)\) on \(S\);
+put \(H(A)=1-\prod_{i\in A}(1-x_i)\),
+\(x(A)=\sum_{i\in A}x_i\), and \(m_e=\min_{|T|\ \mathrm{even}}p(T)\).
+Choose an index \(k\) of smallest marginal and put \(B=I\setminus\{k\}\).
+Then \(x(B)>0\), since \(n\ge2\) and \(s>0\).
+
+\begin{theorem}[Exact fixed-vector retention]\label{thm:two}
+The worst retained fraction is
+\[
+r_*(x)=\frac{H(I)+m_e}{s}.
+\]
+The union-maximizing law is a simultaneous witness for all objectives.
+The full union indicator \(S\mapsto\one\{S\ne\varnothing\}\) attains equality.
+\end{theorem}
+
+\paragraph{The parity family.}
+The parity description and the extremal union probability are due
+to Natarajan, Ramachandra, and Tan~\cite{NRT}. Here is a short derivation.
+A signed mass on subsets is determined by the sums of its masses over
+supersets of every fixed subset: recover the mass on each set by descending
+cardinality. Two laws with the same marginals and proper joint moments
+can differ only in their full joint moment. The character
+\(S\mapsto(-1)^{|S|}\) has zero sum over the supersets of any proper set
+(pair the terms by flipping a coordinate outside that set), and has
+nonzero full joint moment. Hence every admissible law is
+\(q(S)=p(S)+\delta(-1)^{|S|}\). Nonnegativity forces
+\(\delta\ge-m_e\), and \(\delta=-m_e\) is feasible. This endpoint,
+denoted \(Q\), maximizes the full hit probability \(H(I)+m_e\).
+Every proper-set hit has the same probability \(H(A)\) under every
+admissible law, since it depends only on that proper set of coordinates.
+
+\paragraph{The submodular reduction.}
+Suppose \(Q\) has hit probability at least \(r x(A)\) for every
+\(A\subseteq I\), and \(0\le r\le1\). Normalize \(f\) by subtracting
+\(f(\varnothing)\), and let \(w_i=f(\{i\})-f(\varnothing)\).
+Submodularity bounds the normalized value of a set above by the sum of
+its singleton weights, and monotonicity bounds it below by their maximum
+(zero for the empty set). Thus the normalized unrestricted maximum is
+at most \(\sum_i x_iw_i\). Integrating the hit probabilities of the sets
+\(\{i:w_i>t\}\) over \(t\ge0\) bounds the normalized expectation under \(Q\)
+below by \(r\sum_i x_i w_i\). The shift back by the nonnegative empty
+value preserves the claimed comparison because \(r\le1\).
+Conversely, for the OR on \(A\) the unrestricted maximum equals
+\(x(A)\): place marginal mass \(x_i\) on each singleton and the remaining
+mass on the empty set. Since \(Q\) maximizes every hit, this OR has retained
+fraction exactly \(Q(S\cap A\ne\varnothing)/x(A)\) for \(x(A)>0\).
+Therefore the minimum of these hit ratios is both necessary and sufficient;
+each ratio is at most one by the union bound.
+
+\paragraph{Reducing the proper subsets.}
+For a set of mass \(b>0\) and independent hit probability \(h\), adjoining
+a coordinate of marginal \(u\) gives the ratio
+\[
+\phi(u)=\frac{h+(1-h)u}{b+u}.
+\]
+It is nonincreasing in \(u\): the derivative has the sign of
+\(b(1-h)-h\), which is nonpositive since
+\(\prod(1-x_i)(1+\sum x_i)\le1\). The latter inequality follows from
+\((1-x_i)(1+x_i)\le1\) and \(\prod(1+x_i)\ge1+\sum x_i\).
+If \(b=0\), the hit probability is zero and adjoining a positive coordinate
+gives ratio one. Give a zero-mass set ratio one, since it imposes no test.
+Inclusion can therefore only decrease the independent hit ratio.
+Any proper set excluding \(k\) can be enlarged to \(B\). For a proper set
+containing \(k\), first replace \(k\) by any outside coordinate (at least
+as large a marginal), then enlarge to \(B\). So only the full hit and the best proper-set test on \(B\)
+could determine the minimum.
+
+\paragraph{Why the full hit wins.}
+Write \(y=x_k\), \(b=x(B)\), and \(h=H(B)\). Choose any \(i\in B\)
+and put \(D=\prod_{j\in B\setminus\{i\}}(1-x_j)\).
+The product estimate above gives \(D(1+b-x_i)\le1\). Using
+\(1-h=(1-x_i)D\), we get
+\[
+h-b(1-h)=1-(1+b)(1-x_i)D\ \ge\ b x_iD.
+\]
+But the even atom \(\{k,i\}\) has independent mass \(y x_iD\), so
+\(m_e\le y x_iD\). Consequently
+\[
+b\bigl[H(I)+m_e\bigr]
+=b\bigl[h+y(1-h)+m_e\bigr]\le(b+y)h.
+\]
+After division, the full hit ratio is no larger than the proper hit ratio
+on \(B\), completing the proof of Theorem~\ref{thm:two}.
+
+\section{Four coordinates: the exact value at each total}
+\begin{theorem}[Sharp three-wise gap in dimension four]\label{thm:four}
+For four coordinates with prescribed \(0<s\le1\), the worst retained
+fraction, over both the marginals and the objective, is
+\[
+R(s)=1-\frac{3s}{8}+\frac{s^2}{16}.
+\]
+It is attained by the OR on all four coordinates with \(x_i=s/4\).
+The worst gap over all positive totals at most one is \(16/11\).
+\end{theorem}
+
+\paragraph{Full-set test.}
+Write the marginals as \(a,b,c,d\). The least even atom of the
+independent law is the all-present atom \(abcd\): any even atom is obtained
+from it by complementing the probabilities of zero, two, or four
+coordinates, and each complemented pair \(u,v\) satisfies
+\((1-u)(1-v)\ge uv\) because \(u+v\le1\).
+Hence the full hit probability is \(1-(1-a)(1-b)(1-c)(1-d)+abcd\).
+Put \(p=a+b\), \(q=c+d\), so \(p+q=s\). This probability equals
+\[
+s-pq-(1-q)ab-(1-p)cd.
+\]
+Using \(ab\le p^2/4\), \(cd\le q^2/4\), and \(pq\le s^2/4\) in
+that order bounds it below by
+\[
+s-\frac{s^2}{4}-\frac{2-s}{4}pq
+\ \ge\ s-\frac{3s^2}{8}+\frac{s^3}{16}=sR(s).
+\]
+Equality holds at \(a=b=c=d=s/4\).
+
+\paragraph{Sharpness.}
+By Theorem~\ref{thm:two}, minimizing this full hit at fixed mass
+minimizes the retained fraction. The uniform vector therefore gives
+the exact value. Finally \(R(s)-11/16=(1-s)(5-s)/16\ge0\), with
+equality at \(s=1\). Reciprocating gives the stated gap.
+
+\paragraph{Scope and formal verification.}
+The condition \(s\le1\) is used for the exact unrestricted OR benchmark. For the earlier pairwise theory, see \cite{RN}.
+The three-wise result is not the all-marginal, pairwise dimension-four
+theorem of Ramachandra~\cite{R26}. This note's contribution starts with
+the submodular reduction and full-union extremality, rather than the
+known parity or union formula. On pinned Lean~4.22.0 and Mathlib, the public
+audit checks the parity characterization, proper-cylinder factorization, full-union extremality, and the
+exact four-coordinate results for fixed total and over all low totals.
+Maximilien Laval-Mullen provided the research direction and verification
+requirements. OpenAI's Dot developed and formalized the argument and
+drafted the note.
+
+\begin{thebibliography}{9}
+\bibitem{NRT} K. Natarajan, A. K. Ramachandra, and C. Tan,
+\emph{Probability bounds for \(n\) random events under \((n-1)\)-wise
+independence}. \href{https://arxiv.org/abs/2211.01596}{arXiv:2211.01596}.
+\bibitem{RN} A. Ramachandra and K. Natarajan,
+\emph{Pairwise independent correlation gap}. \emph{Operations Research
+Letters} 60 (2025), 107255.
+\href{https://doi.org/10.1016/j.orl.2025.107255}{doi:10.1016/j.orl.2025.107255}.
+\bibitem{R26} A. Ramachandra, \emph{Dimension dependent correlation gap
+bounds under restricted independence}. \href{https://arxiv.org/abs/2609.02659}{arXiv:2609.02659}.
+\end{thebibliography}
+\end{document}
