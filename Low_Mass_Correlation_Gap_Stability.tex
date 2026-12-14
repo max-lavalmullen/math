@@ -1,0 +1,180 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\one}{\mathbf{1}}
+\title{Stability of the sharp low-mass pairwise-independent correlation gap}
+\author{Maximilien Laval-Mullen}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For fixed Bernoulli marginals of total mass at most one, we characterize all
+objectives attaining the sharp pairwise-independent correlation gap. On the
+active coordinates, every such objective is a nonnegative scalar multiple of
+the nonempty-set indicator. We also bound the departure from this form
+in terms of the optimality deficit and the least positive marginal.
+The dependence on that marginal is quadratic, which cannot be improved
+in general even in dimension two.
+\end{abstract}
+
+\section{Statement}
+Let \(I\) be finite and let \(x\in[0,1]^I\) have mass \(s=\sum_i x_i\)
+and maximum \(t=\max_i x_i\). Write \(K=\{i:x_i>0\}\). For a nonnegative,
+monotone, submodular function \(f:2^I\to\mathbb R\), let \(U\) and \(V\)
+be its maximal expected values over laws with marginals \(x\), with pairwise
+independence additionally required for \(V\). These maxima exist by compactness
+of the finite probability simplices with the relevant linear constraints.
+The exact low-mass retention coefficient is \(r=1-t+t^2/s\) \cite{LM}.
+The present note describes the full equality case and proves stability at
+fixed marginals. This regime is distinct from the computational theorem for
+all four-coordinate vectors \cite{R26} and from the earlier sufficient
+small-marginal conditions \cite{RN25}.
+
+\begin{theorem}\label{thm:stability}
+Assume \(0<t<s\le1\), and set
+\[
+\mu=\min_{i\in K}x_i,\qquad \gamma=\frac{t^2\mu^2}{s^2},\qquad
+D=V-rU-(1-r)f(\varnothing),\qquad
+m=\min_{i\in K}f(\{i\}).
+\]
+Then \(D\ge0\). For every nonempty \(A\subseteq K\),
+\[
+0\le f(A)-m\le \frac{\max\{1,|A|-1\}}{\gamma}\,D.
+\]
+Moreover, \(V=rU\) if and only if \(f(\varnothing)=0\) and \(f\) is
+constant on the nonempty subsets of \(K\). No conditions on the values of
+sets involving inactive coordinates are needed beyond the assumed
+admissibility of \(f\). In the positive-value case this characterizes all
+objectives attaining the worst ratio at \(x\).
+\end{theorem}
+
+For fixed total mass \(0<s\le1\), the largest ratio is \(4/(4-s)\) if
+two or more ground elements are available. The full equality condition
+is \(t=s/2\) together with the nonempty-set indicator form on the active
+coordinates, up to positive scale. In particular the active set need
+not consist of only two elements.
+
+\section{Proof}
+Normalize \(g(A)=f(A)-f(\varnothing)\). Put \(w_i=g(\{i\})\).
+Monotonicity gives \(g(A)\ge\max_{i\in A}w_i\), with the maximum of the empty
+set taken as zero. Repeated submodularity gives \(g(A)\le\sum_{i\in A}w_i\).
+In fact \(U-f(\varnothing)=\sum_i x_i w_i\), since the law with mass \(x_i\)
+on \(\{i\}\) and mass \(1-s\) on \(\varnothing\) attains the latter bound.
+
+Use the pairwise-independent law
+\[
+Q=t^2\operatorname{Prod}(x/t)+(1-t)\sum_i x_i\delta_{\{i\}}
+    +(1-t)(1-s+t)\delta_{\varnothing}.
+\]
+The total mass is one; the first product component contributes marginal
+\(tx_i\) and joint probability \(x_ix_j\) on each pair. This is the explicit
+product-component form of a union-maximizing construction of
+Ramachandra and Natarajan \cite{RN}; the low-mass uniform bound was
+established in \cite{LM}.
+
+For \(B\subseteq I\) let \(b=\sum_{i\in B}x_i\). The hit probability has
+the uniform lower bound \(Q(A\cap B\ne\varnothing)\ge rb\). We will use
+the following stronger assertion for a proper slice:
+\begin{equation}\label{eq:hitbonus}
+Q(A\cap B\ne\varnothing)-rb
+\ge
+\min\!\left\{\frac{t^2 x_i}{s},\frac{t^2 x_j^2}{s^2}\right\}
+\quad (i\notin B,\ j\in B).
+\end{equation}
+Indeed the difference on the left equals \(t^2(H_B-b/s)\),
+where \(H_B\) is the hit probability under the product component.
+If a coordinate of size \(t\) lies in \(B\), \(H_B=1\) and
+\(s-b\ge x_i\). Otherwise \(s\ge t+b\). With \(c=b-x_j\) the inequality
+\(\prod_{\ell\in B\setminus\{j\}}(1-x_\ell/t)\le(1+c/t)^{-1}\)
+follows by multiplying \((1-y)(1+y)\le1\) and
+\(\prod(1+y)\ge1+\sum y\) for \(y\in[0,1]\).
+Consequently \(H_B\ge b/(t+c)\), and
+\[
+  \frac b{t+c}-\frac b s
+  =\frac{b(s-t-c)}{(t+c)s}
+  \ge\frac{x_j^2}{s^2}.
+\]
+The same argument without the specific-coordinate refinement proves
+the uniform bound, using \(H_B\ge b/(t+b)\) in the case without a maximum
+coordinate.
+
+\paragraph{Singleton oscillation.}
+For any nonnegative \(h\) that dominates \(w_i\) on all bundles containing
+an active \(i\), integrate the hit bound over the level sets
+\(\{i\in K:w_i>z\}\), for \(z\ge0\). This gives
+\(\E_Q h\ge r\sum_i x_i w_i\).
+For \(h=g\), use \eqref{eq:hitbonus} on the interval between any two
+unequal active singleton values to obtain a surplus at least \(\gamma\)
+times their difference. Thus if \(w_-\) and \(w_+\) are the least and
+greatest such values,
+\[
+  D \ge \E_Q g-r\sum_i x_iw_i\ge\gamma(w_+-w_-)\ge0.
+\]
+
+\paragraph{Pair values.}
+For distinct \(i,j\in K\), subtract
+\(\bigl(g(\{i,j\})-w_+\bigr)_+\one_{\{i,j\}\subseteq A}\) from \(g(A)\).
+The result is still nonnegative and dominates every active singleton
+weight of \(A\), even when it contains the pair. The stronger layer bound with the singleton oscillation surplus still
+applies to this residual objective. Therefore
+\[
+ D\ge\gamma(w_+-w_-)+x_i x_j\bigl(g(\{i,j\})-w_+\bigr)_+.
+\]
+As \(x_ix_j\ge\mu^2\ge\gamma\), this gives
+\(\gamma(g(\{i,j\})-w_-)\le D\) for every active pair.
+Singleton values already satisfy the same bound. For a nonempty
+\(A\subseteq K\) with at least two elements, root the submodular
+inequality at \(i\in A\):
+\[
+ g(A)-w_i\le
+   \sum_{j\in A\setminus\{i\}}\bigl(g(\{i,j\})-w_i\bigr).
+\]
+Adding \(w_i-w_-\) to both sides and using \(w_i\ge w_-\) bounds
+\(g(A)-w_-\) by the sum of the \(|A|-1\) pair excesses over \(w_-\).
+This proves the stated estimate.
+
+\paragraph{Equality.}
+Since \(r<1\), equality \(V=rU\) forces \(f(\varnothing)=0\) and \(D=0\).
+The estimate then forces constancy on the nonempty active subsets.
+Conversely any such objective has the same expectations, up to scale,
+as the nonempty-set indicator under every feasible law. The two maxima
+for that indicator are \(s\) and \(s-t(s-t)\) \cite{RN,LM}. The fixed-total
+equality statement follows from \(t(s-t)\le s^2/4\), with equality
+exactly when \(t=s/2\). The case with only one active coordinate has
+ratio one for all positive objectives.
+
+\section{Sharp order of the marginal dependence}
+On two coordinates take \(x=(1/2,a)\), where \(0<a\le1/4\), and take
+the indicator of the rare coordinate as the objective. The singleton
+oscillation is one, and both maximal expectations equal \(a\); the deficit
+is exactly \(a^2/(1+2a)\). Hence a uniform estimate using a coefficient
+of larger order than \(a^2\) as \(a\downarrow0\), for instance a coefficient
+proportional to \(a\), is impossible. This does not claim that the numerical
+constant in Theorem~\ref{thm:stability} is optimal.
+
+\paragraph{Formalization and credits.}
+Lean~4 checks the fixed-marginal and fixed-total equality statements, the
+stability estimate for the actual optimized values, and the two-variable
+obstruction to linear dependence. This work was developed with OpenAI's
+dot research assistant.
+
+\begin{thebibliography}{9}
+\bibitem{LM} M. Laval-Mullen, \emph{The exact pairwise-independent correlation
+gap at low total mass}, 2026. \href{https://github.com/max-lavalmullen/math/commit/125181d570799c7e207f9d75dae0a84194684c86}{Source and formalization}.
+\bibitem{RN} A. Ramachandra and K. Natarajan,
+\emph{Tight probability bounds with pairwise independence},
+\href{https://arxiv.org/abs/2006.00516}{arXiv:2006.00516}.
+\bibitem{RN25} A. Ramachandra and K. Natarajan,
+\emph{Pairwise independent correlation gap},
+\emph{Operations Research Letters} 60 (2025), 107255.
+\href{https://doi.org/10.1016/j.orl.2025.107255}{DOI}.
+\bibitem{R26} A. Ramachandra, \emph{Dimension dependent correlation gap
+bounds under restricted independence},
+\href{https://arxiv.org/abs/2609.02659}{arXiv:2609.02659}.
+\end{thebibliography}
+\end{document}
