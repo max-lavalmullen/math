@@ -1,0 +1,184 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\Ret}{Ret}
+\title{Even and Odd Dimensions in the Low-Mass Correlation Gap
+under Almost-Full Independence}
+\author{Maximilien Laval-Mullen}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the sharp retained fraction for nonnegative monotone
+submodular functions under $(n-1)$-wise independence, optimized over
+marginal vectors with fixed total $s\in(0,1]$. In even dimension
+$n\ge4$, the optimizing vector is uniform. In odd dimension $n\ge5$,
+it has one strictly larger coordinate and $n-1$ identical smaller
+coordinates, and is unique up to permutation. The larger marginal is
+the unique interior zero of an explicit one-variable derivative. The
+worst retained fraction over the low-mass region occurs at $s=1$ in
+both cases. The result concerns almost-full independence and does not
+give the analogous finite-dimensional bound for pairwise independence.
+\end{abstract}
+
+\section{Setup and result}
+Let $x\in[0,1]^n$, $s=\sum_i x_i\in(0,1]$, and let $f$ be a
+nonnegative monotone submodular set function. Compare the largest
+expected value of $f$ over all laws with marginals $x$ with the
+largest over laws having the same marginals and independence on
+every proper subcollection. Both maxima exist by compactness of the
+corresponding finite-dimensional polytopes; the restricted polytope
+contains the product law. Define $\Ret(x)$ to be the largest
+$r$ for which the restricted maximum is at least $r$ times the
+unrestricted maximum for every such $f$. This multiplicative definition
+does not require division by the value of a zero objective.
+
+\begin{theorem}
+Let $0<s\le1$ and set, for $m\ge2$,
+\[
+ G_m(v)=1-(1-v/m)^m+(v/m)^m.
+\]
+If $n\ge4$ is even, then $\inf_{\sum x_i=s}\Ret(x)=G_n(s)/s$.
+The minimizing vector is uniquely $x_i=s/n$.
+
+If $n=m+1\ge5$ is odd, the infimum is $F_{m,s}(t_*)/s$, where
+\[
+ F_{m,s}(t)=t+(1-t)G_m(s-t),\qquad s/(m+1)\le t\le s.
+\]
+There is a unique $t_*$ in the interior of this interval satisfying
+\[
+ (t_*-u)(1-u)^{m-1}=(1-t_*+u)u^{m-1},
+ \qquad u=(s-t_*)/m.
+\]
+The minimizing vectors are precisely the permutations of $(t_*,u,\dots,u)$.
+In each case the infimum over $s\in(0,1]$ is attained at $s=1$.
+The full union indicator is a tight objective.
+\end{theorem}
+
+\section{From the fixed-vector theorem to a product problem}
+Write $P_x(S)=\prod_{i\in S}x_i\prod_{i\notin S}(1-x_i)$.
+The checkerboard description of almost-full independence and the
+corresponding sharp union bound are due to Natarajan, Ramachandra
+and Tan~\cite{NRT}. The prior fixed-vector submodular result~\cite{prior}
+gives
+\[
+ \Ret(x)=\frac{1-\prod_i(1-x_i)+\min_{|S|\ {\rm even}}P_x(S)}{s}.
+ \tag{1}
+\]
+Thus we optimize over the full marginal vector, not merely over the law
+with a prescribed vector.
+
+For a subset $A$ of size at least two with total at most one,
+$\prod_{i\in A}x_i\le\prod_{i\in A}(1-x_i)$, strictly if the total is
+less than one. Indeed, choose a largest coordinate $a$ and another
+$b$. The identity $(1-a)(1-b)-ab=1-a-b$ compares that pair; every
+remaining coordinate is at most one half, so compare each other
+factor separately. This remains valid with zeros and ones; no division
+is needed. In even dimension, replacing the failure factors on the
+even-size complement of $S$ by success factors shows that the all-on
+atom is a smallest even atom. In odd dimension, first leave one
+coordinate missing and make the same comparison on the even-size
+remainder of the complement. Among atoms missing just one coordinate,
+the least is the one missing a largest marginal $t$: switching a
+missing marginal $b$ to a larger $a$ compares $a(1-b)$ with
+$b(1-a)$, multiplied by nonnegative common factors. Substitution in
+(1) yields the two product formulas.
+
+\section{Exact optimization}
+Put $c=s/n$ and define
+\[
+ H(x)=1-\prod_i(1-x_i)+\prod_i x_i .
+\]
+For any dimension at least four, $H$ has the unique uniform
+minimizer under the fixed-total constraint. If $x$ is nonuniform,
+choose coordinates $i_a,i_b$ with $a=x_{i_a}>c$ and $b=x_{i_b}<c$. Transfer
+$d=\min(a-c,c-b)>0$ from $a$ to $b$. Their sum stays fixed and their
+product increases by $(a-c)(c-b)>0$. The coefficient of that pair
+product in $H$ is $\prod_{i\notin\{i_a,i_b\}}x_i-\prod_{i\notin\{i_a,i_b\}}(1-x_i)<0$,
+by the strict product comparison: the other coordinates have total
+strictly less than one and there are at least two of them. Hence the
+score strictly decreases. At least one of the pair hits the mean and
+no coordinate already at the mean changes. Repeating gives a finite
+strict descent to uniformity and proves the even case.
+
+In odd dimension let $t$ be the largest marginal. The numerator in
+(1) equals $t+(1-t)H(x_{-k})$, where $k$ is an index of such a marginal.
+Since $t\ge s/(m+1)$, the uniform vector of remaining coordinates
+$(s-t)/m$ respects the upper bound $t$. For $t<1$ it is the unique
+optimal remainder. If $t=1$, necessarily $s=1$ and all other
+coordinates are zero; its score is $1$, and it is not optimal.
+It therefore suffices to minimize $F_{m,s}$. With $u=(s-t)/m$,
+its derivative is the left side minus the right side of the
+displayed stationarity equation. On the feasible interval $t-u$
+strictly increases and is nonnegative, and $1-u>0$ increases.
+Meanwhile $1-t+u$ and $u$ are nonnegative and nonincreasing.
+Thus the derivative strictly increases. At the left endpoint
+it is $-u^{m-1}<0$ and at the right it is $s>0$.
+Continuity and the mean value theorem give the unique interior
+strict minimizer. The strict balancing result proves the stated
+vector classification.
+
+\section{Optimizing the total mass}
+For $a=v/m$,
+\[
+ \frac{G_m(v)}v=\frac1m\left[\sum_{j=0}^{m-2}(1-a)^j+
+ (1-a)^{m-1}+a^{m-1}\right].
+\]
+The right side is nonincreasing for $0<v\le1$ and $m\ge2$:
+$a\le1/2$, and $(1-a)^k+a^k$ is nonincreasing on $[0,1/2]$.
+For an algebraic justification, when $a\le b\le1/2$, expand the
+power differences $(1-a)^k-(1-b)^k$ and $b^k-a^k$ as geometric
+sums times $b-a$ and compare factors using $1-a\ge b$, $1-b\ge a$.
+This proves the even endpoint statement. For odd dimension
+write $t=\alpha s$; the feasible range of $\alpha$ is independent
+of $s$. For $\alpha<1$,
+\[
+ \frac{F_{m,s}(\alpha s)}s=\alpha+(1-\alpha s)(1-\alpha)
+ \frac{G_m((1-\alpha)s)}{(1-\alpha)s}.
+\]
+Both varying nonnegative factors are nonincreasing in $s$.
+The case $\alpha=1$ is constant. Taking the minimum over
+the same interval of $\alpha$ establishes the odd endpoint statement.
+
+For comparison, the retained fraction at $s=1$ is $11/16$ for
+$n=4$ (the prior four-coordinate case). For $n=5$ it is
+approximately $0.67355322$, with largest marginal $0.21165917$;
+in $n=6$ it is exactly $1-(5/6)^6+(1/6)^6$.
+These are statements about $(n-1)$-wise independence, not an extension
+of the universal pairwise conjecture. The separate pairwise
+four-element theorem and high-mass asymptotic result of
+Ramachandra~\cite{restricted} optimize over a different class.
+
+\paragraph{Formal verification and contribution.}
+The companion Lean 4 development
+encodes the exact fixed-total
+and low-total sharp guarantees as equivalences, using the
+fixed-vector law from~\cite{prior}. It checks the strict optimizing
+scalar and the finite balancing criterion separately. The published
+checkerboard characterization and the prior four-coordinate result
+are inputs, not new claims. Maximilien Laval-Mullen directed the
+research project; the OpenAI Dot assistant developed the proof,
+formalization, and manuscript. No external review is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{NRT}
+K. Natarajan, A. K. Ramachandra and C. Tan,
+\emph{Probability bounds for $n$ random events under $(n-1)$-wise
+independence}, Operations Research Letters 51(1), 116--122 (2023).
+\href{https://arxiv.org/abs/2211.01596}{arXiv:2211.01596}.
+\bibitem{prior}
+M. Laval-Mullen, \emph{Fixed-vector low-mass retention under
+almost-full independence}, companion research repository (2026),
+\href{https://github.com/max-lavalmullen/math/commit/3061adeaf7c760b6c8a68ff1578fbeaf17acd58a}{proof and formalization}.
+\bibitem{restricted}
+A. Ramachandra, \emph{Dimension dependent correlation gap bounds under
+restricted independence} (2026),
+\href{https://arxiv.org/abs/2609.02659}{arXiv:2609.02659}.
+\end{thebibliography}
+\end{document}
