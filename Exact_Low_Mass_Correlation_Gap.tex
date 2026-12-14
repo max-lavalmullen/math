@@ -1,0 +1,194 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.12in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\indicator}{\mathbf 1}
+\title{The exact pairwise-independent correlation gap\\
+       at low total marginal mass}
+\author{Maximilien Laval-Mullen}
+\date{December 14, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Fix a marginal vector \(x\) on a finite ground set, with positive total
+\(s=\sum_i x_i\le 1\) and largest coordinate \(t=\max_i x_i\).
+The exact worst pairwise-independent correlation gap over nonnegative
+monotone submodular objectives at this vector is
+\(s/[s-t(s-t)]\). The union indicator attains it. Moreover, a single
+explicit pairwise-independent law guarantees the sharp performance ratio
+for every such objective at once. With only \(s\) prescribed, the exact
+gap is \(4/(4-s)\) in every dimension of at least two. The claims are
+formalized in Lean 4.
+\end{abstract}
+
+\paragraph{Contributions.}
+Maximilien Laval-Mullen commissioned and directed the research project.
+OpenAI Dot developed the proof and Lean formalization and prepared the
+manuscript. This note has not been independently peer reviewed.
+
+\section{Statement}
+For a finite set \(N\) and \(x\in[0,1]^N\), let \(\mathcal D(x)\) be the
+laws \(P\) of random subsets \(R\subseteq N\) with
+\(\Prob_P(i\in R)=x_i\). Let \(\mathcal D_2(x)\) be the subset of laws
+with \(\Prob_P(i,j\in R)=x_i x_j\) for all distinct \(i,j\). For a
+nonnegative monotone submodular \(f\), write
+\[
+ f^+(x)=\max_{P\in\mathcal D(x)}\E_P f(R),\qquad
+ f^{++}(x)=\max_{Q\in\mathcal D_2(x)}\E_Q f(R).
+\]
+These maxima exist: the feasible sets are nonempty closed subsets of the
+finite-dimensional probability simplex, and the objective is continuous.
+When both values vanish we take their ratio to be one.
+
+\begin{theorem}\label{thm:fixed}
+Suppose \(0<s=\sum_i x_i\le 1\) and \(t=\max_i x_i\). There is one
+\(Q_x\in\mathcal D_2(x)\) such that, for every nonnegative monotone
+submodular \(f\) and every \(P\in\mathcal D(x)\),
+\[
+ \E_{Q_x} f(R)\;\ge\;
+ \rho(x)\,\E_P f(R),\qquad
+ \rho(x)=1-t+\frac{t^2}{s}.
+\]
+At this same \(x\), \(f(S)=\indicator_{S\ne\varnothing}\) has
+\(f^+(x)=s\) and \(f^{++}(x)=s-t(s-t)\). Thus the worst ratio
+\(f^+(x)/f^{++}(x)\) is exactly \(1/\rho(x)\).
+\end{theorem}
+
+The union-indicator value agrees with the sharp union-probability formula
+of Ramachandra and Natarajan~\cite[Theorem~2.3]{RNunion}. The additional
+claim here is that the union indicator is worst among all admissible
+submodular objectives at \emph{every} low-total vector, and that a
+single law works for all these objectives. The law below is the
+independent-product version of their extremal union construction.
+Their later correlation-gap paper~\cite{RNgap} uses the related law
+for a different sufficient condition: \(\max_i x_i\le 1/4\) and
+\(\sum_{i\ne k}x_i\le 1\) for a largest coordinate \(k\).
+Ramachandra~\cite{Rdim} proves the dimension-four bound without any
+total-mass restriction; our result concerns arbitrary dimension but
+only the region \(s\le 1\).
+
+\section{A simultaneous hitting guarantee}
+Choose \(k\) with \(x_k=t>0\), and let \(B\) be an independent random
+subset with inclusion probabilities \(y_i=x_i/t\). Define \(Q_x\) by
+the following mixture, adding the weights if a set appears more than once:
+\[
+\begin{array}{c|c}
+\text{component} & \text{weight}\\ \hline
+B & t^2\\
+\{i\},\quad i\in N & (1-t)x_i\\
+\varnothing & (1-t)(1-s+t).
+\end{array}
+\]
+All coefficients are nonnegative and sum to one. Its \(i\)-th marginal is
+\(t^2(x_i/t)+(1-t)x_i=x_i\); its \((i,j)\) moment is
+\(t^2(x_i/t)(x_j/t)=x_ix_j\). In the product component \(k\in B\)
+almost surely.
+
+For any \(A\subseteq N\) put \(a=\sum_{i\in A}x_i\). The hit probability is
+\begin{equation}\label{eq:mixturehit}
+ \Prob_{Q_x}(R\cap A\ne\varnothing)
+   =(1-t)a+t^2\left(1-\prod_{i\in A}(1-x_i/t)\right).
+\end{equation}
+If \(k\in A\), the product vanishes. Because \(a\le s\), the
+right side of~\eqref{eq:mixturehit} is at least
+\((1-t)a+t^2 a/s\).
+
+If \(k\notin A\), then \(t+a\le s\). For numbers \(u_i\in[0,1]\),
+\[
+ \prod_i(1-u_i)\le \frac{1}{\prod_i(1+u_i)}
+ \le \frac{1}{1+\sum_i u_i}.
+\]
+The first inequality follows by multiplying
+\((1-u_i)(1+u_i)\le1\); the second follows by expanding the nonnegative
+product. With \(u_i=x_i/t\), the product component in
+\eqref{eq:mixturehit} hits \(A\) with probability at least
+\(a/(t+a)\ge a/s\). Consequently in both cases
+\begin{equation}\label{eq:hit}
+ \Prob_{Q_x}(R\cap A\ne\varnothing)\ge \rho(x)\sum_{i\in A}x_i .
+\end{equation}
+
+\section{Submodular welfare and sharpness}
+First assume \(f(\varnothing)=0\). By submodularity,
+\(f(S)\le \sum_{i\in S} f(\{i\})\), so every
+\(P\in\mathcal D(x)\) has
+\[
+ \E_P f(R)\le W:=\sum_i x_i f(\{i\}).
+\]
+On the other hand monotonicity gives
+\(f(S)\ge\max_{i\in S} f(\{i\})\), with empty maximum zero.
+Apply~\eqref{eq:hit} to
+\(A_u=\{i:f(\{i\})>u\}\) and integrate over \(u\ge0\):
+\[
+ \E_{Q_x} f(R)
+ \ge \int_0^\infty \Prob_{Q_x}(R\cap A_u\ne\varnothing)\,du
+ \ge \rho(x)\int_0^\infty\sum_{i\in A_u}x_i\,du
+ =\rho(x)W .
+\]
+For an unnormalized \(f\), apply the argument to
+\(f-f(\varnothing)\) and restore the constant. Since
+\(0<\rho(x)\le1\) and \(f(\varnothing)\ge0\), the same inequality holds.
+
+For sharpness set \(f(S)=\indicator_{S\ne\varnothing}\). The
+unrestricted law placing mass \(x_i\) on \(\{i\}\) and \(1-s\) on
+the empty set attains \(f^+=s\), which is also the union bound.
+For every binary outcome and fixed \(k\),
+\[
+ \indicator_{R\ne\varnothing}
+ \le \indicator_{k\in R}
+   +\sum_{i\ne k}\indicator_{i\in R}(1-\indicator_{k\in R}).
+\]
+Taking expectation under any \(Q\in\mathcal D_2(x)\) gives
+\(\E_Q f\le t+(1-t)(s-t)=s-t(s-t)\). Equality holds under \(Q_x\):
+it follows from~\eqref{eq:mixturehit} with \(A=N\), because \(k\in N\)
+and hence the corresponding product is zero. This proves
+Theorem~\ref{thm:fixed}.
+
+\begin{corollary}[Sharp bound with only the total prescribed]
+For \(0<s\le1\) and at least two available elements, the worst gap over
+all vectors of total \(s\) and all admissible objectives is
+\(4/(4-s)\).
+\end{corollary}
+\begin{proof}
+Since \(t(s-t)\le s^2/4\), Theorem~\ref{thm:fixed} yields
+\(\rho(x)\ge1-s/4\).
+Take the two nonzero marginals \(s/2,s/2\) and the union indicator
+to attain equality.
+\end{proof}
+
+\section*{Formal verification}
+The Lean file \texttt{MathProofs/CorrelationGapFiniteLowMassPublished.lean}
+checks the universal witness, the sharp fixed-vector coefficient, the
+two exact union-indicator maxima, and the sharp fixed-total coefficient.
+It uses a finite layer-cake argument in place of the integral displayed
+above. With the pinned Lean 4.22.0 and Mathlib configuration, run:
+\begin{verbatim}
+lake build MathProofs.CorrelationGapFiniteLowMassPublished
+\end{verbatim}
+Then run
+\texttt{lake env lean} on the same source file to inspect the four axiom
+audits.
+
+\begin{thebibliography}{9}
+\bibitem{RNunion}
+A. Ramachandra and K. Natarajan,
+\emph{Tight probability bounds with pairwise independence},
+\href{https://arxiv.org/abs/2006.00516}{arXiv:2006.00516}.
+\bibitem{RNgap}
+A. Ramachandra and K. Natarajan,
+\emph{Pairwise independent correlation gap},
+Operations Research Letters 60 (2025), 107255,
+\href{https://doi.org/10.1016/j.orl.2025.107255}{doi:10.1016/j.orl.2025.107255}.
+\bibitem{Rdim}
+A. Ramachandra,
+\emph{Dimension dependent correlation gap bounds under restricted independence},
+\href{https://arxiv.org/abs/2609.02659}{arXiv:2609.02659}, 2026.
+\end{thebibliography}
+\end{document}
