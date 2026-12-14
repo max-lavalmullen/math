@@ -1,0 +1,21 @@
+import MathProofs.WassersteinW118PhysicalCapCheckpoint
+import MathProofs.WassersteinInnerGreenUniformCap
+import MathProofs.WassersteinUniformRigidEpigraphBalls
+import MathProofs.WassersteinCanonicalRigidSupCapDual
+import MathProofs.WassersteinSmoothSequenceEuclideanFootprint
+import MathProofs.WassersteinRigidFootprintShape
+import MathProofs.WassersteinNormalizedMovingCapDensity
+
+/-! Uniform physical cap constants, the inner Green supremum, and the
+complete smooth-to-normalized-distribution test chain. Does not assert
+that the remaining global Lipschitz-domain assembly is complete. -/
+namespace WassersteinHarmonicMapUniqueness
+#print axioms uniform_inner_green_on_enlarged_fixed_cap
+#print axioms uniform_rigid_epigraph_balls
+#print axioms canonical_smooth_physical_cap_dual_from_Green_sup
+#print axioms canonical_rigid_smooth_cap_dual_from_Green_sup
+#print axioms smooth_sequence_euclidean_footprint
+#print axioms rigid_smooth_patch_from_coordinate_agreement
+#print axioms moving_physical_cap_nesting
+#print axioms normalized_closed_cap_density_of_smooth_moving_tests
+end WassersteinHarmonicMapUniqueness

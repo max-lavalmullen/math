@@ -1,0 +1,30 @@
+import MathProofs.WassersteinW118InteriorFluxAlgebraCheckpoint
+import MathProofs.WassersteinCanonicalPatchProjectedDual
+import MathProofs.WassersteinFlatStripFromCap
+import MathProofs.WassersteinSmoothDualToCutoffContinuous
+import MathProofs.WassersteinPhysicalCapInwardGeometry
+import MathProofs.WassersteinNormalizedPatchBulk
+import MathProofs.WassersteinUniformSlopeSmoothExtension
+import MathProofs.WassersteinMovingCutoffDualTransfer
+import MathProofs.WassersteinRigidHarmonicCovariance
+import MathProofs.WassersteinRigidChartCovariance
+
+/-! The local weak Green and Rellich boundary identities and smooth quantitative
+dual estimate. The global reverse Hölder limit on the Lipschitz domain is
+not claimed by this checkpoint. -/
+namespace WassersteinHarmonicMapUniqueness
+#print axioms epigraph_divergence_from_inward_trace
+#print axioms canonical_boundary_patch_green_inward_trace
+#print axioms actual_green_test_inward_moment
+#print axioms actual_cutoff_rellich_inward_moment
+#print axioms canonical_smooth_patch_quantitative_projected_dual
+#print axioms flat_positive_strip_from_center_ball
+#print axioms localized_smooth_dual_to_bounded_continuous
+#print axioms physical_epigraph_ball_gives_inward_geometry
+#print axioms normalized_weak_patch_bulk_integral
+#print axioms uniform_slope_smooth_graph_extension
+#print axioms closed_cap_density_of_localized_smooth_moving_tests
+#print axioms harmonicAt_comp_rigid_motion
+#print axioms rigid_boundary_charts_under_preimage
+#print axioms rigid_coordinate_graph_preimage_eq_rellich_epigraph
+end WassersteinHarmonicMapUniqueness

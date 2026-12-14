@@ -1,3 +1,4 @@
 import MathProofs.DisjointBundleExchange
 import MathProofs.ExpectedDemandThresholds
 import MathProofs.BetaPaperAudit
+import MathProofs.WassersteinPublishedAudit
