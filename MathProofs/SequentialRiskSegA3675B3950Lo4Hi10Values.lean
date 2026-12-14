@@ -1,0 +1,25 @@
+import MathProofs.SequentialDyadicSegmentChunksW35
+import MathProofs.SequentialDyadicLattice256Literal
+import MathProofs.SequentialDyadicNearZeroParams
+
+open Set MeasureTheory
+open scoped BigOperators
+namespace MathProofs.SequentialRobustLearning.RiskSegA3675B3950Lo4Hi10
+open DyadicBox
+set_option maxRecDepth 40000
+set_option maxHeartbeats 35000000
+
+def boxA : DyadicBox := (ratio 3675 1000).hull (ratio 3950 1000)
+private def values : Array DyadicBox := #[
+  ⟨0,40852791264679239986736384835537129⟩,
+  ⟨36709669137056838221246455571607,65293701806831933316490365522512624⟩,
+  ⟨96264087384990464971497002218883,90749231913639017492234156989853314⟩,
+  ⟨88232969087485521966669911976286,85995856942048128919459519904420416⟩,
+  ⟨64625307493810520283106296161104,62574592519858996415672345975197879⟩,
+  ⟨40833293631916376396316642378700,38059058346524390211065767224490965⟩,
+  ⟨23335398305548359498760291311319,19840571167116884913677400731006652⟩,
+  ⟨12259724561129044672419230546338,9151067195285581217460914778717310⟩]
+def R (j : ℕ) : DyadicBox := values[j]?.getD (integer 0)
+def row (j : ℕ) := segmentSharedRow 0 false (expLattice 256 lattice256Literal.eval) boxA ShortLiterals.B ShortLiterals.W 4 10 8 12 j
+
+end MathProofs.SequentialRobustLearning.RiskSegA3675B3950Lo4Hi10
