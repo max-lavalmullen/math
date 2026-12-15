@@ -17,6 +17,7 @@ Welcome to `max-lavalmullen/math`, a growing collection of mathematical notes an
 
 - **The Low-Mass Correlation Gap under Almost-Full Independence** — [PDF](./Three_Wise_Low_Mass_Correlation_Gap.pdf) · [LaTeX](./Three_Wise_Low_Mass_Correlation_Gap.tex) · [Lean 4](./MathProofs/CorrelationGapThreeWiseLowMassAudit.lean). Shows that the full union indicator attains the exact fixed-marginal bound under `(n−1)`-wise independence and determines the sharp three-wise gap for four coordinates at every low total.
 - **Even and Odd Dimensions in the Low-Mass Correlation Gap under Almost-Full Independence** — [PDF](./Even_and_Odd_Dimensions_Correlation_Gap.pdf) · [LaTeX](./Even_and_Odd_Dimensions_Correlation_Gap.tex) · [Lean 4](./MathProofs/CorrelationGapAlmostIndependentDimension.lean). Finds the exact fixed-total guarantees: uniform marginals in even dimensions, and one larger marginal in odd dimensions.
+- **Interlacing and the Odd-Dimension Gain for Almost-Full Independence** — [PDF](./Interlacing_and_Odd_Gain.pdf) · [LaTeX](./Interlacing_and_Odd_Gain.tex) · [Lean 4](./MathProofs/CorrelationGapDimensionInterlacing.lean). Gives strict interlacing with the independent benchmark, an explicit uniform Poisson remainder, and a two-sided estimate for the odd-dimension gain.
 
 - **Pointwise and Worst-Case Regret in Persuasion with an Unknown Prior and Receiver Bias** — [PDF](./Joint_Prior_Bias_Persuasion.pdf) · [LaTeX](./Joint_Prior_Bias_Persuasion.tex) · [Lean 4](./MathProofs/PersuasionPaperVerified.lean)  
   Gives a logarithmic regret guarantee for each fixed regular finite instance, and proves that worst-case regret is at least order √T even on a compact three-state family.
@@ -42,3 +43,5 @@ The Lean links mark papers with machine-checked proofs. The expected-demand form
 Each individual note lays out its own assumptions, notation, and credits. Since these are personal working write-ups rather than formal publications, small typos or gaps can happen. If you spot a mistake or want to suggest a clearer step, corrections are always welcome via GitHub Issues.
 
 For the even- and odd-dimension result, run `lake build MathProofs.CorrelationGapAlmostIndependentDimension` and `lake env lean MathProofs/CorrelationGapAlmostIndependentDimension.lean`. The audits cover the fixed-total and low-total sharp guarantees and the characterization of the minimizing marginal vectors.
+
+For the dimension-interlacing follow-up, run `lake build MathProofs.CorrelationGapDimensionInterlacing` and `lake env lean MathProofs/CorrelationGapDimensionInterlacing.lean`. The public statements audit the sharp retained value, strict interlacing, uniform first-order remainder, and odd optimizer gain.

@@ -1,0 +1,165 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks,pdftitle={Interlacing and the Odd-Dimension Gain for Almost-Full Independence},pdfauthor={Maximilien Laval-Mullen}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb{R}}
+\title{Interlacing and the Odd-Dimension Gain\\for Almost-Full Independence}
+\author{Maximilien Laval-Mullen}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For fixed total marginal mass \(0<s\leq1\), we compare the sharp retention
+coefficient under \((n-1)\)-wise independence with the ordinary independent
+benchmark. The two sequences strictly interlace in dimension. We give a
+uniform first-order expansion with explicit remainder and determine the scale
+of the improvement over uniform marginals in odd dimensions. These results
+refine the fixed-total extremizer theorem rather than claiming a new value for
+the classical limiting correlation gap.
+\end{abstract}
+
+\section{Setting and results}
+For a given \(n\geq4\) and \(0<s\leq1\), let \(R_n(s)\) be the largest \(r\)
+with the following property. For every marginal vector \(x\in[0,1]^n\) of
+sum \(s\), every nonnegative monotone submodular set function
+\(f\), and every law \(p\) of a random subset with marginals \(x\), there is
+a law \(q\) with those marginals and \((n-1)\)-wise independent indicators
+such that \(\mathbb E_q f\geq r\,\mathbb E_p f\). Set
+\[
+ B_n(s)=\frac{1-(1-s/n)^n}{s}.
+\]
+This is the independent benchmark in this regime. The fixed-marginal parity
+law and sharp bounds for event unions are classical in this form of restricted
+independence \cite{NRT}; the needed fixed-total optimization over marginal
+vectors and reduction to unions are from \cite{parity}. The well-known
+independent limit and the high-total pairwise construction in
+\cite{RN,dimension} are not the new conclusions here.
+
+\begin{theorem}[Strict interlacing and uniform expansion]
+For all \(n\geq4\) and \(0<s\leq1\),
+\[
+ B_{n+1}(s)<R_{n+1}(s)<B_n(s)<R_n(s),
+ \qquad
+ \left|R_n(s)-\frac{1-e^{-s}}{s}-\frac{e^{-s}s}{2n}\right|
+ \leq \frac{s^2}{n^2}.
+\]
+\end{theorem}
+
+\begin{theorem}[Gain from the odd optimizer]
+Let \(n\geq5\) be odd, \(a=s/n\), \(q=1-a\), \(k=n-2\),
+\(v=(a/q)^k\), \(c=1+k/s\), \(b=2k/(nq)\), and
+\(U=\frac{n-1}{2n}q^kv^2\). The largest attainable union probability at
+uniform marginals is \(F(a)=1-q^n+qa^{n-1}\). The odd optimizer satisfies
+\[
+ U\bigl[1-v(c+2b/3)\bigr]
+ \leq F(a)-sR_n(s)\leq U.
+\]
+Thus the loss in sharp retention relative to the uniform vector is on
+the scale \(U/s\); the relative lower-bound error is controlled explicitly.
+\end{theorem}
+
+\section{Interlacing}
+The exact parity formulas from \cite{parity} give
+\[
+ B_n(s)<R_n(s)\leq B_n(s)+(s/n)^{n-1}/s.
+ \tag{1}
+\]
+In even dimension the correction is exactly \((s/n)^n/s\). In odd
+dimension the minimizing vector is \((t,y,\ldots,y)\), where
+\(a<t<s\) and \(y=(s-t)/(n-1)\). The union value is
+\[
+  F(t)=1-(1-t)(1-y)^{n-1}+(1-t)y^{n-1}.
+  \tag{2}
+\]
+The failure product is at most \((1-a)^n\) by arithmetic--geometric mean,
+and the last term in (2) is strictly positive. The uniform trial gives
+the upper bound in (1).
+
+For \(N=n+1\), start with \(N-1\) marginals equal to \(h=s/(N-1)\)
+and one zero. Replace a pair \((h,0)\) with \((h-d,d)\), where
+\(d=s/N\). The failure product increases by
+\[
+ d(h-d)(1-h)^{N-2}
+ =\frac{s^2}{N^2(N-1)}(1-h)^{N-2}
+ \geq\frac{s^2}{N^2(N-1)^2}.
+\]
+The inequality uses \((1-h)^{N-2}\geq1-(N-2)h\geq1/(N-1)\).
+The product after replacement is at most the uniform failure product
+\((1-d)^N\), again by arithmetic--geometric mean. Since \(N\geq5\) and
+\(0<s\leq1\), the displayed gain is strictly larger than \(d^{N-1}\):
+\(N^{N-3}\geq N^2>(N-1)^2\). Consequently
+\( B_N(s)+d^{N-1}/s<B_{N-1}(s)\). Applying (1) in both dimensions
+proves the strict interlacing.
+
+\section{Uniform first-order expansion}
+Put \(z=s/n\) and \(A=-n\log(1-z)-s\). For \(0\leq u<1\), the
+derivative of \(-\log(1-u)-u-u^2/2\) is \(u^2/(1-u)\). Comparing on
+\([0,z]\) with zero and with \(u^2/(1-z)\) yields
+\[
+ 0\leq A-\frac{s^2}{2n}\leq\frac{s^3}{3n^2(1-z)}
+ \leq \frac{s^3}{2n^2}.
+\]
+Here \(z\leq1/4\). In particular \(0\leq A\leq s^2/n\). The elementary
+bound \(0\leq A-(1-e^{-A})\leq A^2/2\) follows by comparing the
+derivative of \(A^2/2-A+1-e^{-A}\) with zero. Since
+\(A^2/2\leq s^3/(2n^2)\), the error in replacing \(1-e^{-A}\) by
+\(s^2/(2n)\) is at most \(s^3/(2n^2)\). Use
+\((1-z)^n=e^{-s}e^{-A}\) and divide by \(s\); the error for \(B_n\)
+is at most \(s^2/(2n^2)\). Finally,
+\((s/n)^{n-1}/s\leq s^2/n^3\leq s^2/(2n^2)\), so (1) gives the
+same expansion for \(R_n\) with remainder at most \(s^2/n^2\).
+
+\section{Odd-dimension optimization gain}
+Parametrize \(t=a+\alpha d\), \(y=a-d/n\) for
+\(\alpha=(n-1)/n\) and \(0\leq d\leq s\). With
+\(H(d)=[F(a)-F(a+\alpha d)]/\alpha\), differentiation of (2) gives
+\[
+ H'(d)=(1-d)(a-d/n)^k-d(q+d/n)^k.
+\]
+Let \(r\) correspond to the minimizing \(t\) in (2).
+Stationarity and \(r\in[0,s]\) imply
+\(r q^k\leq r(q+r/n)^k=(1-r)(a-r/n)^k\leq a^k\), so \(r\leq v\).
+Also \(v\leq a/q\leq s\), hence \(H(v)\leq H(r)\).
+
+For \(0\leq d\leq v\), Bernoulli's inequality and nonnegativity give
+\((1-d)(1-d/s)^k\geq1-cd\). For \(x\geq0\) and \(kx\leq1/2\),
+\((1+x)^k\leq1+2kx\): induction gives
+\((1-kx)(1+x)^k\leq1\), and
+\((1-kx)(1+2kx)\geq1\). Apply this with \(x=d/(nq)\);
+indeed \(q\geq4/5\) and \(v\leq1/4\). These inequalities, and
+the simpler bounds \((1-d)(a-d/n)^k\leq a^k\) and
+\((q+d/n)^k\geq q^k\), show
+\[
+ q^k(v-d-vcd-bd^2)\leq H'(d)\leq q^k(v-d).
+\]
+Since \(H(0)=0\), the upper quadratic primitive at \(r\leq v\)
+is at most \(q^kv^2/2\). The lower cubic primitive at \(v\) is
+\(q^kv^2[1-v(c+2b/3)]/2\). Inserting \(H(v)\leq H(r)\) and
+multiplying by \(\alpha\) proves the result.
+
+\paragraph{Formal verification and assistance.}
+The fixed-total guarantee, strict interlacing, explicit first-order
+remainder, and odd gain are formalized in Lean~4 against the preceding
+extremizer theorem. See the \href{https://github.com/max-lavalmullen/math/blob/main/MathProofs/CorrelationGapDimensionInterlacing.lean}{Lean source and its axiom audits}. Dotshund (OpenAI) assisted with deriving the bounds,
+writing, and formal verification.
+
+\begin{thebibliography}{9}
+\bibitem{NRT} K.~Natarajan, A.~K.~Ramachandra, and C.~Tan.
+Probability bounds for \(n\) random events under \((n-1)\)-wise
+independence. \emph{Operations Research Letters}, 2023.
+\href{https://arxiv.org/abs/2211.01596}{arXiv:2211.01596}.
+\bibitem{RN} A.~K.~Ramachandra and K.~Natarajan. Pairwise independent
+correlation gap. \emph{Operations Research Letters}, 60:107255, 2025.
+\href{https://doi.org/10.1016/j.orl.2025.107255}{doi:10.1016/j.orl.2025.107255}.
+\bibitem{dimension} A.~K.~Ramachandra. Dimension dependent correlation gap
+bounds under restricted independence.
+\href{https://arxiv.org/abs/2609.02659}{arXiv:2609.02659}, 2026.
+\bibitem{parity} M.~Laval-Mullen. Even and odd dimensions in the low-mass
+correlation gap under almost-full independence, 2026.
+\href{https://github.com/max-lavalmullen/math/blob/65a42ab6b27bb50f5f8f0f8b64e3439fcfefb85c/Even_and_Odd_Dimensions_Correlation_Gap.pdf}{Preprint}.
+\end{thebibliography}
+\end{document}
