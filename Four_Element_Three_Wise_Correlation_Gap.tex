@@ -1,0 +1,185 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks,pdftitle={The Sharp Four-Element Three-Wise Correlation Gap},pdfauthor={Maximilien Laval-Mullen}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\title{The Sharp Four-Element Three-Wise\\Correlation Gap}
+\author{Maximilien Laval-Mullen}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+On a ground set of four elements, one three-wise independent law at each
+marginal vector retains at least \(11/16\) of the unrestricted optimal
+expectation of every nonnegative monotone submodular payoff. The factor is
+sharp. The law is explicit: shift the product law to its even-parity
+endpoint. This removes the low-marginal-mass and concave-coverage
+restrictions in dimension four. The proof reduces to eleven symmetry
+types of extremal polymatroids. Four types beyond concave coverage are
+certified by 164 rational boxes and separately affine interpolation.
+\end{abstract}
+
+\section{Statement}
+Set \(N=\{0,1,2,3\}\). For \(x\in[0,1]^4\), let \(\mathcal P(x)\)
+denote all laws of \(S\subseteq N\) with these one-element marginals,
+and \(\mathcal P_3(x)\) the laws in which every three coordinates
+are independent. Write \(\pi_x\) for the product law and put
+\[
+ d(x)=\min_{|T|\,\mathrm{even}}\pi_x(T),\qquad
+ q_x(S)=\pi_x(S)-d(x)(-1)^{|S|}.
+\]
+Products on proper subsets are unchanged by this parity shift, and
+\(q_x\) is nonnegative by the definition of \(d(x)\).
+
+\begin{theorem}
+For every \(x\in[0,1]^4\), \(q_x\in\mathcal P_3(x)\).
+For every \(p\in\mathcal P(x)\) and every nonnegative monotone
+submodular payoff \(f\),
+\[
+ \E_{q_x} f\ \geq\ \frac{11}{16}\,\E_p f .
+\]
+No larger coefficient holds even if the three-wise law is allowed
+to depend on \(p\) and \(f\).
+\end{theorem}
+
+The parity representation and extremal union probabilities are due to
+Natarajan, Ramachandra and Tan \cite{nrt}. The present statement concerns
+the entire objective cone, not just a union or a concave function of a
+count. It is an exact three-wise result and is distinct from the
+four-element \emph{pairwise} gap \cite{pairwise,dimension}.
+
+\section{Reduction to four additional orbits}
+Subtract \(f(\varnothing)\) to normalize the payoff. This preserves
+monotonicity and submodularity and does not weaken an inequality with
+coefficient at most one. The normalized cone consists of nonnegative
+linear combinations of its 41 primitive rays in eleven classes under
+coordinate permutation \cite{sticky}. The formalization checks this
+generation statement from the four maximal monotonicity inequalities
+and the 24 elementary submodularity inequalities, rather than assuming
+a ray list. Expectations are linear and \(q_x\) commutes with relabeling,
+so a common bound for the eleven representatives suffices.
+
+Seven classes are capped counts of the form
+\(\min(k,|S\cap A|)\). They satisfy the bound at the same endpoint
+\(q_x\) by the sharp concave-coverage comparison \cite{concave}.
+For clarity, this comparison at total mass at most one follows from
+the simultaneous lower bound on subset-hit probabilities. At higher
+mass, proper supports keep their product law, full-support hits are
+maximized at the even endpoint, and the full-support capped counts
+with \(k\geq2\) use the four-coordinate rank inequality.
+The four other classes require the checks below.
+
+Encode a subset by \(j=\sum_{i\in S}2^i\) and list payoffs in increasing
+order of \(j\), including \(j=0\). The remaining representatives are:
+\[
+\begin{array}{c|rrrrrrrrrrrrrrrr|r}
+ &0&1&2&3&4&5&6&7&8&9&10&11&12&13&14&15&\Delta_f\\\hline
+ f_1&0&1&1&1&1&2&2&2&1&2&2&2&2&2&2&2&1\\
+ f_2&0&1&1&2&1&2&2&2&2&2&2&2&2&2&2&2&1\\
+ f_3&0&1&1&2&1&2&2&3&2&3&3&3&3&3&3&3&1\\
+ f_4&0&2&2&3&2&3&3&4&2&3&3&4&4&4&4&4&-1
+\end{array}
+\]
+Here \(\Delta_f=\sum_S(-1)^{|S|}f(S)\). In particular there is a
+simple lower envelope for the endpoint value on each rational box:
+for \(\Delta_f=1\), choose any even cell \(U\) and use
+\(\E_{\pi_x} f-\pi_x(U)\); for \(\Delta_f=-1\), use
+\(\E_{\pi_x} f\). Both are separately affine in \(x\).
+
+\section{Exact certificate for the four remaining types}
+On each leaf box the certificate gives an affine majorant
+\[
+ L(x)=\frac{z_0+\sum_{i=0}^3 z_{i+1}x_i}{m},\qquad m>0,
+\]
+with integer coefficients. It is checked against \(f(S)\) at all
+sixteen Boolean vertices \(\mathbf 1_S\). Thus \(\E_p f\leq L(x)\)
+for every law \(p\) with marginals \(x\), because
+\(\E_p L(\mathbf 1_S)=L(x)\). For each leaf with \(\Delta_f=1\)
+the certificate also names the even cell \(U\) used in its lower
+envelope; no cell is needed when \(\Delta_f=-1\).
+
+Each split is along one coordinate, so the child boxes cover the
+parent, including their common face. The root is \([0,1]^4\).
+All leaf vertices have denominator \(D=64\). At a vertex
+\(x_i=r_i/D\), put
+\[
+ P_S(r)=\prod_{i\in S} r_i\prod_{i\notin S}(D-r_i).
+\]
+The machine checks the integer inequality
+\[
+ 16m\left(\sum_S f(S)P_S(r)-P_U(r)\right)
+ \ \geq\ 11D^3\left(Dz_0+\sum_{i=0}^3 z_{i+1}r_i\right),
+\]
+where \(P_U\) is replaced by zero for the fourth class. This is
+exactly the endpoint lower envelope being at least
+\((11/16)L(x)\). The difference is separately affine. Repeated
+one-coordinate interpolation expresses its value at any point of
+the box as a convex combination of its values at the corners. Thus
+the finite calculation proves the inequality on the whole cube,
+not just on a grid. No numerical tolerance is involved.
+
+\begin{center}
+\begin{tabular}{lrr}
+\hline
+Representative & Leaf boxes & Corner checks\\
+\hline
+\(f_1\) & 36 & 576\\
+\(f_2\) & 107 & 1712\\
+\(f_3\) & 7 & 112\\
+\(f_4\) & 14 & 224\\
+\hline
+Total & 164 & 2624\\
+\hline
+\end{tabular}
+\end{center}
+
+\section{Sharpness and verification}
+Take \(x_i=1/4\) and \(f(S)=\mathbf 1\{S\neq\varnothing\}\).
+The law choosing a single element uniformly has payoff one.
+Every three-wise independent law with these marginals differs from
+\(\pi_x\) by \(\delta(-1)^{|S|}\). Its full-set atom is nonnegative,
+so \(\delta\geq-1/256\); its empty-set probability is therefore at
+least \(81/256-1/256=5/16\). Hence even its optimal payoff is at
+most \(11/16\), and \(q_x\) attains that value.
+
+The accompanying Lean 4 proof checks the exact integer certificates,
+their extension to real boxes, the cone reduction, the common
+three-wise witness, and the sharp inequality. It uses the pinned
+Mathlib toolchain and only the standard Lean axioms in the audit.
+Maximilien Laval-Mullen leads the project and selected the research
+direction; Dotshund (OpenAI) assisted with derivation, computation,
+formalization, and writing.
+
+\begin{thebibliography}{9}
+\bibitem{nrt}
+K. Natarajan, A. K. Ramachandra, and C. Tan.
+Probability bounds for \(n\) random events under \((n-1)\)-wise
+independence. \emph{Operations Research Letters}, 51:116--122, 2023.
+\href{https://arxiv.org/abs/2211.01596}{arXiv:2211.01596}.
+
+\bibitem{pairwise}
+A. K. Ramachandra and K. Natarajan.
+Pairwise independent correlation gap. \emph{Operations Research Letters},
+60:107255, 2025. \href{https://doi.org/10.1016/j.orl.2025.107255}{doi:10.1016/j.orl.2025.107255}.
+
+\bibitem{dimension}
+A. K. Ramachandra.
+Dimension dependent correlation gap bounds under restricted independence.
+Preprint, 2026. \href{https://arxiv.org/abs/2609.02659}{arXiv:2609.02659}.
+
+\bibitem{sticky}
+L. Csirmaz. Sticky polymatroids on at most five elements.
+\href{https://library.utia.cas.cz/separaty/2022/MTR/csirmaz-0551315.pdf}{Manuscript}.
+
+\bibitem{concave}
+M. Laval-Mullen. The sharp concave-coverage correlation gap under
+almost-full independence. Preprint, 2026.
+\href{https://github.com/max-lavalmullen/math/blob/dfd1efec3685e229146c29f7674fe8a789b76f01/Global_Concave_Coverage_Correlation_Gap.pdf}{PDF}.
+\end{thebibliography}
+\end{document}
