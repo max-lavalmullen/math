@@ -4,6 +4,9 @@ Welcome to `max-lavalmullen/math`, a growing collection of mathematical notes an
 
 ## Proof Index
 
+- **An Exact Union Profile in Odd Dimension under Almost-Full Independence** — [PDF](./Exact_Odd_Dimension_TV_Union_Profile.pdf) · [LaTeX](./Exact_Odd_Dimension_TV_Union_Profile.tex) · [Lean 4](./MathProofs/ThreeWiseSharp/OddTVExact.lean)  
+  Gives an exact finite formula for every odd dimension, with attained bounds, a closed three-event profile, and a one-spike regime near uniformity.
+
 - **Exact Total-Variation Profiles for a Union under Almost-Full Independence in Even Dimension** — [PDF](./Even_Dimension_Exact_TV_Profile.pdf) · [LaTeX](./Even_Dimension_Exact_TV_Profile.tex) · [Lean 4](./MathProofs/ThreeWiseSharp/EvenTVExactProfile.lean)  
   Determines the minimum achievable optimal union probability at every total-variation distance from the uniform marginal vector, for every even dimension at total mass one.
 
@@ -81,3 +84,9 @@ At total marginal mass one, the optimum excess is quadratic up to total variatio
 [PDF](Even_Dimension_Exact_TV_Profile.pdf) · [LaTeX](Even_Dimension_Exact_TV_Profile.tex) · [Lean proof](MathProofs/ThreeWiseSharp/EvenTVExactProfile.lean)
 
 The two-level minimizing vector has `min(n/2, floor(n(1 − L)))` upper-level entries, where `L` is total variation from uniform. The main theorem in Lean verifies the bound for all admissible marginal vectors and attainment both by a marginal vector and by a law. Reproduce the checks with `lake build +MathProofs.ThreeWiseSharp.EvenTVExactProfile:olean`, then `lake env lean MathProofs/ThreeWiseSharp/EvenTVExactProfile.lean`. The named axiom audits use only `propext`, `Classical.choice`, and `Quot.sound`.
+
+### Exact union profiles in odd dimension
+
+[PDF](Exact_Odd_Dimension_TV_Union_Profile.pdf) · [LaTeX](Exact_Odd_Dimension_TV_Union_Profile.tex) · [Lean main theorem](MathProofs/ThreeWiseSharp/OddTVExact.lean) · [Lean corollaries](MathProofs/ThreeWiseSharp/OddTVSpike.lean)
+
+For every odd dimension at total marginal mass one, the exact union profile is a finite minimum of branches solved by endpoints or unique roots. The formalization also gives the closed three-event curve and proves that one larger marginal is optimal in an explicit neighborhood of uniformity. Reproduce verification with `lake build +MathProofs.ThreeWiseSharp.OddTVSpike:olean`. Then run `lake env lean` on `MathProofs/ThreeWiseSharp/OddTVExact.lean`, `MathProofs/ThreeWiseSharp/OddTVThree.lean`, and `MathProofs/ThreeWiseSharp/OddTVSpike.lean` to display the four main named axiom audits.

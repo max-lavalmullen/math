@@ -1,0 +1,191 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{An Exact Union Profile in Odd Dimension\\under Almost-Full Independence}
+\author{Maximilien Laval-Mullen}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Take an odd number $n\ge3$ of Bernoulli events, with total marginal mass one, and
+fix the total-variation distance of their marginal vector from uniform.
+We minimize the largest union probability attainable under $(n-1)$-wise
+independence. The exact answer is a finite minimum: each branch is given by an
+endpoint or the unique root of a monotone sign test in one real variable.
+The resulting formula gives sharp attainment, a closed form when $n=3$,
+and an explicit neighborhood of uniformity where the minimizing vector has
+one larger marginal and equal remaining marginals.
+\end{abstract}
+
+\section{Statement}
+Fix odd $n=m+1\ge3$ and let $a=1/n$. For $x\in[0,1]^n$ with $\sum_i x_i=1$,
+let $U_n(x)$ be the maximum union probability under $(n-1)$-wise independence.
+Set $L(x)=\frac12\sum_i|x_i-a|$ and
+\[
+ P_n(L)=\min_{\substack{x\in[0,1]^n,\ \sum_i x_i=1\\ L(x)=L}} U_n(x).
+\]
+The admissible range of $L$ is $[0,ma]$. In fact $L=\sum_{x_i\ge a}(x_i-a)$,
+which is at most $1-a$; the vectors $(a+L,a-L/m,\dots,a-L/m)$ attain every such $L$.
+
+\begin{theorem}\label{thm:exact}
+For every $L\in[0,ma]$, use the integer counts $0\le j<m$ satisfying
+$L\le(m-j)a$. Set $r=m-j$ and $v=a-L/r$.
+The count $j=0$ contributes
+\[
+ G_0=a+L+(1-a-L)\bigl[1-(1-v)^m+v^m\bigr].
+\]
+For $j\ge1$, define
+\[
+ \alpha_j=a+\frac{L}{j+1},\qquad \beta=a+L,\qquad
+ u(w)=a+\frac{L-(w-a)}{j},\qquad\delta(w)=w-u(w).
+\]
+For $w\in[\alpha_j,\beta]$ put
+\begin{align*}
+ G_j(w)&=w+(1-w)\bigl[1-(1-u(w))^j(1-v)^r+u(w)^jv^r\bigr],\\
+ T_j(w)&=\frac{\delta(w)}{1-\delta(w)}
+          -\left(\frac{u(w)}{1-u(w)}\right)^{j-1}
+           \left(\frac{v}{1-v}\right)^r.
+\end{align*}
+Take $w_j=\alpha_j$ if $T_j(\alpha_j)\ge0$, and $w_j=\beta$
+if $T_j(\beta)\le0$. If neither applies, $w_j$ is the unique zero
+in the open interval. The exact value $P_n(L)$ is the minimum of
+$G_0$ and all $G_j(w_j)$. A minimizing branch gives a minimizing vector:
+one entry $w_j$, $j$ entries $u(w_j)$, and $r$ entries $v$, with
+$w_0=\beta$ for the branch $j=0$. For each such vector there is an admissible
+joint law attaining its largest union probability.
+\end{theorem}
+
+This adds an outer minimization at fixed $L$ to the fixed-marginal problem
+of Natarajan, Ramachandra and Tan~\cite{NRT}; for three events the latter is also
+a special case of the pairwise union formula of Ramachandra and Natarajan~\cite{RN}.
+In contrast to the even-dimensional formula~\cite{even}, a common upper level
+for all positive deviations need not minimize an odd-dimensional branch.
+When $L>0$, $j\ge1$, and $v>0$, the derivative at $\alpha_j$ is negative,
+so a strictly larger distinguished entry improves that branch.
+
+\section{Proof of the finite formula}
+\paragraph{The fixed-marginal objective.}
+The atom masses of any admissible joint law differ from their independent
+products by a scalar alternating shift on the Boolean cube. The zero
+proper marginals of the signed difference make its values across every cube edge
+opposite. To maximize the union one subtracts the largest allowed amount
+from the empty atom. This amount is the least independent mass among
+atoms with an even number of ones. If $w=x_k$ is a largest coordinate,
+the minimum even atom is the one omitting just $k$.
+For an even atom the omitted set has odd cardinality. Pair all omitted
+indices except one, say $i$. Replacing each pair of factors
+$(1-x_p)(1-x_q)$ by $x_px_q$ can only decrease its mass, because
+$x_p+x_q\le1$. Among the resulting single-omission masses, omitting $k$
+is optimal: $(1-x_i)x_k\ge(1-x_k)x_i$. This comparison uses no division,
+so zero coordinates are allowed. The extremal shift is feasible by construction.
+Consequently
+\begin{equation}\label{eq:odd}
+ U_n(x)=w+(1-w)\left[1-\prod_{i\ne k}(1-x_i)+\prod_{i\ne k}x_i\right].
+\end{equation}
+
+\paragraph{Reduction to two residual levels.}
+Keep $w$ fixed, and partition the residual coordinates according to
+$x_i\ge a$ or $x_i<a$. Average within each group, keeping its sum.
+For $m\ge4$, holding two residual entries at a fixed sum, the bracket in
+\eqref{eq:odd} is affine in their product, with coefficient
+$\prod x_i-\prod(1-x_i)$ over the remaining $m-2$ residual entries.
+This coefficient is nonpositive. Indeed, on any set of at least two entries
+whose sum is at most one, take a cyclic permutation with no fixed point;
+each $x_i$ is at most the complement of the next entry. Multiplication gives
+the desired product inequality. Thus equalizing a pair never increases the
+bracket. One can repeatedly move a pair toward its group mean until at least one
+hits the mean, leaving already-equalized entries unchanged. This terminates
+and attains the group average. For $m=2$ the bracket is simply the sum of its
+two entries, so the same reduction is valid without a product comparison.
+No average exceeds the kept maximum~$w$.
+
+If $j$ residual entries are put on the upper side, the two masses of
+deviations satisfy
+\[
+ (w-a)+j(u-a)=L,\qquad r(a-v)=L.
+\]
+For positive $L$ necessarily $r>0$. At $L=0$ the vector is uniform and
+branch $j=0$ is feasible, so $r=0$ need not be included.
+For $j=0$, $w=a+L$; otherwise $a\le u\le w$ is exactly
+$\alpha_j\le w\le\beta$. The condition $v\ge0$ is exactly $L\le ra$.
+Conversely, these conditions produce a valid vector of mass one at distance $L$.
+This proves the finite reduction and its sharpness.
+
+\paragraph{Each branch has a certified minimizer.}
+For $j\ge1$, differentiate with respect to $w$, using $u'(w)=-1/j$:
+\[
+ G'_j(w)=\delta(1-u)^{j-1}(1-v)^r-(1-\delta)u^{j-1}v^r.
+\]
+All denominators in $T_j$ are positive: $v\le a<1$,
+$w+u\le1$ and $w\ge u$ imply $u<1$, while $u\ge a>0$ and $w\le1$
+give $\delta<1$. Factoring out $(1-\delta)(1-u)^{j-1}(1-v)^r$ shows
+the derivative has the sign of $T_j$. Its first term strictly increases
+with $w$ and its subtracted term is nonincreasing. The sign rule follows by
+continuity and monotonicity, also in the case $v=0$ or a singleton interval.
+Clearing positive denominators gives a polynomial equation of degree at most
+$j$ for an interior branch root.
+
+\section{Explicit consequences}
+\begin{corollary}\label{cor:three}
+For $n=3$ and $0\le L\le 2/3$, set
+\[
+ w_*(L)=
+ \begin{cases}
+  1/3+L,&0\le L<1/6\text{ or }1/3<L\le2/3,\\
+  1/2,&1/6\le L\le1/3.
+ \end{cases}
+ \qquad P_3(L)=w_*(L)+(1-w_*(L))^2.
+\]
+\end{corollary}
+In this case~\eqref{eq:odd} reduces to $w+(1-w)^2$. The feasible maxima are
+$[1/3+L/2,\,1/3+L]$ through $L=1/3$, and the single value $1/3+L$
+afterwards. The minimum chooses the feasible point closest to $1/2$.
+The value at $L=1/3$ is $3/4$, whereas the right limit is $7/9$.
+
+\begin{corollary}\label{cor:spike}
+Let $c=a/2$. For $0\le L<c^m$ the branch $j=0$ attains the minimum, with
+marginals $a+L,a-L/m,\ldots,a-L/m$. At zero the right derivative of the
+profile is $-a^{m-1}$.
+\end{corollary}
+Indeed, $L<c^m\le c$. At the right endpoint of any positive-$j$ branch,
+$u=a$, $\delta=L$, and $v\ge a-L>c$. Both odds in $T_j$ are at least
+$c$, so their product is at least $c^{m-1}$. Meanwhile
+$L/(1-L)\le 2L<2c^m\le c^{m-1}$. Hence every branch minimizes at the
+right endpoint. At that endpoint all residual entries are at most $a$;
+averaging them together minimizes~\eqref{eq:odd} with $w$ fixed and gives
+exactly branch zero. Finally differentiate its displayed formula at zero.
+The independent empty-atom product has zero first derivative because the
+deviations sum to zero, and the derivative of the correcting even-atom mass
+$(1-a-L)(a-L/m)^m$ is $-a^{m-1}$.
+
+\section*{Formal verification and contributions}
+The namespace \texttt{OddTVBranch} contains the following formal statements:
+\begin{quote}
+\texttt{exact\_odd\_union\_profile} \quad
+\texttt{exact\_three\_union\_profile} \\
+\texttt{near\_zero\_spike\_profile} \quad
+\texttt{spike\_slope}
+\end{quote}
+The last theorem verifies
+the ordinary derivative of the explicit near-zero formula; its right-derivative
+interpretation follows from agreement with the envelope on the stated interval.
+Maximilien Laval-Mullen directs the research project. Dot contributed to problem
+selection, derivation, formalization, and preparation of the note.
+
+\begin{thebibliography}{9}
+\bibitem{NRT} K. Natarajan, A. K. Ramachandra, and C. Tan.
+Probability bounds for $n$ random events under $(n-1)$-wise independence.
+\emph{Operations Research Letters} 51 (2023).
+\href{https://arxiv.org/abs/2211.01596}{arXiv:2211.01596}.
+\bibitem{RN} A. K. Ramachandra and K. Natarajan.
+Tight probability bounds with pairwise independence.
+\emph{SIAM Journal on Discrete Mathematics} 37 (2023).
+\href{https://arxiv.org/abs/2006.00516}{arXiv:2006.00516}.
+\bibitem{even} M. Laval-Mullen.
+Exact total-variation profiles for a union under almost-full independence in even dimension.
+\href{https://github.com/max-lavalmullen/math/blob/ba2034c071f5637baa02508ae3663cbd461c9bdd/Even_Dimension_Exact_TV_Profile.pdf}{Project note}, 2026.
+\end{thebibliography}
+\end{document}
