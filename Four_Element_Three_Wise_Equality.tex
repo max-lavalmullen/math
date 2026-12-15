@@ -1,0 +1,193 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks,pdftitle={Equality in the Four-Element Three-Wise Correlation Gap},pdfauthor={Maximilien Laval-Mullen}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\title{Equality in the Four-Element\\Three-Wise Correlation Gap}
+\author{Maximilien Laval-Mullen}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+The sharp retention coefficient for nonnegative monotone submodular
+functions of four three-wise independent indicators is \(11/16\).
+We characterize equality. Apart from payoffs with zero attainable
+value, the marginals must all equal \(1/4\), the payoff must be a
+positive multiple of the nonempty-set indicator, and the unrestricted
+law must choose a uniform singleton. Every other primitive objective
+ray has a common guarantee of at least \(7/10\); this gives an
+explicit separation term in the slack of the sharp inequality.
+\end{abstract}
+
+\section{Statement}
+Let \(N=\{0,1,2,3\}\). Write \(\mathcal P(x)\) for the laws of
+\(S\subseteq N\) with marginals \(x\in[0,1]^4\), and
+\(\mathcal P_3(x)\) for the laws in which every three coordinates
+are independent. Denote the product law by \(\pi_x\). The even-parity
+endpoint is
+\[
+ d(x)=\min_{|T|\,\mathrm{even}}\pi_x(T),\qquad
+ q_x(S)=\pi_x(S)-d(x)(-1)^{|S|}.
+\]
+This is a law in \(\mathcal P_3(x)\) and it maximizes the probability
+of a nonempty set among those laws \cite{nrt,global}. Set
+\(\rho=11/16\) and \(h(S)=\mathbf 1\{S\ne\varnothing\}\).
+
+\begin{theorem}
+Suppose \(p\in\mathcal P(x)\) and \(f\) is nonnegative, monotone
+and submodular. Equality
+\(\E_{q_x}f=\rho\E_p f\) holds exactly in the following two cases:
+\begin{enumerate}
+\item \(f(\varnothing)=0\) and \(x_i f(\{i\})=0\) for all \(i\).
+In this case \(\E_{p'} f=0\) for all \(p'\in\mathcal P(x)\).
+\item All \(x_i=1/4\), \(p\) is uniform on the four singleton
+sets, and \(f=ah\) for some \(a>0\).
+\end{enumerate}
+The same list characterizes equality when \(\E_{q_x}f\) is replaced
+by its maximum over \(\mathcal P_3(x)\).
+\end{theorem}
+
+There is also a quantitative statement about the normalized objective
+cone. Write \(f=\sum_j w_j g_j\), \(w_j\geq0\), in its 41 primitive
+generators and let \(*\) index \(g_*=h\). Then
+\[
+ \E_{q_x} f-\rho\E_p f\ \geq w_*\bigl(\E_{q_x}h-\rho\E_p h\bigr)
+ +\frac1{80}\sum_{j\ne *}w_j\E_p g_j .
+\]
+This bound is valid for every such representation. It is not an
+identification of a unique decomposition.
+
+\section{Separation of the other rays}
+The 41 primitive rays of the normalized four-element polymatroid cone
+fall into eleven permutation classes \cite{sticky,global}. Fifteen
+rays are indicators of a hit in a nonempty feature \(A\subseteq N\).
+For a proper feature \(A\), the restriction of \(q_x\) is a product
+law. Put \(s=\sum_{i\in A}x_i\). Its hit probability is at least
+\((19/27)\min(s,1)\), whereas any competing hit probability is at
+most \(\min(s,1)\). To see the lower bound for \(s\leq1\), pad
+to three coordinates and apply AM--GM to the three failure
+probabilities. The normalized bound
+\([1-(1-s/3)^3]/s\) is decreasing up to \(s=1\); for \(s\geq1\),
+scale the marginals down to total one and use monotonicity. Thus each
+proper-feature indicator retains at least \(19/27>7/10\).
+
+The 26 nonbinary rays form seven permutation classes. We certify a
+\(7/10\) bound for one representative from each. The representative
+numbers below use the zero-based ordering in the formal cone table
+of \cite{global}. The signed parity mass is
+\(c=\sum_S(-1)^{|S|}g(S)\).
+\[
+\begin{array}{r|r|r|r}
+ \text{Representative}&\text{Orbit size}&c&\text{Leaf boxes}\\\hline
+ 7&4&0&7\\
+ 17&6&1&46\\
+ 25&1&2&42\\
+ 26&4&1&298\\
+ 27&1&-1&1\\
+ 28&4&1&7\\
+ 35&6&-1&14\\\hline
+ \text{Total}&26&&415
+\end{array}
+\]
+
+On a leaf box, an affine majorant is specified by integers
+\(z_0,\ldots,z_4,m\), with \(m>0\):
+\[
+ L(x)=\frac{z_0+\sum_{i=0}^3z_{i+1}x_i}{m}.
+\]
+We check \(L(\mathbf 1_S)\geq g(S)\) at all Boolean vertices, so
+\(\E_p g\leq L(x)\) for every marginal-compatible law. When
+\(c>0\) choose an even cell \(U\). The endpoint value
+\(\E_{\pi_x}g-cd(x)\) is at least
+\(\E_{\pi_x}g-c\pi_x(U)\). When \(c\leq0\), we can use
+\(\E_{\pi_x}g\) itself as a lower bound.
+
+Every box corner has the form \(x_i=r_i/D\), with \(D=64\).
+Write \(P_S(r)=\prod_{i\in S}r_i\prod_{i\notin S}(D-r_i)\).
+The checked integer inequality at a corner is
+\[
+ 10m\left(\sum_S g(S)P_S(r)-cP_U(r)\right)
+ \ \geq\ 7D^3\left(Dz_0+\sum_{i=0}^3z_{i+1}r_i\right).
+\]
+The term in \(P_U\) is omitted in the nonpositive-parity case.
+The real inequality has separately affine sides, so it holds
+throughout the box by coordinate-by-coordinate interpolation. The
+binary split trees cover the whole cube, including shared faces.
+There are 6,640 exact corner comparisons; this is a certificate
+on continuous marginals, not sampling on a grid.
+
+Every non-full-hit ray therefore retains at least \(7/10\) under
+the same endpoint law. Multiplying the respective inequalities by
+the ray weights and using \(7/10-11/16=1/80\) proves the slack bound.
+
+\section{Why the sharp cases are unique}
+Let \(s=\sum_i x_i\). For full hits, the endpoint probability strictly
+exceeds \(\rho\min(s,1)\) whenever \(s>0\) and \(x\) is not
+uniform with entries \(1/4\). At \(s\leq1\), even parity gives
+the lower bound \(1-(1-s/4)^4+(s/4)^4\), with equality at fixed
+total only at uniform marginals \cite{dimension}. Its excess over
+\(\rho s\) is \(s(1-s)(5-s)/16\). At \(s>1\), the
+high-total thinning comparison gives strictness \cite{coverage}.
+
+Now normalize the payoff by subtracting \(f(\varnothing)\). The
+constant contribution to the slack is
+\((1-\rho) f(\varnothing)\), so equality implies normalization.
+If \(\E_p f>0\), a ray with positive comparator contribution is
+present. All non-full-hit rays with positive comparator value have
+strict slack, as does the full-hit ray at nonuniform marginals with
+positive comparator value. Thus equality forces the stated uniform
+marginal vector. At that vector each nonzero generator has positive
+value on a singleton, which by monotonicity and its positive marginal
+gives positive expected value under every law with those marginals.
+The slack bound then removes all rays other than the full hit.
+For that payoff, equality is equivalent to \(\mathbb P_p(S\ne
+\varnothing)=1\). Since \(\E_p|S|=1\), the law is supported on
+singletons, and the marginals fix it uniquely.
+
+Finally, a nonnegative payoff can have expectation zero only if its
+empty-set value and the marginal-weighted singleton values vanish.
+Conversely, the normalized submodular bound by the sum of singleton
+values implies zero expectation under every law with marginals \(x\).
+This proves the first case. In the second case the parity endpoint
+attains \(11/16\) for the full hit, and is its unique maximizer:
+the full-hit expectation has slope \(-1\) in the additive
+parity coefficient, because that coefficient enters the empty
+atom with slope \(1\). The same equality classification therefore holds for the maximized
+three-wise value.
+
+\section{Verification and credit}
+The accompanying Lean 4 proof checks the rational split certificates
+and their real extension, the ray relabeling, the quantitative
+separation, and the equality classification including the zero case.
+It uses the pinned Mathlib toolchain and reports only standard Lean
+axioms. Maximilien Laval-Mullen leads the project and selected the
+research direction; Dotshund (OpenAI) assisted with derivation,
+computation, formalization, and writing.
+
+\begin{thebibliography}{9}
+\bibitem{nrt} K. Natarajan, A. K. Ramachandra, and C. Tan.
+Probability bounds for \(n\) random events under \((n-1)\)-wise
+independence. \emph{Operations Research Letters}, 51:116--122, 2023.
+\href{https://arxiv.org/abs/2211.01596}{arXiv:2211.01596}.
+
+\bibitem{sticky} L. Csirmaz. Sticky polymatroids on at most five elements.
+\href{https://library.utia.cas.cz/separaty/2022/MTR/csirmaz-0551315.pdf}{Manuscript}.
+
+\bibitem{global} M. Laval-Mullen. The sharp four-element three-wise
+correlation gap. Preprint, 2026.
+\href{https://github.com/max-lavalmullen/math/blob/3eec39249779e27b70940f9196e1bcefe20af57b/Four_Element_Three_Wise_Correlation_Gap.pdf}{PDF}.
+
+\bibitem{dimension} M. Laval-Mullen. Even and odd dimensions in the
+low-mass correlation gap under almost-full independence. Preprint, 2026.
+\href{https://github.com/max-lavalmullen/math/blob/3eec39249779e27b70940f9196e1bcefe20af57b/Even_and_Odd_Dimensions_Correlation_Gap.pdf}{PDF}.
+
+\bibitem{coverage} M. Laval-Mullen. The global coverage correlation gap
+under almost-full independence. Preprint, 2026.
+\href{https://github.com/max-lavalmullen/math/blob/3eec39249779e27b70940f9196e1bcefe20af57b/Global_Coverage_Correlation_Gap.pdf}{PDF}.
+\end{thebibliography}
+\end{document}

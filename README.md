@@ -54,3 +54,9 @@ For the global weighted-coverage result, run `lake build MathProofs.CorrelationG
 For the concave-coverage result, run `lake build +MathProofs.CorrelationGapConcaveCoverage:olean` and `lake env lean MathProofs/CorrelationGapConcaveCoverage.lean`. The audits include the capped Poisson comparison, the parity-loss bounds, and the sharp simultaneous guarantee.
 
 For the four-element three-wise theorem, run `lake build +MathProofs.CorrelationGapN4ThreeWiseGlobal:olean` and `lake env lean MathProofs/CorrelationGapN4ThreeWiseGlobal.lean`. It uses the stand-alone four-element objective-cone verification and exact box certificates, not the July pairwise manuscript’s general bound.
+
+### Equality in the four-element three-wise correlation gap
+
+[PDF](Four_Element_Three_Wise_Equality.pdf) · [LaTeX](Four_Element_Three_Wise_Equality.tex) · [Lean 4](MathProofs/ThreeWiseEquality/ExactEquality.lean)
+
+The proof classifies every equality case for the sharp retention factor `11/16`, including the zero-value case, and proves a stronger `7/10` guarantee for every primitive ray other than the full hit. Run `lake build +MathProofs.ThreeWiseEquality.ExactEquality:olean`, then `lake env lean MathProofs/ThreeWiseEquality/ExactEquality.lean` to print the named axiom checks.
