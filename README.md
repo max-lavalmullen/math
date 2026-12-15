@@ -60,3 +60,9 @@ For the four-element three-wise theorem, run `lake build +MathProofs.Correlation
 [PDF](Four_Element_Three_Wise_Equality.pdf) · [LaTeX](Four_Element_Three_Wise_Equality.tex) · [Lean 4](MathProofs/ThreeWiseEquality/ExactEquality.lean)
 
 The proof classifies every equality case for the sharp retention factor `11/16`, including the zero-value case, and proves a stronger `7/10` guarantee for every primitive ray other than the full hit. Run `lake build +MathProofs.ThreeWiseEquality.ExactEquality:olean`, then `lake env lean MathProofs/ThreeWiseEquality/ExactEquality.lean` to print the named axiom checks.
+
+### Sharp separation and stability for the four-element three-wise correlation gap
+
+[PDF](Sharp_Separation_and_Stability.pdf) · [LaTeX](Sharp_Separation_and_Stability.tex) · [Lean audit](MathProofs/ThreeWiseSharp/Release.lean)
+
+The note gives the sharp `19/27` coefficient on the rays other than the full hit and quantifies how close a near-extremizer must be to the uniform-singleton law and the full-hit payoff. Run `lake build +MathProofs.ThreeWiseSharp.Release:olean`, then `lake env lean MathProofs/ThreeWiseSharp/Release.lean` for the named axiom audits.
