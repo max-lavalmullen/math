@@ -4,6 +4,9 @@ Welcome to `max-lavalmullen/math`, a growing collection of mathematical notes an
 
 ## Proof Index
 
+- **The Five-Event Phase Diagram under Four-Wise Independence** — [PDF](./Five_Event_Union_Phase_Diagram.pdf) · [LaTeX](./Five_Event_Union_Phase_Diagram.tex) · [Lean 4](./MathProofs/ThreeWiseSharp/OddTVFiveExact.lean)  
+  Resolves which branch wins at every distance from uniform, including exact transition intervals and two upward jumps.
+
 - **An Exact Union Profile in Odd Dimension under Almost-Full Independence** — [PDF](./Exact_Odd_Dimension_TV_Union_Profile.pdf) · [LaTeX](./Exact_Odd_Dimension_TV_Union_Profile.tex) · [Lean 4](./MathProofs/ThreeWiseSharp/OddTVExact.lean)  
   Gives an exact finite formula for every odd dimension, with attained bounds, a closed three-event profile, and a one-spike regime near uniformity.
 
@@ -90,3 +93,9 @@ The two-level minimizing vector has `min(n/2, floor(n(1 − L)))` upper-level en
 [PDF](Exact_Odd_Dimension_TV_Union_Profile.pdf) · [LaTeX](Exact_Odd_Dimension_TV_Union_Profile.tex) · [Lean main theorem](MathProofs/ThreeWiseSharp/OddTVExact.lean) · [Lean corollaries](MathProofs/ThreeWiseSharp/OddTVSpike.lean)
 
 For every odd dimension at total marginal mass one, the exact union profile is a finite minimum of branches solved by endpoints or unique roots. The formalization also gives the closed three-event curve and proves that one larger marginal is optimal in an explicit neighborhood of uniformity. Reproduce verification with `lake build +MathProofs.ThreeWiseSharp.OddTVSpike:olean`. Then run `lake env lean` on `MathProofs/ThreeWiseSharp/OddTVExact.lean`, `MathProofs/ThreeWiseSharp/OddTVThree.lean`, and `MathProofs/ThreeWiseSharp/OddTVSpike.lean` to display the four main named axiom audits.
+
+### The five-event phase diagram
+
+[PDF](Five_Event_Union_Phase_Diagram.pdf) · [LaTeX](Five_Event_Union_Phase_Diagram.tex) · [Lean main theorem](MathProofs/ThreeWiseSharp/OddTVFiveExact.lean) · [Lean boundary jumps](MathProofs/ThreeWiseSharp/OddTVFiveJumps.lean)
+
+Classifies the optimizing branches `1, 2, 3, 2, 1`, isolates the two algebraic ties, and proves both right-hand jumps. Reproduce with `lake build +MathProofs.ThreeWiseSharp.OddTVFiveJumps:olean`, then `lake env lean MathProofs/ThreeWiseSharp/OddTVFiveExact.lean` and `lake env lean MathProofs/ThreeWiseSharp/OddTVFiveJumps.lean` for the four named axiom audits.

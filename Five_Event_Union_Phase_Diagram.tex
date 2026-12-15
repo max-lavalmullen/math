@@ -1,0 +1,160 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black}
+\newtheorem{theorem}{Theorem}
+\title{The Five-Event Phase Diagram\\under Four-Wise Independence}
+\author{Maximilien Laval-Mullen}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the full phase diagram for the worst optimal union probability
+of five four-wise independent Bernoulli events, at every total-variation
+distance from uniform marginals of mass one. The number of upper-side entries
+of an extremizing vector follows the sequence $1,2,3,2,1$. Two changes occur
+at isolated algebraic crossings; the other two occur at the exact moment
+a branch becomes infeasible and produce upward jumps. The formula, both
+attainments, branch comparisons, and boundary jumps are checked in Lean~4.
+\end{abstract}
+
+\section{Exact profile}
+For marginals of total mass one set $L=\frac12\sum_i|x_i-1/5|$,
+and let $P_5(L)$ be the smallest possible value of the largest four-wise
+independent union probability. For $k\in\{1,2,3,4\}$ and $0\le D\le L$
+write
+\begin{gather*}
+u=\frac15+\frac{L-D}{k},\qquad w=u+D,\qquad v=\frac15-\frac L{5-k},\\
+G_k(L,D)=w+(1-w)\bigl[1-(1-u)^{k-1}(1-v)^{5-k}+u^{k-1}v^{5-k}\bigr].
+\end{gather*}
+These are the branches from the odd-dimensional reduction~\cite{odd}:
+$w$ is the distinguished maximum, $k-1$ residual coordinates equal $u$,
+and $5-k$ equal $v$. The branch is feasible iff $L\le(5-k)/5$.
+For $k=1$ we use $D=L$ (its score is independent of the unused level $u$).
+Set
+\[
+ y=\frac15-\frac L3,\qquad D_2=\min\!\left\{L,\frac{y^3}{y^3+(1-y)^3}\right\}.
+\]
+For $L\in[1/50,2/5]$, let $D_3$ be the unique zero in $[0,L]$ of
+\[
+ Q_L(D)=(500L+300)D^2+(500L+800)D-(5L-2)^2(5L+3).
+\]
+
+\begin{theorem}\label{main}
+There are crossings $a\in(0.021,0.022)$ and $b\in(0.102,0.104)$, specified
+uniquely by the polynomials below on those intervals, such that
+\[
+ P_5(L)=
+ \begin{cases}
+ G_1(L,L),&0\le L\le a,\\
+ G_2(L,D_2),&a<L\le b,\\
+ G_3(L,D_3),&b<L\le2/5,\\
+ G_2(L,D_2),&2/5<L\le3/5,\\
+ G_1(L,L),&3/5<L\le4/5.
+ \end{cases}
+\]
+Each branch value displayed is attained by an admissible marginal vector,
+and its largest union probability is attained by a four-wise independent law.
+\end{theorem}
+The adjacent branch scores agree at the two algebraic crossings. At $2/5$ the value is $19/27$
+and the right limit is $26213651/37057500$, an upward jump of
+$136151/37057500$. At $3/5$ the value is $3/4$ and the right limit is
+$8371/10000$, an upward jump of $871/10000$.
+
+\section{Branch comparisons}
+\paragraph{Four upper-side entries are dispensable.}
+When the fourth branch is feasible, put $z=5L$ and $t=D/L$ if $L>0$.
+The polynomial $(G_4(L,D)-G_3(L,D))/L$ has nonnegative tensor-product
+Bernstein coefficients of bidegree $(3,4)$ in $(z,t)\in[0,1]^2$.
+For instance the first row is $(1/1500,1/2000,1/3000,1/6000,0)$;
+all entries of the three remaining rows are positive. This gives
+$G_3(L,D)\le G_4(L,D)$ at the same $D$; the case $L=0$ follows by equality.
+The table and its identity are checked in \texttt{OddTVFiveDominance.lean}.
+
+\paragraph{One versus two.}
+For $k=2$, the score is a quadratic in $D$ with positive coefficient
+$[y^3+(1-y)^3]/4$. Its vertex is the unclipped expression for $D_2$.
+At the clipped point $D=L$,
+\[
+ G_2(L,L)-G_1(L,L)=\frac{L^2(4-5L)(55L+54)}{10800}\ge0.
+\]
+At the vertex, $G_1-G_2$ is
+\[
+ \frac{p_{12}(L)}{2430000(25L^2+45L+39)},\quad \text{where}
+\]
+\begin{align*}
+p_{12}(L)={}&7796875L^6+21065625L^5+33564375L^4+25197750L^3\\
+ &{}+12004200L^2-408240L+2916.
+\end{align*}
+The vertex clips for $L\le7/500$ and is feasible without clipping for
+$L\ge1/50$ through $3/5$: the vertex is nonincreasing, and these assertions
+follow by rational evaluation at the two given endpoints.
+A negative Bernstein certificate covers $[7/500,1/50]$.
+For $L\ge1/50$, shifting the expansion of $p_{12}$ to $1/50$ gives positive
+coefficients in all nonconstant powers. The polynomial is strictly increasing
+there, crosses zero once at $a$, and gives the order asserted in Theorem~\ref{main}
+for these two branches.
+
+\paragraph{Two versus three.}
+For $L\le1/50$, a bivariate nonnegative Bernstein certificate gives
+$G_3(L,D)\ge G_1(L,L)$ for every $D$. For
+$1/50\le L\le2/5$, $2250\,\partial_DG_3=Q_L(D)$.
+The quadratic is strictly increasing on nonnegative $D$,
+with $Q_L(0)\le0$ and $Q_L(L)\ge0$; hence its unique feasible root minimizes.
+Writing
+\begin{align*}
+U&=25L^2+45L+39,\\
+V&=625L^4+250L^3+350L^2+1940L+1636,\\
+A&=180VU,\\
+B&=(5L+3)\bigl(718750L^6+281250L^5-461250L^4-1602000L^3\\
+ &\hspace{4em}{}-136800L^2-156600L+56889\bigr),
+\end{align*}
+the difference $G_3(L,D_3)-G_2(L,D_2)$ has the sign of $B-AD_3$.
+This is the remainder modulo $Q_L(D)$ after multiplying the difference
+by the positive denominator $607500(5L+3)U$.
+For $B\ge0$, comparing $D_3$ to $B/A$ is equivalent to evaluating
+$Q_L(B/A)$. The polynomial
+\begin{equation*}
+ p_{23}(L)=
+ \frac{(500L+300)B^2+(500L+800)AB-(5L-2)^2(5L+3)A^2}
+ {100(5L+3)}
+\end{equation*}
+has the sign of that evaluation. It is positive on $[1/50,0.102]$, negative
+on $[0.104,2/5]$, and strictly decreasing on $[0.102,0.104]$,
+by rational Bernstein certificates for the polynomial and its derivative.
+Thus it has one root $b$ in the prescribed interval.
+On the positive side up to $b$, $B>0$ by a separate certificate on
+$[1/50,0.104]$. On the negative side, if $B<0$ then $B-AD_3\le0$ directly.
+This avoids counting inadmissible roots of a resultant.
+
+Taking the best branch among the feasible counts now proves the stated formula.
+For each chosen branch $(w,u,\ldots,u,v,\ldots,v)$ lies in the box and has
+the required mass and variation; the odd-dimensional theorem supplies the
+attaining law. When $L$ crosses $2/5$ or $3/5$ from above, one admissible
+count drops out. At each boundary direct substitution into the two adjacent
+formulas gives the two values stated after Theorem~\ref{main}.
+
+\section*{Formal verification and contributions}
+Lean statements are in the namespace \texttt{OddTVFive}. The main theorem is
+\texttt{exact\_five\_union\_phases}; additional statements are
+\begin{quote}
+\texttt{five\_algebraic\_ties} \quad \texttt{five\_right\_limits} \\
+\texttt{five\_values\_at\_feasibility\_boundaries}.
+\end{quote}
+The source includes the rational certificates
+and checks their polynomial identities. Maximilien Laval-Mullen directs the
+research project. Dot contributed to problem selection, derivation,
+formalization, and preparation of the note.
+
+\begin{thebibliography}{9}
+\bibitem{odd} M. Laval-Mullen.
+An exact union profile in odd dimension under almost-full independence.
+\href{https://github.com/max-lavalmullen/math/blob/22d0ffecf40d7e2a595ec085eaf5c23264e4d818/Exact_Odd_Dimension_TV_Union_Profile.pdf}{Project note}, 2026.
+\bibitem{nrt} K. Natarajan, A. K. Ramachandra and C. Tan.
+Probability bounds for $n$ random events under $(n-1)$-wise independence.
+\emph{Operations Research Letters} 51 (2023).
+\href{https://arxiv.org/abs/2211.01596}{arXiv:2211.01596}.
+Their fixed-marginal theorem underlies the inner union maximization;
+the present note additionally optimizes the marginals at fixed variation.
+\end{thebibliography}
+\end{document}
