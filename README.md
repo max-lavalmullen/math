@@ -4,6 +4,9 @@ Welcome to `max-lavalmullen/math`, a growing collection of mathematical notes an
 
 ## Proof Index
 
+- **Exact Total-Variation Profiles for a Union under Almost-Full Independence in Even Dimension** — [PDF](./Even_Dimension_Exact_TV_Profile.pdf) · [LaTeX](./Even_Dimension_Exact_TV_Profile.tex) · [Lean 4](./MathProofs/ThreeWiseSharp/EvenTVExactProfile.lean)  
+  Determines the minimum achievable optimal union probability at every total-variation distance from the uniform marginal vector, for every even dimension at total mass one.
+
 - **Exact Finite-Market Guarantees for Expected-Demand Thresholds** — [PDF](./Expected_Demand_Thresholds.pdf) · [LaTeX](./Expected_Demand_Thresholds.tex) · [Lean 4](./MathProofs/ExpectedDemandThresholds.lean)  
   Determines the sharp finite-market guarantee for a static selection rule calibrated to a target expected number of qualifying observations when independent, possibly nonidentical values arrive in random order.
 - **Proof of the Four-Element Pairwise-Independent Correlation Gap** — [PDF](./correlation-gap-n4-proof.pdf) · [LaTeX](./correlation-gap-n4-proof.tex)  
@@ -72,3 +75,9 @@ The note gives the sharp `19/27` coefficient on the rays other than the full hit
 [PDF](Exact_TV_Profile_for_Four_Hits.pdf) · [LaTeX](Exact_TV_Profile_for_Four_Hits.tex) · [Lean proof](MathProofs/ThreeWiseSharp/ExactFullHitProfile.lean)
 
 At total marginal mass one, the optimum excess is quadratic up to total variation one half, then cubic, with a discontinuity at the transition. The proof also improves the leading coefficient in normalized-payoff law stability to the sharp value two. Run `lake build +MathProofs.ThreeWiseSharp.ExactFullHitProfile:olean`, then `lake env lean MathProofs/ThreeWiseSharp/ExactFullHitProfile.lean`.
+
+### The exact total-variation profile in every even dimension
+
+[PDF](Even_Dimension_Exact_TV_Profile.pdf) · [LaTeX](Even_Dimension_Exact_TV_Profile.tex) · [Lean proof](MathProofs/ThreeWiseSharp/EvenTVExactProfile.lean)
+
+The two-level minimizing vector has `min(n/2, floor(n(1 − L)))` upper-level entries, where `L` is total variation from uniform. The main theorem in Lean verifies the bound for all admissible marginal vectors and attainment both by a marginal vector and by a law. Reproduce the checks with `lake build +MathProofs.ThreeWiseSharp.EvenTVExactProfile:olean`, then `lake env lean MathProofs/ThreeWiseSharp/EvenTVExactProfile.lean`. The named axiom audits use only `propext`, `Classical.choice`, and `Quot.sound`.

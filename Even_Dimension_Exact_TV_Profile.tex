@@ -1,0 +1,146 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm,microtype,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\TV}{\operatorname{TV}}
+\title{Exact Total-Variation Profiles for a Union\\under Almost-Full Independence in Even Dimension}
+\author{Maximilien Laval-Mullen}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $n\ge4$ be even. For Bernoulli marginals $x_1,\ldots,x_n$ that sum to one,
+consider the largest possible union probability under $(n-1)$-wise independence.
+We minimize this largest probability at every fixed total-variation distance $L$
+of $x$ from the uniform vector. The minimum is attained by a two-level marginal
+vector with $k=\min\{n/2,\lfloor n(1-L)\rfloor\}$ entries at the higher level.
+This gives a closed form for the profile, including its values at the transition points.
+\end{abstract}
+\section{The profile}
+Write $a=1/n$, and let $U_n(x)$ denote the maximum probability that at least one
+of the $n$ indicators is one, among $(n-1)$-wise independent laws with marginals $x$.
+For $\sum_i x_i=1$, define $L=\frac12\sum_i|x_i-a|$.
+\begin{theorem}\label{thm:main}
+For every even $n\ge4$ and $0\le L\le1-1/n$, let
+\[
+ k=\min\!\left\{n/2,\lfloor n(1-L)\rfloor\right\},\quad r=n-k,
+ \qquad s=a+L/k,\quad t=a-L/r.
+\]
+Then
+\[
+ \min_{\substack{x\in[0,1]^n,\ \sum_i x_i=1\\
+                  \frac12\sum_i|x_i-a|=L}}
+ U_n(x)=1-(1-s)^k(1-t)^r+s^k t^r.
+\]
+The marginal vector with $k$ entries $s$ and $r$ entries $t$ attains the minimum.
+For that vector, a law attains the displayed maximum over admissible laws.
+\end{theorem}
+With unrestricted dependence, the union can have probability one: select exactly one
+index with probabilities $x_i$. Thus the theorem also describes the smallest
+fraction of the unrestricted union optimum retained at the given $L$.
+The fixed-marginal maximization is covered by the parity characterization of
+Natarajan, Ramachandra, and Tan~\cite{nrt}; the additional optimization here is over
+the marginals themselves with $L$ fixed.
+
+\section{Fixed marginals and reduction to two levels}
+Every admissible law differs from the independent product law by a single
+alternating-sign shift on the $2^n$ atoms. Indeed, the signed difference
+marginalizes to zero on removal of any coordinate; paired atoms across every
+edge of the cube therefore have opposite differences. For even $n$ the decrease
+of the empty atom is bounded by the smallest independent mass among even atoms.
+This minimum is the all-one atom. To see it, the zero coordinates of any even
+atom form an even set $J$. For $J$ nonempty, order it cyclically; distinct
+neighbors $i,j$ in it satisfy $x_i+x_j\le1$, so $\prod_{i\in J}(1-x_i)\ge
+\prod_{i\in J}x_i$. Equality of the empty shift bound with the all-one mass
+follows, since the bound is itself attained by the all-one atom. The resulting
+alternating shift gives an admissible law, and hence
+\begin{equation}\label{eq:score}
+ U_n(x)=1-\prod_i(1-x_i)+\prod_i x_i.
+\end{equation}
+
+For any two entries $u,v$ with their sum fixed, the coefficient of $uv$
+in~\eqref{eq:score} is $\prod_{i\text{ remaining}}x_i-
+\prod_{i\text{ remaining}}(1-x_i)\le0$, by the same cyclic product comparison
+with $n-2\ge2$ remaining entries. Thus a transfer increasing $uv$ cannot
+increase $U_n$. Partition at $a$, assigning equal entries to either side.
+Within each group equalize the entries while keeping the group sum fixed:
+if one entry is below the group mean and another is above, transfer until one
+reaches the mean. The product of the pair increases, and both stay in the
+original group range. Repeating on entries not yet equal to the mean terminates.
+The two group sums of deviations are $L$ and $-L$, so the resulting levels
+are $s=a+L/k$ and $t=a-L/r$. For $L>0$ both groups are nonempty.
+Conversely any $1\le k<n$ with $L\le (n-k)/n$ gives the displayed feasible
+two-level vector. At $L=0$ only the uniform vector is possible.
+
+\section{Choosing the count}
+Let $m=n/2$, and for a feasible count $k$ write
+\[
+ A(k)=(1-s)^k(1-t)^{n-k},\qquad B(k)=s^k t^{n-k}.
+\]
+The score is $1-A(k)+B(k)$. Put $b=1-a$, $u=L/b$, $v=L/a$. On the interior
+of feasibility, allow $k$ to be real and put $r=n-k$. Then
+\[
+ \begin{split}
+ A(k)&=b^n\exp\{k\log(1-u/k)+r\log(1+u/r)\},\\
+ B(k)&=a^n\exp\{k\log(1+v/k)+r\log(1-v/r)\}.
+ \end{split}
+\]
+\paragraph{Counts at most $m$.}
+Let $g(z)=\log(1+z)-z/(1+z)$. For $0\le z<1$,
+$g(-z)\ge z^2/2$, and for $z\ge0$, $g(z)\le z^2/2$; both follow
+by integrating the derivative from zero. Differentiating in $k$, for $1\le k\le m$
+we obtain
+\[
+ (\log A)'\ge E:=\tfrac12\big[(u/k)^2-(u/r)^2\big]\ge0,
+ \qquad (\log B)'\le (b/a)^2 E.
+\]
+The weighted log-odds
+$k\log[s/(1-s)]+r\log[t/(1-t)]$ are nonincreasing as $L$ increases:
+the derivative is $1/[s(1-s)]-1/[t(1-t)]\le0$, since $s\ge t$ and
+$s+t\le1$ (the weights $k,r$ are at least one and $ks+rt=1$).
+Therefore $B/A\le(a/b)^n$, giving $(A-B)'\ge0$. It follows that the score
+is nonincreasing in the count up to $m$. For integer counts that are feasible
+at equality $L=(n-k)/n$, take the limit from smaller $L$ in the polynomial
+expressions.
+
+\paragraph{Counts above $m$.}
+Take $k=m+d$, $d\ge1$. Feasibility gives $0\le u\le1/2$ and
+also guarantees feasibility at $m$. Let $S_k(z)=k\log(1-z/k)+
+(n-k)\log(1+z/(n-k))$. For $0\le z\le u$,
+\[
+ S_m'(z)-S_k'(z)=\frac{2mz(d^2-2dz)}{(m^2-z^2)(m^2-(d-z)^2)}
+ \ge \frac{2z(d^2-2dz)}{m^3}.
+\]
+Integration gives $S_m(u)-S_k(u)\ge d^2u^2/(3m^3)$.
+Bernoulli's inequality yields $b^m\ge 1/2$ and
+$(1-u/k)^k(1+u/r)^r\ge 1-u\ge1/2$; hence $A(k)\ge1/8$.
+Using $e^z\ge1+z$, $d\ge1$, and $u\ge L$ gives
+\[
+ A(m)-A(k)\ge L^2/(24m^3).
+\]
+The two factors of $B(k)/a^n$ have weighted mean base one.
+The weighted arithmetic--geometric mean inequality gives $B(m)\le a^n$.
+If $v\le1$, applying Bernoulli to the two factors gives
+$B(k)\ge a^n(1+v)(1-v)$; for $v>1$ the bound holds by nonnegativity.
+Thus $B(m)-B(k)\le a^n v^2=L^2/n^{n-2}$.
+For $n\ge6$, $n^{n-2}\ge n^4\ge24m^3$, so the score at $m$ is no
+larger than at $k$. For $n=4$, only $k=3$ requires this comparison, and the
+score at $3$ minus that at $2$ is $L^2(9-32L)/108\ge0$ on $L\le1/4$.
+The largest feasible count no greater than $m$ is
+$\min\{m,\lfloor n(1-L)\rfloor\}$, completing the proof.
+
+\paragraph{Formal proof and contributions.}
+The Lean 4 formalization proves the exact profile and both attainments in
+\texttt{EvenTVBalance.exact\_union\_profile\_even}. Maximilien Laval-Mullen directs the research project. Dot assisted with
+problem selection, derivation, formalization, and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{nrt} K. Natarajan, A. K. Ramachandra, and C. Tan.
+\emph{Probability bounds for $n$ random events under $(n-1)$-wise independence}.
+Operations Research Letters, 2023.
+\href{https://arxiv.org/abs/2211.01596}{arXiv:2211.01596}.
+\end{thebibliography}
+\end{document}
