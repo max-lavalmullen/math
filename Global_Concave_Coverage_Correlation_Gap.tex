@@ -1,0 +1,198 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks,pdftitle={The Sharp Concave-Coverage Correlation Gap under Almost-Full Independence},pdfauthor={Maximilien Laval-Mullen}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{The Sharp Concave-Coverage Correlation Gap\\under Almost-Full Independence}
+\author{Maximilien Laval-Mullen}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The sharp guarantee for weighted coverage under \((n-1)\)-wise
+independence survives the passage from binary hits to concave rewards for
+the number of hits. For every \(n\geq4\), a single almost-independent law
+at each marginal vector retains the same sharp fraction \(R_n(1)\) of
+every nonnegative mixture of truncated counts on arbitrary features.
+There is no restriction on the total marginal mass. The proof combines
+a finite-state Poisson comparison with the exact signed perturbation of a
+truncated count under a parity shift.
+\end{abstract}
+
+\section{Statement}
+Write \(N=[n]\) and \(g_{A,k}(S)=\min(k,|S\cap A|)\) for \(A\subseteq N\),
+\(0\leq k\leq n\). Consider objectives
+\[
+ f_w(S)=\sum_{A\subseteq N}\sum_{k=0}^n w_{A,k}\,g_{A,k}(S),
+ \qquad w_{A,k}\geq0.
+\]
+The case \(k=1\) is ordinary coverage. Every normalized nondecreasing
+concave reward of the integer count can be written as a nonnegative
+mixture of these truncations: take the successive drops in its
+discrete slopes, with the slope after the last index set to zero.
+
+Let \(R_n(1)\) be the sharp retention coefficient at total marginal mass
+one for all nonnegative monotone submodular functions under \((n-1)\)-wise
+independence \cite{parity}. In even dimension
+\(R_n(1)=1-(1-1/n)^n+n^{-n}\); the odd coefficient is determined by the
+one-variable minimum in \cite{parity}.
+
+\begin{theorem}[Sharp global retention]
+For \(n\geq4\) and \(r\in\mathbb R\), the following are equivalent:
+\begin{enumerate}
+\item For every \(x\in[0,1]^n\) there is an \((n-1)\)-wise independent
+law \(q\) with marginals \(x\) such that
+\(\mathbb E_q f_w\geq r\,\mathbb E_p f_w\)
+for every law \(p\) with marginals \(x\) and every \(w\geq0\).
+\item \(r\leq R_n(1)\).
+\end{enumerate}
+\end{theorem}
+
+The product-law Poisson comparison is related to the Poisson concavity
+ratio of Barman, Fawzi, and Ferm\'e \cite{bff} and the uniform-matroid
+comparison of Yan \cite{yan}. Here the main additional question is
+whether the law chosen to optimize ordinary coverage might lose too
+much value on higher truncations. We control that loss at the same law,
+using the almost-independent parity representation from \cite{nrt}.
+The result is for this objective class, not all monotone submodular
+functions at high marginal mass.
+
+\section{A product-law comparison}
+Let \(F_k(t)=\min(k,t)\) on the nonnegative integers. For any integer
+\(t,z\geq0\),
+\[
+ F_k(t+z)\leq F_k(t)+z\bigl(F_k(t+1)-F_k(t)\bigr).
+\]
+Thus, conditional on the other coordinates, replacing a Bernoulli of
+mean \(a\) by a capped Poisson of rate \(a\) cannot increase the
+expectation of the truncated total. Indeed the capped Poisson has mean
+at most \(a\); the Bernoulli attains equality at \(z=0,1\); and the
+slope is nonnegative. Capping each count at \(k\) never changes the
+truncated sum. Independent capped Poissons add by saturated convolution:
+on any cell \(j<k\) the ordinary Poisson convolution is unchanged, by
+the binomial formula, and the mass at \(k\) is determined by normalization.
+Consequently the product-law expectation at total mass \(s\) is at least
+\[
+ H_k(s)=\mathbb E\min(k,\operatorname{Poi}(s))
+       =k-\sum_{j<k}(k-j)e^{-s}s^j/j!.
+\]
+
+For \(k\geq1\), the derivative of \(H_k\) is the Poisson lower-tail
+probability through \(k-1\), and its second derivative is minus the
+Poisson mass at \(k-1\). This follows by differentiating the finite sum.
+It is increasing and concave, with \(H_k(0)=0\). Thus
+\(H_k(s)/\min(k,s)\) is minimized at \(s=k\). The identity
+\[
+ \sum_{j=0}^{m}(a-j)\,a^j/j!=a^{m+1}/m!
+\]
+evaluates the minimum as \(1-e^{-k}k^k/k!\). This coefficient is
+nondecreasing in positive integral \(k\): the ratio of successive
+deficits is \((1+1/k)^k/e\leq1\). In particular, for \(k\geq2\),
+the product-law coefficient is at least \(\gamma=1-2e^{-2}\).
+
+\section{The chosen parity law}
+For a marginal vector \(x\), write \(\pi_x(S)\) for its product cell.
+Choose
+\[
+ d=\min_{|T|\,\mathrm{even}}\pi_x(T),
+ \qquad q(S)=\pi_x(S)-d(-1)^{|S|}.
+\]
+This endpoint maximizes the full-union probability and hence
+simultaneously all coverage features \cite{coverage}. Every proper
+feature has its product distribution regardless of the parity
+coefficient, because its subset of coordinates is fully independent.
+For a proper feature with \(k\geq2\), the product bound above is
+already stronger than \(R_n(1)\), which is at most \(11/16<\gamma\).
+The maximum possible expectation of that truncated count under any
+competitor is at most \(\min(k,\sum_{i\in A}x_i)\).
+At total mass \(s\leq1\), the earlier simultaneous subset-hit bound
+and its monotone submodular comparison give the result for the full
+truncations as well \cite{parity,coverage}. We treat full truncations
+with \(s\geq1\) below.
+
+For \(k>0\), the signed count coefficient is
+\[
+ \sum_{S\subseteq N}(-1)^{|S|}\min(k,|S|)
+     =(-1)^k\binom{n-2}{k-1}.
+\]
+One Boolean coordinate corresponds to a backward difference; after two
+differences the truncated count is minus the indicator at \(k-1\).
+The remaining signed binomial count yields the displayed formula. Hence
+the loss relative to product is at most \(d\binom{n-2}{k-1}\), and an
+odd truncation cannot lose. To bound \(d\), choose the smaller
+probability in each coordinate. If the resulting cell has odd parity,
+flip a coordinate whose smaller probability \(u\) is largest. The
+new cell has probability at most \((1-u)u^{n-1}\leq2^{-n}\), since
+\(u(1-u)\leq1/4\) and \(u\leq1/2\). Thus \(d\leq2^{-n}\).
+
+\section{The retained coefficient}
+For \(n\geq6\), interlacing and the exact even coefficient give
+\(R_n(1)\leq R_6(1)\leq2/3\) \cite{interlace,parity}. The central
+binomial coefficient bound gives
+\(2^{-n}\binom{n-2}{k-1}\leq3/32\).
+When \(s\geq3/2\) and \(k\geq2\) the normalized loss is at most
+\(1/16\), and \(\gamma-1/16>2/3\).
+When \(1\leq s\leq3/2\), the independent expectation divided by \(s\)
+is at least \(H_2(3/2)/(3/2)>13/16\). Subtracting at most \(3/32\)
+again leaves more than \(2/3\). The two strict numerical inequalities
+follow, for example, by lower bounding the exponentials by finite
+Taylor sums.
+
+For \(n=5\), an even cell omitting a largest marginal has probability
+at most \((s/5)^4\): the product of the four remaining marginals is at
+most that much by arithmetic--geometric mean, and the omitted failure
+factor is at most one. If \(1\leq s\leq2\), the normalized loss is at
+most \(24/625\); for \(s\geq2\), it is at most \(3/64\) by the
+uniform cell bound. Both leave more than the needed coefficient because
+\(R_5(1)\leq1-(4/5)^5+(1/5)^4=0.67392\).
+
+For \(n=4\), the higher ranks \(k=3,4\) do not lose relative to
+product. For \(k=2\) use the pointwise lower bound
+\(\min(2,X)\geq X-\binom{X}{3}\). Under the product law this yields
+\(s-e_3(x)\), where \(e_3\) is the sum of the four triple products.
+If the means of two complementary coordinate pairs are \(u,v\), the
+pair products are at most \(u^2,v^2\), so
+\(e_3(x)\leq2uv(u+v)\leq s^3/16\). For \(1\leq s\leq2\) the
+all-on even cell gives \(d\leq(s/4)^4\), whence
+\[
+ \mathbb E_q\min(2,|S|)\geq s-s^3/16-2(s/4)^4\geq(11/16)s .
+\]
+For \(s\geq2\), compare the product expectation to that at the
+coordinatewise smaller vector \(2x/s\). The product bound there is
+\(3/2\), and the unnormalized loss at \(x\) is at most \(2/16\).
+This leaves at least \((11/16)\cdot2\), as required.
+
+The same law therefore works for each feature and truncation, hence
+for arbitrary nonnegative combinations. Sharpness already holds for
+the binary full feature at total mass one \cite{parity,coverage}.
+
+\paragraph{Verification and credit.}
+The \href{https://github.com/max-lavalmullen/math/blob/main/MathProofs/CorrelationGapConcaveCoverage.lean}{Lean~4 formalization}
+checks the finite-state comparison, the quantitative parity loss,
+the small-dimensional cases, and the final sharp equivalence.
+Dotshund (OpenAI) assisted with derivation, writing, and formal verification.
+
+\begin{thebibliography}{9}
+\bibitem{bff} S.~Barman, O.~Fawzi, and P.~Ferm\'e.
+Tight approximation guarantees for concave coverage problems.
+STACS, 2021. \href{https://arxiv.org/abs/2010.00970}{arXiv:2010.00970}.
+\bibitem{yan} Q.~Yan. Mechanism design via correlation gap.
+SODA, 2011. \href{https://arxiv.org/abs/1008.1843}{arXiv:1008.1843}.
+\bibitem{nrt} K.~Natarajan, A.~K.~Ramachandra, and C.~Tan.
+Probability bounds for \(n\) random events under \((n-1)\)-wise independence.
+\emph{Operations Research Letters}, 2023.
+\href{https://arxiv.org/abs/2211.01596}{arXiv:2211.01596}.
+\bibitem{parity} M.~Laval-Mullen.
+Even and odd dimensions in the low-mass correlation gap under almost-full independence, 2026.
+\href{https://github.com/max-lavalmullen/math/blob/65a42ab6b27bb50f5f8f0f8b64e3439fcfefb85c/Even_and_Odd_Dimensions_Correlation_Gap.pdf}{Preprint}.
+\bibitem{interlace} M.~Laval-Mullen.
+Interlacing and the odd-dimension gain for almost-full independence, 2026.
+\href{https://github.com/max-lavalmullen/math/blob/3cf04924603920cab360da0e63e9a0f1a789bf9d/Interlacing_and_Odd_Gain.pdf}{Preprint}.
+\bibitem{coverage} M.~Laval-Mullen.
+The global coverage correlation gap under almost-full independence, 2026.
+\href{https://github.com/max-lavalmullen/math/blob/a5651cd3846b70b8565fc7427f5b58732f2876aa/Global_Coverage_Correlation_Gap.pdf}{Preprint}.
+\end{thebibliography}
+\end{document}
