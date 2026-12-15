@@ -1,0 +1,153 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks,pdftitle={The Global Coverage Correlation Gap under Almost-Full Independence},pdfauthor={Maximilien Laval-Mullen}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{The Global Coverage Correlation Gap\\under Almost-Full Independence}
+\author{Maximilien Laval-Mullen}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For nonnegative weighted coverage functions on \(n\geq4\) elements under
+\((n-1)\)-wise independence, the global sharp retention coefficient is exactly
+the coefficient at total marginal mass one. No restriction on total marginal
+mass is needed. A single parity law at each marginal vector suffices for
+every coverage function simultaneously. The proof gives a strict margin
+for each proper feature of positive marginal mass and for the full feature
+when total mass exceeds one.
+\end{abstract}
+
+\section{Statement}
+Write \(N=[n]\). A coverage function here has the form
+\[
+ f_w(S)=\sum_{A\subseteq N} w_A1_{\{S\cap A\ne\varnothing\}},
+ \qquad w_A\geq0.
+\]
+Let \(R_n(1)\) be the sharp retention coefficient for all nonnegative
+monotone submodular objectives when the total marginal mass is exactly one
+\cite{parity}. Thus the guarantee at those marginals is that the best
+\((n-1)\)-wise independent value is at least \(R_n(1)\) times the best
+value with no dependence restriction. For even \(n\),
+\(R_n(1)=1-(1-1/n)^n+(1/n)^n\); in odd dimension the earlier
+fixed-total theorem gives an exact one-variable characterization.
+
+\begin{theorem}
+Let \(n\geq4\). For \(r\in\mathbb{R}\), the following are equivalent:
+\begin{enumerate}
+ \item For every \(x\in[0,1]^n\), there is a probability law \(q\) with
+ marginals \(x\) and \((n-1)\)-wise independent indicators such that
+ \(\mathbb E_q f_w\geq r\,\mathbb E_p f_w\) for every probability law
+ \(p\) with marginals \(x\) and every nonnegative weight vector \(w\).
+ \item \(r\leq R_n(1)\).
+\end{enumerate}
+In particular the worst-case ratio of the arbitrary-dependence value to
+the restricted value is \(1/R_n(1)\). At \(n=4\) this is \(16/11\)
+under \emph{three-wise}, not pairwise, independence.
+\end{theorem}
+
+The underlying parity representation and sharp fixed-marginal union
+bounds are due to Natarajan, Ramachandra, and Tan \cite{nrt}. The
+known high-total pairwise constructions \cite{counter,asymptotic}
+concern a different independence order, and do not give this
+finite-dimensional coverage guarantee. The result does not assert the
+same global coefficient for all monotone submodular functions.
+
+\section{Raising marginals without losing the union}
+For \(x\in[0,1]^n\) denote its product law by \(\pi_x\). An
+\((n-1)\)-wise independent law is a nonnegative vector of the form
+\(p(S)=\pi_x(S)+\delta(-1)^{|S|}\) \cite{nrt}.
+Suppose \(x_i\leq y_i\) for each \(i\), and let
+\[
+ k_i=\begin{cases}
+ (1-y_i)/(1-x_i),&x_i<1,\\
+ 1,&x_i=1,
+ \end{cases}
+ \qquad K=\prod_i k_i.
+\]
+Here \(0\leq k_i\leq1\), \(1-y_i=k_i(1-x_i)\), and
+\(y_i\geq k_i x_i\). Comparing the product cell by cell gives
+\(\pi_y(S)\geq K\pi_x(S)\), with equality at the empty cell.
+Hence
+\[
+ q(S)=\pi_y(S)+K\delta(-1)^{|S|}
+ \qquad
+ q(S)\geq Kp(S)\geq0,\qquad q(\varnothing)=Kp(\varnothing).
+ \tag{1}
+\]
+It has the new marginals and almost-full independence by the same
+parity representation. In particular raising marginals cannot reduce
+the achievable hit probability for the full feature.
+
+For any target \(x\) of total \(s>1\), start at \(x/s\), of total
+one. The known mass-one guarantee gives an almost-independent law
+whose full-feature hit is at least \(R_n(1)\): compare to a law on
+singletons having the required marginals. Raise to \(x\) using (1).
+Then some law at \(x\) has full-feature hit at least
+\[
+ 1-(1-R_n(1))\prod_{i=1}^n\frac{1-x_i}{1-x_i/s}>R_n(1).
+ \tag{2}
+\]
+Each denominator is positive, at least one ratio is strictly less
+than one, and \(R_n(1)<1\). This proves the strict high-total
+claim without assuming anything about the dependent law. For
+\(0<s\leq1\), the earlier low-total theorem already gives
+a full-feature hit of at least \(sR_n(1)\) \cite{parity}. At
+\(s=0\) the required lower bound is zero.
+
+\section{Proper features and sharpness}
+For a proper feature \(A\), its hit probability under any
+almost-independent law is always \(1-\prod_{i\in A}(1-x_i)\).
+Let \(t=\sum_{i\in A}x_i\). Pad the feature marginals by zeros
+to a vector of length \(m=n-1\). If \(0<t\leq1\), the
+arithmetic--geometric mean inequality bounds the hit probability from
+below by \(1-(1-t/m)^m\). Its ratio to \(t\) is
+\(m^{-1}\sum_{j=0}^{m-1}(1-t/m)^j\), a decreasing function
+of \(t\), and so is at least \(B_m=1-(1-1/m)^m\). If
+\(t>1\), divide just the feature marginals by \(t\)
+and then use monotonicity of the product-law hit. Thus for all \(t\)
+the hit is at least \(B_m\min(t,1)\). The dimension interlacing
+\cite{interlace} gives \(B_{n-1}>R_n(1)\) for \(n\geq5\);
+at \(n=4\) it follows directly from \(19/27>11/16\).
+This proves the strict margin on every proper feature with \(t>0\).
+
+All proper-feature hits are fixed, so a parity law that maximizes the
+full-feature hit simultaneously maximizes the hit for every feature.
+Such a law is obtained by taking the smallest feasible \(\delta\), namely
+minus the least product cell of even parity; the even cell for the empty
+set is included. For every feature this law gives a hit probability
+at least \(R_n(1)\min(t,1)\). The dependent hit probability is at most
+\(\min(t,1)\) by the union bound and the probability mass bound. Summing
+with weights \(w_A\geq0\) gives the desired universal law. Conversely,
+at total one the earlier sharp fixed-vector guarantee is witnessed by
+the full union indicator \cite{parity}. This is a single coverage
+feature, and therefore shows that no greater global coefficient works.
+
+\paragraph{Formal verification and assistance.}
+The \href{https://github.com/max-lavalmullen/math/blob/main/MathProofs/CorrelationGapCoverageGlobal.lean}{Lean~4 source}
+checks the marginal transport, sharp global equivalence, and both strict
+feature bounds. Dotshund (OpenAI) assisted with the proof, writing, and
+formal verification.
+
+\begin{thebibliography}{9}
+\bibitem{nrt} K.~Natarajan, A.~K.~Ramachandra, and C.~Tan.
+Probability bounds for \(n\) random events under \((n-1)\)-wise independence.
+\emph{Operations Research Letters}, 2023.
+\href{https://arxiv.org/abs/2211.01596}{arXiv:2211.01596}.
+\bibitem{counter} A.~Ramachandra and K.~Natarajan.
+Counterexample to a conjecture on the pairwise independent correlation gap using AI.
+\href{https://arxiv.org/abs/2606.19663}{arXiv:2606.19663}, 2026.
+\bibitem{asymptotic} A.~Ramachandra. Dimension dependent correlation gap bounds
+under restricted independence.
+\href{https://arxiv.org/abs/2609.02659}{arXiv:2609.02659}, 2026.
+\bibitem{parity} M.~Laval-Mullen. Even and odd dimensions in the low-mass
+correlation gap under almost-full independence, 2026.
+\href{https://github.com/max-lavalmullen/math/blob/65a42ab6b27bb50f5f8f0f8b64e3439fcfefb85c/Even_and_Odd_Dimensions_Correlation_Gap.pdf}{Preprint}.
+\bibitem{interlace} M.~Laval-Mullen. Interlacing and the odd-dimension gain
+for almost-full independence, 2026.
+\href{https://github.com/max-lavalmullen/math/blob/3cf04924603920cab360da0e63e9a0f1a789bf9d/Interlacing_and_Odd_Gain.pdf}{Preprint}.
+\end{thebibliography}
+\end{document}
