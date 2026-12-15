@@ -1,0 +1,163 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black}
+\newtheorem{theorem}{Theorem}
+\title{The Price of Hidden Order\\with Repeated Sure Offers}
+\author{Maximilien Laval-Mullen}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider a single-choice stopping problem with one random offer,
+one higher deterministic offer, and $m$ copies of a lower deterministic offer.
+The permutation is uniform. We compare the optimal rule that learns the order
+as it arrives with the optimal rule told the entire permutation, but not the
+random offer, in advance. We give the exact worst-case ratio as a finite maximum
+of explicit rational numbers. In particular, the sharp ratio for three offers
+is $24/25$, and this is a uniform sharp lower bound over the entire family.
+\end{abstract}
+
+\section{Model and result}
+Fix $m\ge0$, $0\le a\le b$, and a nonnegative finitely supported random
+variable $X$. There is one offer of value~$b$, $m$ offers of value~$a$,
+and one offer distributed as $X$. Arrival is a uniform independent permutation
+of the labels. The decision-maker sees the current label and value and can take
+that offer or irrevocably reject it. At most one offer can be taken; no
+selection gives zero. The expected optimal values are $H$ when future labels
+are hidden and $R$ when the ordering of labels is revealed in advance.
+In both cases the value of $X$ is revealed only at its arrival.
+These are two online benchmarks: $R$ is neither the best chosen permutation
+nor a prophet observing all values. The standard hidden-order Bellman recursion
+appears, for example, in D\"utting et al.~\cite{online}.
+
+\begin{theorem}\label{main}
+Let $\ell_{m,j}$ be defined for $0\le j\le m$ by
+\[
+ \ell_{m,j}=
+ \frac{j(2m-j+1)}{(m+1)\bigl((5m+10)j+4m+6\bigr)}.
+\]
+Then
+\[
+ H\ \ge\ \left(1-\max_{0\le j\le m}\ell_{m,j}\right)R .
+\]
+The constant is sharp: for every $m$ the ratio approaches the displayed
+value on a family with a two-point random offer. In particular the sharp
+three-offer ratio is $24/25$, and $H\ge(24/25)R$ for every $m$.
+\end{theorem}
+
+For $j<m$, the score $\ell_{m,j+1}$ is no smaller than $\ell_{m,j}$
+exactly when
+\[
+ (5m+10)j(j+1)\le (4m+6)(2m-2j).
+\]
+The left-hand side increases and the right-hand side decreases with $j$,
+so the maximizing index can be found from one cutoff. For the first few
+values $m=0,1,2,3$, the sharp ratios are $1$, $24/25$, $49/51$,
+and $131/136$, respectively.
+
+\section{The two Bellman values}
+Write $\mu=\mathbb E X$, $T(t)=\mathbb E\max(X,t)$, $A=\max(a,\mu)$,
+$B=T(a)$, and $C=T(b)$. Before either $b$ or $X$ arrives, any $a$
+can be skipped, since $b$ is still available. If $X$ arrives before~$b$,
+the continuation is $b$ regardless of the remaining labels, so both rules
+have value $C$ on this event of probability $1/2$.
+
+Otherwise $b$ arrives first among these two. If $r$ lower copies remain at
+that moment, the weight of this case is
+\[
+ \frac{r+1}{N},\qquad N=(m+1)(m+2),\qquad 0\le r\le m:
+\]
+the position of $b$ is fixed by $r$ and there are $r+1$ later positions
+for $X$. There are $N$ distinct ordered positions for these two labels.
+With $r=0$, both rules take the maximum of $b$ and $\mu$.
+For $r\ge1$, the hidden continuation after rejecting $b$ is
+\[
+ F_r=\frac{A+rB}{r+1}.
+\]
+Indeed $F_0=\mu$, and the next event is $X$ with probability $1/(r+1)$,
+or a lower sure offer otherwise. Thus
+$F_r=[B+r\max(a,F_{r-1})]/(r+1)$. At $r=1$ this gives the formula;
+at larger $r$, $F_{r-1}\ge A\ge a$ and induction proves it.
+For the revealed rule, the fixed suffix value is $A$ if $X$ is last
+among the remaining labels and $B$ otherwise. The difference at $b$ is
+therefore exactly a two-point convexity gap, not a payoff from seeing $X$
+in advance.
+
+If $b\le A$ or $B\le b$, this gap is zero for every $r$. In the central
+regime $A\le b\le B$, put $d=B-A$ and $x=b-A$. Then
+\begin{align}
+ R&=\frac C2+\frac{b+mB/2}{m+2},\\
+ R-H&=\frac{1}{N}\sum_{r=1}^m\min\{x,\,r(d-x)\}.\label{gap}
+\end{align}
+For the latter identity the weighted revealed value has numerator $b+rB$;
+the weighted hidden value has numerator
+$\max((r+1)b,A+rB)$. Their difference is the displayed minimum.
+
+\section{Sharp comparison}
+The elementary stop-loss inequality
+\[
+ b\bigl(T(a)-\mu\bigr)\le a\bigl(T(b)-\mu\bigr),\qquad 0\le a\le b,
+\]
+holds because $b(a-z)_+\le a(b-z)_+$ for every $z\ge0$.
+Also $A\ge a,\mu$, $C\ge B$, and $d\le A$ since $B\le a+\mu\le2A$.
+Hence
+\[
+ A(C-B)\ge a(C-B)\ge(b-a)(B-\mu)\ge x d .
+\]
+Since $x\le d\le A$, this implies $C\ge2d+x$ when $d>0$:
+after multiplication by $A$ the remaining nonnegative term is
+$(A-d)(A-x)$. Also $b\ge d+x$ and $B\ge2d$.
+With $t=x/d$, equations~\eqref{gap} give
+\begin{gather*}
+R\ge d\,W_m(t),\qquad R-H=\frac{d\,S_m(t)}{N},\\
+W_m(t)=1+\frac{m+1}{m+2}+\frac{t}{m+2}+\frac t2,\qquad
+S_m(t)=\sum_{r=1}^m\min\{t,r(1-t)\}.
+\end{gather*}
+The zero-gap cases need no division. The ratio $S_m/(NW_m)$ is
+a ratio of affine functions with positive denominator between successive
+breakpoints $t_j=j/(j+1)$, and the endpoint $1$ gives zero. On each interval
+its maximum is at an endpoint: any upper bound at both endpoints, when
+multiplied by $NW_m$, interpolates to every interior point.
+At $t_j$ summing the first $j$ linear contributions
+$r(1-t_j)$ and the remaining $(m-j)$ contributions $t_j$ gives
+\[
+ S_m(t_j)=\frac{j(2m-j+1)}{2(j+1)},\qquad
+ \frac{S_m(t_j)}{NW_m(t_j)}=\ell_{m,j}.
+\]
+This proves the lower bound. Cross-multiplication gives the index test
+in Section~1. The uniform bound $\ell_{m,j}\le1/25$ follows from
+\[
+ (m+1)(4m+6)+j(5m^2-35m-15)+25j^2\ge0 .
+\]
+For $m\ge7,j\ge1$, split the middle term as $5mj(m-7)-15j$;
+the last two terms combine to $j(25j-15)\ge0$. The finitely many
+$m\le6$ are direct checks.
+
+For sharpness fix a maximizing breakpoint $t_j$, take $a=1$ and
+$b=1+t_j$, and set $X=1/p$ with probability $p$ and $0$ otherwise.
+As $p\downarrow0$, $\mu=1$, $B=2-p$, and
+$C=1+(1-p)b$ for small enough $p$. The central regime holds
+and the displayed formulas give $R\to W_m(t_j)$ and
+$R-H\to S_m(t_j)/N$. This proves sharpness with finite-support laws
+throughout.
+
+\section*{Formal verification and contributions}
+The Lean files check finite-stage optimality, the position counts,
+the suffix recursion and both full decision trees, the affine interpolation,
+the exact closed constants and index test, and finite two-point witnesses
+arbitrarily close to the bound. The main result is
+\texttt{OrderValue.sharp\_game\_family}.
+The scope is the specified family: this does not settle hidden versus
+revealed order for arbitrary heterogeneous random offers.
+Maximilien Laval-Mullen directs the research project. Dot contributed to problem
+selection, derivation, formalization, and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{online}
+P. D\"utting, E. Gergatsouli, R. Rezvan, Y. Teng, and A. Tsigonias-Dimitriadis.
+Prophet secretary against the online optimal.
+\emph{ACM Conference on Economics and Computation}, 2023.
+\href{https://arxiv.org/abs/2305.11144}{arXiv:2305.11144}.
+\end{thebibliography}
+\end{document}

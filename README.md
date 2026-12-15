@@ -4,6 +4,9 @@ Welcome to `max-lavalmullen/math`, a growing collection of mathematical notes an
 
 ## Proof Index
 
+- **The Price of Hidden Order with Repeated Sure Offers** — [PDF](./Price_of_Hidden_Order_With_Repeated_Sure_Offers.pdf) · [LaTeX](./Price_of_Hidden_Order_With_Repeated_Sure_Offers.tex) · [Lean 4](./MathProofs/OrderValueRelease.lean)  
+  Gives the exact ratio between hidden- and revealed-permutation optimal stopping with one stochastic offer, one higher sure offer, and repeated lower sure offers.
+
 - **The Five-Event Phase Diagram under Four-Wise Independence** — [PDF](./Five_Event_Union_Phase_Diagram.pdf) · [LaTeX](./Five_Event_Union_Phase_Diagram.tex) · [Lean 4](./MathProofs/ThreeWiseSharp/OddTVFiveExact.lean)  
   Resolves which branch wins at every distance from uniform, including exact transition intervals and two upward jumps.
 
@@ -99,3 +102,9 @@ For every odd dimension at total marginal mass one, the exact union profile is a
 [PDF](Five_Event_Union_Phase_Diagram.pdf) · [LaTeX](Five_Event_Union_Phase_Diagram.tex) · [Lean main theorem](MathProofs/ThreeWiseSharp/OddTVFiveExact.lean) · [Lean boundary jumps](MathProofs/ThreeWiseSharp/OddTVFiveJumps.lean)
 
 Classifies the optimizing branches `1, 2, 3, 2, 1`, isolates the two algebraic ties, and proves both right-hand jumps. Reproduce with `lake build +MathProofs.ThreeWiseSharp.OddTVFiveJumps:olean`, then `lake env lean MathProofs/ThreeWiseSharp/OddTVFiveExact.lean` and `lake env lean MathProofs/ThreeWiseSharp/OddTVFiveJumps.lean` for the four named axiom audits.
+
+### The price of hidden order with repeated sure offers
+
+[PDF](Price_of_Hidden_Order_With_Repeated_Sure_Offers.pdf) · [LaTeX](Price_of_Hidden_Order_With_Repeated_Sure_Offers.tex) · [Lean proof and axiom audit](MathProofs/OrderValueRelease.lean)
+
+For one stochastic offer and repeated low deterministic offers plus one high deterministic offer, the exact loss from learning the order only on arrival is a finite maximum of explicit rational numbers. The uniform sharp retention is `24/25`. This is a comparison of two online policies, not against a prophet who sees values. Reproduce with `lake build +MathProofs.OrderValueRelease:olean` and `lake env lean MathProofs/OrderValueRelease.lean`.
