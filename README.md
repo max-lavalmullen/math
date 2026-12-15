@@ -66,3 +66,9 @@ The proof classifies every equality case for the sharp retention factor `11/16`,
 [PDF](Sharp_Separation_and_Stability.pdf) · [LaTeX](Sharp_Separation_and_Stability.tex) · [Lean audit](MathProofs/ThreeWiseSharp/Release.lean)
 
 The note gives the sharp `19/27` coefficient on the rays other than the full hit and quantifies how close a near-extremizer must be to the uniform-singleton law and the full-hit payoff. Run `lake build +MathProofs.ThreeWiseSharp.Release:olean`, then `lake env lean MathProofs/ThreeWiseSharp/Release.lean` for the named axiom audits.
+
+### The exact total-variation profile for the four-element full hit
+
+[PDF](Exact_TV_Profile_for_Four_Hits.pdf) · [LaTeX](Exact_TV_Profile_for_Four_Hits.tex) · [Lean proof](MathProofs/ThreeWiseSharp/ExactFullHitProfile.lean)
+
+At total marginal mass one, the optimum excess is quadratic up to total variation one half, then cubic, with a discontinuity at the transition. The proof also improves the leading coefficient in normalized-payoff law stability to the sharp value two. Run `lake build +MathProofs.ThreeWiseSharp.ExactFullHitProfile:olean`, then `lake env lean MathProofs/ThreeWiseSharp/ExactFullHitProfile.lean`.

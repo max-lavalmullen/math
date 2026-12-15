@@ -1,0 +1,138 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.98in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks,pdftitle={The Exact Total-Variation Profile for the Four-Element Full Hit},pdfauthor={Maximilien Laval-Mullen}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tv}{\operatorname{TV}}
+\title{The Exact Total-Variation Profile\\ for the Four-Element Full Hit}
+\author{Maximilien Laval-Mullen}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For four indicators whose marginals sum to one, we determine the
+smallest possible excess over the sharp full-hit value \(11/16\)
+at every distance from uniform singletons. The profile is quadratic
+up to total variation \(1/2\), then cubic, with a jump of \(25/432\)
+at the transition. A related bound improves the leading constant
+in near-extremal law stability for monotone submodular payoffs
+from \(\sqrt6\) to the sharp value \(2\).
+\end{abstract}
+
+\section{The profile}
+For \(x\in[0,1]^4\) with \(\sum_i x_i=1\), let \(p_x\) choose
+singleton \(i\) with probability \(x_i\), and let \(u\) choose a
+uniform singleton. Write \(h(S)=\mathbf1_{S\ne\varnothing}\).
+The even-parity endpoint \(q_x\) is the three-wise law maximizing
+the full hit, as in Natarajan, Ramachandra and Tan \cite{parity}.
+If \(\pi_x\) is the product law, this endpoint is
+\(q_x(S)=\pi_x(S)-(-1)^{|S|}\min_{|T|\,\mathrm{even}}\pi_x(T)\).
+At total marginal mass one, the all-hit cell is among the minimum
+even cells \cite{equality}. Thus
+\[
+ G(x):=\E_{q_x}h=1-\prod_i(1-x_i)+\prod_i x_i.
+\]
+
+\begin{theorem}[Exact profile]
+The attainable values of \(L=\tv(p_x,u)\) form \([0,3/4]\).
+At fixed \(L\), the minimum of \(G(x)-11/16\) is
+\[
+ F(L)=
+ \begin{cases}
+ L^2/4,&0\le L\le1/2,\\
+ L^2/3+(8/27)L^3,&1/2<L\le3/4.
+ \end{cases}
+\]
+The profile takes value \(1/16\) at \(1/2\) and has right limit
+\(13/108\) there.
+\end{theorem}
+
+Put \(y_i=x_i-1/4\), so \(\sum_i y_i=0\) and \(y_i\ge-1/4\).
+The variation is \(L=\tfrac12\sum_i|y_i|\), and expansion gives
+\[
+ G(x)-11/16=\sum_i( y_i^2/4+y_i^3/3).
+\]
+For \(L>0\), there are both nonnegative and negative coordinates.
+Let \(k\) count the nonnegative coordinates and \(r=4-k\).
+Their sums are \(L\) and \(-L\). The polynomial
+\(A(t)=t^2/4+t^3/3\) is convex on \([-1/4,\infty)\), so Jensen's
+inequality in the two groups gives the lower bound
+\[
+ \frac{L^2}{4}\left(\frac1k+\frac1r\right)
+  +\frac{L^3}{3}\left(\frac1{k^2}-\frac1{r^2}\right).
+\]
+The choice \(k=r=2\) gives \(L^2/4\), attainable for
+\(L\le1/2\) by taking two coordinates at each of \(1/4\pm L/2\).
+For \(k=1\) the bound is the stated cubic and is not below
+\(L^2/4\). For \(k=3\) it is \(L^2/3-(8/27)L^3\);
+this case requires \(L\le1/4\) and also does not improve the
+quadratic. If \(L>1/2\), the bounds on negative coordinates
+force \(r=3\). The equal-within-groups witness is then
+\((1/4+L,1/4-L/3,1/4-L/3,1/4-L/3)\), feasible up to \(3/4\).
+At least one coordinate of \(x\) is at least \(1/4\).
+Its contribution to \(\sum|x_i-1/4|\) is at most
+\(x_i+1/4-1/2\); for the other coordinates \(x_i+1/4\)
+suffices. Thus no larger distance is possible. This verifies
+both regimes and explains the jump: the two-positive minimizing
+configuration cannot continue past \(1/2\).
+
+\section{Sharpening near-extremal law stability}
+Let \(p\) be any comparator with marginals \(x\), and let \(f\)
+be a nonnegative monotone submodular payoff with
+\(f(\varnothing)=0\) and \(\E_pf=1\).
+Write \(\rho=11/16\), \(\gamma=7/432\),
+\(D=\E_{q_x}f-\rho\), and \(\eta=D/(1-D/\gamma)\).
+For \(D<\gamma\) we prove
+\[
+ \tv(p,u)\le 2\sqrt{\eta}+\left(\frac{128}{5}+\frac{32}{11}\right)\eta.
+\]
+At \(D\downarrow0\), the coefficient of \(\sqrt D\) tends to
+\(2\). The balanced two-up, two-down witnesses in Theorem~1
+attain the ratio \(\tv/\sqrt D=2\) exactly.
+
+To see the improvement, put \(s=\sum x_i\), \(v=\E_ph\), and
+\(H=\E_{q_x}h-\rho v\). The sharp off-ray separation
+\cite{stability} gives \(H\le\eta v\le\eta\).
+It also yields the estimates
+\( |s-1|\le64\eta/5\) and \(\min(s,1)-v\le16\eta/11\)
+as in that paper. For \(s\le1\), center at \(m=s/4\). The centered
+expansion has loss \((1/2-m)y^2+y^3/3\), convex for \(y\ge-m\);
+the same two-group calculation bounds its sum below by one
+quarter of the squared half-\(\ell^1\) deviation. Indeed the
+quadratic coefficient is at least \(1/4\), and the only case
+with a negative cubic term has \(L\le m\le1/4\). The remaining
+scalar excess at total \(s\) is nonnegative. For \(s>1\), scale
+the marginals to sum one, then raise the coordinates
+independently conditional on failure. This preserves three-wise
+independence and does not lower the full-hit expectation.
+The two cases therefore bound the respective centered or scaled
+half-\(\ell^1\) deviations by \(2\sqrt\eta\).
+Finally the comparator's mass off the singletons is at most
+\(s+1-2v=|s-1|+2(\min(s,1)-v)\).
+Comparing the singleton masses to the marginals adds at most
+another total-drift term \(|s-1|\), giving the stated bound.
+
+\section*{Formal verification and credit}
+The Lean 4 sources verify the attainable range, both directions
+of the exact profile, the right-hand limit, and the improved
+payoff-cone law bound under the stated normalizations. They
+reuse the published parity and sharp-separation components;
+the theorem audits report only the standard Lean axioms.
+Maximilien Laval-Mullen leads the project and selected the
+research direction. Dotshund (OpenAI) assisted with derivation,
+formalization, and writing. No outside review is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{parity} K. Natarajan, A. K. Ramachandra, and C. Tan.
+Probability bounds for \(n\) random events under \((n-1)\)-wise
+independence. \emph{Operations Research Letters}, 51:116--122, 2023.
+\href{https://arxiv.org/abs/2211.01596}{arXiv:2211.01596}.
+\bibitem{equality} M. Laval-Mullen. Equality in the four-element
+three-wise correlation gap. Preprint, 2026.
+\href{https://github.com/max-lavalmullen/math/commit/bd5a7c1dfe5a7ec006d2a40e52d67c0b2ef6fbcf}{Repository}.
+\bibitem{stability} M. Laval-Mullen. Sharp separation and stability
+for the four-element three-wise correlation gap. Preprint, 2026.
+\href{https://github.com/max-lavalmullen/math/commit/59a2835525276ff0a322868b14fa32386ff0e977}{Repository}.
+\end{thebibliography}
+\end{document}
