@@ -4,6 +4,9 @@ Welcome to `max-lavalmullen/math`, a growing collection of mathematical notes an
 
 ## Proof Index
 
+- **A 94% Retention Bound for Three Offers in Hidden Random Order** — [PDF](./Three_Offers_94_Percent.pdf) · [LaTeX](./Three_Offers_94_Percent.tex) · [Lean 4](./MathProofs/OrderValueUniversal94.lean)  
+  For three independent integrable offers, seeing labels only as they arrive retains at least `47/50` of the payoff from knowing the permutation in advance. The proof checks an exact dyadic cover; the constant is not claimed to be sharp. Replay with `lake build MathProofs.OrderValueUniversal94 MathProofs.OrderValueExactTransfer`.
+
 - **Four-Atom Extremizers for Three Offers in Hidden Random Order** — [PDF](./Four_Atom_Envelopes.pdf) · [LaTeX](./Four_Atom_Envelopes.tex) · [Lean 4](./MathProofs/OrderValueCapPanel.lean)  
   Fixes a panel of means and capped expectations, then gives exact conditional extremes for the hidden value and the gain from order disclosure. Every strict retention counterexample reduces to four-point laws.
 

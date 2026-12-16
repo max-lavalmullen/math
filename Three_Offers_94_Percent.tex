@@ -1,0 +1,146 @@
+\documentclass[11pt]{article}
+\usepackage{lmodern,amssymb,amsthm,geometry}
+\usepackage[T1]{fontenc}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pos}[1]{[#1]_+}
+\title{A 94\% Retention Bound for Three Offers\\in Hidden Random Order}
+\author{Maximilien Laval-Mullen}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For three independent nonnegative integrable offers in uniform random order,
+the optimal expected reward with labels disclosed on arrival is at least
+$47/50$ of the optimal expected reward with the entire permutation disclosed
+in advance. The proof reduces the comparison to eight bounded real parameters
+and certifies a dyadic cover by outward-rounded integer arithmetic.
+The universal constant is not claimed to be sharp.
+\end{abstract}
+
+\section{The two online values}
+The offers have known laws and the random permutation is independent of
+their values. At each arrival the decision maker sees both label and value;
+accepting ends play and passing all offers pays zero. Let $H$ be the value
+when the future order is hidden and $R$ the value when the permutation is
+announced before play. The comparison keeps the distribution of the order
+fixed and does not give either player advance knowledge of values.
+In particular $R$ is not the expected realized maximum or the value
+of a selected order. These distinctions are relevant in the prophet-inequality
+literature \cite{separating,bubna}.
+
+For offer $i$ write $\mu_i=\E X_i$,
+$C_i(t)=\E\min(X_i,t)$, and $T_i(t)=\E\max(X_i,t)$.
+For first label $i$, let $L_i\le U_i$ be the sorted pair
+$T_j(\mu_k),T_k(\mu_j)$ where $\{i,j,k\}=\{1,2,3\}$, and
+let $m_i=(L_i+U_i)/2$. Backward induction yields
+\[
+ H=\frac13\sum_i T_i(m_i),\qquad
+ J:=12(R-H)=\sum_i J_i,\quad
+ J_i=2\{T_i(L_i)+T_i(U_i)-2T_i(m_i)\}.
+\]
+Indeed, when one offer remains it is optimal to accept it. With two left,
+the current label determines the last label. In the hidden case the two
+continuations at the first offer are equally likely, even conditional on
+the first value, by independence. Thus the first hidden threshold is their
+average, while the announced threshold is the realized continuation.
+The maximizing threshold decisions are measurable.
+
+\begin{theorem}
+For all such triples $H\ge (47/50)R$. For at least one finitely supported
+triple $H/R=338876/353833<24/25$, so the optimal universal factor lies
+between $47/50$ and $338876/353833$.
+\end{theorem}
+
+\section{Enclosing the value of the announcement}
+For row $i$, write $t\le u$ for the opposing means,
+$s$ for the secant slope of $C_i$ between $t$ and $u$,
+$E=\mu_i-C_i(u)$, $d=U_i-L_i$, and $\delta=m_i-u$.
+Both continuations are at least $u$, so $\delta\ge0$.
+At coincident positive cuts use $s=C_i(u)/u$; at two zero cuts use $s=1$.
+In every case $s$ bounds the probability of $X_i>u$ from above.
+Using $T_i(m_i)=m_i+\E(X_i-m_i)_+$, one obtains the lower bound
+\[
+ h_i:=\max\{m_i,\mu_i,m_i+\pos{E-\delta s}\}\le T_i(m_i).
+\]
+The pointwise integrand for $J_i$ is the nonnegative tent on $[L_i,U_i]$,
+with height $d$ at $m_i$. It is bounded by $d$ on $X_i>u$ and vanishes
+otherwise. If $\delta>0$ it is also bounded by
+$d(X_i-u)_+/\delta$: this follows by checking its two linear sides.
+Consequently
+\[
+ J_i\le j_i:=d\min\{s,E/\delta\},
+\]
+where the quotient restriction is dropped for $\delta=0$.
+These inequalities also cover $d=0$.
+
+Normalize the largest mean to one and sort the means as $a\le b\le1$.
+The all-zero case has $H=R=0$. Write $a=b\alpha$ and use
+$\alpha,b\in[0,1]$. Write the lower opposing caps as
+$x=C_1(b)=a\xi$, $y=C_2(a)=a\eta$, and $z=C_3(a)=a\zeta$.
+The upper opposing caps $p=C_1(1),v=C_2(1),w=C_3(b)$ can be written
+\[\begin{array}{r@{}l}
+ p&=x+\kappa_1\min\{a-x,1-b,\alpha\xi(1-b)\},\\
+ v&=y+\kappa_2\min\{b-y,1-a,\eta(1-a)\},\\
+ w&=z+\kappa_3\min\{b-z,b-a,\zeta(b-a)\}.
+\end{array}\]
+Each cap increment is nonnegative and bounded by the remaining mean,
+the gap between cuts, and the gap times the lower-cap average slope.
+For the third row the remaining-mean restriction may be replaced by the
+stronger $b-z$, since $C_3(b)\le b$.
+At zero denominators the corresponding free parameter may be chosen
+to respect the stated slope conventions. The certificate uses the
+upper-row bounds to handle degeneracies directly.
+
+\section{Exact certificate}
+Let $S=2^{40}$. The checker bounds each normalized input by closed
+integer-endpoint intervals divided by $S$. It uses ordinary interval
+addition and subtraction, and rounds the minimum and maximum of the four
+endpoint products outward after division by $S$. In an upper bound on a
+ratio capped at one, it uses the upper numerator and the lower
+denominator; if the latter is not positive it uses one. The resulting
+$s$ and $j_i$ are bounded upward and the $h_i$ downward.
+The explicitly checked leaf margin is $12\sum_i h_i^{\rm lo}
+-47\sum_i j_i^{\rm hi}\ge0$ in the scaled integer units.
+Since $\sum_i h_i\le3H$ and $J\le\sum_i j_i$, the margin gives
+$47J\le36H$. Substituting $J=12(R-H)$ proves the estimate.
+
+Starting from $[0,1]^8$, each branch splits one coordinate at its dyadic
+midpoint. Both closed children cover the parent. The certificate has
+63,253 leaves; Lean verifies the margin in each leaf and the cover by
+induction on the tree. An external search supplies the split choices but is
+not a trusted part of the proof. The finite theorem is
+\textnormal{policy\_three\_47\_over\_50}; the rounding and coverage arguments
+are separate from the numerical data.
+
+\newpage
+\section{Integrable laws and the upper bound}
+If offers $X,Y$ are coupled then
+$|\E\max(X,s)-\E\max(Y,t)|\le\E|X-Y|+|s-t|$.
+Iterating this estimate in the two backward recurrences bounds the
+change in each game value by the sum of the three marginal $L^1$ errors.
+Nonnegative simple functions approximate each integrable offer in $L^1$.
+Thus the finite inequality passes to the integral recurrences, as checked
+in Lean by \textnormal{integral\_three\_47\_over\_50}. Ordinary backward
+conditioning gives their optimal-stopping interpretation for independent
+offers.
+
+For the upper bound, take $X$ equal to $6000/11$ with probability $1/1000$
+and zero otherwise, $Y$ equal to $6/11$ with probability $1/4$ and $14/11$
+otherwise, and $Z=1$. The respective values are
+$H=84719/66000$ and $R=353833/264000$, as obtained by the six
+continuations above. These give the ratio in the theorem.
+
+\paragraph{Research disclosure.}
+This note was developed with substantial assistance from OpenAI's ChatGPT.
+The formal scripts record the precise statements checked by the Lean kernel.
+\begin{thebibliography}{9}
+\bibitem{separating} G. Giambartolomei, F. Mallmann-Trenn, and R. Saona.
+\emph{Prophet Inequalities: Separating Random Order from Order Selection}.
+arXiv:2304.04024, v6, 2024.
+\bibitem{bubna} A. Bubna and A. Chiplunkar.
+\emph{Prophet Inequality: Order Selection Beats Random Order}.
+ACM EC, 2023. doi:10.1145/3580507.3597687.
+\end{thebibliography}
+\end{document}

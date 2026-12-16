@@ -1,0 +1,7 @@
+import MathProofs.DyadicCertificate47Part0001
+import MathProofs.DyadicCertificate47Part0002
+import MathProofs.OrderValueDyadicAttach
+namespace OrderValueDyadic
+set_option maxHeartbeats 200000000
+def Jr1011101 : packetAt 47 12 ![⟨824633720832,1099511627776⟩, ⟨412316860416,549755813888⟩, ⟨0,549755813888⟩, ⟨549755813888,1099511627776⟩, ⟨0,1099511627776⟩, ⟨0,1099511627776⟩, ⟨0,1099511627776⟩, ⟨0,1099511627776⟩] := joinAt ![⟨824633720832,1099511627776⟩, ⟨412316860416,549755813888⟩, ⟨0,549755813888⟩, ⟨549755813888,1099511627776⟩, ⟨0,1099511627776⟩, ⟨0,1099511627776⟩, ⟨0,1099511627776⟩, ⟨0,1099511627776⟩] 2 (by funext i; fin_cases i <;> decide +kernel) (by funext i; fin_cases i <;> decide +kernel) Pr10111010 Pr10111011
+end OrderValueDyadic
