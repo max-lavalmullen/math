@@ -6,6 +6,8 @@ Welcome to `max-lavalmullen/math`, a growing collection of mathematical notes an
 
 - **The Price of Hidden Order with Repeated Sure Offers** — [PDF](./Price_of_Hidden_Order_With_Repeated_Sure_Offers.pdf) · [LaTeX](./Price_of_Hidden_Order_With_Repeated_Sure_Offers.tex) · [Lean 4](./MathProofs/OrderValueRelease.lean)  
   Gives the exact ratio between hidden- and revealed-permutation optimal stopping with one stochastic offer, one higher sure offer, and repeated lower sure offers.
+- **Three Offers in Hidden Order: A Guarantee and a Counterexample** — [PDF](./Three_Offers_Hidden_Order.pdf) · [LaTeX](./Three_Offers_Hidden_Order.tex) · [Lean 4](./MathProofs/OrderValueSpread.lean)  
+  For three independent finite laws, the hidden-order optimum retains at least `8/9` of the value when the uniformly random label permutation is announced. An exact rational example disproves `24/25` beyond the two-sure-offer case.
 
 - **The Five-Event Phase Diagram under Four-Wise Independence** — [PDF](./Five_Event_Union_Phase_Diagram.pdf) · [LaTeX](./Five_Event_Union_Phase_Diagram.tex) · [Lean 4](./MathProofs/ThreeWiseSharp/OddTVFiveExact.lean)  
   Resolves which branch wins at every distance from uniform, including exact transition intervals and two upward jumps.
@@ -108,3 +110,9 @@ Classifies the optimizing branches `1, 2, 3, 2, 1`, isolates the two algebraic t
 [PDF](Price_of_Hidden_Order_With_Repeated_Sure_Offers.pdf) · [LaTeX](Price_of_Hidden_Order_With_Repeated_Sure_Offers.tex) · [Lean proof and axiom audit](MathProofs/OrderValueRelease.lean)
 
 For one stochastic offer and repeated low deterministic offers plus one high deterministic offer, the exact loss from learning the order only on arrival is a finite maximum of explicit rational numbers. The uniform sharp retention is `24/25`. This is a comparison of two online policies, not against a prophet who sees values. Reproduce with `lake build +MathProofs.OrderValueRelease:olean` and `lake env lean MathProofs/OrderValueRelease.lean`.
+
+### Three offers in hidden order
+
+[PDF](Three_Offers_Hidden_Order.pdf) · [LaTeX](Three_Offers_Hidden_Order.tex) · [Lean guarantee](MathProofs/OrderValueSpread.lean) · [Lean counterexample](MathProofs/OrderValueCounterexample.lean)
+
+The proof establishes the universal `8/9` retention floor and computes the exact counterexample ratio `338876/353833 < 24/25`. On the pinned Lean 4.22.0 and Mathlib toolchain, run `lake build +MathProofs.OrderValueSpread:olean`; then run `lake env lean MathProofs/OrderValueCounterexample.lean` and `lake env lean MathProofs/OrderValueSpread.lean` for the model, theorem, and axiom audits.

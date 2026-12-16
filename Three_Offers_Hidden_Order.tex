@@ -1,0 +1,164 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
+\newtheorem{theorem}{Theorem}
+\title{Three Offers in Hidden Order:\\A Guarantee and a Counterexample}
+\author{Maximilien Laval-Mullen}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Three independent nonnegative offers arrive in a uniformly random order; one
+can be accepted. Relative to an online decision-maker told the label
+permutation in advance, the best rule that learns labels only on arrival
+retains at least $8/9$ in expectation. Two binary offers and one sure offer
+give an exact ratio $338876/353833<24/25$. Thus the sharp $24/25$ guarantee
+for one stochastic and two sure offers does not extend to general triples.
+We do not determine the sharp constant for general triples.
+\end{abstract}
+
+\section{Model and statements}
+All three laws are known and finitely supported. A uniform permutation of the
+labels is drawn independently of all values. An offer's value is observed
+only at its arrival, and acceptance is irrevocable. No acceptance pays zero.
+Write $H$ for the optimal expected payoff when labels are learned as they
+arrive and $R$ for the expected optimal payoff when the entire permutation
+is announced before any value is drawn. Both decision-makers are online
+with respect to values. The reference value $R$ averages the optima for all
+six permutations rather than taking their maximum.
+
+\begin{theorem}\label{thm:main}
+Every such triple satisfies $H\ge(8/9)R$. For the independent laws
+\[
+\begin{array}{c|cc}
+ & \text{values} & \text{probabilities, in order}\\\hline
+ X & 0,\ 6000/11 & 999/1000,\ 1/1000\\
+ Y & 6/11,\ 14/11 & 3/4,\ 1/4\\
+ Z & 1 & 1
+\end{array}
+\]
+the optimal ratio is precisely $338876/353833$, about $0.957729$.
+\end{theorem}
+
+The hidden benchmark uses the usual prophet-secretary Bellman
+recursion~\cite{online}. Order information is also studied by Ezra et
+al.~\cite{ezra}, whose order-competitive ratio uses a worst order rather than
+the uniform-order average used here. The companion note~\cite{sure} proves
+$24/25$ in the restricted three-offer setting with two sure offers.
+\clearpage
+
+\section{Proof of the universal bound}
+Let $\mu_i=\mathbb E X_i$, $T_i(t)=\mathbb E\max(X_i,t)$, and
+$C_i(t)=\mathbb E\min(X_i,t)$. Write $A_{ij}=T_i(\mu_j)$.
+For first offer $i$ and remaining labels $j,k$, the hidden-order
+continuation is $M_i=(A_{jk}+A_{kj})/2$, while the revealed-order
+continuation is equally likely to be $A_{jk}$ or $A_{kj}$.
+Independence makes these continuations independent of the observed
+value of offer $i$. Maximizing between the observed value and the
+continuation at each node gives
+\[
+ H=\frac13\sum_iT_i(M_i),\qquad
+ R=\frac16\sum_i\bigl[T_i(A_{jk})+T_i(A_{kj})\bigr].
+\]
+Backward induction gives both attainment and optimality; randomization at
+a decision node cannot exceed the maximum of its two alternatives.
+
+For $L\le U$ and $M=(L+U)/2$, the function
+\[
+ 2\{\max(x,L)+\max(x,U)-2\max(x,M)\}
+\]
+vanishes off $[L,U]$ and has height $U-L$ at $M$. Averaging over
+$x=X_i$ and summing over the three first labels proves
+\[
+ 12(R-H)\le D:=\sum_{j<k}|A_{jk}-A_{kj}|.
+\]
+Also $6H\ge P:=\sum_{j\ne k}A_{jk}$ because $T_i(M_i)\ge M_i$.
+
+It remains to show $4D\le P$. Sort the means as $a\le b\le c$, naming
+the respective offers $X,Y,Z$. Put
+\[
+ x=C_X(b),\quad y=C_Y(a),\quad z=C_Z(a),\quad
+ p=C_X(c),\quad u=C_Y(c),\quad v=C_Z(b).
+\]
+Since $\max(s,t)+\min(s,t)=s+t$, we have
+\[
+ D=|x-y|+|p-z|+|u-v|,\qquad P=4(a+b+c)-(x+y+z+p+u+v).
+\]
+The capped expectation is nonnegative, bounded by both its cutoff and
+the mean, and nondecreasing and $1$-Lipschitz in the cutoff. Hence all
+entries of the following vector $g$ are nonnegative:
+\begin{multline*}
+(a,b-a,c-b,x,y,z,\ a-x,a-y,a-z,\ a-p,b-u,b-v,\\
+ p-x,u-y,v-z,\ c-b-p+x,c-a-u+y,b-a-v+z).
+\end{multline*}
+For each sign choice $s=(s_1,s_2,s_3)\in\{+1,-1\}^3$, the table on the
+next page writes $P-4[s_1(x-y)+s_2(p-z)+s_3(u-v)]$ as a nonnegative
+linear combination of these entries. Taking each sign equal to the sign
+of the relevant difference gives $4D\le P$. Combining the bounds,
+$12(R-H)\le D\le P/4\le 3H/2$. Thus $8R\le9H$.
+
+\clearpage
+\section{Certificates and exact example}
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+$s$ & Coefficient identity in $g$ (entries indexed from $1$)\\
+\midrule
+$+++ $ & $3g_2+g_3+6g_6+5g_7+5g_{10}+2g_{11}+3g_{15}+3g_{17}$\\
+$++- $ & $6g_5+6g_7+4g_{10}+2g_{12}+6g_{14}+g_{16}+3g_{17}+3g_{18}$\\
+$+-+ $ & $6g_1+2g_7+2g_{11}+2g_{12}+3g_{13}+g_{14}+5g_{15}+4g_{17}$\\
+$+-- $ & $4g_3+6g_5+2g_7+2g_9+8g_{12}+3g_{13}+3g_{14}+3g_{15}$\\
+$-++ $ & $g_3+6g_6+2g_8+2g_{10}+8g_{11}+3g_{14}+3g_{15}+3g_{16}$\\
+$-+- $ & $6g_1+2g_{10}+2g_{11}+2g_{12}+6g_{14}+3g_{16}+g_{17}+3g_{18}$\\
+$--+ $ & $6g_4+8g_8+2g_{11}+2g_{12}+3g_{13}+g_{14}+5g_{15}+4g_{17}$\\
+$--- $ & $4g_3+6g_4+4g_9+2g_{11}+6g_{12}+3g_{13}+5g_{14}+g_{15}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the example in Theorem~\ref{thm:main}, the means of $X,Y,Z$
+are $6/11$, $8/11$, and $1$. The conditional values obtained by putting
+the exact binary laws into the Bellman formula are
+\[
+\begin{array}{c|c|cc}
+ \text{first label }i&T_i(M_i)&T_i(A_{jk})&T_i(A_{kj})\\\hline
+ X&138909/88000&70953/44000&16989/11000\\
+ Y&111967/88000&47/44&16989/11000\\
+ Z&1&159/125&1
+\end{array}
+\]
+Here $(i,j,k)$ runs over cyclic permutations of $(X,Y,Z)$. The hidden
+column averages to $84719/66000$. The six revealed values average to
+$353833/264000$. Therefore the ratio is $338876/353833<24/25$.
+
+\paragraph{Formal verification.}
+The verification covers both attainable optima without restricting the
+competing policies to thresholds. The Lean modules are:
+\begin{quote}
+\texttt{OrderValueCounterexample.lean}: Bellman formulas and exact values.\\
+\texttt{OrderValueSpread.lean}: universal spread and retention bounds.
+\end{quote}
+
+\paragraph{Credits.}
+Maximilien Laval-Mullen initiated and directed the research project and
+specified its verification standard. OpenAI Dot developed the calculations,
+draft and Lean formalization. This note is not presented as externally reviewed.
+
+\begin{thebibliography}{3}
+\bibitem{online}
+P. D\"utting, E. Gergatsouli, R. Rezvan, Y. Teng and A. Tsigonias-Dimitriadis,
+\emph{Prophet Secretary Against the Online Optimal},
+\href{https://arxiv.org/abs/2305.11144}{arXiv:2305.11144}, 2023.
+\bibitem{ezra}
+T. Ezra, M. Feldman, N. Gravin and Z. G. Tang,
+\emph{Who Is Next in Line? On the Significance of Knowing the Arrival
+Order in Bayesian Online Settings},
+\href{https://arxiv.org/abs/2202.09215}{arXiv:2202.09215}, 2022.
+\bibitem{sure}
+M. Laval-Mullen, \emph{The Price of Hidden Order with Repeated Sure Offers},
+\href{https://github.com/max-lavalmullen/math/blob/8ce3b0749594fbee8d9b881307cdad5390c5a32f/Price_of_Hidden_Order_With_Repeated_Sure_Offers.pdf}{project note}, 2026.
+\end{thebibliography}
+\end{document}
