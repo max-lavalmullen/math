@@ -4,6 +4,9 @@ Welcome to `max-lavalmullen/math`, a growing collection of mathematical notes an
 
 ## Proof Index
 
+- **Four-Atom Extremizers for Three Offers in Hidden Random Order** — [PDF](./Four_Atom_Envelopes.pdf) · [LaTeX](./Four_Atom_Envelopes.tex) · [Lean 4](./MathProofs/OrderValueCapPanel.lean)  
+  Fixes a panel of means and capped expectations, then gives exact conditional extremes for the hidden value and the gain from order disclosure. Every strict retention counterexample reduces to four-point laws.
+
 - **The Price of Hidden Order with Repeated Sure Offers** — [PDF](./Price_of_Hidden_Order_With_Repeated_Sure_Offers.pdf) · [LaTeX](./Price_of_Hidden_Order_With_Repeated_Sure_Offers.tex) · [Lean 4](./MathProofs/OrderValueRelease.lean)  
   Gives the exact ratio between hidden- and revealed-permutation optimal stopping with one stochastic offer, one higher sure offer, and repeated lower sure offers.
 - **Three Offers in Hidden Order: A Guarantee and a Counterexample** — [PDF](./Three_Offers_Hidden_Order.pdf) · [LaTeX](./Three_Offers_Hidden_Order.tex) · [Lean 4](./MathProofs/OrderValueSpread.lean)  
@@ -116,3 +119,7 @@ For one stochastic offer and repeated low deterministic offers plus one high det
 [PDF](Three_Offers_Hidden_Order.pdf) · [LaTeX](Three_Offers_Hidden_Order.tex) · [Lean guarantee](MathProofs/OrderValueSpread.lean) · [Lean counterexample](MathProofs/OrderValueCounterexample.lean)
 
 The proof establishes the universal `8/9` retention floor and computes the exact counterexample ratio `338876/353833 < 24/25`. On the pinned Lean 4.22.0 and Mathlib toolchain, run `lake build +MathProofs.OrderValueSpread:olean`; then run `lake env lean MathProofs/OrderValueCounterexample.lean` and `lake env lean MathProofs/OrderValueSpread.lean` for the model, theorem, and axiom audits.
+
+### Four-atom extremizers for three hidden-order offers
+
+Run `lake build +MathProofs.OrderValueCapPanel:olean`, then `lake env lean MathProofs/OrderValueEnvelopeSharp.lean`, `lake env lean MathProofs/OrderValueFourAtomModel.lean`, and `lake env lean MathProofs/OrderValueCapPanel.lean`. The axiom audits cover the simultaneous row extremizers, the fixed-panel result, and the four-point test for every proposed retention factor in `[0,1]`.
