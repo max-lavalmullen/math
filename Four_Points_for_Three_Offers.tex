@@ -1,0 +1,141 @@
+\documentclass[11pt]{article}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[left=0.85in,right=0.85in,top=0.70in,bottom=0.75in]{geometry}
+\newcommand{\R}{\mathrm{R}}
+\newcommand{\E}{\mathrm{E}}
+\title{Four Support Points Suffice for Three-Offer Order Information}
+\author{Maximilien Laval-Mullen}
+\date{\vspace{-0.5em}December 17, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For three independent nonnegative integrable offers in uniform random order,
+we compare the expected optimal reward when labels are learned on arrival
+with the reward when the full permutation is known in advance.
+Both values and all three means can be preserved exactly by replacing
+each offer with one supported on at most four points.
+The proof interpolates a finite panel of stop-loss evaluations onto
+seven ordered knots and pools adjacent knots. Four points are necessary
+for general five-strike panels with a prescribed mean; this does not
+establish necessity for the two stopping values alone.
+\end{abstract}
+
+\section{An exact reduction for order information}
+For offer \(X_i\) set \(F_i(t)=\E\max(X_i,t)\) and
+\(m_i=F_i(0)\). The permutation is independent of the offers.
+Write \(H\) for the optimal expected reward when labels arrive with
+the offers and \(R\) for the optimal expected reward when the full
+permutation is given upfront. In either case the decision maker knows
+the offer laws. Conditioned on the first label \(i\), the other two labels
+\(j,k\) arrive in either order with equal probability. Their continuation
+value without advance order information is
+\[
+ b_{jk}=\frac{1}{2}\bigl(F_j(m_k)+F_k(m_j)\bigr).
+\]
+With advance order information the continuation is \(F_j(m_k)\) if
+\(j\) is next, and \(F_k(m_j)\) otherwise. Independence makes each
+continuation value independent of the observed first offer. Backward
+induction gives
+\[
+ H=\frac{1}{3}\sum_i F_i(b_{jk}),\qquad
+ R=\frac{1}{6}\sum_i\bigl(F_i(F_j(m_k))+F_i(F_k(m_j))\bigr),
+\]
+where for each \(i\), \(j,k\) are the two remaining labels.
+
+\medskip
+\noindent\textbf{Theorem 1.}
+For every such triple there is a triple of independent nonnegative
+offers supported on at most four points each with the same three means
+and the same pair \((H,R)\).
+
+\smallskip
+\noindent\emph{Proof.}
+Fix the other two offers while replacing offer \(i\). The formulas use
+\(F_i\) only at
+\[
+ 0,\quad m_j,\quad m_k,\quad F_j(m_k),\quad F_k(m_j),\quad b_{jk}.
+\]
+All these arguments are nonnegative. The panel lemma below exactly
+matches the six evaluations with a four-point replacement. Redo the
+same step for the other two offers, using the current laws at each step.
+This preserves both values at every step and the individual means
+throughout. Taking the product of the final three laws ensures
+independence. Almost-sure nonnegativity is enough, as changing values
+on null sets does not change the stage functions. \hfill\rule{1ex}{1ex}
+
+In particular the attainable pairs \((H,R)\), even conditional on
+prescribed individual means, are the same in the two models.
+Thus the infimum of \(H/R\) over nonzero triples is unchanged by restricting
+to four-point laws. No limiting argument is needed, and this reduction
+does not determine that infimum. It differs from reducing only a bound
+on the value or considering a restricted parametric family.
+
+\section{Five strike evaluations and a mean}
+
+\noindent\textbf{Lemma 2.}
+Given any nonnegative integrable \(X\) and five nonnegative strikes
+\(t_1,\ldots,t_5\), a law with at most four support points has the same
+mean and the same \(\E\max(X,t_j)\) at all five strikes.
+
+\smallskip
+\noindent\emph{Proof.}
+First partition the outcome space by the number of strikes not exceeding
+\(X\). No strike cuts the interior of the range of values on any cell:
+if two values straddled a strike, the larger would pass strictly more
+strikes. Replace \(X\) on each positive-mass cell by its conditional
+mean. Every hinge \(x\mapsto\max(x,t_j)\) is affine on the closure of
+each cell's range, so the replacement keeps all the required expectations,
+including the mean. It produces a finite law \(M\).
+
+Next take the seven knots consisting of zero, the five strikes in sorted
+order, and a final knot at least as large as the largest strike and every
+atom of \(M\). An atom exactly at a knot is kept there. Otherwise split its
+mass between the neighboring knots in the proportions that preserve
+its location as a weighted mean. Every evaluated hinge is affine
+on that interval. Accumulate all masses into the seven positions,
+including zero-weight entries if necessary.
+
+Finally pair the first and second positions, the third and fourth,
+and the fifth and sixth. In each pair replace the two masses by their sum
+at the weighted mean; keep the seventh position separately. Each pair
+again lies between neighboring knots, so every evaluation is unchanged.
+Coincident knots and empty pairs cause no difficulty. The result has
+at most four atoms. \hfill\rule{1ex}{1ex}
+
+\section{The panel bound is sharp}
+Take the uniform law on \(\{0,2,4,6\}\) and evaluate it at
+\(0,1,2,3,4,5\). For any matching law put \(f_t(x)=\max(x,t)\).
+The two nonnegative tents \(f_0+f_2-2f_1\) and
+\(f_2+f_4-2f_3\) have zero expectation. Their positive sets
+are \((0,2)\) and \((2,4)\), so any matching nonnegative law lives on
+\(\{0,2\}\cup[4,\infty)\).
+The expectations of the following four functions are all \(1/4\):
+\[
+ f_1-f_0,\qquad (f_3-f_2)-(f_1-f_0),\qquad
+ (f_5-f_4)-(f_3-f_2),\qquad f_5-5.
+\]
+On the allowed support their positive sets are pairwise disjoint:
+\(\{0\}\), \(\{2\}\), \([4,5)\), and \((5,\infty)\), respectively.
+A finite matching law therefore needs at least four support points.
+This panel example, formalized as \textit{four\_point\_panel\_sharp},
+does not prove that preserving only the two stopping values
+requires four points.
+
+\section{Scope and verification}
+The reduction concerns an online benchmark with extra order information,
+not the offline maximum. For general background on random-order stopping
+and online benchmarks see D\"utting et al., \emph{Prophet Secretary
+Against the Online Optimal}, arXiv:2305.11144. For adjacent exact
+reductions in this particular three-offer model see the cap-panel and
+rare-spike results in the accompanying repository. The interpolation
+argument here uses only affine pieces of the hinge functions, not
+assumptions of bounded support, continuity, or a parametric law.
+
+The Lean development matches Theorem 1 through
+\textit{integral\_three\_exact\_four\_point\_ae} and the panel lemma through
+\textit{integral\_stage\_four\_point\_panel}. The formal stopping values are
+the two displayed Bellman expressions, \textit{hF} and \textit{rF}.
+The final probability laws allow zero weights and coincident locations.
+\end{document}

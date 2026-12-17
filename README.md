@@ -4,6 +4,9 @@ Welcome to `max-lavalmullen/math`, a growing collection of mathematical notes an
 
 ## Proof Index
 
+- **Four Support Points Suffice for Three-Offer Order Information** — [PDF](./Four_Points_for_Three_Offers.pdf) · [LaTeX](./Four_Points_for_Three_Offers.tex) · [Lean 4](./MathProofs/OrderValueThreeFourPoint.lean) · [Sharp panel example](./MathProofs/OrderValueFourPointSharpPanel.lean)  
+  Four atoms per offer preserve all the individual means and both optimal stopping values exactly. The five-strike panel bound is sharp; this does not settle sharpness for the stopping values alone.
+
 - **Uniqueness of the Rare-Spike Extremizer for Order Information** — [PDF](./Uniqueness_Rare_Spike_Extremizer.pdf) · [LaTeX](./Uniqueness_Rare_Spike_Extremizer.tex) · [Lean 4](./MathProofs/OrderValueRareIntegrableExactLaw.lean)  
   At sufficiently small positive spike probability, no other integrable shoulder law attains the worst ratio in the rare-spike family. An explicit quadratic determines the unique mixing probability. Replay with `lake build MathProofs.OrderValueRareIntegrableExactLaw MathProofs.OrderValueRareShiftExact`.
 
