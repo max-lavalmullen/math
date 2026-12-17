@@ -4,6 +4,9 @@ Welcome to `max-lavalmullen/math`, a growing collection of mathematical notes an
 
 ## Proof Index
 
+- **Rare Spikes and the Value of Order Information in Three-Offer Stopping** — [PDF](./Rare_Spikes_Order_Information.pdf) · [LaTeX](./Rare_Spikes_Order_Information.tex) · [Lean 4 lower bound](./MathProofs/OrderValueRareUniformRatio.lean) · [Lean 4 upper witness](./MathProofs/OrderValueRareFixedWitness.lean)  
+  With one sure offer and one rare spike, the sharp limiting retention is `(267 + 4√102)/321`. At sufficiently small positive spike probability `e`, the worst retention in this family exceeds that limit by between `e/10800` and `e`. This is a result for the rare-spike family, not a sharp bound for all triples. Replay with `lake build MathProofs.OrderValueShoulderIntegrable MathProofs.OrderValueRareUniformRatio MathProofs.OrderValueRareFixedWitness`.
+
 - **A 94% Retention Bound for Three Offers in Hidden Random Order** — [PDF](./Three_Offers_94_Percent.pdf) · [LaTeX](./Three_Offers_94_Percent.tex) · [Lean 4](./MathProofs/OrderValueUniversal94.lean)  
   For three independent integrable offers, seeing labels only as they arrive retains at least `47/50` of the payoff from knowing the permutation in advance. The proof checks an exact dyadic cover; the constant is not claimed to be sharp. Replay with `lake build MathProofs.OrderValueUniversal94 MathProofs.OrderValueExactTransfer`.
 

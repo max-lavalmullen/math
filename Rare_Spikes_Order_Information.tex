@@ -1,0 +1,274 @@
+\documentclass[11pt]{article}
+\usepackage{lmodern,amssymb,amsthm,geometry}
+\usepackage[T1]{fontenc}
+\geometry{hmargin=1in,vmargin=.72in}
+\DeclareMathSizes{10}{10}{8}{8}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pos}[1]{[#1]_+}
+
+\title{Rare Spikes and the Value of Order Information\\in Three-Offer Stopping}
+\author{Maximilien Laval-Mullen}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Three independent offers arrive in uniformly random order. The order
+is either announced beforehand or disclosed through the labels as
+the offers arrive. With one sure offer, one rare spike of bounded
+mean, and a third integrable offer, the sharp limiting ratio of
+hidden to announced value is
+$\rho_*=(267+4\sqrt{102})/321$.
+For a sufficiently small positive spike probability $e$, the worst
+ratio in this family lies between $\rho_*+e/10800$ and $\rho_*+e$.
+The lower bound is uniform over the law of the third offer and
+the spike mean, each constrained by the sure offer.
+\end{abstract}
+\section{Information and stopping values}
+Accepting an offer ends play; passing all three pays zero. The laws are
+known, and the permutation is independent of the offers. In the hidden
+case the current label and value are both observed; in the announced
+case the entire permutation is also given before play. Write $H$ and $R$
+for the two optimal values. Neither benchmark knows future realized
+values or chooses the permutation. This differs from the offline
+prophet comparison in \cite{separating,bubna}. The closest benchmark is
+the order-aware policy in \cite{ordercompetitive}, whose guarantee is
+evaluated against worst-case order rather than a uniform permutation.
+Their Example 1.1 also uses a rare high offer with fixed mean. We average
+both stopping values over the uniform permutation and allow an arbitrary
+integrable third offer in our rare-family analysis.
+The optimum studied by \cite{secretaryonline} corresponds to our hidden
+value, not the permutation-announced denominator.
+
+For an offer $i$ let $\mu_i=\E X_i$,
+$C_i(t)=\E\min(X_i,t)$, and $T_i(t)=\E\max(X_i,t)$.
+When $i$ comes first, sort the two continuation values
+$T_j(\mu_k),T_k(\mu_j)$ as $L_i\le U_i$ and put $m_i=(L_i+U_i)/2$.
+With two offers left, the current label identifies the last label.
+At the first decision the two continuations are equally likely conditional
+on the label and value, so backward induction gives
+\[
+ H=\frac13\sum_i T_i(m_i),\qquad
+ J:=12(R-H)=\sum_i 2\{T_i(L_i)+T_i(U_i)-2T_i(m_i)\}.
+\]
+Every threshold decision in this recurrence is measurable.
+
+\section{An exact optimum for an affine rare-spike limit}
+For a nonnegative $Y$ with $b=\E Y\le1$, compare the same recurrences
+using $F(t)=t+a$, $G(t)=\E\max(Y,t)$, and $Z(t)=\max(1,t)$,
+where $0\le a\le1$. On bounded nonnegative thresholds, the stage
+$F$ is the limit of the offer $a/e$ with probability $e$ and zero
+otherwise, as $e\downarrow0$. In this section $H,R$ denote the
+limiting recurrences.
+
+\begin{theorem}
+In the affine rare-spike limit the minimum retention is exactly $\rho_*$.
+It is attained in the limiting recurrences by a two-point $Y$.
+\end{theorem}
+Put $q=\Pr(Y\ge1)$, $f=\E(Y-1)_+$, $w=G(a)$, and
+\[
+ d_Y=\E\min\{(Y-1)_+,(1+a-Y)_+\},\qquad
+ d_Z=\min\{(a+b-1)_+,(1-w)_+\}.
+\]
+The rare row is affine and contributes no Jensen gap.
+The other two gaps are exactly $6(R-H)=d_Y+d_Z$.
+Also $3H\ge3+3a/2+f/2$: the rare row contributes $1+a+f/2$,
+the $Y$ row at least $1+a/2$, and the sure row at least $1$.
+The following pointwise bounds are useful:
+\[
+ d_Y\le\min(f,qa/2),\qquad q+f\le b,\qquad
+ b\le w\le a+b,\qquad w\ge (1-q)a+q+f.
+\]
+
+For $a>0$ set $p=2d_Y/a\le q$, and $B(a,p)=3+a(6+p)/4\le3H$.
+Let $s=(1-q)a+q+f$. If $s\le1$, then $d_Z\le a/2$ since $w\ge b$,
+and $d_Z\le1-s$. Thus $D=d_Y+d_Z$ is at most
+\[
+ \min\{a(1+p)/2,(1-p)(1-a)\}.
+\]
+As a function of $a$, the first term divided by $B(a,p)$ increases
+and the second decreases. The envelope peaks at their intersection
+$A=2(1-p)/(3-p)$. The corresponding retention $2B/(2B+D)$ is
+\[
+ \frac{24-11p-p^2}{25-11p-2p^2}.
+\]
+Its denominator is positive on $[0,1]$. Subtracting $\rho_*$ times
+the denominator from the numerator gives
+$(2\rho_*-1)(p-p_*)^2$, where $p_*=(23-2\sqrt{102})/11$.
+If $s>1$, then $d_Z=0$ and $D=d_Y\le\min(qa/2,1-q)
+\le a/(2+a)$. The identity
+$3(2+a)^2-27a=3(1-a)(4-a)\ge0$ shows $D/(6H)\le1/27$,
+so $H/R\ge27/28>\rho_*$. At $a=0$ both tents vanish.
+
+Choose $q=p_*$, $a=2(1-q)/(3-q)$, $Y=a$ with probability $1-q$
+and $1+a/2$ with probability $q$. Then $b=w=1-a/2$ and both
+tents and the hidden bound used above attain equality. The actual
+finite spike stage is $(1-e)t+a$ on any bounded nonnegative threshold
+range once $e$ is small enough. The finite recurrences converge to
+the limiting ones by substitution in a finite composition of continuous
+maxima. The positive limiting revealed value therefore implies
+finite counterexamples to every universal factor above $\rho_*$.
+The affine stage itself is not the stop function of an integrable
+nonnegative offer when $a>0$.
+
+\section{A uniform linear gap for positive spike probabilities}
+\begin{theorem}
+Let the sure offer be one and let the independent random offers be
+$X_e\in\{0,a/e\}$, with probability $e$ assigned to the $a/e$ branch, and
+an arbitrary nonnegative integrable $Y$. Assume $0\le a\le1$ and
+$\mathbb E Y\le1$. Write $H_e$ and $R_e$ for the hidden and announced
+values. There is a common $\epsilon_0>0$ such that for $0<e\le\epsilon_0$,
+\[
+ H_e-\rho_*R_e\ge e/3600,\qquad
+ H_e/R_e\ge\rho_*+e/10800.
+\]
+The constants are not claimed optimal. In particular the affine
+limiting ratio is never attained at strictly positive, sufficiently
+small $e$ in this family.
+\end{theorem}
+
+\paragraph{Central-region argument.}
+Use the preceding affine notation and put
+$x=a+b$, $u=|x+w-2|$, $p=2d_Y/a$. For $x\ge1\ge w$ and $a>0$,
+$D=6(R-H)=(pa+a+b-w-u)/2$. Combining $b\le w$ and
+$f\ge pa/2$ with the envelope gives a closed set of constraints on
+$(a,p,b,w,f,H,R)\in[0,3]^7$. Equality $H=\rho_*R$ forces
+$p=p_*$, $a=2(1-p)/(3-p)$, $b=w=1-a/2$ and $f=pa/2$:
+first the envelope must meet its optimal quadratic point, then the
+two active constraints on $D$ and the lower bound on $H$ must be tight.
+In particular $D=L_1$ in the exact formula forces $b=w$ and $u=0$,
+which gives $b=w=1-a/2$; tightness of $3H\ge B(a,p)$ then forces
+$f=pa/2$.
+This tuple belongs to the open region
+\[
+ 0<p<1/3,\quad a>2/5,\quad 7/10<b<1,\quad
+ 1+f<11/10,\quad w<1,\quad x>6/5.
+\]
+Outside this region the compact constraint set has a strictly
+positive minimum of $H-\rho_*R$. Since $H_e\ge H-e$ and $R_e\le R$,
+that minimum covers both the perturbation and $e/3600$ for a single
+sufficiently small $e$, independent of the law.
+
+\paragraph{Uniform correction inside the region.}
+Let
+\[
+ \lambda=\frac{\rho_*(1-p)+2(1-\rho_*)(6+p)/4}
+ {\rho_*((1+p)/2+1-p)},\qquad v=(G(1)+1)/2.
+\]
+Put $k_0=2(1-\rho_*)$, $L_1=a(1+p)/2$ and
+$L_2=(1-p)(1-a)$. Then $D\le L_1-u/2$ and $D\le L_2$.
+The weight $\lambda\in[0,1]$ cancels the slope in $a$ of
+\[
+ k_0 B(a,p)-\rho_*\{\lambda L_1+(1-\lambda)L_2\}.
+\]
+Evaluate this constant at $a=2(1-p)/(3-p)$, where $L_1=L_2$.
+The resulting value is nonnegative by the quadratic above.
+Since $3H\ge B(a,p)$, division by six gives
+$H-\rho_*R\ge\lambda\rho_*u/12$. The finite continuation losses obey
+\[
+ H-H_e+\max(0,eb-u)/6\le R-R_e
+       \le e(2v+1+b)/6.
+\]
+For the first inequality, the shoulder midpoint loses at most half
+the revealed endpoint loss by convexity. The sure-offer midpoint
+contributes the displayed additional term: its revealed loss is
+$eb$ and twice its hidden loss is at most $eb-\max(0,eb-u)$.
+The spike row contributes the same loss after averaging the orders.
+The upper bound follows by the one-Lipschitz property of the remaining
+stage functions. In this region $e\le1/100$ ensures $2e\le a$ and
+$x-eb\ge1$, so the required spike-stage and sure-stage formulas apply.
+
+Since $k=\lambda\rho_*/12\le1/6$,
+$ku+\max(0,eb-u)/6\ge keb$. The rational margin
+\[
+ 2(1-\rho_*)(2v+1+b)+1/300\le\lambda\rho_*b
+\]
+then proves the claimed additive gap. For example, after multiplication
+by $c=(1+p)/2+1-p\le3/2$, the numerator on the right is at least
+$0.764\cdot0.7$, while the unstrengthened left side is at most
+$0.086\cdot4.1\cdot1.5$; the difference exceeds $(1/300)c$.
+
+\paragraph{Other branches and general laws.}
+When $a<2e$, comparison with a zero spike gives
+$H_e-\rho_*R_e\ge1-\rho_*-a$. If $w>1$ or $x<1$, the respective
+affine lower bounds $27/28$ and $48/49$ together with the scaled
+finite-spike error bound give more than the required linear gap.
+Thus a finite-support proof covers every branch, including boundary
+equalities by the closed central constraints. To pass to arbitrary
+integrable $Y$, first approximate its stage uniformly by a finite
+law and then, if necessary, scale the finite law to keep its mean at
+most one. The finite fixed-$e$ bound has a law-independent
+$\epsilon_0$, so it survives this passage. Finally $1\le R_e\le3$
+by the sure offer and the sum of the three means, giving the
+normalized conclusion.
+\paragraph{Gap estimates outside the central regime.}
+The signed perturbation bound used above follows directly from
+$0\le (t+a)-T_{X_e}(t)\le et$ at nonnegative $t$.
+The spike row in the hidden value loses at most $3e/2$ before
+averaging; the two other rows lose at most $e/2$ each. Thus
+$H-H_e\le e$, and monotonicity gives $R_e\le R$.
+When $2e\le a$, the spike stage equals $t+a-et$ on $[0,2]$.
+The two revealed permutations with the spike first lose a combined
+$2ev$ before averaging, so $R-R_e\ge ev/3$. The hidden loss is at most
+$e(v+1)/3$. Consequently for every $0\le c\le1$ with $cR\le H$,
+\[
+ c R_e\le H_e+e(5-3c)/6 .
+\]
+If $w>1$ or $x<1$, the sure-row Jensen gap is zero.
+For $w>1$ the bound $d_Y\le a/(2+a)$ gives $c=27/28$ as above.
+For $x<1$, combine $2d_Y\le qa$ and $q+d_Y\le b\le1-a$ to get
+$(2+a)d_Y\le a(1-a)\le1/4$. Hence $d_Y\le1/8$ and $H\ge1$
+give $c=48/49$.
+Since $R_e\ge1$, $e\le.01$, and $\rho_*\le24/25$, either value of $c$
+leaves more than $e/3600$ after the displayed error.
+When $a<2e$, replacing $X_e$ by zero lowers each stopping value by
+at most $a$, using $0\le T_{X_e}(t)-\max(0,t)\le a$.
+With only two effective offers the two values coincide, so
+$H_e\ge R_e-a$ and $H_e-\rho_*R_e\ge1-\rho_*-a$.
+This again dominates $e/3600$ when $e\le.01$.
+
+\section{A two-point upper witness at each probability}
+Set $q=p_*$ and $a=2(1-q)/(3-q)$ as in the limiting attainer.
+For the same two-point law of $Y$, substitution into the recurrences
+gives $H_e=h-e\alpha$, $R_e=r-e\beta$, where
+\[
+ h=1+a/2+qa/12,\qquad r=h+a(1+q)/12.
+\]
+\[
+ \alpha=\frac{1+qa/4+(1-q)/2}{3},\qquad
+ \beta=\frac{4-a/2+qa/2}{6}.
+\]
+These formulas hold for $0<e\le1/100$ (the two-point cutoff lies at
+$1+a/2$ and the sure row at its midpoint stays at one).
+Here $h=\rho_*r$, $R_e\ge1$, $\alpha\ge0$ and $\rho_*\beta\le1$.
+Thus $H_e/R_e-\rho_*\le e$. Together with the uniform lower
+bound, the infimum at fixed $e$ is at distance of order $e$ above
+$\rho_*$ as $e\downarrow0$. This does not identify the optimal
+coefficient or the optimizer at positive $e$.
+
+\subsection*{Formal verification and contributions}
+The Lean roots for the ratio and the finite witness are, respectively:
+\par\noindent\emph{rare\_uniform\_ratio\_integrable}
+\par\noindent\emph{rare\_fixed\_probability\_witness}.
+\par The recurrence and
+the finite stopped values are linked by the three-offer policy trees.
+Maximilien Laval-Mullen set the research agenda and verification
+requirements. OpenAI's ChatGPT developed the arguments, Lean
+formalization, and draft with those requirements.
+\begin{thebibliography}{9}
+\bibitem{separating} G. Giambartolomei, F. Mallmann-Trenn, and R. Saona.
+\emph{Prophet Inequalities: Separating Random Order from Order Selection}.
+arXiv:2304.04024, v6, 2024.
+\bibitem{bubna} A. Bubna and A. Chiplunkar.
+\emph{Prophet Inequality: Order Selection Beats Random Order}.
+ACM EC, 2023. doi:10.1145/3580507.3597687.
+\bibitem{ordercompetitive} T. Ezra, M. Feldman, N. Gravin, and Z. G. Tang.
+\emph{Who Is Next in Line? On the Significance of Knowing the Arrival
+Order in Bayesian Online Settings}. SODA, 2023.
+doi:10.1137/1.9781611977554.ch145.
+\bibitem{secretaryonline} P. D\"utting, E. Gergatsouli, R. Rezvan, Y. Teng,
+and A. Tsigonias-Dimitriadis.
+\emph{Prophet Secretary Against the Online Optimal}. ACM EC, 2023.
+doi:10.1145/3580507.3597736.
+\end{thebibliography}
+\end{document}
