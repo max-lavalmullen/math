@@ -4,6 +4,9 @@ Welcome to `max-lavalmullen/math`, a growing collection of mathematical notes an
 
 ## Proof Index
 
+- **Uniqueness of the Rare-Spike Extremizer for Order Information** — [PDF](./Uniqueness_Rare_Spike_Extremizer.pdf) · [LaTeX](./Uniqueness_Rare_Spike_Extremizer.tex) · [Lean 4](./MathProofs/OrderValueRareIntegrableExactLaw.lean)  
+  At sufficiently small positive spike probability, no other integrable shoulder law attains the worst ratio in the rare-spike family. An explicit quadratic determines the unique mixing probability. Replay with `lake build MathProofs.OrderValueRareIntegrableExactLaw MathProofs.OrderValueRareShiftExact`.
+
 - **Exact Order-Information Loss at Positive Spike Probability** — [PDF](./Exact_Rare_Spike_Order_Information.pdf) · [LaTeX](./Exact_Rare_Spike_Order_Information.tex) · [Lean 4 exact minimum](./MathProofs/OrderValueRareShiftExact.lean) · [Lean 4 expansion](./MathProofs/OrderValueRareShiftRate.lean)  
   At sufficiently small positive spike probability, the exact worst ratio in the rare-spike family is a one-variable rational minimum, attained by a two-point third offer. Gives the sharp first-order coefficient with a quadratic remainder. This is not a sharp bound for all triples. Replay with `lake build MathProofs.OrderValueRareShiftExact MathProofs.OrderValueRareShiftRate MathProofs.OrderValueRareShiftAENonneg`.
 

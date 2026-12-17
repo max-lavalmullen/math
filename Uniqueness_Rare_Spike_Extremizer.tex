@@ -1,0 +1,213 @@
+\documentclass[11pt]{article}
+\usepackage{lmodern,amssymb,amsthm,geometry}
+\usepackage[T1]{fontenc}
+\geometry{hmargin=.88in,vmargin=.73in}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pos}[1]{[#1]_+}
+\title{Uniqueness of the Rare-Spike Extremizer\\for Order Information}
+\author{Maximilien Laval-Mullen}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For three independent offers in uniform random order, knowledge of the
+permutation in advance can raise the optimal expected stopping reward.
+A previous note identified the exact worst-case ratio in the rare-spike
+family at sufficiently small positive spike probability and exhibited
+an attaining law. We prove that the attaining law is unique, even among
+arbitrary integrable third offers. The mixing probability is the unique
+root of an explicit quadratic in a fixed interval. An exact finite
+replacement preserves both stopping values and enough additional
+expectations to recover the original law at equality.
+\end{abstract}
+
+\section{Statement}
+The three independent offers are \(1\), a spike paying \(a/e\) with
+probability \(e\) and \(0\) otherwise, and \(Y\), with
+\(0\le a\le1\), \(Y\ge0\) almost surely, and \(\E Y\le1\).
+The uniform permutation is independent of the offers. Acceptance ends
+play; rejecting all pays zero. Denote by \(H\) the optimum when a label
+is disclosed with its offer, and by \(R\) the optimum when the entire
+permutation is announced in advance. In both cases the laws are known
+and future values are not. In particular \(R\ge1\).
+
+For \(p\in I=[1/4,13/50]\), put
+\[
+ A(p,e)=\frac{4-4p+4ep-e^2p}{6-2p-2e+ep},
+ \qquad J(p,e)=1+\frac{A(p,e)-e}{2}.
+\]
+Define \(T(p,e)=\alpha(e)p^2+\beta(e)p+\chi(e)\), where
+\[
+\begin{array}{l}
+ \alpha(e)=-4e^4+32e^3-90e^2+106e-44,\\
+ \beta(e)=8e^4-76e^3+264e^2-380e+184,\\
+ \chi(e)=-4e^4+38e^3-120e^2+130e-44 .
+\end{array}
+\]
+
+\begin{theorem}\label{t:main}
+For all sufficiently small \(e>0\), let \(q\) be the unique root of
+\(T(\cdot,e)\) in \(I\). The minimum of \(H/R\) over the specified
+family is attained exactly when \(a=A(q,e)\) and \(Y\) has the law
+\[
+       (1-q)\,\delta_{A(q,e)}+q\,\delta_{J(q,e)} .
+\]
+Uniqueness is in law; the probability space and the names of the
+underlying outcomes do not matter.
+\end{theorem}
+
+The cutoff is existential. This theorem does not identify a worst-case
+law over all triples of independent offers.
+
+\section{Unique parameter and finite equality}
+In the previous exact-value result~\cite{exact}, the minimizing
+curve \(\Phi(p,e)\) can be written \(N(p,e)/L(p,e)\), where
+\[
+\begin{array}{l}
+ N=(e^3-4e^2+5e-2)p^2+(-e^3-2e^2+19e-22)p+6e^2-30e+48,\\
+ L=(e^3-5e^2+8e-4)p^2+(-e^3-e^2+18e-22)p+6e^2-32e+50 .
+\end{array}
+\]
+For \(0\le e\le1/100\), the denominator is positive on \(I\).
+The polynomial \(T\) is strictly increasing in \(p\) there:
+\(\alpha(e)\ge-45\), \(\beta(e)\ge179\), and \(p+q\le13/25\)
+for \(p,q\in I\). Its values at \(1/4\) and \(13/50\) are negative
+and positive, respectively. This follows by factoring out
+\(1-e\) and bounding the remaining polynomials, or by the
+inequalities in the formal proof. It follows that \(q\) exists
+and lies in the interior. Suppress the argument \(e\). The identity
+\[
+ N(p)L(q)-N(q)L(p)=(p-q)T(q)
+                 +(p-q)^2\bigl(\alpha(e)q+\beta(e)/2\bigr)
+\]
+has a strictly positive square coefficient on \(I\). At the root
+\(q\) this proves \(\Phi(p,e)>\Phi(q,e)\) for \(p\ne q\).
+
+We now analyze equality for a finite law. Use the notation
+\(G(t)=\E\max(Y,t)\), \(b=\E Y\), \(w=G(a)\), \(f=\E\pos{Y-1}\),
+and \(u=\Pr(Y\ge1)\). Put \(D=6(R-H)\).
+At equality, one is in the central region
+\(a\ge2e,\ w\le1\le a+(1-e)b\). We first justify this last assertion
+and the additional restriction on the tent weight.
+The high, low and small-spike branches of the comparison
+in~\cite{exact} have strict margins for sufficiently small \(e\):
+the affine high and low ratios are at least \(27/28\) and \(48/49\)
+and their transfer error is \(O(e)\); for \(a<2e\) the inequality
+\(H-\rho_*R\ge1-\rho_*-a\) gives a strict margin. Here
+\(\rho_*=(267+4\sqrt{102})/321\).
+On the affine central compact relaxation, every zero of its
+nonnegative gap \(H_0-\rho_*R_0\) lies in
+\[
+        a>2/5,\qquad w<1,\qquad a+b>6/5,\qquad .251<p_0<.259 ,
+\]
+where \(p_0\) is the affine-limit tent weight. Off this open
+set the gap has a positive compact minimum.
+At equality, the finite-to-affine signed comparison and the trial
+bound \(\Phi(q,e)\le\rho_*+e/40\) imply \(H_0-\rho_*R_0\le2e\).
+Hence equality lies in that open set for sufficiently small \(e\).
+The finite tent weight
+\[
+ d=\E\min\{\pos{Y-1},\pos{1+a-e-Y}\},\qquad
+ p=\frac{2d}{a-e}
+\]
+obeys \(|p-p_0|\le6e\). Thus \(p\in I\) for \(e\le1/6000\),
+and \(a+(1-e)b\ge1\) follows from \(a+b>6/5\) and \(b\le1\).
+These uses of the affine comparison do not assert a numerical
+lower bound for its compact margin.
+
+Let \(s=(1-p)a+p+d\), \(M=a+(1-e)(1+d/2)+1+(a-e)/2+1\), and
+\[
+     D_L=d+(a-es)/2,\qquad D_R=(1-p)(1-a).
+\]
+In the central region, the exact stage recurrence gives
+\(D=d+\min\{a+(1-e)b-1,\,1-w\}\).
+Its bounds are \(3H\ge M>0\) and \(D\le\min(D_L,D_R)\).
+We recall from~\cite{exact} that the ratio
+\(\min(D_L,D_R)/M\), as a function of \(a\) at fixed \(p,e\),
+peaks at the crossing \(a=A(p,e)\).
+Here strictness matters. The denominator is affine with positive
+slope and intercept. The left numerator has positive slope and
+nonpositive intercept, so its ratio strictly increases; the right
+numerator is \((1-p)(1-a)\), so its ratio strictly decreases.
+These assertions also follow by cross-multiplying the positive
+denominators. Thus equality in \(H/R\ge\Phi(p,e)\ge\Phi(q,e)\)
+forces \(p=q\) and \(a=A(q,e)\).
+At this point \(D_L=D_R>0\), and equality in the ratio forces
+\(D=D_L=D_R\) and \(3H=M\).
+
+To recover the law, observe \(w\ge(1-u)a+u+f\ge s\), because
+\(p\le u\) and \(d\le f\). The exact identity for \(D\) gives
+\(D\le d+1-w\). Since \(D_R=d+1-s\), right saturation implies
+\(w=s\). Since \(a<1\), the two nonnegative slack terms
+\((u-p)(1-a)\) and \(f-d\) must both vanish.
+Left saturation then implies \(b=w\): the averaging bound is
+\[
+ D\le d+\{a+(1-e)b-w\}/2
+    = D_L-(1-e)(w-b)/2 .
+\]
+Consequently \(b=w\), \(u=p\), and \(f=d\).
+For a positive-mass atom below \(1\), equality \(b=w\) implies
+it is at least \(a\); equality in
+\(w\ge(1-u)a+u+f\) implies it is at most \(a\).
+For any atom at or above \(1\), equality \(u=p\) requires that
+its tent contribution be the maximum \((a-e)/2\), which occurs
+only at \(1+(a-e)/2\). Thus the finite law has exactly the two
+claimed support points and upper mass \(q\).
+
+\section{Exact reduction without an equality-limit argument}
+For any finite list of thresholds, partition the sample space by
+the outcomes of the comparisons of \(Y\) with those thresholds.
+On each positive-mass cell replace \(Y\) by its conditional mean;
+zero-mass cells carry weight zero. For every threshold \(t\) in
+the list, \(y\mapsto\max(y,t)\) is affine on the cell's side
+of \(t\), and the conditional mean lies on that same side.
+Thus the resulting finite offer preserves all the requested
+\(G(t)\) exactly.
+
+Let \(F(t)=\E\max(X,t)\) for the spike \(X\), and \(Z(t)=\max(1,t)\).
+The only evaluations of \(G\) needed for both dynamic programs are
+at \(0\), \(F(0)\), \(Z(0)\), \(F(Z(0))\), \(Z(F(0))\), and
+the midpoint of the last two. Indeed the first three determine
+the continuations when one of the other two offers arrives first,
+and the last three determine those when \(Y\) arrives first.
+Add the thresholds \(a\), \(j=1+(a-e)/2\), and \((a+j)/2\).
+The compressed law has the same mean and attains the same ratio.
+It therefore has the finite extremizer's law. In particular
+\(G(a)=\E Y\), \(G(j)=j\), and \(G(a)+G(j)=2G((a+j)/2)\)
+hold for the original law. The first two identities imply
+\(a\le Y\le j\) almost surely. For \(a<y<j\), the midpoint
+convexity difference of \(t\mapsto\max(y,t)\) at \(a,j\) is
+strictly positive. Its integral is zero by the last identity,
+so \(Y\in\{a,j\}\) almost surely. The preserved mean fixes the
+upper mass \(q\). Negative values on a null set can be clamped
+to zero without changing any stage evaluations. Sufficiency and
+attainment are precisely the two-point construction in~\cite{exact}.
+This proves Theorem~\ref{t:main}.
+
+\paragraph{Scope and verification.}
+The result strengthens the exact value and existence theorem
+in~\cite{exact} by excluding all competing attaining laws.
+Ezra et al.~\cite{ezra} use a worst-case-order benchmark, and
+Banerjee et al.~\cite{banerjee} compare robustness to order and
+utility against a gain over an offline-prophet baseline. Neither is
+the present uniform-order, online-to-online comparison.
+Lean~4 checks the necessity statement in
+\emph{OrderValueRareIntegrableExactLaw} and attainment in
+\emph{OrderValueRareShiftExact}; the audited roots use only
+\emph{propext}, \emph{Classical.choice}, and \emph{Quot.sound}.
+Maximilien Laval-Mullen directed the research project.
+ChatGPT assisted in exploration, formalization, and writing.
+
+\begin{thebibliography}{9}
+\bibitem{exact} M. Laval-Mullen.
+\emph{Exact Order-Information Loss at Positive Spike Probability}.
+2026. Public math repository, commit d877262.
+\bibitem{ezra} T. Ezra, M. Feldman, N. Gravin, and Z. G. Tang.
+\emph{Who Is Next in Line? On the Significance of Knowing the Arrival
+Order in Bayesian Online Settings}. SODA, 2023. arXiv:2202.09215.
+\bibitem{banerjee} S. Banerjee, T. Jiang, and K. Munagala.
+\emph{The Price of Universality in Prophet Inequalities}. 2026.
+arXiv:2612.18802.
+\end{thebibliography}
+\end{document}
