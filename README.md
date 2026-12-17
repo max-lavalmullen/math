@@ -4,6 +4,9 @@ Welcome to `max-lavalmullen/math`, a growing collection of mathematical notes an
 
 ## Proof Index
 
+- **Exact Order-Information Loss at Positive Spike Probability** — [PDF](./Exact_Rare_Spike_Order_Information.pdf) · [LaTeX](./Exact_Rare_Spike_Order_Information.tex) · [Lean 4 exact minimum](./MathProofs/OrderValueRareShiftExact.lean) · [Lean 4 expansion](./MathProofs/OrderValueRareShiftRate.lean)  
+  At sufficiently small positive spike probability, the exact worst ratio in the rare-spike family is a one-variable rational minimum, attained by a two-point third offer. Gives the sharp first-order coefficient with a quadratic remainder. This is not a sharp bound for all triples. Replay with `lake build MathProofs.OrderValueRareShiftExact MathProofs.OrderValueRareShiftRate MathProofs.OrderValueRareShiftAENonneg`.
+
 - **Rare Spikes and the Value of Order Information in Three-Offer Stopping** — [PDF](./Rare_Spikes_Order_Information.pdf) · [LaTeX](./Rare_Spikes_Order_Information.tex) · [Lean 4 lower bound](./MathProofs/OrderValueRareUniformRatio.lean) · [Lean 4 upper witness](./MathProofs/OrderValueRareFixedWitness.lean)  
   With one sure offer and one rare spike, the sharp limiting retention is `(267 + 4√102)/321`. At sufficiently small positive spike probability `e`, the worst retention in this family exceeds that limit by between `e/10800` and `e`. This is a result for the rare-spike family, not a sharp bound for all triples. Replay with `lake build MathProofs.OrderValueShoulderIntegrable MathProofs.OrderValueRareUniformRatio MathProofs.OrderValueRareFixedWitness`.
 
