@@ -1,0 +1,177 @@
+\documentclass[11pt]{article}
+\usepackage{lmodern,amssymb,amsthm,geometry}
+\usepackage[T1]{fontenc}
+\geometry{hmargin=1in,vmargin=.79in}
+\DeclareMathSizes{10}{10}{8}{8}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pos}[1]{[#1]_+}
+\title{A 95\% Guarantee for Hidden Random Order\\with Three Offers}
+\author{Maximilien Laval-Mullen}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Three independent, nonnegative integrable offers arrive in a uniformly random
+order. The optimal expected reward when labels are disclosed on arrival is
+at least $19/20$ of the optimal expected reward when the permutation is
+announced in advance. A family of finite laws rules out every factor above
+$\rho_*=(267+4\sqrt{102})/321\approx0.95762623$. This latter factor is
+an upper bound, not a second lower bound. The exact universal
+factor is not determined here.
+\end{abstract}
+
+\section{Information and stopping values}
+Accepting an offer ends play; passing all three pays zero. The laws are
+known, and the permutation is independent of the offers. In the hidden
+case the current label and value are both observed; in the announced
+case the entire permutation is also given before play. Write $H$ and $R$
+for the two optimal values. Neither benchmark knows future realized
+values or chooses the permutation. This differs from the offline prophet comparison in \cite{separating,bubna}
+and from comparing against an online algorithm that selects its own order.
+D\"utting et al. \cite{online} study computational approximation to
+an online optimum. Cristi and Ziliotto \cite{samples} discuss both
+order-information models for sample-based prophet inequalities,
+where each is compared against the offline maximum. Here the
+comparison is between the two online values for the same laws.
+
+For an offer $i$ let $\mu_i=\E X_i$,
+$C_i(t)=\E\min(X_i,t)$, and $T_i(t)=\E\max(X_i,t)$.
+When $i$ comes first, sort the two continuation values
+$T_j(\mu_k),T_k(\mu_j)$ as $L_i\le U_i$ and put $m_i=(L_i+U_i)/2$.
+With two offers left, the current label identifies the last label.
+At the first decision the two continuations are equally likely conditional
+on the label and value, so backward induction gives
+\[
+ H=\frac13\sum_i T_i(m_i),\qquad
+ J:=12(R-H)=\sum_i 2\{T_i(L_i)+T_i(U_i)-2T_i(m_i)\}.
+\]
+Every threshold decision in this recurrence is measurable.
+
+\begin{theorem}
+The best universal factor $\inf_{R>0}H/R$ lies in
+$[19/20,\rho_*]$. For each $\rho>\rho_*$ there is a finitely supported
+counterexample to $H\ge\rho R$.
+\end{theorem}
+
+\section{Strengthened interval certificate}
+In a given row let $t\le u$ be the other means, $s$ the secant slope
+of $C_i$ on $[t,u]$, $E=\mu_i-C_i(u)$, $d=U_i-L_i$, and
+$\delta=m_i-u$. The continuations are at least $u$. The slope bounds
+$\Pr(X_i>u)$ and lies in $[0,1]$; at equal cuts take $C_i(u)/u$ for
+$u>0$ and $1$ for $u=0$. The row contribution to $J$ is the expectation
+of a tent of height $d$ supported on $[L_i,U_i]$. Bounding it by $d$
+on $X_i>u$ and by $d(X_i-u)_+/\delta$ for $\delta>0$ gives
+\[
+ J_i\le d\min\{s,E/\delta\}.
+\]
+At $\delta=0$ both continuations coincide and $J_i=0$.
+The hidden row value is bounded below by
+\[
+ T_i(m_i)\ge
+ \max\{m_i,\mu_i,m_i+\pos{E-\delta s},u+E+\delta(1-s)\}.
+\]
+Indeed $T_i(m_i)=m_i+\E(X_i-m_i)_+$; moving the cut from $u$ to
+$m_i$ removes at most $\delta\Pr(X_i>u)$ from the tail expectation.
+The last expression is algebraically redundant over exact data but
+more effective on an interval: it does not multiply an upper bound on
+$\delta$ by the upper slope.
+
+Write $w,z$ for the opposing caps entering the continuations, so
+$L_i,U_i$ are $t+u-w,t+u-z$ in some order.
+Both $w,z\le t$. For $A=t-w$, $B=t-z$ one has $d=|A-B|$ and
+$\delta=(A+B)/2$. The extra upper bound
+$J_i\le2E|A-B|/(A+B)$ is convenient on boxes. On
+$[A_-,A_+]\times[B_-,B_+]$ bound the ratio by the maximum of
+\[
+ \frac{\pos{A_+-B_-}}{A_++B_-},\qquad
+ \frac{\pos{B_+-A_-}}{B_++A_-},
+\]
+using $1$ at a zero denominator. For example $(A-B)/(A+B)$
+increases in $A$ and decreases in $B$; the other orientation is the
+same calculation. At $A=B=0$ the original tent vanishes.
+
+Normalize the largest mean to one and sort the means as $a\le b\le1$.
+The zero case has $H=R=0$. Put $a=b\alpha$, and write the three
+lower opposing caps as $x=C_1(b)=a\xi$, $y=C_2(a)=a\eta$, and
+$z=C_3(a)=a\zeta$. The upper opposing caps are
+\[
+ \begin{array}{r@{}l}
+ C_1(1)&=x+\kappa_1\min\{a-x,1-b,\alpha\xi(1-b)\},\\
+ C_2(1)&=y+\kappa_2\min\{b-y,1-a,\eta(1-a)\},\\
+ C_3(b)&=z+\kappa_3\min\{b-z,b-a,\zeta(b-a)\}.
+ \end{array}
+\]
+The increments follow from monotonicity, the cap at the mean, and the
+decreasing average slope of the concave functions $C_i$; the last row
+uses $C_3(b)\le b$. The parameters
+$b,\alpha,\xi,\eta,\zeta,\kappa_1,\kappa_2,\kappa_3$ lie in
+$[0,1]$. A zero-length increment needs no division; zero lower-cut ratios
+use the slope convention above.
+
+The numerical checker encloses each operation on the $2^{-40}$ grid.
+Products round outward over the four endpoint products. For an upper
+bound on a ratio capped at one it uses the upper numerator and the
+lower denominator, taking one if that denominator is not positive.
+At each leaf it checks the integer margin
+$4\sum_i h_i^{\rm lo}-19\sum_i j_i^{\rm hi}\ge0$.
+As $\sum_i h_i^{\rm lo}\le3H$ and $J\le\sum_i j_i^{\rm hi}$,
+this gives $19J\le12H$, or $H\ge(19/20)R$.
+The cover splits an axis at an integer-grid midpoint and contains
+167,405 leaves. The generator's split choices are not trusted:
+the certificate verifies the integer tests and the covering induction.
+
+For integrable offers the inequality passes from finite laws by
+nonnegative simple-function approximation. The bound
+$|\E\max(X,s)-\E\max(Y,t)|\le \E|X-Y|+|s-t|$ shows that each
+backward recurrence changes by at most the sum of the three marginal
+$L^1$ errors.
+
+
+\section{Upper witness and scope}
+For the upper end of the interval, use the finite rare-spike family of
+\cite{rare}. In that construction a binary offer is paired with a
+sure offer of one and a second binary offer that is zero except for
+a spike of mass $e$ and size $a/e$. Set
+\[
+ p=(23-2\sqrt{102})/11,\qquad a=2(1-p)/(3-p).
+\]
+The binary shoulder takes $1+a/2$ with probability $p$ and $a$ otherwise.
+As $e$ tends to zero, the ratio tends to
+$(24-11p-p^2)/(25-11p-2p^2)=\rho_*$. Each instance with $e>0$ is
+finitely supported, and its revealed value is at least one. The
+upper conclusion follows by choosing $e$ small enough. This is not a
+proof that the displayed family is globally extremal.
+
+\newpage
+\section{Formal verification}
+\emph{OrderValueUniversal95} proves the lower bound for finite policy
+trees and for integrable stopping recurrences. The finite calculation
+reduces to the interval cover in \emph{TighterCertificate19}, with
+individual packet tests checked by Lean's kernel. The integrable
+theorem in \emph{OrderValueUniversal95AENonneg} also allows a null set
+of negative values: replacing such values by zero does not change any
+of the stopping stage integrals. The upper witness is formalized in
+\emph{OrderValueRareInfimum}. The proof does not assume that the offers
+have equal means or that they are identically distributed.
+
+\paragraph{Disclosure.}
+Developed with substantial assistance from OpenAI's ChatGPT.
+\begin{thebibliography}{9}
+\bibitem{separating} G. Giambartolomei, F. Mallmann-Trenn, and R. Saona.
+\emph{Prophet Inequalities: Separating Random Order from Order Selection}.
+arXiv:2304.04024, v6, 2024.
+\bibitem{bubna} A. Bubna and A. Chiplunkar.
+\emph{Prophet Inequality: Order Selection Beats Random Order}.
+ACM EC, 2023. doi:10.1145/3580507.3597687.
+
+\bibitem{online} P. D\"utting, E. Gergatsouli, R. Rezvan, Y. Teng,
+and A. Tsigonias-Dimitriadis. \emph{Prophet Secretary Against the Online
+Optimal}. arXiv:2305.11144, 2023.
+\bibitem{samples} A. Cristi and B. Ziliotto.
+\emph{Prophet inequalities require only a constant number of samples}.
+Mathematical Programming, 2026. doi:10.1007/s10107-026-02437-y.
+\bibitem{rare} M. Laval-Mullen. \emph{Rare Spikes and the Value of Order
+Information}. Companion note, December 2026. GitHub: max-lavalmullen/math.
+\end{thebibliography}
+\end{document}
