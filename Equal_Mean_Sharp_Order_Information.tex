@@ -1,0 +1,310 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{hmargin=1in,vmargin=.83in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\rhoeq}{\rho_{\mathrm{eq}}}
+\newcommand{\cs}{c_*}
+\newcommand{\bs}{b_*}
+\title{The Sharp Price of Hidden Random Order\\for Three Equal-Mean Offers}
+\author{Maximilien Laval-Mullen}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Three independent nonnegative integrable offers with a common expected value arrive
+in uniformly random order. The optimal expected reward when labels are learned
+on arrival is at least $(26+8\sqrt{34})/75\approx0.96863487$ of the reward when
+the full permutation is known in advance. This is the best possible factor:
+a finite rare-spike family approaches it, but no positive-mean instance attains it.
+For finite unit-mean extremizing sequences, we characterize the joint weak limit,
+show that exactly one marginal is not uniformly integrable, and compute the mean
+it loses at infinity. The lower bound uses an exact rational Bernstein certificate
+and an analytic treatment of the critical region, checked in Lean 4.
+\end{abstract}
+
+\section{The comparison}
+A player knows the three distributions, observes each label and its realized
+value on arrival, and may irrevocably accept at most one offer. The permutation
+is uniform and independent of the offer values. Write $H$ for the optimal
+expected reward with hidden future order and $R$ for the optimal expected reward
+with the permutation announced before play. Neither player observes future
+realized values, nor chooses the order. The comparison is not the standard
+prophet comparison against the offline maximum \cite{separating,bubna,samples}.
+D\"utting et al. \cite{online} study approximation against the online optimal
+policy; here we isolate the value of knowing the permutation itself.
+Our earlier general three-offer bound \cite{general} does not establish sharpness; the present
+theorem concerns only common-mean distributions.
+
+\begin{theorem}[Sharp equal-mean factor]
+For independent nonnegative integrable offers of a common mean,
+\[
+ H\ge \rhoeq R,\qquad \rhoeq=\frac{26+8\sqrt{34}}{75}.
+\]
+If the common mean is positive, the inequality is strict. For every
+$r>\rhoeq$ there is a triple of finite laws of unit mean with $H<rR$.
+Thus the infimum of $H/R$ over positive common means is $\rhoeq$, not attained.
+\end{theorem}
+
+\section{Backward induction and envelope}
+Divide by the common mean when it is positive; if it is zero all nonnegative
+offers vanish almost surely. For a law $X$ of unit mean define
+$T_X(t)=\E\max(X,t)$ and $e_X=T_X(1)-1\in[0,1]$.
+For each first label $i$, the two announced continuation values are
+$L_i=\min(T_j(1),T_k(1))$ and $U_i=\max(T_j(1),T_k(1))$.
+The hidden continuation is $m_i=(L_i+U_i)/2$: with two labels remaining,
+the second label determines the last. Consequently
+\[
+ H=\tfrac13\sum_i T_i(m_i),\qquad
+ R=\tfrac16\sum_i\{T_i(L_i)+T_i(U_i)\}.
+\]
+Put $k=(23+4\sqrt{34})/6$ and $K=4k$, so $K/(K+1)=\rhoeq$.
+For $1\le L\le U$, $m=(L+U)/2$, define
+\[
+ j(x)=\tfrac12(\max(x,L)+\max(x,U))-\max(x,m).
+\]
+This tent is nonnegative, vanishes off $[L,U]$ and is at most $(U-L)/4$.
+When $m>1$, the pointwise bound
+$j(x)\le (U-L)(\max(x,1)-1)/(4(m-1))$ also holds by splitting
+at $L,m,U$. Since $\Pr(X>1)\le2-T_X(1)=1-e_X$, taking expectations
+of the pointwise lower estimates gives
+\begin{align*}
+ T_X(m)-K\E j(X)&\ge m-K\frac{U-L}{4(m-1)}e_X\quad(m>1),\\
+ T_X(m)-K\E j(X)&\ge
+ m+e_X-\left(m-1+K\frac{U-L}{4}\right)(1-e_X).
+\end{align*}
+For the second bound, on $x\le1$ the tent is zero; on $x>1$,
+use $\max(x,m)\ge x$ and the tent cap. More precisely the pointwise
+lower bound is $m+(\max(x,1)-1)-(m-1+K(U-L)/4)1_{x>1}$.
+The maximum of the two lower bounds (only the second if $m=1$)
+is denoted by $E_K(e_X,L,U)$. Its sum over rows is at most
+$G=3((K+1)H-KR)$.
+
+\section{Exact global certificate}
+Sort $a\le b\le c$, where these are the three $e_X$ values.
+To prove $G\ge0$, it suffices to show
+\[
+ E_K(a,1+b,1+c)+E_K(b,1+a,1+c)+E_K(c,1+a,1+b)\ge0.
+\]
+The two branches of the envelope, in offset coordinates, are
+\[
+ P(k,e,l,u)=1+\tfrac{l+u}{2}-\frac{2k(u-l)e}{l+u},\qquad
+ Q(k,e,l,u)=1+\tfrac{l+u}{2}+e-
+ (\tfrac{l+u}{2}+k(u-l))(1-e).
+\]
+If $c=0$, all three offsets vanish and the sum is three.
+Otherwise denominators $s=b+c$, $t=a+c$ are positive.
+Let $B_1=P(k,a,b,c)+P(k,b,a,c)+Q(k,c,a,b)$ and
+$B_2=P(k,a,b,c)+Q(k,b,a,c)+Q(k,c,a,b)$.
+Both are lower bounds on the sum.
+
+\paragraph{Critical rectangle.}
+Let $\cs=(\sqrt{34}-2)/5$ and consider
+\[
+ 0\le a\le0.01,\qquad 0.27\le b\le0.285,\qquad
+ 0.752\le c\le0.781 .
+\]
+Here both branches satisfy $B_i(k,a,b,c)\ge B_i(k,0,b,c)+a/5$.
+For example their changes from $a=0$, divided by $a>0$, are
+\begin{align*}
+ &1-2k\frac{c-b}{b+c}+4k\frac{b}{a+c}+(k-1/2)(1-c),\\
+ &1-2k\frac{c-b}{b+c}+(k-1/2)(2-b-c).
+\end{align*}
+The rectangle and $7.72\le k\le7.721$ bound each below by $1/5$.
+Set $z=c/(2+c)$ and
+\[
+ V(c)=\frac{5c^2+15c+12-2kc(3-c)}{2(c+2)}.
+\]
+At $a=0$, $B_1=V+(b-z)(1-2k-(k+1/2)(1-c))$ and
+$B_2=V+(b-z)(2+(k+1/2)(2c-1))$.
+The numerator of $V$ is exactly $(5+2k)(c-\cs)^2$.
+The respective slopes are at most $-1$ and at least $1$, and $V\ge3(c-\cs)^2$.
+Therefore throughout the rectangle,
+\[
+ G\ge a/5+|b-z|+3(c-\cs)^2. \tag{1}
+\]
+\paragraph{Outside the rectangle.}
+Use the rational $\bar k=7720634596564/10^{12}>k$.
+The two polynomials $stB_i(\bar k,a,b,c)$ have no denominators after
+expansion. Substitute
+$a=x$, $b=x+(1-x)y$, $c=b+(1-b)z$, mapping $[0,1]^3$ onto
+$0\le a\le b\le c\le1$. The Lean certificate covers this cube by
+833 dyadic boxes (832 internal splits). Each leaf verifies either that
+the box maps into the critical rectangle or that all Bernstein coefficients
+of at least one of the two polynomials on that box are nonnegative.
+Bernstein basis polynomials are nonnegative on the unit cube. Exact
+midpoint subdivisions and their two child covers are proved recursively,
+so the resulting disjunction holds everywhere. The root coefficients
+are checked against the expanded polynomial identities, up to positive
+scaling. This is an exact rational certificate, not a floating-point
+optimization or a finite grid test.
+If $st>0$, a polynomial leaf gives $B_i(\bar k,a,b,c)\ge0$.
+Both branches are affine in $k$, and $B_i(0,a,b,c)\ge3$.
+Interpolation yields
+\[
+ G\ge B_i(k,a,b,c)\ge 3(1-k/\bar k)>0. \tag{2}
+\]
+Thus every possible sorted triple is covered. For the zero-denominator
+case the all-zero offsets were handled separately.
+
+\section{Sharpness and nonattainment}
+Take $c=\cs$, $b=\bs=\cs/(2+\cs)$,
+$\alpha=1+\cs/2$ and $\beta=1+\bs/2$.
+Let $X=1$ surely; let $Y$ put mass $b$ at zero and $1-b$ at $\alpha$.
+For $0<\eta\le0.01$ let $Z$ have the three atoms
+\[
+ (0,c),\qquad (\beta,1-c-\eta),\qquad
+ \left(\frac{1-(1-c-\eta)\beta}{\eta},\eta\right),
+\]
+where each pair is (value, probability). The mean is one for each law:
+$(1-b)\alpha=1$ and the final spike enforces the mean of $Z$.
+Backward induction gives
+\begin{align*}
+ 3H&=3+2c+(1+c)b/2,\\
+ 3(R-H)&=[c(1-b)+b(1-c-\eta)]/4.
+\end{align*}
+The ratio tends to $\rhoeq$ as $\eta\downarrow0$, establishing sharpness.
+
+For nonattainment, in the critical rectangle the high row admits
+the sharper bound
+\[
+ G\ge a/5+|b-z|+3(c-\cs)^2+k(b-a)\Pr(Z>1+b). \tag{3}
+\]
+Indeed for $x>1+b$ the tent is zero; one may retain the extra
+$K(U-L)/4$ in the second pointwise bound of that row. Here $c>b$,
+so $T_Z(1)=1+c>1+b$ implies $\Pr(Z>1+b)>0$. The coefficient
+$k(b-a)$ is positive. Together with (2) and the all-zero case this
+proves strictness for finite positive equal means.
+
+The general integrable theorem follows by an exact simultaneous finite-law
+reduction preserving the means and both stopping values. For each of the
+three distributions, the relevant thresholds are the common mean,
+the other two one-stop values and their midpoint. The reduction
+preserves the mean and four hinge expectations: first replace each
+interval by its conditional mean to get bounded finite support, then
+interpolate onto the sorted four thresholds together with zero and an
+upper endpoint. Pool knots in three adjacent pairs, replacing each pair
+by its weighted mean; no tested hinge has a kink strictly inside a pair.
+Compress the three laws successively, keeping the other two fixed. It is formalized in
+\emph{OrderValueEqualMeansThreePoint.lean} and its integrable transfer
+dependencies: the resulting finite laws preserve the original $H,R$,
+including for almost-everywhere nonnegative integrable inputs. This
+transfers strictness as well as the inequality. We do not use this
+payoff-preserving reduction to assert convergence of the original
+integrable laws.
+
+\section{All finite extremizing sequences}
+Let $(X_i,Y_i,Z_i)$ be any sequence of independent finite unit-mean laws
+with $T_{X_i}(1)\le T_{Y_i}(1)\le T_{Z_i}(1)$ and $H_i/R_i\to\rhoeq$.
+Write $\delta_x$ for the point mass at $x$.
+\begin{theorem}[Limiting laws and escaped mean]
+The joint distributions converge weakly (in bounded coordinatewise
+Lipschitz tests) to
+\[
+ \delta_1\otimes[\bs\delta_0+(1-\bs)\delta_\alpha]
+             \otimes[\cs\delta_0+(1-\cs)\delta_\beta].
+\]
+Moreover $\E|X_i-1|\to0$, and $Y_i$ converges in all $1$-Lipschitz
+tests without a boundedness restriction. The first two marginal sequences
+are uniformly integrable, but the third is not. For every fixed cutoff
+$M\ge2$,
+\[
+ \E[Z_i1_{Z_i>M}]\longrightarrow
+ 1-(1-\cs)\beta=\frac{19-2\sqrt{34}}{10}.
+\]
+The probability $\Pr(Z_i>T_{Y_i}(1))$ tends to zero.
+\end{theorem}
+
+Here are quantitative details of the proof.
+For an individual normalized triple write $\varepsilon=G$ and suppose
+$\varepsilon<3(1-k/\bar k)$. By (1)--(3),
+\[
+ a\le5\varepsilon,\quad |b-c/(2+c)|\le\varepsilon,\quad
+ |c-\cs|\le\sqrt{\varepsilon/3},\quad
+ \Pr(Z>1+b)\le\varepsilon/2 .
+\]
+The last bound uses $k(b-a)\ge2$ on the rectangle.
+For a row law $W$ and shoulder $m$, retain the nonnegative slacks
+$C_W=\E[W1_{W\le1}]$, $S_W=\E[1_{W>1}(m-W)_+]$, and the
+capped overshoot $O_W=\E[(\min(W,U)-m)_+]$ in the pointwise estimates.
+The high row ($m=1+(a+b)/2$, $U=1+b$) gives
+$C_Z\le\varepsilon/2$, $S_Z\le\varepsilon$, $O_Z\le\varepsilon/14$.
+The middle row ($m=1+(a+c)/2$) uses the branch
+$B_2\ge-7|b-z|$ and hence gives $C_Y\le2\varepsilon$,
+$S_Y\le8\varepsilon$.
+
+To see why these slacks determine a weak limit, note that
+$\Pr(W>1)+C_W=2-T_W(1)$ for any unit-mean law. Round $W$ to zero
+on $W\le1$ and to $m$ otherwise. For any bounded $1$-Lipschitz test
+$|f|\le1$, the discrepancy between the high row and this rounded
+law is bounded by $C_Z+S_Z+O_Z+2\Pr(Z>U)$; the last term handles the
+unbounded tail without assuming it is uniformly integrable.
+Correcting the rounded probabilities costs at most $2C_Z$.
+The limiting shoulder and probability then give the uniform error
+$7\varepsilon+3\sqrt{\varepsilon/3}$.
+For the middle row the exact mean identity
+\[
+ \E|W-\operatorname{round}_m(W)|=1-m\Pr(W>1)+2S_W
+\]
+allows unbounded $1$-Lipschitz tests. Since $(1-\bs)\alpha=1$,
+the error to its limiting law is at most $35\varepsilon+6\sqrt{\varepsilon/3}$.
+For the first row $\E|X-1|=2a\le10\varepsilon$. Telescoping
+these three comparisons bounds joint bounded coordinatewise
+$1$-Lipschitz test error by $52\varepsilon+9\sqrt{\varepsilon/3}$.
+The middle test $(x-1.5)_+$ controls its tail mean above any fixed
+$M\ge2$; the analogous bound for the first follows from $|x-1|$.
+A uniformly vanishing tail follows by choosing a cutoff for a finite
+initial segment of the finite-law sequence.
+
+Finally the high-row rounded identity and cutoff comparison give
+\begin{align*}
+1-(1-\cs)\beta-4\varepsilon-3\sqrt{\varepsilon/3}-M\varepsilon/2
+ &\le\E[Z1_{Z>M}]\\
+ &\le1-(1-\cs)\beta+6\varepsilon+3\sqrt{\varepsilon/3}.
+\end{align*}
+These follow by bounding the contributions below $1$ by $C_Z$, those
+between $1$ and $U$ around $m$ by shortfall and overshoot, and the
+tail above $U$ by its vanishing probability when moving to $M$.
+In particular the high-row bulk has lost a strictly positive first moment.
+Since $1\le R_i\le3$, ratio convergence implies $G_i\to0$.
+The stated limits follow from the quantitative estimates.
+
+\section{Reproducibility and scope}
+The Lean 4.22.0 release audit is
+\emph{MathProofs/OrderValueEqualMeansRelease.lean}. It invokes the
+complete Bernstein cover, the integrable lower and strict bounds,
+the finite upper witness, and the limiting joint and marginal statements.
+The cover uses 832 modules in \emph{EqualMeansPairAdaptive}; it checks
+two coefficient arrays at every split and proves the real-box cover.
+Outside the critical region it needs only the two polynomials $stB_1,stB_2$,
+not the other two possible envelope branches. The proofs use only
+the standard Lean axioms \emph{propext}, \emph{Classical.choice}
+and \emph{Quot.sound}; no unproved hypotheses about the certificate.
+The formalized finite limiting results concern sequences of finite laws,
+not the marginal weak limits of arbitrary integrable-law sequences.
+The unrestricted unequal-mean sharp factor remains open in this work.
+
+\paragraph{Disclosure.}
+Developed with substantial assistance from OpenAI's ChatGPT. This is a
+working mathematical note with machine-checked statements, not a claim
+of peer-reviewed publication.
+\begin{thebibliography}{9}
+\bibitem{separating} G. Giambartolomei, F. Mallmann-Trenn, R. Saona.
+\emph{Prophet Inequalities: Separating Random Order from Order Selection}.
+arXiv:2304.04024.
+\bibitem{bubna} A. Bubna and A. Chiplunkar.
+\emph{Prophet Inequality: Order Selection Beats Random Order}.
+ACM EC, 2023. doi:10.1145/3580507.3597687.
+\bibitem{online} P. D\"utting, E. Gergatsouli, R. Rezvan, Y. Teng,
+and A. Tsigonias-Dimitriadis. \emph{Prophet Secretary Against the Online
+Optimal}. arXiv:2305.11144, 2023.
+\bibitem{samples} A. Cristi and B. Ziliotto.
+\emph{Prophet inequalities require only a constant number of samples}.
+Mathematical Programming, 2026. doi:10.1007/s10107-026-02437-y.
+\bibitem{general} M. Laval-Mullen. \emph{A 95\% Guarantee for Hidden Random Order
+with Three Offers}. Working note, December 2026.
+\href{https://github.com/max-lavalmullen/math}{max-lavalmullen/math}.
+\end{thebibliography}
+\end{document}

@@ -141,3 +141,11 @@ The proof establishes the universal `8/9` retention floor and computes the exact
 ### Four-atom extremizers for three hidden-order offers
 
 Run `lake build +MathProofs.OrderValueCapPanel:olean`, then `lake env lean MathProofs/OrderValueEnvelopeSharp.lean`, `lake env lean MathProofs/OrderValueFourAtomModel.lean`, and `lake env lean MathProofs/OrderValueCapPanel.lean`. The axiom audits cover the simultaneous row extremizers, the fixed-panel result, and the four-point test for every proposed retention factor in `[0,1]`.
+
+### The sharp price of hidden random order for three equal-mean offers
+
+[PDF](Equal_Mean_Sharp_Order_Information.pdf) · [LaTeX](Equal_Mean_Sharp_Order_Information.tex) · [Lean 4 release audit](MathProofs/OrderValueEqualMeansRelease.lean)
+
+For independent nonnegative integrable offers of a common positive mean, the exact worst-case retention relative to advance knowledge of a uniform permutation is `(26 + 8√34)/75` (about 96.8635%). No instance attains that infimum; a 1/2/3-atom rare-spike family approaches it. The note also characterizes the joint weak limit of all finite unit-mean extremizing sequences and proves that only the highest-stop offer loses mean at infinity. The unequal-mean problem is not solved by this result.
+
+Run `lake build +MathProofs.OrderValueEqualMeansRelease:olean`, then `lake env lean MathProofs/OrderValueEqualMeansRelease.lean` for the ten named axiom audits. The proof uses an exact 833-leaf dyadic Bernstein cover (832 internal splits), not numerical sampling. The build is substantial; the certificate modules are split so it can be resumed. The theorem statements and data certificates are included in source, with the pinned Lean and Mathlib versions. The [source checksums](Equal_Mean_Sharp_SOURCE.sha256) bind the complete dependency closure, PDF, LaTeX, and toolchain manifest.
