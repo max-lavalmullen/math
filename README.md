@@ -4,6 +4,10 @@ Welcome to `max-lavalmullen/math`, a growing collection of mathematical notes an
 
 ## Proof Index
 
+- **Extremizers Beyond Finite Laws for Three Equal-Mean Offers in Hidden Random Order** — [PDF](./Integrable_Equal_Mean_Extremizers.pdf) · [LaTeX](./Integrable_Equal_Mean_Extremizers.tex) · [Lean 4](./MathProofs/OrderValueEqualMeansIntegrableRelease.lean)
+  Extends the sharp equal-mean extremizer classification from finite laws to arbitrary nonnegative integrable unit-mean sequences. An exact mean-and-continuation approximation preserves the sorting of the offers, the four-point joint limit, and the escaped mean. This does not resolve the unequal-mean problem.
+
+
 - **Four Support Points Suffice for Three-Offer Order Information** — [PDF](./Four_Points_for_Three_Offers.pdf) · [LaTeX](./Four_Points_for_Three_Offers.tex) · [Lean 4](./MathProofs/OrderValueThreeFourPoint.lean) · [Sharp panel example](./MathProofs/OrderValueFourPointSharpPanel.lean)  
   Four atoms per offer preserve all the individual means and both optimal stopping values exactly. The five-strike panel bound is sharp; this does not settle sharpness for the stopping values alone.
 
@@ -149,3 +153,10 @@ Run `lake build +MathProofs.OrderValueCapPanel:olean`, then `lake env lean MathP
 For independent nonnegative integrable offers of a common positive mean, the exact worst-case retention relative to advance knowledge of a uniform permutation is `(26 + 8√34)/75` (about 96.8635%). No instance attains that infimum; a 1/2/3-atom rare-spike family approaches it. The note also characterizes the joint weak limit of all finite unit-mean extremizing sequences and proves that only the highest-stop offer loses mean at infinity. The unequal-mean problem is not solved by this result.
 
 Run `lake build +MathProofs.OrderValueEqualMeansRelease:olean`, then `lake env lean MathProofs/OrderValueEqualMeansRelease.lean` for the ten named axiom audits. The proof uses an exact 833-leaf dyadic Bernstein cover (832 internal splits), not numerical sampling. The build is substantial; the certificate modules are split so it can be resumed. The theorem statements and data certificates are included in source, with the pinned Lean and Mathlib versions. The [source checksums](Equal_Mean_Sharp_SOURCE.sha256) bind the complete dependency closure, PDF, LaTeX, and toolchain manifest.
+
+
+### Extremizers beyond finite laws
+
+[PDF](Integrable_Equal_Mean_Extremizers.pdf) · [LaTeX](Integrable_Equal_Mean_Extremizers.tex) · [Lean 4 release audit](MathProofs/OrderValueEqualMeansIntegrableRelease.lean)
+
+This follow-up removes the finite-support hypothesis from the preceding paper's limiting classification. It shows that the lowest and middle offers remain uniformly integrable while the highest loses exactly `(19 - 2√34)/10` of its mean at infinity. The retention factor is unchanged. The proof uses arbitrarily accurate finite approximations preserving both the unit mean and the exact continuation at one, then transfers marginal and joint tests and proves the tail limits. Run `lake build +MathProofs.OrderValueEqualMeansIntegrableRelease:olean`, then `lake env lean MathProofs/OrderValueEqualMeansIntegrableRelease.lean` for the ten named standard-axiom audits. The [source checksums](Integrable_Equal_Mean_Extremizers_SOURCE.sha256) include the preceding proof's dependency closure and all new sources.

@@ -1,0 +1,241 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{hmargin=1in,vmargin=.83in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\cstar}{c_*}
+\newcommand{\bstar}{b_*}
+\newcommand{\rhoeq}{\rho_{\mathrm{eq}}}
+\newcommand{\Lip}{\mathrm{Lip}_1}
+\title{Extremizers Beyond Finite Laws\\for Three Equal-Mean Offers in Hidden Random Order}
+\author{Maximilien Laval-Mullen}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The sharp equal-mean hidden-order retention factor is
+$\rhoeq=(26+8\sqrt{34})/75$. The earlier finite-law extremizer
+classification is extended to arbitrary nonnegative integrable
+unit-mean sequences. The joint limit is a product of three explicit
+laws; the first two marginals are uniformly integrable while the third
+loses exactly $(19-2\sqrt{34})/10$ of its mean at infinity. The
+transfer uses finite approximations preserving both the first moment
+and the continuation value at one exactly, not just approximate
+payoffs. The statements and transfer are checked in Lean~4.
+\end{abstract}
+
+\section{Model and result}
+Write $F_W(t)=\E\max(W,t)$ for a nonnegative integrable offer $W$
+of unit mean. Three independent offers arrive in a uniformly random
+permutation, independent of their values. As in the preceding note
+\cite{finite}, the player knows the laws and may stop once. The hidden
+order value $H$ and the advance-permutation value $R$ are
+\[
+ H=\tfrac13\sum_i F_i\left(\tfrac{F_j(1)+F_k(1)}2\right),
+ \qquad R=\tfrac16\sum_i\left(F_i(F_j(1))+F_i(F_k(1))\right),
+\]
+where in each summand $j,k$ are the remaining labels. These compare
+two online information structures, not an online policy against the
+offline maximum, as in the usual prophet-inequality comparator
+\cite{online,separating}. The earlier note proves
+$H/R>\rhoeq$ for positive common means, with finite examples
+approaching the infimum, and classifies finite extremizing sequences.
+
+Let
+\[
+ \cstar=\frac{\sqrt{34}-2}{5},\quad
+ \bstar=\frac{\cstar}{2+\cstar},\quad
+ \alpha=1+\frac{\cstar}{2},\quad
+ \beta=1+\frac{\bstar}{2},\quad
+ L=1-(1-\cstar)\beta=\frac{19-2\sqrt{34}}{10}.
+\]
+All limits below are indexed by $n\to\infty$.
+\begin{theorem}[Integrable extremizer classification]
+Suppose $(X_n,Y_n,Z_n)$ are independent nonnegative measurable
+integrable offers on probability spaces, with each mean equal to $1$.
+Assume $F_{X_n}(1)\le F_{Y_n}(1)\le F_{Z_n}(1)$ and
+$H_n/R_n\to\rhoeq$. Then:
+\begin{enumerate}
+\item $\E|X_n-1|\to0$. For every real $1$-Lipschitz test $f$,
+\[
+ \E f(Y_n)\longrightarrow \bstar f(0)+(1-\bstar)f(\alpha).
+\]
+For every $1$-Lipschitz $f$ with $|f|\le1$,
+\[
+ \E f(Z_n)\longrightarrow \cstar f(0)+(1-\cstar)f(\beta).
+\]
+\item For every fixed $M\ge2$,
+$\E[Z_n1_{Z_n>M}]\to L$ and
+$\PP(Z_n>F_{Y_n}(1))\to0$.
+\item $X_n$ and $Y_n$ are uniformly integrable; $Z_n$ is not.
+\item For any $f:\mathbb R^3\to\mathbb R$, separately $1$-Lipschitz in
+each coordinate and bounded by $1$ in absolute value,
+\[
+ \E f(X_n,Y_n,Z_n)\longrightarrow
+ \sum_{y\in\{0,\alpha\}}\sum_{z\in\{0,\beta\}}
+ p_yq_z f(1,y,z),
+\]
+where $p_0=\bstar$, $p_\alpha=1-\bstar$, $q_0=\cstar$,
+$q_\beta=1-\cstar$.
+\end{enumerate}
+\end{theorem}
+The formal statement uses a fixed probability space for each sequence
+and pointwise nonnegative measurable representatives; the independent
+joint expectation is expressed as three iterated integrals. These
+conditions suffice for arbitrary sequences of laws on $[0,\infty)$:
+for each sequence use the coordinate projections on its countable
+product probability space. They imply the usual weak-limit description.
+No assertion is made for unequal means.
+
+\section{Exact-stage approximation}
+\begin{lemma}
+For any nonnegative measurable integrable $W$ of mean $1$ and any
+$\epsilon>0$, there is a nonnegative finitely supported law $A$ such that
+\[
+ \E A=1,\qquad F_A(1)=F_W(1),\qquad
+ |\E f(A)-\E f(W)|\le\epsilon\quad(f\in\Lip).
+\]
+The same error bound holds for every continuation function value
+$|F_A(t)-F_W(t)|$.
+\end{lemma}
+\begin{proof}
+First approximate $W$ in $L^1$ by a nonnegative simple random variable
+$T$. Take $\E|T-W|<\min(\delta/2,1/2)$ and set $S=T/\E T$.
+Then $\E S=1$ and
+\[
+ \E|S-T|=|1-\E T|\le\E|T-W|,\qquad \E|S-W|<\delta.
+\]
+The law of $S$ represents every test integral exactly by its finite
+weighted sum. Since a $1$-Lipschitz function satisfies
+$|f(x)|\le |f(0)|+|x|$, its integral exists and the test error is at
+most $\delta$.
+
+It remains to correct the continuation at one. Put $v=F_W(1)$ and
+$u=F_S(1)$. Then $1\le v<2$: the identity
+$\max(W,1)+\min(W,1)=W+1$ and $\E W=1$ imply
+$F_W(1)=2-\E\min(W,1)<2$. The strict inequality follows because
+$\E\min(W,1)=0$ would force $W=0$ almost surely.
+
+If $v=1$, the unit-mean identity $\E|S-1|=2(u-1)$ gives the desired
+correction by replacing the law with the constant $1$.
+Otherwise, let $q=(2-v)/2$ and let $B$ have mass $q$ at $1/q$
+and mass $1-q$ at zero. Then $\E B=1$ and $F_B(1)=2-q>v$.
+If $u\le v$, mix the law of $S$ with that of $B$ using mixture
+weight $\lambda=(v-u)/(2-q-u)$. If $u\ge v$, mix with the constant
+$1$ using weight $\lambda=(u-v)/(u-1)$. The weights are in $[0,1]$,
+and linearity of the integral gives the exact desired stage and mean.
+In either case,
+\[
+ \lambda\le\frac{|u-v|}{\min(v-1,2-q-v)}.
+\]
+For two unit-mean nonnegative laws $A_1,A_2$, a $1$-Lipschitz test
+differs in expectation by at most $2$, since after subtracting $f(0)$,
+each expectation is at most $1$ in absolute value. Thus mixing changes
+each test expectation by at most $2\lambda$. Choose $\delta$ small
+enough that both the initial test error and this correction are at most
+$\epsilon/2$. In the case $v=1$, the bound $2\delta$ for replacing
+$S$ by $1$ gives the same conclusion by shrinking $\delta$.
+Finally $x\mapsto\max(x,t)$ is $1$-Lipschitz for every real $t$.
+\end{proof}
+
+\section{Transfer of the classification}
+For two continuation functions with uniform error at most $\epsilon$,
+monotonicity and the $1$-Lipschitz property in the continuation argument
+give a one-step error bound $\epsilon+|s-t|$. Applying this successively
+in the two backward-induction formulas gives errors at most
+$3\epsilon$ in each of $H$ and $R$ if all three marginal tests obey
+the lemma. Unit means imply $1\le H,R\le3$, both for finite laws
+and integrable laws. Consequently
+\[
+ \left|\frac{H}{R}-\frac{H'}{R'}\right|
+ \le |H-H'|+3|R-R'|\le12\epsilon.
+\]
+Apply the lemma separately to $X_n,Y_n,Z_n$ with
+$\epsilon_n=1/(n+1)$. The exact preservation of $F(1)$ is important:
+even if the original sequence contains ties, the finite approximants
+have the same order of the continuation values. Their payoff ratios
+therefore converge to $\rhoeq$ in the sorted setting of the finite
+classification \cite{finite}. Each marginal test in the theorem
+differs from its finite-law counterpart by at most $\epsilon_n$.
+In particular $x\mapsto|x-1|$ gives the first convergence.
+
+For a separately $1$-Lipschitz bounded joint test, replacing the laws
+one coordinate at a time changes its iterated expectation by at most
+$3\epsilon_n$. Indeed each section is $1$-Lipschitz, and integrating
+a section against a probability law preserves the Lipschitz constant
+in the other coordinate. Integrals preserve uniform pointwise error
+bounds. The finite-law joint limit thus transfers to the integrable
+triple with exactly the same four-point product limit.
+
+\section{Tails and loss of mean}
+The marginal limit for $Y_n$ applied to $x\mapsto\max(x,1)$ yields
+$F_{Y_n}(1)\to1+\bstar>\beta$.
+For any fixed $r>\beta$ define
+\[
+ d=\min(1,r-\beta)>0,\qquad
+ g_r(x)=\min\{d,\max(0,x-\beta)\}.
+\]
+This is a $1$-Lipschitz test bounded by one and vanishes at both
+$0$ and $\beta$. Hence $\E g_r(Z_n)\to0$.
+Since $1_{Z_n>r}\le g_r(Z_n)/d$, the fixed-threshold probability tends
+to zero. Taking $r$ strictly between $\beta$ and $1+\bstar$ and using
+eventual monotonicity of the tail bound handles the moving threshold
+$F_{Y_n}(1)$.
+
+For a fixed $M\ge2$, use the bounded $1$-Lipschitz test
+\[x\longmapsto\min\{M,\max(x,0)\}/M.\]
+It gives $\E\min(Z_n,M)\to(1-\cstar)\beta$.
+Since $\E Z_n=1$,
+\[
+ \E[Z_n1_{Z_n>M}]
+ =1-\E\min(Z_n,M)+M\PP(Z_n>M)\longrightarrow L .
+\]
+Here $L>0$, so no common cutoff can make all of the third marginal's
+tail means arbitrarily small.
+
+Conversely, for $t\ge0$ one has the elementary inequality
+$W1_{W>2t}\le 2(W-t)_+$ for nonnegative $W$.
+For $X_n$, the hinge expectation at $t=1$ converges to zero by
+$L^1$ convergence to $1$; for $Y_n$, the expectation at $t=2$
+converges to zero by the Lipschitz test limit and $\alpha<2$.
+Thus beyond a finite index, tail means are uniformly small at
+these cutoffs. The finitely many earlier integrable variables have
+tail means tending to zero individually by dominated convergence;
+enlarging the cutoff handles them all. This proves uniform
+integrability of the first two sequences.
+
+\newpage
+\section{Machine verification and scope}
+The release entry point \emph{OrderValueEqualMeansIntegrableRelease.lean}
+(in the MathProofs directory) audits the complete integrable classification, its exact-stage
+approximation, and eight further supporting statements.
+The existing certified finite theorem is imported without changing its
+833-leaf certificate. The repository README gives the exact build and
+check commands for the pinned Lean 4.22.0 and Mathlib toolchain.
+All named statements use only \emph{propext}, \emph{Classical.choice},
+and \emph{Quot.sound}; no admitted proofs. The paper's joint test
+limit is formalized through iterated integrals on independent product
+laws. The exact factor is unchanged from \cite{finite}; what is new
+here is the extension of the extremizer classification to integrable
+laws without an a priori finite support assumption. The unrestricted
+unequal-mean sharp factor is still open in this work.
+
+\paragraph{Disclosure.}
+Developed with substantial assistance from OpenAI's ChatGPT.
+This is a working mathematical note, not a claim of peer-reviewed
+publication.
+\begin{thebibliography}{9}
+\bibitem{finite} M. Laval-Mullen. \emph{The Sharp Price of Hidden Random
+Order for Three Equal-Mean Offers}. Working note, December 2026.
+\href{https://github.com/max-lavalmullen/math/blob/43139d182c0b80ec77c9e59098f94a800c64aefb/Equal_Mean_Sharp_Order_Information.pdf}{Archived PDF}.
+\bibitem{online} P. D\"utting, E. Gergatsouli, R. Rezvan, Y. Teng,
+and A. Tsigonias-Dimitriadis. \emph{Prophet Secretary Against the Online
+Optimal}. arXiv:2305.11144, 2023.
+\bibitem{separating} G. Giambartolomei, F. Mallmann-Trenn, R. Saona.
+\emph{Prophet Inequalities: Separating Random Order from Order Selection}.
+arXiv:2304.04024, 2023.
+\end{thebibliography}
+\end{document}
