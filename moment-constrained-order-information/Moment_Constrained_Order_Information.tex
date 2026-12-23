@@ -1,0 +1,137 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Pp}{\mathbb P}
+\title{Sharp Moment-Constrained Panel Compression and Attainment in Finite-Horizon Order Information}
+\author{Maximilien Laval-Mullen (project lead)\\ Research and formalization with an OpenAI assistant}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A mean and $k$ arbitrary stopping-stage values of a nonnegative integrable payoff can be preserved by a distribution on $k+1$ points without increasing any prescribed finite moment of real order $p>1$. The bound $k+1$ is sharp in the moment-constrained setting: for every $k$ and fixed real $p>1$, a $p$th-moment upper bound can force all $k+1$ support points. For a finite horizon of $n$ independent offers arriving in uniformly random order, this gives an exact reduction preserving both hidden- and revealed-order optimal stopping values and each mean and moment budget, with at most $K_n+1$ points per marginal, where $K_n=\sum_{r=1}^{n-1}(n-1)_{\underline r}+2^{n-1}-n$. Under fixed finite moment budgets the joint set of attainable values is compact. If a mean is positive and the budgets are feasible, the minimum retention ratio is attained by finite laws of this explicit size. All principal assertions are checked in Lean 4.
+\end{abstract}
+
+\section{Setting and contribution}
+For independent nonnegative integrable offers $X_1,\ldots,X_n$ with known marginal laws, let an independent uniformly random permutation determine the order in which the offers arrive. A decision maker accepts at most one offer; a rejection is irrevocable. Compare the expected optimal payoff $H_n$ when only arriving labels are disclosed with the expected optimal payoff $R_n$ when the permutation is announced in advance. This is an online-to-online comparison, not the classical comparison with the expected maximum \cite{prophet,online}. The prior general-horizon reduction \cite{horizon} preserves both values and the means exactly with the unrestricted generic panel bound $\lceil(k+2)/2\rceil$. However, this construction need not respect a higher-moment cap. Here the sharp generic support bound changes to $k+1$ when a moment cap is imposed, and the constrained payoff region has an explicit compact finite-dimensional parametrization.
+
+General finite-dimensional moment representations follow from classical convex-geometric ideas \cite{winkler,tchakaloff}; we exploit the special piecewise-affine nature of stopping-stage evaluations and require the higher moment not to increase, rather than preserve it exactly. The lower bound below explicitly constructs a collection of strikes and a budget forcing every atom, not merely a count of moment constraints. We make no claim that the specialized adaptive horizon panels require the generic worst-case number, nor that the unconstrained sharp retention constants are determined by this paper.
+
+\section{Moment-preserving compression of stopping panels}
+For a probability law of a nonnegative variable $X$, put
+\[
+T_X(t)=\E\max(X,t),\qquad t\in\R.
+\]
+The mean is $T_X(0)$. A panel consists of arbitrary real strikes $t_1,\ldots,t_k$; they need not be sorted or distinct.
+
+\begin{theorem}[Moment-constrained panel compression]\label{thm:compression}
+Let $X\ge0$ almost surely, with $\E X<\infty$ and $\E X^p<\infty$ for real $p>1$. For any $k$ strikes there is a nonnegative law $Y$ on at most $k+1$ points such that
+\[
+\E Y=\E X,\qquad T_Y(t_j)=T_X(t_j)\ (1\le j\le k),\qquad
+\E Y^p\le\E X^p.
+\]
+
+\end{theorem}
+\begin{proof}
+Partition the probability space according to the number of strikes at most $X$. Since the sets of strikes below two values are nested, two values with the same count have the same relational pattern at every strike. There are at most $k+1$ measurable cells $A_0,\ldots,A_k$. Put $w_j=\Pp(A_j)$ and $z_j=\E[X1_{A_j}]/w_j$ when $w_j>0$, and $z_j=0$ otherwise. Replace each positive-mass cell by its conditional mean at the same mass.
+Every function $x\mapsto\max(x,t_l)$ is affine on each cell's range, including its boundary. Hence its integral on a cell is unchanged. The mean is likewise unchanged. Jensen's inequality on each restriction normalized to a probability measure gives
+\[
+w_j z_j^p\le\E[X^p1_{A_j}].
+\]
+Zero-mass cells contribute zero. Summing proves the displayed claims. The same Jensen argument gives the analogous convex-cost inequality; here we formalize the real-power specialization, including null cells and almost-sure nonnegativity.
+\end{proof}
+
+\section{A moment upper bound can force every cell}
+\begin{theorem}[Sharp generic support bound]\label{thm:sharp}
+For every $k\ge0$ and every real $p>1$, there is a law $X$ and a panel of $k$ strikes such that every nonnegative finite law $Y$ matching its mean and panel values and satisfying $\E Y^p\le\E X^p$ has at least $k+1$ positive-mass support points.
+\end{theorem}
+\begin{proof}
+Choose distinct positive atoms $a_j=j+1$, $0\le j\le k$, and let $X$ be uniform on these atoms. Let
+\[
+\ell_j(x)=p a_j^{p-1}x-(p-1)a_j^p
+\]
+be the tangent to the strictly convex function $x^p$ at $a_j$. The slopes $d_j=p a_j^{p-1}$ are strictly increasing. The intersection $t_j$ of two adjacent tangents is
+\[
+t_j=\frac{(p-1)(a_{j+1}^p-a_j^p)}{p(a_{j+1}^{p-1}-a_j^{p-1})}\quad(0\le j<k).
+\]
+Strict convexity implies $a_j<t_j<a_{j+1}$: the difference of the two tangent lines is negative at $a_j$ and positive at $a_{j+1}$, and its slope is positive. Consequently the $t_j$ are strictly increasing. Define
+\[
+L_k(x)=\ell_0(x)+\sum_{j=0}^{k-1}(d_{j+1}-d_j)(x-t_j)_+.
+\]
+On each interval between successive strikes this expression is exactly the corresponding tangent line, including the two unbounded outer intervals. In particular for $x\ge0$ it satisfies
+\[
+L_k(x)\le x^p,\qquad L_k(x)=x^p\ \Longleftrightarrow\ x\in\{a_0,\ldots,a_k\}.
+\]
+The formal proof establishes the tangent inequality by scaling the standard strict Bernoulli inequality to $x/a_j$ and proves the envelope claim by induction over the strikes. Its expectation is an affine combination of the mean and the given stage values, since $(x-t)_+=\max(x,t)-t$.
+
+Thus every candidate satisfies
+\[
+\E L_k(Y)=\E L_k(X)=\E X^p,
+\qquad 0\le\E[Y^p-L_k(Y)]\le0.
+\]
+Every positive-mass atom of $Y$ lies among $a_0,\ldots,a_k$. Put $B_0=0$ and $B_{j+1}=t_j$ for $0\le j<k$, and let $F_j(Z)=\Pp(Z<B_j)$ for laws supported on the selected atoms. For $0\le j<k$, the adjacent-strike difference is
+\[
+T_Z(B_{j+1})-T_Z(B_j)
+=(a_j-B_j)F_j(Z)+(B_{j+1}-a_j)F_{j+1}(Z).
+\]
+To verify this identity pointwise, an atom below $a_j$ contributes $B_{j+1}-B_j$, the atom $a_j$ contributes $B_{j+1}-a_j$, and an atom above $a_j$ contributes zero. The coefficient $B_{j+1}-a_j$ is strictly positive. Starting with $F_0=0$, matching the mean and the $k$ strike values inductively gives $F_j(Y)=F_j(X)$ for each boundary $0\le j\le k$. The last cumulative mass above all atoms is one for both, and each jump is strictly positive for $X$. Hence $Y$ must use every atom $a_j$.
+\end{proof}
+For $p=2$ one may instead take odd atoms $a_j=2j+1$ and even strikes $2,4,\ldots,2k$, obtaining the elementary envelope $2x-1+4\sum_{j=1}^k(x-2j)_+$. Both the real-power and this explicit square-case construction are formally checked. The argument rules out smaller supports even when the higher moment is constrained only above. This is the precise distinction between constrained and unconstrained generic compression.
+ 
+\section{Exact finite-horizon reduction with moment budgets}
+Use the stage recursion for a deterministic label order $L=(i_1,\ldots,i_r)$ and a remaining set $S$:
+\[
+V(\varnothing)=U(\varnothing)=0,\quad
+V(i_1,\ldots,i_r)=T_{X_{i_1}}(V(i_2,\ldots,i_r)),\quad
+U(S)=\frac1{|S|}\sum_{i\in S}T_{X_i}(U(S\setminus\{i\})).
+\]
+Then $H_n=U([n])$ and $R_n$ averages $V(\pi)$ over permutations. For label $i$, the revealed-order panel contains the continuation value on every nonempty ordered list without repeated labels drawn from the other $n-1$ labels. The hidden-order panel contains the continuation on every subset of at least two of these labels. Empty cutoffs are means; singleton hidden cutoffs already occur in the first panel. Thus the union has at most
+\[
+K_n=\sum_{r=1}^{n-1}(n-1)_{\underline r}+2^{n-1}-n
+\]
+distinct entries (for $n\ge1$). The earlier exact-panel theorem \cite{horizon} proves that matching this union and the means matches both recursions by induction.
+
+\begin{theorem}[Exact reduction with higher-moment budgets]\label{thm:horizon}
+Let $p>1$ and let $n$ independent nonnegative offers have finite means and finite $p$th moments. There exist independent laws $Y_i$ supported on at most $K_n+1$ points each preserving $H_n$, $R_n$ and every mean, with $\E Y_i^p\le\E X_i^p$ for all $i$.
+\end{theorem}
+\begin{proof}
+Apply Theorem~\ref{thm:compression} separately to the finite panel for each label. Pad shorter panels with zero cutoffs, giving a uniform atom count $K_n+1$, with zero-weight slots allowed. Exact deterministic-list and hidden-set recursion transfer then proves the assertion. Independent copies of the compressed marginals give the requested product law. In particular this is a reduction of attainable pairs, not merely of an infimum.
+\end{proof}
+
+\section{Attainment without a payoff ceiling}
+Suppose means $m_i\ge0$ and finite budgets $b_i\ge m_i^p$ are prescribed. Put $K=K_n+1$.
+For each compressed marginal, introduce $K$ slots with coordinates $(w_{ij},u_{ij},v_{ij})$ denoting mass, mean contribution and a moment budget, respectively. Impose
+\begin{align*}
+0\le w_{ij}\le1,\quad 0\le u_{ij}\le m_i,\quad 0\le v_{ij}\le b_i,&\qquad
+\sum_j w_{ij}=1,\quad\sum_j u_{ij}=m_i,\quad\sum_j v_{ij}\le b_i,\\
+u_{ij}^{p}&\le w_{ij}^{p-1}v_{ij}.
+\end{align*}
+This is a nonempty compact subset of finite-dimensional Euclidean space; nonemptiness follows from deterministic marginals. It represents the full constrained finite family. In fact if $w_{ij}=0$ the inequality forces $u_{ij}=0$; otherwise the atom's location is $x_{ij}=u_{ij}/w_{ij}$ and $w_{ij}x_{ij}^p\le v_{ij}$. Zero-over-zero is assigned the value zero. Conversely any feasible atomic law gives the displayed coordinates by $u=wx$, $v=wx^p$. Although the locations need not be bounded as masses tend to zero, every stage is the continuous function
+\[
+T_i(t)=\sum_j\max(u_{ij},w_{ij}t).
+\]
+This is the benefit of the perspective coordinates: a divergent location at a vanishing mass causes no discontinuity in a feasible stage evaluation. All the finite recursions are continuous by induction, including averages over permutations.
+
+\begin{theorem}[Compactness and attained worst-case retention]\label{thm:compact}
+The joint attainable set of $(H_n,R_n)$ with these means and moment budgets, allowing arbitrary integrable marginals, is the continuous image of the compact coordinate set above and is therefore compact. If at least one $m_i>0$, the infimum of $H_n/R_n$ is attained by a family with at most $K_n+1$ points per marginal.
+\end{theorem}
+\begin{proof}
+Exact compression shows every point from arbitrary laws lies in the coordinate image. The reconstruction gives each point of the coordinate image as a finite law, which is an actual probability measure. The exact equality in both directions and compactness follow. For every deterministic order the recursion yields a value at least $m_i$ for each label $i$, because a stopping-stage function is bounded below both by its own mean and by its continuation value. Consequently $R_n\ge\max_i m_i>0$. The ratio is continuous on the compact nonempty coordinate domain, so its minimum is attained and is a minimum over arbitrary feasible laws as well.
+\end{proof}
+This does not use a compact support assumption, and the minimum need not coincide with that of the unconstrained problem.
+
+\section{Formal verification and scope}
+The formal development includes cellwise Jensen and exact panel transfer for every real power $p>1$; the exact arbitrary-horizon reduction; a real-power tangent-envelope equality characterization and the proof that every prescribed atom is necessary (and an explicit alternate square-envelope example); the compact coordinate reconstruction, stage continuity, positive revealed value, attained minimum, and exact compact image of joint values. It builds on the previously checked stage recursions and pinned Lean 4/Mathlib libraries. The finite atomic law to measure transfer is explicit. Generic sharpness holds for every fixed real $p>1$, not a claim that the specialized adaptive horizon panels themselves require $K_n+1$ points. No external peer review or priority claim is implied. Build entrypoints and source hashes accompany the public source project.
+
+\begin{thebibliography}{9}
+\bibitem{horizon} M. Laval-Mullen, \emph{Sharp Panel Compression for Random-Order Stopping at Every Finite Horizon}, 2026. \url{https://github.com/max-lavalmullen/math/tree/main/general-horizon-order-information}.
+\bibitem{prophet} H. Esfandiari, M. Hajiaghayi, V. Liaghat and M. Monemizadeh, Prophet Secretary, SIAM J. Discrete Math. 31 (2017), 1685--1701. \href{https://doi.org/10.1137/15M1029394}{DOI:10.1137/15M1029394}.
+\bibitem{online} \emph{Prophet Secretary Against the Online Optimal}, ACM EC, 2023. \href{https://doi.org/10.1145/3580507.3597736}{DOI:10.1145/3580507.3597736}.
+\bibitem{winkler} G. Winkler, Extreme Points of Moment Sets, Math. Oper. Res. 13 (1988), 581--587. \href{https://doi.org/10.1287/moor.13.4.581}{DOI:10.1287/moor.13.4.581}.
+\bibitem{tchakaloff} C. Bayer and J. Teichmann, The Proof of Tchakaloff's Theorem, Proc. Amer. Math. Soc. 134 (2006), 3035--3040. \href{https://arxiv.org/abs/math/0502473}{arXiv:math/0502473}.
+\end{thebibliography}
+\end{document}

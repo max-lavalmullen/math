@@ -1,0 +1,24 @@
+import MathProofs.OrderValueMomentHorizon
+import MathProofs.OrderValueMomentSharpPanel
+import MathProofs.OrderValueMomentCompactData
+import MathProofs.OrderValueMomentHorizonAttainment
+import MathProofs.OrderValueMomentHorizonRange
+import MathProofs.OrderValueMomentPowerSharp
+
+#print axioms OrderValue.integral_power_exact_linear_panel_ae
+#print axioms OrderValue.integral_moment_horizon_exact_reduction
+#print axioms OrderValue.squareMomentPanel_requires_kPlusOne
+#print axioms OrderValue.squarePanel_moment_forces_atoms
+#print axioms OrderValue.powerAdmissible_compact
+#print axioms OrderValue.powerLaw_stage
+#print axioms OrderValue.powerLaw_mean
+#print axioms OrderValue.powerLaw_budget
+#print axioms OrderValue.revealedOrder_ge_mean
+#print axioms OrderValue.horizon_moment_minimizer_exists
+#print axioms OrderValue.horizonMomentPairs_eq_image
+#print axioms OrderValue.horizonMomentPairs_compact
+#print axioms OrderValue.powerTangent_strict
+#print axioms OrderValue.crossStrike_bounds
+#print axioms OrderValue.powerPanelEnvelope_eq_iff
+#print axioms OrderValue.powerPanel_moment_forces_atoms
+#print axioms OrderValue.powerMomentPanel_requires_kPlusOne
