@@ -1,0 +1,147 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.78in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\title{When Do Sure Offers Eliminate the Value of Order Information?}
+\author{Maximilien Laval-Mullen}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider optimal stopping on $k$ arbitrary independent nonnegative integrable unit-mean offers together with $m$ deterministic unit offers, arriving in a uniformly random permutation. We compare observation of arriving labels to advance knowledge of the permutation. We prove that the worst-case retention ratio converges, uniformly over all marginal laws at rate at most $k/(k+m)$, to the corresponding ratio for the $k$ random offers with a guaranteed terminal payoff of one. This limiting worst-case ratio equals one if and only if $k\le2$. For every $k\ge3$, an explicit two-point example gives a limiting ratio at most $246516634/249773107<0.987$. In the first nontrivial case $k=3$, four support points per marginal suffice exactly to preserve both limiting payoffs and all means. The uniform reduction, phase distinction, finite-law witness, and support reduction are formalized in Lean 4.
+\end{abstract}
+
+\section{Model and results}
+Let $X_1,\ldots,X_k$ be independent nonnegative integrable random variables with $\E X_i=1$. Add $m$ labeled deterministic unit offers. A uniformly random permutation, independent of all values, gives the order of arrival. Each arriving value and label is observed; an offer is either accepted irrevocably, ending the process, or rejected. Rejecting everything pays zero. Let $H_{k,m}$ be the optimal expected reward, and $R_{k,m}$ the corresponding optimal expected reward when the permutation is disclosed in advance but the values are not. Thus the benchmark is neither the prophet's expected maximum nor the optimal choice of the arrival order \cite{esfandiari,separating,online,singhal}.
+
+Write $H_k^*,R_k^*$ for the same two optimal expected rewards for the $k$ original random offers alone, with guaranteed payoff one if all are rejected. The guarantee is not a randomly positioned offer; it is available at the end of the sequence. Define the worst-case retention ratios
+\[
+ \rho_{k,m}=\inf_{(X_1,\ldots,X_k)} H_{k,m}/R_{k,m},
+ \qquad \rho_k^*=\inf_{(X_1,\ldots,X_k)} H_k^*/R_k^*.
+\]
+Infima range over the independent integrable nonnegative unit-mean marginals. We allow some of the original offers to be deterministic. In the case $k=0$ the guaranteed-payoff game pays one; assume $k+m>0$ for the other ratio.
+
+The exact finite and second-order results for $k=2$ show that the price of hiding the order tends to zero \cite{finite,second}. We now determine exactly for which $k$ this qualitative conclusion extends.
+\begin{theorem}[Uniform guaranteed-payoff reduction]\label{th:uniform}
+For every admissible family of laws and all $k,m$ with $k+m>0$,
+\[
+ 0\le H_k^*-H_{k,m}\le\frac{k}{k+m},\qquad
+ 0\le R_k^*-R_{k,m}\le\frac{k}{k+m},
+\]
+and
+\[
+ \left|\frac{H_{k,m}}{R_{k,m}}-\frac{H_k^*}{R_k^*}\right|
+ \le \frac{k}{k+m}.
+\]
+In particular $|\rho_{k,m}-\rho_k^*|\le k/(k+m)$, so $\rho_{k,m}\to\rho_k^*$ for each fixed $k$.
+\end{theorem}
+\begin{theorem}[Vanishing versus persistent loss]\label{th:phase}
+The sequence $\rho_{k,m}$ converges to one as $m\to\infty$ if and only if $k\le2$. For every $k\ge3$,
+\[
+ \boxed{\displaystyle
+ \rho_k^*\le \frac{246516634}{249773107}
+     =0.986962275\ldots<0.987.}
+\]
+Consequently $\rho_{k,m}\le246516634/249773107+k/(k+m)$ at every finite horizon. The displayed rational upper bound is a witness, not a claim that the exact limiting worst-case ratio equals it.
+\end{theorem}
+\begin{theorem}[Exact support reduction for the first nontrivial limit]\label{th:compression}
+For $k=3$, every triple of independent nonnegative integrable unit-mean laws can be replaced by a triple with at most four support points each, preserving both $H_3^*,R_3^*$ exactly and preserving every mean. Thus the same infimum $\rho_3^*$ is obtained over these four-point marginal laws.
+\end{theorem}
+
+\section{Backward induction and a uniform bound}
+For a label $i$, let $F_i(t)=\E\max(X_i,t)$; for a deterministic unit offer $F_i(t)=\max(1,t)$. Every $F_i$ is nondecreasing, convex, and $1$-Lipschitz, with $F_i(t)\ge1$ for every $t$. These properties follow from those of the pointwise maximum and linearity of expectation; they do not require bounded support.
+
+For a finite set $S$ of remaining labels, define $h_t(S)$ by terminal condition $h_t(\varnothing)=t$ and
+\begin{equation}\label{eq:hidden}
+ h_t(S)=\frac1{|S|}\sum_{i\in S}F_i(h_t(S\setminus\{i\})).
+\end{equation}
+For an ordered list $L=(i_1,\ldots,i_s)$, define $v_t(L)=F_{i_1}\circ\cdots\circ F_{i_s}(t)$, with $v_t(\varnothing)=t$. Write $r_t(S)$ for the uniform average of $v_t(L)$ over permutations of $S$. These are the hidden-order and disclosed-order optimal reward recurrences with fallback payoff $t$. The optimal decision at an arrival compares its value to the expected best continuation.
+
+Let $T\subseteq S$ be the set of original random-offer labels, and let $q(S)=|T\cap S|$ count such labels in any subset. We compare terminal conditions $0$ and $1$ in the full model. Monotonicity gives $h_1\ge h_0$. For a singleton $\{i\}$, the difference is at most one by the Lipschitz bound, and it is zero when $i$ is sure. Hence the upper bound $q(S)/|S|$ holds for $|S|=1$. Assume it holds at size $|S|-1>0$. By \eqref{eq:hidden} and the Lipschitz bound,
+\[
+ h_1(S)-h_0(S)
+ \le \frac1{|S|}\sum_{i\in S}
+       \frac{q(S\setminus\{i\})}{|S|-1}
+ =\frac{q(S)}{|S|}.
+\]
+Here each original random label is counted exactly $|S|-1$ times. This proves the claimed difference for any nonempty $S$.
+
+Similarly $0\le v_1(L)-v_0(L)\le1$ for every list, by composing nondecreasing $1$-Lipschitz functions. When the last label in $L$ is sure, the two compositions are identical, since that stage maps both $0$ and $1$ to one. The final label is uniform over $S$. Averaging therefore proves $0\le r_1(S)-r_0(S)\le q(S)/|S|$.
+
+\section{Deleting sure offers in the guaranteed-payoff model}
+All continuation values with terminal condition one are at least one, so a sure stage fixes each such value. For the disclosed order, delete all sure labels from $L$; the composition $v_1(L)$ is unchanged. The restricted order is uniform over permutations of $T$, since every ordering of $T$ has exactly the same number of interleavings with the other labels. Thus $r_1(S)=r_1(T)$.
+
+For the hidden order, induction on $|S|$ proves $h_1(S)=h_1(T)$. Suppose it holds for smaller sets. If label $i\notin T$ arrives, the continuation under the induction hypothesis equals $h_1(T)$, and applying the sure stage leaves it fixed. If $i\in T$, the continuation equals $h_1(T\setminus\{i\})$. Substituting these into \eqref{eq:hidden}, its numerator is
+\[
+ \sum_{i\in T}F_i(h_1(T\setminus\{i\}))
+       + (|S|-|T|)h_1(T)=|S|h_1(T).
+\]
+The first sum equals $|T|h_1(T)$, also when $T$ is empty. The induction begins at the empty set.
+
+For the full set of $k+m$ labels, these identities say that $h_1(S)=H_k^*$, $r_1(S)=R_k^*$, while $h_0(S)=H_{k,m}$ and $r_0(S)=R_{k,m}$. In combination with the previous section this gives the two payoff bounds in Theorem~\ref{th:uniform}.
+
+For completeness, denote the actual rewards by $H,R$ and the guaranteed-payoff rewards by $h,r$. The actual rewards satisfy $0\le H\le R$ and $R\ge1$; the same order comparison with the guarantee holds as well. The comparison $H\le R$ follows either from the information inclusion or by induction on \eqref{eq:hidden}: at each first label, convexity gives $F_i$ of the average continuation no larger than the average of $F_i$ of the announced-order continuations, and monotonicity propagates the induction. In the latter argument, conditional on the first label, the remaining permutation is uniformly random. Also $r\ge R$. Set $\epsilon=k/(k+m)$. Then
+\[
+ \frac hr-\frac HR=\frac{(h-H)R-H(r-R)}{Rr}.
+\]
+The numerator lies between $-H\epsilon$ and $R\epsilon$. Since $0\le H\le R$ and $r\ge1$, the absolute quotient is at most $\epsilon$. This is a uniform bound over all laws. Taking infima preserves additive uniform bounds and proves the rest of Theorem~\ref{th:uniform}.
+
+\section{A persistent two-point example}
+With zero or one random offer and a guaranteed fallback, revealing the order adds no information. For two offers, the hidden and revealed values are both
+\[
+ \frac{F_1(F_2(1))+F_2(F_1(1))}{2},
+\]
+because observing the first label also determines the remaining label. Thus $\rho_k^*=1$ for $k\le2$.
+
+For three random offers, choose $X_1,X_2$ identically distributed (but independent), and an independent $X_3$ as follows:
+\[
+\begin{array}{c|cc|cc}
+ &\text{value 1}&\text{probability}&\text{value 2}&\text{probability}\\
+\hline
+ X_1,X_2&0&9/20&20/11&11/20\\
+ X_3&5803/11803&999/1000&162319/319&1/1000
+\end{array}
+\]
+All means are exactly one, and all values are nonnegative. Let $A$ be the common stop-loss function of the first two laws and $B$ that of the third. For all nonnegative continuation levels $t$,
+\[
+ A(t)=\tfrac9{20}t+\tfrac{11}{20}\max(20/11,t).
+\]
+For $5803/11803\le t\le162319/319$,
+$B(t)=999t/1000+162319/319000$. All relevant continuation levels for $B$ in this example are within that interval.
+
+The guaranteed-payoff backward-induction formulas are
+\begin{align*}
+ H_3^*&=\frac{2A((A(B(1))+B(A(1)))/2)+B(A(A(1)))}3,\\
+ R_3^*&=\frac{A(A(B(1)))+A(B(A(1)))+B(A(A(1)))}3.
+\end{align*}
+Exact rational substitution (or the accompanying Lean verification) gives
+$H_3^*=123258317/63800000$ and
+$R_3^*=249773107/127600000$. Their ratio is $246516634/249773107<0.987$. For any $k>3$, take the remaining original laws to be identically one. They do not change either guaranteed-payoff value by the deletion identity. This proves Theorem~\ref{th:phase}, including the finite upper bound via Theorem~\ref{th:uniform}. No numerical optimization is used to establish the strict separation.
+
+\section{Exact four-point reduction for three random offers}
+Fix three arbitrary unit-mean laws and their stage functions $F_1,F_2,F_3$. In the two guaranteed-payoff formulas, each stage $F_i$ is evaluated at only the following six original continuation levels, with $j,k$ denoting the other two labels:
+\[
+ 1,\quad F_j(1),\quad F_k(1),\quad F_j(F_k(1)),\quad
+ F_k(F_j(1)),\quad \frac{F_j(F_k(1))+F_k(F_j(1))}{2}.
+\]
+Some may coincide. All six are positive. The exact marginal panel compression theorem of \cite{panel} preserves the mean and stop-loss values at any $s$ specified positive levels using at most $\lceil(s+2)/2\rceil$ support points (the zero level is supplied by the mean). For clarity, this bound arises by expressing the measure's truncated moment vector on neighboring knots, then pooling adjacent knot masses using an atom at their barycenter; if mass is in the unbounded final interval, its finite first moment supplies that barycenter. Applying the theorem separately to these six levels gives four-point laws. The stage values at level one are preserved first; then the single-stage and ordered two-stage continuation levels remain unchanged; finally the evaluations at the averaged two-stage levels also agree. Thus every term in both backward-induction formulas agrees exactly, with no approximation, and all unit means are preserved. Conversely the four-point laws themselves belong to the full integrable class. This proves Theorem~\ref{th:compression}.
+
+The exact value of $\rho_3^*$ is a separate extremal problem; the theorem reduces that problem to a finite-dimensional search without discarding any attainable ratio. Our conclusion here is the uniform reduction and the exact distinction between vanishing and persistent information loss, not an asserted sharp numerical worst-case constant for $k\ge3$.
+
+\paragraph{Formal verification and attribution.}
+The accompanying Lean 4 project uses Lean 4.22.0 and pinned Mathlib. The entrypoint \texttt{FallbackRelease.lean} audits the uniform payoff-to-ratio reduction for arbitrary integrable laws, the uniform infimum bound, the limit, the equivalence in Theorem~\ref{th:phase}, the explicit finite-law witness, and the exact four-point reduction. All audited theorems use only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. From \texttt{Lean/}, run \texttt{lake exe cache get} and \texttt{python3 replay.py --jobs 2} to reconstruct the exact source dependency closure. Independent AI-assisted mathematical research commissioned by Maximilien Laval-Mullen; proof development, coding and formalization assistance from OpenAI's ChatGPT agent. No external peer review or priority claim is made.
+
+\begin{thebibliography}{9}
+\small
+\setlength{\itemsep}{0pt}
+\bibitem{esfandiari} H. Esfandiari, M. Hajiaghayi, V. Liaghat and M. Monemizadeh. \emph{Prophet Secretary}. SIAM Journal on Discrete Mathematics 31 (2017), doi:10.1137/15M1029394.
+\bibitem{separating} G. Giambartolomei, F. Mallmann-Trenn and R. Saona. \emph{Prophet Inequalities: Separating Random Order from Order Selection}. arXiv:2304.04024.
+\bibitem{online} \emph{Prophet Secretary Against the Online Optimal}. ACM EC 2023, doi:10.1145/3580507.3597736.
+\bibitem{singhal} N. Singhal. \emph{The sharp prophet secretary inequality}. arXiv:2612.26657v2, December 2026.
+\bibitem{finite} M. Laval-Mullen. \emph{The Sharp Price of Hidden Random Order with Any Number of Sure Offers}. Working note, December 2026. \url{https://github.com/max-lavalmullen/math/tree/main/sharp-finite-hidden-order-many-sure-offers}.
+\bibitem{second} M. Laval-Mullen. \emph{The Second-Order Price of Hidden Random Order with Many Sure Offers}. Working note, December 2026. \url{https://github.com/max-lavalmullen/math/tree/main/second-order-hidden-order-many-sure-offers}.
+\bibitem{panel} M. Laval-Mullen. \emph{Sharp Panel Compression for Random-Order Stopping at Every Finite Horizon}. Working note, December 2026. \url{https://github.com/max-lavalmullen/math/tree/main/general-horizon-order-information}.
+\end{thebibliography}
+\end{document}
