@@ -1,0 +1,317 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\title{Sharp Panel Compression for Random-Order Stopping at Every Finite Horizon}
+\author{Maximilien Laval-Mullen}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $n$ independent nonnegative integrable offers arrive in a uniformly
+random permutation. Compare the optimal expected stopping payoff when
+the permutation is announced in advance with the payoff when labels are
+disclosed only as offers arrive. We show that both values and every
+individual mean are preserved exactly by finitely supported marginals
+with at most $\lceil (K_n+2)/2\rceil$ support points each, where
+\[
+ K_n=\sum_{r=1}^{n-1}(n-1)_{\underline r}+2^{n-1}-n
+\]
+and $(m)_{\underline r}$ is the falling factorial. Thus the attainable
+retention ratios, not just their infima, coincide with those of a
+finite-dimensional model. A sharp panel-compression theorem underlies
+the reduction: a mean and $k$ arbitrary nonnegative stop-loss
+thresholds can always be preserved on
+$\lceil (k+2)/2\rceil$ points, and this worst-case number is necessary.
+We also give a simultaneous compression theorem for any finite
+collection of stopping-stage expressions. All principal mathematical
+claims are verified in Lean 4.
+\end{abstract}
+
+\section{Order information and the finite-horizon problem}
+Let $X_1,\ldots,X_n$ be independent nonnegative integrable random
+variables, and suppose an independent uniformly random permutation
+determines their arrival order. The gambler sees each offer once,
+can select at most one, and cannot return to a rejected offer.
+All marginal laws are known. In the hidden-order model, only an
+arriving label is revealed; in the revealed-order model the
+permutation is known before the first arrival. Denote the two
+optimal expected payoffs by $H_n$ and $R_n$.
+
+Both models retain the same random permutation and differ only in
+the information available to the policy. They are distinct from
+free-order prophet inequalities and the classical ratio to the
+expected maximum \cite{gms,cs}. Earlier notes treated three and
+four offers by matching a finite list of stopping thresholds
+\cite{three,four}. Here we develop a single exact reduction for
+every finite horizon and give the sharp support bound for a
+generic threshold panel.
+
+For a marginal $X_i$, its stage function is
+\[
+ T_i(t)=\E\max(X_i,t),\qquad t\in\R.
+\]
+For $t\le0$, $T_i(t)=\E X_i$. For a list $L=(i_1,\ldots,i_r)$
+of distinct labels define the deterministic-order continuation
+\[
+ V(\varnothing)=0,\qquad
+ V(i_1,\ldots,i_r)=T_{i_1}(V(i_2,\ldots,i_r)).
+\]
+For a set $S$ of remaining labels define the hidden-order continuation
+\[
+ U(\varnothing)=0,\qquad
+ U(S)=\frac1{|S|}\sum_{i\in S}T_i(U(S\setminus\{i\})).
+\]
+Backward induction is valid because the next value is independent
+of past values and remaining labels are still uniformly permuted.
+For a realized offer, accepting it and taking the conditional
+continuation value are the two alternatives, so the larger
+conditional expected payoff is optimal. In particular,
+\[
+ H_n=U(\{1,\ldots,n\}),\qquad
+ R_n=\frac1{n!}\sum_{\pi\in\mathfrak S_n} V(\pi).
+\]
+All values are finite and nonnegative; $H_n\le R_n$ by information
+monotonicity.
+
+\begin{theorem}[Exact finite-horizon reduction]\label{thm:horizon}
+Let $n\ge1$ and define
+\[
+ K_n=\sum_{r=1}^{n-1}(n-1)_{\underline r}+2^{n-1}-n,
+ \qquad M_n=\ceil{(K_n+2)/2}.
+\]
+For every $n$-tuple of independent
+nonnegative integrable offers, there exist independent nonnegative
+offers $Y_i$ supported on at most $M_n$ points each such that
+\[
+ \E Y_i=\E X_i\quad(1\le i\le n),\qquad
+ H_n(Y)=H_n(X),\qquad R_n(Y)=R_n(X).
+\]
+The sets of attainable ratios $H_n/R_n$ with $R_n>0$ are therefore
+identical for arbitrary integrable marginals and the $M_n$-point class.
+\end{theorem}
+For example, the bounds are as follows.
+\begin{center}
+\begin{tabular}{r|rrrrr}
+$n$ & 2 & 3 & 4 & 5 & 6\\ \hline
+$K_n$ & 1 & 5 & 19 & 75 & 351\\
+$M_n$ & 2 & 4 & 11 & 39 & 177
+\end{tabular}
+\end{center}
+These are sufficient support bounds, not claims that the specialized
+stopping panels actually require this many atoms.
+
+\section{The sharp generic compression theorem}
+The basic problem is to match values of a convex hinge transform
+at finitely many strikes. This is equivalent to matching a finite
+list of call-option prices and a first moment, and is related to
+quadrature for piecewise affine functions. Our construction uses
+positive weights only and does not assume bounded support of the
+original law.
+
+\begin{lemma}[Count partition]\label{lem:linear}
+For any nonnegative integrable $X$ and any $k$ real thresholds
+$t_1,\ldots,t_k$, there is a law on at most $k+1$ nonnegative points
+with the same mean and all the same stage values $T(t_j)$.
+\end{lemma}
+\begin{proof}
+Partition the space into the $k+1$ measurable cells defined by the
+number of indices $j$ for which $t_j\le X$. If two outcomes have
+the same count, the corresponding cutoff sets coincide: they are
+nested by order of the scalar value and have equal cardinality.
+Consequently every hinge at the prescribed strikes is affine on
+each cell (either the identity or a constant). Replace a
+positive-probability cell by its conditional mean and its mass,
+and discard null cells. This preserves the expectation of each
+hinge and of the identity.
+\end{proof}
+
+\begin{theorem}[Sharp panel size]\label{thm:panel}
+Let $k\ge0$. Every nonnegative integrable law can be replaced by a
+nonnegative law on at most
+\[
+ m_k=\ceil{(k+2)/2}=\lfloor(k+1)/2\rfloor+1
+\]
+support points preserving its mean and all $k$ given real
+threshold evaluations. This number is best possible uniformly over
+laws and thresholds, even when the thresholds are precisely
+$1,2,\ldots,k$.
+\end{theorem}
+\begin{proof}[Upper bound]
+A nonpositive threshold is redundant once the mean is fixed, so
+we may replace negative thresholds with zero. For $k=2m$, apply
+Lemma~\ref{lem:linear} to get a finite law preserving the panel.
+Sort the thresholds and take $B$ at least as large as their maximum
+and the finite support. There are $2m+2$ knots
+\[
+ 0=g_0\le g_1\le\cdots\le g_{2m}\le g_{2m+1}=B.
+\]
+First split each finite support value into the mean-preserving
+mixture at the endpoints of its enclosing interval. A hinge at
+any panel knot is affine between consecutive knots, whence every
+stage value in the panel is preserved. Values exactly equal to knots
+can be left there; duplicate knots cause no difficulty.
+
+Now pool the adjacent pairs $(g_0,g_1),(g_2,g_3),\ldots,
+(g_{2m},g_{2m+1})$ by replacing every pair of positive total mass
+with its mass-weighted mean. As no panel hinge has a breakpoint
+strictly between adjacent knots, pooling preserves them all.
+There are $m+1$ pairs. If $k$ is odd, add a redundant zero strike
+to make the panel size even, and apply the same construction.
+The case $k=0$ simply takes the mean as the only support point.
+\end{proof}
+
+\begin{proof}[Worst-case lower bound]
+First take $k=2m+1$. Let $X$ be uniform on
+$\{0,2,4,\ldots,2m+2\}$, a law on $m+2$ points. Consider
+the following nonnegative probes on $[0,\infty)$:
+\begin{align*}
+ f_0(x)&=\max(x,1)-\max(x,0),\\
+ f_i(x)&=\max(x,2i-1)+\max(x,2i+1)-2\max(x,2i)
+          &&(1\le i\le m),\\
+ f_{m+1}(x)&=\max(x,2m+1)-(2m+1).
+\end{align*}
+Each is a linear combination of retained hinges, the mean, or a
+constant. Each satisfies $f_i(2i)=1$. Their positive sets are
+pairwise disjoint: the left endpoint probe is positive for $x<1$,
+the interior tents for $2i-1<x<2i+1$, and the right endpoint probe
+for $x>2m+1$. Every probe has strictly positive expectation under
+$X$. Consequently any replacement law preserving its mean and
+the specified panel must assign positive mass to each of $m+2$
+disjoint sets. At least $m+2=m_k$ support points are necessary.
+
+If $k=2m+2$, the same law and its first $2m+1$ thresholds already
+require $m+2=m_k$ points, regardless of the added threshold.
+If $k=0$, a probability law cannot have empty support. This
+proves sharpness in every case.
+\end{proof}
+The argument establishes the exact worst-case size for a generic
+mean-plus-strikes panel. It does not imply that special panels
+arising from a stopping dynamic program attain the generic
+worst case.
+
+\section{What the dynamic program needs to know}
+Fix a label $i$. For a policy with revealed order, every continuation
+threshold at offer $i$ is $V(L)$ for an ordered list $L$ of distinct
+labels not containing $i$. The terminal value is zero and already
+preserved by matching the mean. For each nonempty list length $r$,
+there are $(n-1)_{\underline r}$ such lists. For hidden order, the
+continuation is $U(S)$ for a subset of the other $n-1$ labels.
+The empty subset adds no constraint and a singleton $\{j\}$ yields
+$T_j(0)$, already present in the revealed panel. At most
+$2^{n-1}-1-(n-1)=2^{n-1}-n$ additional thresholds remain.
+Consequently the union of the two panels for offer $i$ has at most
+$K_n$ elements. Values can coincide, so the actual count can be
+smaller.
+
+\begin{proof}[Proof of Theorem~\ref{thm:horizon}]
+For each original offer, construct its panel using the original
+stage functions of the other offers. Apply Theorem~\ref{thm:panel}
+to preserve its mean and all distinct panel values, with at most
+$M_n$ points. Choose the replacement marginals independently.
+
+Let $T_i'$ be the new stages. The means agree, so the ordered
+continuations of length zero and one agree. Induction on the
+length of an ordered list then shows $V'(L)=V(L)$: the inner
+continuation agrees by induction, and the next outer stage
+is evaluated at the corresponding original panel threshold.
+Similarly, induction on a set's cardinality shows $U'(S)=U(S)$:
+the subcontinuations after each possible first label agree, and
+the stage of that label is evaluated at a preserved threshold.
+Thus $H_n,R_n$ agree exactly. Conversely a finitely supported
+law is an integrable probability distribution, so the attainable
+ratio sets coincide. The equality is exact; it does not rely
+on convergence of a truncation scheme.
+\end{proof}
+
+\section{A finite-expression extension}
+The argument is not limited to two order information structures.
+A \emph{stage expression} is built from real constants, addition,
+scalar multiplication and the operation $e\mapsto T_i(e)$.
+A finite forest is any finite list of such expressions, evaluated
+using the original stages $T_i$.
+
+\begin{theorem}[Simultaneous forest compression]\label{thm:forest}
+For each label $i$, let $k_i$ be the number of distinct positive
+arguments at which its stage is applied in the original forest.
+Each offer may be replaced by a law supported on at most
+$m_{k_i}=\ceil{(k_i+2)/2}$ points preserving its mean and the
+values of every expression in the forest.
+\end{theorem}
+\begin{proof}
+For label $i$, retain the positive original arguments as its panel;
+nonpositive arguments are preserved automatically by the mean.
+Apply Theorem~\ref{thm:panel} independently for each marginal. An
+induction over the syntax tree proves equality of evaluations:
+constants agree, arithmetic preserves equality, and for a stage
+application its argument agrees by induction. At that common
+original argument the replacement stage agrees by panel matching,
+or by the preserved mean if the argument is nonpositive.
+Repeat for every expression in the forest.
+\end{proof}
+One can therefore match several finite policy values simultaneously
+without proving a separate marginal compression for each policy.
+The bound counts distinct applications at the original arguments,
+rather than the number of times a repeated call appears. The theorem
+does not claim that a smaller panel always identifies the entire
+underlying law.
+
+\section{Formal verification and reproduction}
+The accompanying Lean 4.22 sources use pinned Mathlib. Principal
+theorem names are
+\begin{quote}\small\ttfamily
+integral\_stage\_sharp\_any\_panel\_ae\\
+sharp\_panel\_all\_k\\
+integral\_forest\_exact\_sharp\_compression\\
+integral\_horizon\_exact\_reduction\\
+horizon\_ratios\_eq\_finite .
+\end{quote}
+The formal version of Theorem~\ref{thm:horizon} includes all
+individual means and both recursively defined values. Its panel-cardinality
+bound uses finite embeddings and powersets, counting ordered
+continuations by descending factorials. The ratio-set theorem uses
+atomic measures for the reverse inclusion. The lower bound in
+Theorem~\ref{thm:panel} uses disjoint probes and the impossibility of
+an injection from a larger finite type to a smaller one.
+All named audits use standard Lean axioms only: propositional
+extensionality, classical choice and quotient soundness (or a subset
+thereof). The repository replay module is
+\texttt{MathProofs.OrderValueGeneralHorizonRelease}.
+\begin{verbatim}
+lake exe cache get
+lake build MathProofs.OrderValueGeneralHorizonRelease
+\end{verbatim}
+This paper establishes a structural reduction for the finite-horizon
+comparison; computing its sharp retention constants remains a separate
+problem.
+
+\paragraph{Author and computational assistance.}
+This manuscript is prepared for Maximilien Laval-Mullen; mathematical
+exploration, formalization, and technical drafting were assisted by
+OpenAI's ChatGPT agent. This is a working mathematical note, not a
+claim of peer review or priority.
+
+\begin{thebibliography}{9}
+\bibitem{gms}
+G. Giambartolomei, F. Mallmann-Trenn, and R. Saona,
+\emph{Prophet Inequalities: Separating Random Order from Order Selection},
+\url{https://arxiv.org/abs/2304.04024}.
+\bibitem{cs}
+A. Cristi and B. Ziliotto,
+\emph{Prophet inequalities require only a constant number of samples},
+Mathematical Programming (2026), doi:10.1007/s10107-026-02437-y.
+\bibitem{three}
+M. Laval-Mullen, \emph{Four Support Points Suffice for Three-Offer
+Order Information}, December 2026,
+\url{https://github.com/max-lavalmullen/math}.
+\bibitem{four}
+M. Laval-Mullen, \emph{Eleven Support Points Suffice for Four-Offer
+Order Information}, December 2026,
+\url{https://github.com/max-lavalmullen/math}.
+\end{thebibliography}
+\end{document}

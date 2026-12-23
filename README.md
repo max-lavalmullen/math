@@ -4,6 +4,9 @@ Welcome to `max-lavalmullen/math`, a growing collection of mathematical notes an
 
 ## Proof Index
 
+- **Sharp Panel Compression for Random-Order Stopping at Every Finite Horizon** — [PDF](./General_Horizon_Order_Information.pdf) · [LaTeX](./General_Horizon_Order_Information.tex) · [Lean 4](./MathProofs/OrderValueGeneralHorizonRelease.lean)
+  Gives an exact finite-support reduction for any finite horizon, with a sharp generic mean-plus-strikes support bound and equality of attainable retention ratios. The specialized stopping panels may permit smaller supports; the sharp retention constants remain a separate problem.
+
 - **Eleven Support Points Suffice for Four-Offer Order Information** — [PDF](./Eleven_Points_for_Four_Offers.pdf) · [LaTeX](./Eleven_Points_for_Four_Offers.tex) · [Lean 4](./MathProofs/OrderValueFourOfferRelease.lean) · [Sharp panel example](./MathProofs/OrderValueElevenPointSharpPanel.lean)
   Eleven atoms per offer preserve all four means and both optimal stopping values exactly. The arbitrary nineteen-threshold panel bound is sharp; the four-offer retention ratio and the minimum support required for its special panels remain open.
 
