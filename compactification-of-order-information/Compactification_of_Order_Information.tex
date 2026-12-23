@@ -1,0 +1,166 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathcal T}
+\title{Compactification and Escaping First Moments in Finite-Horizon Order Information}
+\author{Maximilien Laval-Mullen (project lead)\\ Research and formalization with an OpenAI assistant}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an exact compactification of the joint hidden- and revealed-order optimal stopping values of independent nonnegative integrable offers arriving in uniformly random order. With prescribed means and no higher-moment or payoff bound, the closure of the attainable pair set equals the continuous image of a product of simplices in mass and first-moment coordinates. Its finite dimension has an explicit bound which uses four slots per marginal for three offers and eleven for four. Boundary coordinates of zero mass and positive first moment are precisely the obstruction to ordinary realization of that coordinate model; they describe a mean contribution escaping to infinity. Every compactified point is approximated by actual finite laws with exactly the original means. We characterize when a minimum retention ratio is attained by ordinary laws, and obtain an equivalent compact minimum problem over all normalized mean vectors. A prescribed payoff ceiling gives a uniform inverse-ceiling error bound for both values.
+\end{abstract}
+
+\section{Setting and prior reduction}
+Let $n\ge1$, and let $X_1,\ldots,X_n$ be independent nonnegative integrable random variables with known distributions. An independent uniformly random permutation dictates their order of appearance. The decision maker can accept at most one offer, with rejection irrevocable. Denote the optimal expected reward by $H$ if the labels are revealed only on arrival, and by $R$ if the entire permutation is announced in advance. This compares two online information structures, rather than an online policy against the expected maximum as in classical prophet secretary \cite{prophet}. D\"utting et al. \cite{online} investigate approximation to the online optimum under random arrival, a different benchmark. Joint payoff regions have a classical precedent in Kertz's comparison of stopping and supremum expectations for bounded i.i.d. variables \cite{kertz}; the pair and assumptions here are different.
+
+Write $T_i(t)=\E\max(X_i,t)$, so $T_i(0)=m_i=\E X_i$. For a list $L$, define $r(\emptyset)=0$ and $r(iL)=T_i(r(L))$. For a label set $S$, define $h(\emptyset)=0$ and $h(S)=|S|^{-1}\sum_{i\in S}T_i(h(S\setminus\{i\}))$. Then $H=h([n])$ and $R$ is the average of $r(L)$ over the $n!$ permutations.
+
+The exact finite-horizon panel reduction \cite{horizon} gives an upper bound
+\[
+K_n=\sum_{a=1}^{n-1}(n-1)_{\underline a}+2^{n-1}-n,
+\qquad k_n=\left\lceil\frac{K_n+2}{2}\right\rceil,
+\]
+where $(n-1)_{\underline a}$ denotes a falling factorial. Each marginal can be replaced by a law on at most $k_n$ points with both values and its mean preserved. The thresholds used are the continuation values of every nonempty ordered list of other labels and every hidden remaining subset of size at least two; singletons already occur in the ordered list panel. Thus there are at most $K_n$ distinct nonterminal thresholds for each label. The generic unrestricted panel theorem preserves these values and the mean on at most $k_n$ points. Padding the threshold list with zeros gives exactly $k_n$ slots, with zero weights allowed.
+
+Finite support alone does not give a compact domain, since atom locations need not be bounded. In the previous moment-constrained result \cite{moments}, a finite moment bound of order $p>1$ precludes a positive first moment at zero mass. Here we retain these boundary coordinates, analyze their meaning, and give exact closure and minimum principles without a higher-moment assumption.
+
+\section{The compact coordinate model}
+Fix a mean vector $m=(m_1,\ldots,m_n)\ge0$, and put $k=k_n$. Let
+\begin{align*}
+\mathcal C_m=\{(a,b):\ &a_{ij}\ge0,\ b_{ij}\ge0,\\
+&\sum_{j=1}^k a_{ij}=1,\quad\sum_{j=1}^k b_{ij}=m_i
+\quad(1\le i\le n)\}.
+\end{align*}
+This is a nonempty compact product of mass simplices and scaled mean simplices. For $D=(a,b)\in\mathcal C_m$ define
+\[
+F_i^D(t)=\sum_{j=1}^k\max(b_{ij},a_{ij}t).
+\]
+Let $V(D)=(H(D),R(D))$ be the pair obtained by substituting $F_i^D$ for $T_i$ in the two finite recursions above. Every stage is continuous jointly in the coordinate vector and continuation value. Induction over the recursions therefore makes $V$ continuous. Write $\mathcal P_m$ for the pair set attainable by arbitrary independent nonnegative integrable marginals with these means, and let
+\[
+\mathcal C_m^0=\{D\in\mathcal C_m:a_{ij}=0\Longrightarrow b_{ij}=0
+\text{ for all }i,j\}.
+\]
+
+\begin{theorem}[Exact image and closure]\label{thm:closure}
+For every $m\ge0$,
+\[
+\mathcal P_m=V(\mathcal C_m^0),\qquad
+\overline{\mathcal P_m}=V(\mathcal C_m).
+\]
+In particular the closure of the joint attainable pair set is compact.
+\end{theorem}
+\begin{proof}
+First use exact finite-horizon reduction. For each of its slots with mass $a_{ij}$ and atom $x_{ij}\ge0$, set $b_{ij}=a_{ij}x_{ij}$. The resulting coordinates lie in $\mathcal C_m^0$ and the equality
+\[
+a_{ij}\max(x_{ij},t)=\max(b_{ij},a_{ij}t)
+\]
+holds also at zero mass. Conversely every $D\in\mathcal C_m^0$ is realized by a finite law with atoms $b_{ij}/a_{ij}$ at positive masses, and location zero at zero mass. Thus the actual pair set is exactly $V(\mathcal C_m^0)$. Independent offers can be obtained by taking the product of the reconstructed marginals.
+
+The image $V(\mathcal C_m)$ is compact, hence closed and contains $\mathcal P_m$. For the reverse inclusion, for any $D\in\mathcal C_m$ and $0<\varepsilon\le1$, replace every mass by
+\[
+a^{(\varepsilon)}_{ij}=(1-\varepsilon)a_{ij}+\frac{\varepsilon}{k},
+\qquad b^{(\varepsilon)}_{ij}=b_{ij}.
+\]
+The new coordinates belong to $\mathcal C_m^0$, because every mass is strictly positive, and converge to $D$ as $\varepsilon\to0$. All means are exactly preserved, with atom locations bounded by $km_i/\varepsilon$. Continuity gives $V(D^{(\varepsilon)})\to V(D)$, proving the reverse inclusion.
+\end{proof}
+
+This parametrization distinguishes a compact image from the possibly nonclosed actual image. For example, the presence of a boundary point in $\mathcal C_m\setminus\mathcal C_m^0$ does not by itself prove that its \emph{value pair} is unattainable: distinct coordinate points can have the same pair.
+
+\section{The mean at infinity}
+For $D\in\mathcal C_m$, define the escaped first moment of label $i$ by
+\[
+d_i=\sum_{j:a_{ij}=0} b_{ij}.
+\]
+Let $Y_i$ be the law obtained by putting an atom at $b_{ij}/a_{ij}$ wherever $a_{ij}>0$, and adding arbitrary zero-mass slots. These masses already sum to one.
+
+\begin{theorem}[Intrinsic escaped mean]\label{thm:escape}
+For each label $i$,
+\[
+0\le d_i\le m_i,\qquad
+\E Y_i=m_i-d_i,\qquad
+F_i^D(t)=\E\max(Y_i,t)+d_i.
+\]
+For all sufficiently large $t$, $F_i^D(t)=t+d_i$. Hence $d_i$ is intrinsic to the stage function, and does not depend on the particular coordinate representation of that function. All the $d_i$ vanish if and only if $D\in\mathcal C_m^0$.
+\end{theorem}
+\begin{proof}
+Sum the finite positive-mass contributions separately from the zero-mass contributions. For the latter, $\max(b_{ij},0)=b_{ij}$ by nonnegativity. This gives the stage identity and the missing mean exactly. Once $t$ is at least every finite atom, the expected maximum is $t$. Nonnegativity of the $b_{ij}$ implies that their zero-mass sum vanishes exactly when each such contribution is zero. Comparing the large-$t$ affine expressions for two coordinate models having the same stage function proves the claimed invariance.
+\end{proof}
+
+In the approximation above, a coordinate with $a_{ij}>0$ has a convergent mass and location, while a coordinate with $a_{ij}=0<b_{ij}$ has mass $\varepsilon/k$ and location $kb_{ij}/\varepsilon$. Its first moment is exactly $b_{ij}$ for every $\varepsilon$. These are explicit vanishing-probability, diverging-size terms, rather than a probability measure carrying literal atoms at infinity. The distinction matters because the continuation functions retain nonzero expectation from them.
+
+There is also a converse subsequence statement for the finite compression. Given any sequence in $\mathcal P_m$, choose an exact $k$-slot realization of each pair. The resulting vectors in $\mathcal C_m^0$ have a convergent subsequence in the compact set $\mathcal C_m$, so the value pairs on that subsequence converge to the pair of its compactified limit. This assertion concerns the compressed models, not weak convergence of the original uncompressed marginal laws.
+
+\section{Minimum retention and ordinary attainment}
+Assume some $m_i>0$. For every $D\in\mathcal C_m$, every stage $F_i^D(t)$ is at least $m_i$ and at least $t$. Every revealed-order recursion containing $i$ therefore has value at least $m_i$. In particular $R(D)\ge\max_i m_i>0$, so $H(D)/R(D)$ is continuous on $\mathcal C_m$.
+
+\begin{theorem}[Exact compact minimum and attainment criterion]\label{thm:inf}
+The unrestricted fixed-mean worst-case retention ratio is
+\[
+\inf_{(u,v)\in\mathcal P_m}\frac{u}{v}
+=\min_{D\in\mathcal C_m}\frac{H(D)}{R(D)}.
+\]
+It is attained by an ordinary family of integrable laws if and only if some compactified minimizer lies in $\mathcal C_m^0$, or equivalently has no escaped first moment. Regardless of attainment, there are finite laws of size at most $k_n$ with exactly the prescribed means approaching the infimum.
+\end{theorem}
+\begin{proof}
+Compactness and continuity give a minimizer $D_*$. Its ratio bounds all actual ratios from below. The explicit smoothing of masses in Theorem~\ref{thm:closure} approximates its values and ratio by finite laws, giving equality. If $D_*$ lies in $\mathcal C_m^0$, it is itself realized. Conversely, an attained pair has a finite realization with no escaped moment by Theorem~\ref{thm:closure}; its ratio equals the compact minimum. This realization is a compactified minimizer.
+\end{proof}
+
+\begin{theorem}[Variable normalized means]\label{thm:global}
+Let $\mathcal P_{\rm norm}$ be the union of $\mathcal P_m$ over $m_i\ge0$ with $\sum_i m_i=1$. Define $\mathcal C_{\rm norm}$ by $a,b\ge0$, each mass row summing to one, and $\sum_{ij}b_{ij}=1$. Then
+\[
+\overline{\mathcal P_{\rm norm}}=V(\mathcal C_{\rm norm}),
+\qquad
+\inf_{(u,v)\in\mathcal P_{\rm norm}}\frac{u}{v}
+=\min_{D\in\mathcal C_{\rm norm}}\frac{H(D)}{R(D)}.
+\]
+Each global minimizer is approximable by finite laws with its own mean vector fixed in the approximation.
+\end{theorem}
+\begin{proof}
+The joint coordinate set is a nonempty compact product of simplices. Given a coordinate point, its mean vector is exactly the vector of its first-moment row sums. The same inclusion and smoothing argument as in Theorem~\ref{thm:closure} applies for every $D$ with its own means, thereby proving the joint closure equality. At least one row sum is positive, so $R(D)>0$ on this compact set, and the ratio has a global minimum there. Smooth a minimizing coordinate point to prove the infimum equality.
+\end{proof}
+No numerical sharp ratio for general $n$ is claimed.
+
+\section{A uniform payoff-cap approximation bound}
+The mass interpolation also gives a quantitative result. Write $M>0$ for an upper bound on the prescribed means.
+\begin{theorem}[Uniform error at a prescribed payoff ceiling]\label{thm:rate}
+Let $D\in\mathcal C_m$ and $B\ge kM$. There are ordinary independent finite marginals on at most $k$ slots each, with their original means and all atom locations in $[0,B]$, whose two optimal values $H_B,R_B$ satisfy
+\[
+|H_B-H(D)|\le\frac{2kn^2M^2}{B},\qquad
+|R_B-R(D)|\le\frac{2kn^2M^2}{B}.
+\]
+\end{theorem}
+\begin{proof}
+A compactified stage function is $1$-Lipschitz in $t$, since each summand has Lipschitz constant $a_{ij}$ and the row mass sums to one. For $t\ge0$, it lies between zero and $m_i+t$. Hence every continuation using at most $l$ remaining labels lies in $[0,lM]$, for either recursion, by induction.
+
+For the smoothed coordinates with parameter $\varepsilon$, the elementary maximum inequality gives
+\[
+\begin{aligned}
+|F_i^{D^{(\varepsilon)}}(t)-F_i^{D}(t)|
+&\le t\sum_j |a_{ij}^{(\varepsilon)}-a_{ij}|\\
+&=\varepsilon t\sum_j |1/k-a_{ij}|
+\le 2\varepsilon t.
+\end{aligned}
+\]
+Thus on the common interval of reachable continuation values $[0,nM]$ the stage perturbation is at most $A=2\varepsilon nM$. If a continuation has error at most $l A$, applying the smoothed stage to it and comparing with the original stage adds at most $A$ by the Lipschitz property and the uniform stage error. The same argument applies to the averages in the hidden-order recursion and to the final uniform average over revealed permutations. After $n$ stages both value errors are at most $nA=2\varepsilon n^2M$. Finally take $\varepsilon=kM/B\in(0,1]$. The reconstructed atom bound $km_i/\varepsilon\le B$ is exactly the required ceiling.
+\end{proof}
+The rate is an upper bound uniform over the compact coordinate set, not a sharp asymptotic constant for any particular horizon or mean vector.
+
+\section{Scope and evidence}
+The coordinate model gives a finite-dimensional compact optimization problem for retention rather than a mere limiting finite-support reduction. For $n=3$ it uses four slots per marginal; for $n=4$ it uses eleven. These counts are upper bounds, not asserted minimal counts for specialized adaptive panels. No claim is made that every minimizing coordinate configuration has an ordinary law, or that a limiting pair determines its originating stage functions uniquely.
+
+The mathematical setting and recursions build on the prior general-horizon work. The exact source project uses pinned Lean 4 and Mathlib, with explicit atomic measure realizations and named axiom audits for the exact closure, escaped mean, compact minima, subsequence theorem, and quantitative approximation. The proof of compactification does not rely on an optimizer's numerical output. This is independent AI-assisted research, not a claim of external peer review or priority.
+
+\begin{thebibliography}{9}
+\bibitem{horizon} M. Laval-Mullen (project lead), \emph{Sharp Panel Compression for Random-Order Stopping at Every Finite Horizon}, 2026. \href{https://github.com/max-lavalmullen/math/tree/main/general-horizon-order-information}{GitHub source project}.
+\bibitem{moments} M. Laval-Mullen (project lead), \emph{Sharp Moment-Constrained Panel Compression and Attainment in Finite-Horizon Order Information}, 2026. \href{https://github.com/max-lavalmullen/math/tree/main/moment-constrained-order-information}{GitHub source project}.
+\bibitem{prophet} H. Esfandiari, M. Hajiaghayi, V. Liaghat and M. Monemizadeh, Prophet Secretary, SIAM J. Discrete Math. 31 (2017), 1685--1701. \href{https://doi.org/10.1137/15M1029394}{DOI:10.1137/15M1029394}.
+\bibitem{online} P. D\"utting, E. Gergatsouli, R. Rezvan, Y. Teng and A. Tsigonias-Dimitriadis, \emph{Prophet Secretary Against the Online Optimal}, ACM EC, 2023. \href{https://doi.org/10.1145/3580507.3597736}{DOI:10.1145/3580507.3597736}.
+\bibitem{kertz} R. P. Kertz, Stop rule and supremum expectations of i.i.d. random variables: A complete comparison by conjugate duality, Journal of Multivariate Analysis, 19 (1986), 88--112. \href{https://doi.org/10.1016/0047-259X(86)90095-3}{DOI:10.1016/0047-259X(86)90095-3}.
+\end{thebibliography}
+\end{document}
