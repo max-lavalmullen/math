@@ -1,0 +1,130 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{The Sharp Asymptotic Price of Hidden Random Order with Many Sure Offers}
+\author{Maximilien Laval-Mullen}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two independent nonnegative integrable offers of mean one and $m$ sure unit offers arrive in a uniformly random permutation. We compare optimal stopping when the permutation is disclosed in advance and when labels are learned only on arrival. Let $\rho_m$ denote the worst-case ratio of hidden-order to disclosed-order expected payoff. For every $m\ge0$,
+\[
+  \rho_m\ge 1-\frac{\sqrt{11}-3}{m+1},
+  \qquad \lim_{m\to\infty}(m+1)(1-\rho_m)=\sqrt{11}-3.
+\]
+The coefficient $\sqrt{11}-3=0.3166247903\ldots$ is sharp. A pair of three-point laws suffices to approximate the limiting worst case. The proof uses an exact stopping-map recurrence, a two-dimensional inequality, and rare-tail mixtures. This resolves the leading-order asymptotic in the specified subclass; it does not assert an exact finite-$m$ ratio for every $m$.
+\end{abstract}
+
+\section{Stopping values and the result}
+Write $A(t)=\mathbb E\max(X,t)$ and $B(t)=\mathbb E\max(Y,t)$ for the two arbitrary independent offers, where $X,Y\ge0$ and $\mathbb EX=\mathbb EY=1$. The other $m$ offers are constant one. All $m+2$ labels are distinct and equiprobably permuted. A chooser may accept the current realized offer or reject it irrevocably; its payoff is zero if no offer is accepted. Under hidden order, the chooser knows the laws and labels already seen, but not the future permutation; under disclosed order the full permutation, not the future values, is known. Let $H_m$ and $R_m$ be the two optimal expected values. In particular $R_m\ge H_m\ge1$.
+
+The usual prophet inequality compares a stopping rule to the realized maximum; order-selection problems compare rules when the arrival order may be chosen \cite{GMS,ASZ}. Here the comparison is to the optimal rule for an independently and uniformly chosen permutation known in advance. Define $\rho_m=\inf_{X,Y}H_m/R_m$, with the infimum over all nonnegative integrable unit-mean laws, and set $c=\sqrt{11}-3$.
+\begin{theorem}\label{main}
+For every $m\ge0$, $(m+1)(1-\rho_m)\le c$. Moreover
+\[
+  \lim_{m\to\infty}(m+1)(1-\rho_m)=c.
+\]
+The same supremum of the scaled loss is obtained when restricted to finite-support laws. In the proof of sharpness as $m\to\infty$, both random laws can be chosen with at most three atoms.
+\end{theorem}
+The equality of suprema does not claim that the finite-$m$ infimum is attained.
+
+\section{Exact payoff formulas}
+Set
+\[
+x=A(1)-1,\quad y=B(1)-1,\quad D=2+x+y,\quad C=A(1+y)+B(1+x).
+\]
+We have $0\le x,y\le1$. For $j\ge1$, let $t_j(z)=1+jz/(j+1)$ and $C_j=A(t_j(y))+B(t_j(x))$.
+
+With one random offer $A$ and $j$ sure offers left, the hidden-order value is $1+jx/(j+1)$. Indeed its value $u_j$ satisfies $u_0=1$ and $(j+1)u_j=A(1)+j u_{j-1}$, since a remaining sure offer never improves a continuation already at least one. With two random offers, $H_0=D/2$ and the analogous first-label recursion is
+\[
+ (j+2)H_j=C_j+jH_{j-1}.
+\]
+Multiplication by $j+1$ and summation give
+\begin{equation}\label{H}
+ (m+1)(m+2)H_m=D+\sum_{j=1}^m(j+1)C_j.
+\end{equation}
+For disclosed order, every sure offer before the last label can be ignored in backward induction because the continuation is at least one. If the last label is $X$ or $Y$, the optimal value is respectively $B(1)$ or $A(1)$. If the last label is sure, the two relative orders of the random labels occur equally often, giving the average $C/2$. Consequently
+\begin{equation}\label{R}
+ (m+2)R_m=D+\frac{m}{2}C.
+\end{equation}
+These computations hold for arbitrary integrable laws and also for abstract stopping maps satisfying the stated unit-mean lower bound.
+
+\section{A uniform bound}
+Let $k_A=A(1+y)-(1+y)$, $k_B=B(1+x)-(1+x)$, and $K=k_A+k_B$, so $C=D+K$. The stopping maps are nondecreasing and one-Lipschitz. Thus
+\[
+ (j+1)(C-C_j)\le x+y.
+\]
+Subtracting \eqref{H} from $(m+1)$ times \eqref{R}, and using $\sum_{j=1}^m(j+1)=m(m+3)/2$, yields
+\begin{align*}
+ (m+1)(m+2)(R_m-H_m)
+ &=m(D-C)+\sum_{j=1}^m(j+1)(C-C_j)\\
+ &\le m(x+y-K).
+\end{align*}
+Dividing by $(m+2)R_m=D+mC/2>0$ shows that it suffices to prove
+\begin{equation}\label{scalar}
+ 2(x+y-K)\le c(2+x+y+K).
+\end{equation}
+For $t\ge1$, $A(t)\ge 1+xt$, because the function $\mathbb E(t-X)_+/t$ is nondecreasing in positive $t$. Also $A(t)\ge t$. The corresponding inequalities for $B$ give
+\[
+ k_A\ge \max(0,x-(1-x)y),\qquad k_B\ge\max(0,y-(1-y)x).
+\]
+Write $k(x,y)=\max(0,x-(1-x)y)$ and $K_0=k(x,y)+k(y,x)$. The right side minus the left side in \eqref{scalar} increases with $K$, since $c+2>0$. It is enough to use $K=K_0$.
+
+By symmetry assume $0\le x\le y\le1$. Then $k(y,x)=y-x+xy$. For $0\le x\le y/(1+y)$, $K_0=y-x+xy$; for $y/(1+y)\le x\le y$, $K_0=2xy$. On each interval the gap in \eqref{scalar} is affine in $x$ for fixed $y$. It is enough to check $x=0$, $x=y/(1+y)$ and $x=y$. The first gap is $c(2+2y)>0$. For the diagonal the gap is
+\[
+ c(2+2y+2y^2)-4y+4y^2
+ \ge \frac{62-338y+462y^2}{100}>0,
+\]
+where $c>31/100$ and the quadratic has positive leading coefficient and negative discriminant. On the middle boundary, multiply by $1+y>0$ to obtain
+\[
+ (3c+2)y^2+(4c-4)y+2c\ge0.
+\]
+This quadratic is a square times a positive constant, since $c^2+6c=2$ implies $(4c-4)^2=8c(3c+2)$. Equality at that boundary occurs at
+\begin{equation}\label{star}
+ y_* =\frac{2-2c}{3c+2}=\frac{\sqrt{11}-1}{5},
+ \qquad x_* =\frac{y_*}{1+y_*},\qquad K_*=2x_*y_*.
+\end{equation}
+This proves \eqref{scalar} and the uniform bound. We make no assertion about attainment of the sharp finite-$m$ ratio.
+
+\section{Matching asymptotic construction}
+For $0\le k\le x<1$ define the limiting stopping map
+\[
+ A_{x,k}(t)=\max(1+xt,t+k),\qquad t\ge0.
+\]
+It is the pointwise limit of genuine unit-mean three-point laws. To see it, let $p=(1-x)/(1-k)$ and mix a unit-mean Bernoulli offer with success probability $p$ and a unit-mean Bernoulli offer with success probability $\varepsilon$, with mixture weights $1-k$ and $k$. Their nonzero values are $1/p$ and $1/\varepsilon$ respectively, with all remaining probability at zero. The stopping map for a unit-mean Bernoulli of probability $q>0$ is $\max(t,1+(1-q)t)$ for $t\ge0$. The mixture therefore tends as $\varepsilon\downarrow0$ to
+\[
+ (1-k)\max(t,1+(1-p)t)+k(1+t)
+ =\max(t+k,1+xt).
+\]
+The limiting map need not itself be the stopping map of an integrable law. For each fixed horizon, \eqref{H} and \eqref{R} are continuous in the two mixture parameters, including at the limiting value zero, so their ratio converges to the envelope ratio. In particular the supremum of actual scaled losses is at least that computed from the envelopes.
+
+Choose $x=x_*$ and $y=y_*$ from \eqref{star}. Let $r_A=x-(1-x)y=0$, $r_B=y-(1-y)x=K_*$. For sufficiently small fixed $\delta>0$, set $k_A=\delta$ and $k_B=K_*+\delta$. These satisfy $k_A<x$ and $k_B<y$ because $0<x<y<1$ and $K_*<y$. Use $A=A_{x,k_A}$ and $B=A_{y,k_B}$. The maps have $A(1)=1+x$, $B(1)=1+y$ and $C=2+x+y+k_A+k_B$. Since
+\[
+ x-(1-x)\frac{jy}{j+1}=r_A+\frac{(1-x)y}{j+1}<k_A
+\]
+for all sufficiently large $j$, the second branch of $A$ is active at $t_j(y)$ for such $j$. The second branch of $B$ is likewise active. Thus, for all sufficiently large $j$,
+\[
+ (j+1)(C-C_j)=x+y.
+\]
+The sum of the finitely many early deficits from $x+y$ is a fixed finite number $E$ (depending on $\delta$ but not on $m$ once $m$ is large). Formulae \eqref{H}--\eqref{R} now give
+\[
+ (m+1)\left(1-\frac{H_m}{R_m}\right)
+ =\frac{m(x+y-k_A-k_B)-E}{D+mC/2}
+ \ \longrightarrow\ 
+ \frac{2(x+y-K_*-2\delta)}{2+x+y+K_*+2\delta}.
+\]
+As $\delta\downarrow0$, the limit approaches $c$ by the equality in \eqref{scalar} at \eqref{star}. To make the order of quantifiers explicit: for any $a<c$, fix a positive $\delta$ for which the displayed limit is above $a$. For all sufficiently large $m$ the envelope scaled loss exceeds $a$. At each such finite $m$, choose $\varepsilon>0$ small enough that the two genuine three-point laws achieve scaled loss above $a$. Thus $\liminf_m(m+1)(1-\rho_m)\ge c$. The uniform bound gives the matching upper limit. No uniform convergence of the rare-tail approximation in $m$ is assumed.
+
+\section{Formal verification and scope}
+The accompanying Lean 4 project uses the labelled-set recursion and explicit average over all permutations. It verifies both payoff identities, the scalar inequality and its equality at \eqref{star}, the three-point approximation, and the sharp supremum limit. For arbitrary nonnegative integrable laws the formal proof uses exact finite-panel compression at $1$, $1+y$ (respectively $1+x$), and all finitely many stage cutoffs $t_j$, so both stopping values are preserved. Conversely finite laws embed as atomic probability measures. The finite and integral scaled-loss sets are therefore exactly equal. The final theorem \texttt{ManySure.integrable\_sharp\_asymptotic} proves the limit of their suprema. All formal theorem audits use only the standard axioms of Lean/Mathlib.
+ 
+The leading coefficient is not a claim about all offers being random, unequal means, or an exact value of $\rho_m$ for each finite $m$. The manuscript and Lean proofs are AI-assisted mathematical research commissioned by Maximilien Laval-Mullen. They have not undergone external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{ASZ} S. Agrawal, J. Sethuraman, and X. Zhang, \emph{On optimal ordering in the optimal stopping problem}, arXiv:1911.05096 (2020). \url{https://arxiv.org/abs/1911.05096}.
+\bibitem{GMS} G. Giambartolomei, F. Mallmann-Trenn, and R. Saona, \emph{Prophet inequalities: Separating random order from order selection}, arXiv:2304.04024 (2024). \url{https://arxiv.org/abs/2304.04024}.
+\end{thebibliography}
+\end{document}
