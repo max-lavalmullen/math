@@ -1,0 +1,6 @@
+import MathProofs.OrderValueDyadicPackets
+namespace OrderValueDyadic
+set_option maxRecDepth 16384 in
+set_option maxHeartbeats 200000000 in
+def Pr111001101111100100 : packetAt 47 12 ![⟨824633720832,893353197568⟩, ⟨755914244096,824633720832⟩, ⟨0,68719476736⟩, ⟨824633720832,1099511627776⟩, ⟨824633720832,1099511627776⟩, ⟨0,1099511627776⟩, ⟨549755813888,1099511627776⟩, ⟨549755813888,1099511627776⟩] := ⟨(.branch 3 (.branch 4 (.branch 2 .leaf .leaf) (.branch 7 (.branch 0 .leaf (.branch 2 .leaf .leaf)) (.branch 6 (.branch 0 .leaf .leaf) (.branch 0 (.branch 1 (.branch 0 (.branch 3 .leaf .leaf) (.branch 3 .leaf .leaf)) (.branch 3 .leaf (.branch 0 .leaf .leaf))) (.branch 1 (.branch 3 .leaf (.branch 0 .leaf .leaf)) (.branch 3 .leaf (.branch 0 .leaf .leaf))))))) (.branch 0 (.branch 1 (.branch 3 (.branch 0 .leaf (.branch 6 .leaf .leaf)) (.branch 1 .leaf (.branch 0 .leaf .leaf))) (.branch 3 (.branch 0 (.branch 6 .leaf .leaf) (.branch 6 .leaf .leaf)) (.branch 0 .leaf (.branch 6 .leaf .leaf)))) (.branch 1 (.branch 3 (.branch 6 .leaf (.branch 0 .leaf .leaf)) (.branch 0 (.branch 6 .leaf .leaf) (.branch 6 .leaf .leaf))) (.branch 3 (.branch 6 .leaf (.branch 0 .leaf .leaf)) (.branch 6 (.branch 0 .leaf .leaf) (.branch 0 .leaf .leaf)))))), by decide +kernel⟩
+end OrderValueDyadic

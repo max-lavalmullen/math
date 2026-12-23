@@ -1,0 +1,121 @@
+import MathProofs.SequentialMiddleChunksA2563B2610W55Data
+
+open Set
+namespace MathProofs.SequentialRobustLearning.ChunkMixA2563B2610W55.P064
+open DyadicBox MathProofs.SequentialRobustLearning.ChunkMixA2563B2610W55
+open MiddleScalarA2563B2610W48
+set_option maxRecDepth 65536
+set_option maxHeartbeats 65000000
+def p : MiddleCurvTimeW48 := (⟨3,by decide⟩,⟨2,by decide⟩,false)
+def T : FixedAffineW43 := ⟨⟨102491408002078184742127316378911035968,102491408002078184742127316378911035969⟩,⟨262685478709326387494072311879148985185,267502574885424062176952295748957803880⟩,⟨226608503092594866464843496513772300525,226710994500596944649585623830151211564⟩,⟨20557591446599169319901073588156173626,20566889316995641128729613196291929475⟩⟩
+def K : DyadicBox := ⟨924852036757598239482579580908070814541,925482534436406799754792968335576749683⟩
+def mask : ℕ := 1267650600228229401496703205375
+theorem aff : fixedAffineDataW43 aBox bBox (middleCurvTimeBoxW48 p) = T := by decide +kernel
+theorem coeff : middleCurvCoeffW48 bBox wBox p = some K := by decide +kernel
+
+theorem detail0 :
+    middleCurvHybridChunkW48 bBox wBox K T MiddleObsCacheN5W40.table (middleCurvChooseW48 mask) 0 =
+      some (literalChunk p 0) := by decide +kernel
+
+theorem detail1 :
+    middleCurvHybridChunkW48 bBox wBox K T MiddleObsCacheN5W40.table (middleCurvChooseW48 mask) 1 =
+      some (literalChunk p 1) := by decide +kernel
+theorem row (j : Fin 5) (h : ¬ useCheap p j = true) : KeptChunk p j := by
+  fin_cases j
+  · exact ⟨K,mask,coeff, by rw [aff]; exact detail0⟩
+  · exact ⟨K,mask,coeff, by rw [aff]; exact detail1⟩
+  · exact False.elim (h (by decide +kernel))
+  · exact False.elim (h (by decide +kernel))
+  · exact False.elim (h (by decide +kernel))
+#print axioms row
+end MathProofs.SequentialRobustLearning.ChunkMixA2563B2610W55.P064
+
+open Set
+namespace MathProofs.SequentialRobustLearning.ChunkMixA2563B2610W55.P065
+open DyadicBox MathProofs.SequentialRobustLearning.ChunkMixA2563B2610W55
+open MiddleScalarA2563B2610W48
+set_option maxRecDepth 65536
+set_option maxHeartbeats 65000000
+def p : MiddleCurvTimeW48 := (⟨3,by decide⟩,⟨2,by decide⟩,true)
+def T : FixedAffineW43 := ⟨⟨114051916402155382916383797441305098594,114051916402155382916383797441305098595⟩,⟨292315061738724246414691672842064967696,297675501809625549411761711321806307334⟩,⟨252168787165165551628124576142725572991,252282839081567707011040959940166878093⟩,⟨28328110892578071245734088180750634514,28340923244858748799440887858806152669⟩⟩
+def K : DyadicBox := ⟨975038652079982979485448334485930308018,975750014067018799309923378722613148028⟩
+def mask : ℕ := 1267650600228229260759214850047
+theorem aff : fixedAffineDataW43 aBox bBox (middleCurvTimeBoxW48 p) = T := by decide +kernel
+theorem coeff : middleCurvCoeffW48 bBox wBox p = some K := by decide +kernel
+
+theorem detail0 :
+    middleCurvHybridChunkW48 bBox wBox K T MiddleObsCacheN5W40.table (middleCurvChooseW48 mask) 0 =
+      some (literalChunk p 0) := by decide +kernel
+
+theorem detail1 :
+    middleCurvHybridChunkW48 bBox wBox K T MiddleObsCacheN5W40.table (middleCurvChooseW48 mask) 1 =
+      some (literalChunk p 1) := by decide +kernel
+theorem row (j : Fin 5) (h : ¬ useCheap p j = true) : KeptChunk p j := by
+  fin_cases j
+  · exact ⟨K,mask,coeff, by rw [aff]; exact detail0⟩
+  · exact ⟨K,mask,coeff, by rw [aff]; exact detail1⟩
+  · exact False.elim (h (by decide +kernel))
+  · exact False.elim (h (by decide +kernel))
+  · exact False.elim (h (by decide +kernel))
+#print axioms row
+end MathProofs.SequentialRobustLearning.ChunkMixA2563B2610W55.P065
+
+open Set
+namespace MathProofs.SequentialRobustLearning.ChunkMixA2563B2610W55.P066
+open DyadicBox MathProofs.SequentialRobustLearning.ChunkMixA2563B2610W55
+open MiddleScalarA2563B2610W48
+set_option maxRecDepth 65536
+set_option maxHeartbeats 65000000
+def p : MiddleCurvTimeW48 := (⟨3,by decide⟩,⟨3,by decide⟩,false)
+def T : FixedAffineW43 := ⟨⟨100369887992769914175774903124743966031,100369887992769914175774903124743966032⟩,⟨257248022925469290032511076708718784937,261965407661129475998772497155581751344⟩,⟨221917822352014280242638310808808908894,222018192240007050156814085711933652863⟩,⟨19307238931245824215279510327342774233,19315971287162262851288230142054372054⟩⟩
+def K : DyadicBox := ⟨916487999841557035025307067263068792693,917105257187311768420730407513598087292⟩
+def mask : ℕ := 1267650600228229401496703205375
+theorem aff : fixedAffineDataW43 aBox bBox (middleCurvTimeBoxW48 p) = T := by decide +kernel
+theorem coeff : middleCurvCoeffW48 bBox wBox p = some K := by decide +kernel
+
+theorem detail0 :
+    middleCurvHybridChunkW48 bBox wBox K T MiddleObsCacheN5W40.table (middleCurvChooseW48 mask) 0 =
+      some (literalChunk p 0) := by decide +kernel
+
+theorem detail1 :
+    middleCurvHybridChunkW48 bBox wBox K T MiddleObsCacheN5W40.table (middleCurvChooseW48 mask) 1 =
+      some (literalChunk p 1) := by decide +kernel
+theorem row (j : Fin 5) (h : ¬ useCheap p j = true) : KeptChunk p j := by
+  fin_cases j
+  · exact ⟨K,mask,coeff, by rw [aff]; exact detail0⟩
+  · exact ⟨K,mask,coeff, by rw [aff]; exact detail1⟩
+  · exact False.elim (h (by decide +kernel))
+  · exact False.elim (h (by decide +kernel))
+  · exact False.elim (h (by decide +kernel))
+#print axioms row
+end MathProofs.SequentialRobustLearning.ChunkMixA2563B2610W55.P066
+
+open Set
+namespace MathProofs.SequentialRobustLearning.ChunkMixA2563B2610W55.P067
+open DyadicBox MathProofs.SequentialRobustLearning.ChunkMixA2563B2610W55
+open MiddleScalarA2563B2610W48
+set_option maxRecDepth 65536
+set_option maxHeartbeats 65000000
+def p : MiddleCurvTimeW48 := (⟨3,by decide⟩,⟨3,by decide⟩,true)
+def T : FixedAffineW43 := ⟨⟨116173436411463653482736210695472168531,116173436411463653482736210695472168532⟩,⟨297752517522581343876252908012495167944,303212669033920135589941509915182359869⟩,⟨256859467905746137850329761847688964621,256975641342157601503812498058384436793⟩,⟨29938522288759945963154444731303249477,29952063004403889855494179894003974607⟩⟩
+def K : DyadicBox := ⟨985143539407330656768189426650541243881,985871470233856683116517998901210435207⟩
+def mask : ℕ := 1267650600228229260759214850047
+theorem aff : fixedAffineDataW43 aBox bBox (middleCurvTimeBoxW48 p) = T := by decide +kernel
+theorem coeff : middleCurvCoeffW48 bBox wBox p = some K := by decide +kernel
+
+theorem detail0 :
+    middleCurvHybridChunkW48 bBox wBox K T MiddleObsCacheN5W40.table (middleCurvChooseW48 mask) 0 =
+      some (literalChunk p 0) := by decide +kernel
+
+theorem detail1 :
+    middleCurvHybridChunkW48 bBox wBox K T MiddleObsCacheN5W40.table (middleCurvChooseW48 mask) 1 =
+      some (literalChunk p 1) := by decide +kernel
+theorem row (j : Fin 5) (h : ¬ useCheap p j = true) : KeptChunk p j := by
+  fin_cases j
+  · exact ⟨K,mask,coeff, by rw [aff]; exact detail0⟩
+  · exact ⟨K,mask,coeff, by rw [aff]; exact detail1⟩
+  · exact False.elim (h (by decide +kernel))
+  · exact False.elim (h (by decide +kernel))
+  · exact False.elim (h (by decide +kernel))
+#print axioms row
+end MathProofs.SequentialRobustLearning.ChunkMixA2563B2610W55.P067

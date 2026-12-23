@@ -1,0 +1,25 @@
+import MathProofs.SequentialDyadicBernChunksW36
+import MathProofs.SequentialDyadicLattice256Literal
+import MathProofs.SequentialDyadicNearZeroParams
+
+open Set MeasureTheory
+open scoped BigOperators
+namespace MathProofs.SequentialRobustLearning.BernBendUpSegA0B200Lo4Hi7
+open DyadicBox
+set_option maxRecDepth 40000
+set_option maxHeartbeats 35000000
+
+def boxA : DyadicBox := (ratio 0 1000).hull (ratio 200 1000)
+private def values : Array DyadicBox := #[
+  ⟨-6610879434514521348306089206783754,0⟩,
+  ⟨-69271698711975285727030230727040134,-1228303618810560244280346652070498⟩,
+  ⟨-281377673322781174077904669861480295,-8614442434443819552285805209804543⟩,
+  ⟨-766512605263078330983938514723350521,-23958543118483067517651299754049396⟩,
+  ⟨-1692586871441304148459768602936592288,-43971287720949719840092739780389349⟩,
+  ⟨-3273076862937744827177937784992613733,-64637894769170932688946111119569855⟩,
+  ⟨-5819393117906798008674213670341453367,-81579890780983736450446535716571026⟩,
+  ⟨-9694998345183805573926286683663255149,-92556100962844249072910120673086862⟩]
+def R (j : ℕ) : DyadicBox := values[j]?.getD (integer 0)
+def row (j : ℕ) := bernSegmentRow 2 true (expLattice 256 lattice256Literal.eval) boxA ShortLiterals.B ShortLiterals.W 4 7 8 12 j
+
+end MathProofs.SequentialRobustLearning.BernBendUpSegA0B200Lo4Hi7

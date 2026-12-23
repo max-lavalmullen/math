@@ -1,0 +1,11 @@
+import MathProofs.CorrelationGapFiniteLowMassTotalEquality
+import MathProofs.CorrelationGapFiniteLowMassCombinedStability
+
+namespace MathProofs.CorrelationGapFinite
+#print axioms fixed_marginal_extremizers_iff
+#print axioms fixed_total_extremizers_iff
+#print axioms sharp_witness_two_bonuses
+#print axioms published_form_sharper_stability
+#print axioms rare_coordinate_exact_slack
+#print axioms no_linear_marginal_stability
+end MathProofs.CorrelationGapFinite

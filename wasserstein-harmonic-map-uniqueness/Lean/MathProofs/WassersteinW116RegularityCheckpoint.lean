@@ -1,0 +1,19 @@
+import MathProofs.WassersteinSmoothChartExhaustion
+import MathProofs.WassersteinCanonicalGreenZeroDirichlet
+import MathProofs.WassersteinFlattenedNormalDerivative
+import MathProofs.WassersteinLocalDirectionalDQRecovery
+import MathProofs.WassersteinRellichNestedCapCutoffs
+import MathProofs.WassersteinTangentHarmonicBarrier
+
+/-! Private checkpoint: verified local geometry and boundary-energy ingredients.
+    This does not certify the higher-dimensional reverse Hölder estimate. -/
+open WassersteinHarmonicMapUniqueness
+#print axioms exists_smooth_inner_replacement_exhaustion
+#print axioms canonicalGreenCandidate_boundary_zeroDirichlet_gradient
+#print axioms flatGraphCoefficient_energy
+#print axioms flattened_laplacian_divergence
+#print axioms flattened_harmonic_recovers_pure_normal
+#print axioms MathProofs.WassersteinTangentialEnergyAlgebra.tangential_energy_integral
+#print axioms weak_direction_of_uniform_local_scalarDQ
+#print axioms rellich_nested_cap_cutoffs
+#print axioms harmonic_boundary_linear_growth_of_tangent_ball

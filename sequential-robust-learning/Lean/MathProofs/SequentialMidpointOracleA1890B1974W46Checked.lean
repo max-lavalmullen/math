@@ -1,0 +1,41 @@
+import MathProofs.SequentialMidpointOracleA1890B1974W46
+import MathProofs.SequentialOracleGridW44A0380Packed
+import MathProofs.SequentialOracleGridW44A0585Packed
+import MathProofs.SequentialOracleGridW44A0750Packed
+import MathProofs.SequentialOracleGridW44A0895Packed
+import MathProofs.SequentialOracleGridW44A1045Packed
+import MathProofs.SequentialOracleGridW44A1145Packed
+import MathProofs.SequentialOracleGridW44A1310Packed
+import MathProofs.SequentialOracleGridW44A1530Packed
+import MathProofs.SequentialOracleGridW44A1700Packed
+import MathProofs.SequentialOracleGridW44A1835Packed
+import MathProofs.SequentialOracleGridW44A1935Packed
+
+open Set
+namespace MathProofs.SequentialRobustLearning.MidpointOracleA1890B1974W46
+open DyadicBox
+set_option maxRecDepth 65536
+set_option maxHeartbeats 35000000
+noncomputable section
+
+theorem actual_midpoint_boxes (j : ℕ) (hj : j < 11) :
+    oracleShortBoxW39 (ratio (node j) 1000) = some (HH j) := by
+  interval_cases j
+  · exact OracleGridW44.A0380.checked
+  · exact OracleGridW44.A0585.checked
+  · exact OracleGridW44.A0750.checked
+  · exact OracleGridW44.A0895.checked
+  · exact OracleGridW44.A1045.checked
+  · exact OracleGridW44.A1145.checked
+  · exact OracleGridW44.A1310.checked
+  · exact OracleGridW44.A1530.checked
+  · exact OracleGridW44.A1700.checked
+  · exact OracleGridW44.A1835.checked
+  · exact OracleGridW44.A1935.checked
+
+theorem actual_prefix : Pbound ≤ oracleSlopePrefix (1974/1000) :=
+  prefix_of_boxes actual_midpoint_boxes
+
+#print axioms actual_prefix
+end
+end MathProofs.SequentialRobustLearning.MidpointOracleA1890B1974W46

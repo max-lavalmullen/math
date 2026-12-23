@@ -1,0 +1,15 @@
+import MathProofs.OrderValueElevenPointSharpPanel
+
+#print axioms OrderValue.panel_count_identifies
+#print axioms OrderValue.integral_stage_exact_linear_panel
+#print axioms OrderValue.four_panel_matches
+#print axioms OrderValue.integral_stage_exact_linear_panel_ae
+#print axioms OrderValue.integral_four_exact_twenty_point
+#print axioms OrderValue.twentyone_knots_pool_eleven
+#print axioms OrderValue.finite_law_eleven_point_panel
+#print axioms OrderValue.integral_stage_eleven_point_panel_ae
+#print axioms OrderValue.fourPanel_nonneg
+#print axioms OrderValue.integral_four_exact_eleven_point
+#print axioms OrderValue.eleven_probe_nonneg
+#print axioms OrderValue.eleven_probe_panel_identity
+#print axioms OrderValue.eleven_point_panel_sharp

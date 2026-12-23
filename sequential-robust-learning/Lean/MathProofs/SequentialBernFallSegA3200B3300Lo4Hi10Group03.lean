@@ -1,0 +1,24 @@
+import MathProofs.SequentialBernFallSegA3200B3300Lo4Hi10Values
+
+open Set MeasureTheory
+open scoped BigOperators
+namespace MathProofs.SequentialRobustLearning.BernFallSegA3200B3300Lo4Hi10
+open DyadicBox
+set_option maxRecDepth 40000
+set_option maxHeartbeats 35000000
+theorem chunk006_00 : bernJetChunk 1 false (expLattice 256 lattice256Literal.eval) boxA ShortLiterals.B ShortLiterals.W 4 10 12 12 6 0 12 = some ⟨79730424357110492466830352851701,29061233779344415854932482291012402⟩ := by decide +kernel
+
+theorem row006 : row 6 = some (R 6) := by
+  unfold row
+  rw [← bernJetRow_of_whole_chunk]
+  have h00 := chunk006_00
+  exact h00
+theorem chunk007_00 : bernJetChunk 1 false (expLattice 256 lattice256Literal.eval) boxA ShortLiterals.B ShortLiterals.W 4 10 12 12 7 0 12 = some ⟨58660801701735516418292776924577,23224886310799644936227482609509916⟩ := by decide +kernel
+
+theorem row007 : row 7 = some (R 7) := by
+  unfold row
+  rw [← bernJetRow_of_whole_chunk]
+  have h00 := chunk007_00
+  exact h00
+
+end MathProofs.SequentialRobustLearning.BernFallSegA3200B3300Lo4Hi10

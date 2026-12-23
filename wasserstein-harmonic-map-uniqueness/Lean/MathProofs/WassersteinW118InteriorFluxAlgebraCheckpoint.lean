@@ -1,0 +1,26 @@
+import MathProofs.WassersteinW117BoundaryTraceCheckpoint
+import MathProofs.WassersteinCanonicalPatchWeakCaccioppoli
+import MathProofs.WassersteinLocalRellichDivergence
+import MathProofs.WassersteinLocalizedGreenRellichFields
+import MathProofs.WassersteinProjectedTraceMomentLimits
+import MathProofs.WassersteinProjectedGreenMomentLimit
+import MathProofs.WassersteinFlatTangentialSliceZero
+import MathProofs.WassersteinFlatRellichPolynomial
+import MathProofs.WassersteinPatchBulkIntegrability
+import MathProofs.WassersteinWeakRellichProjectedBounds
+import MathProofs.WassersteinWeakRellichBulkVolume
+
+/-! Private partial checkpoint: local divergence, weak Caccioppoli,
+quadratic and linear inward trace algebra. -/
+open WassersteinHarmonicMapUniqueness
+#print axioms canonical_green_patch_caccioppoli
+#print axioms flatPhysicalFlux_divergence_at
+#print axioms greenTestField_divergence_on_harmonic
+#print axioms cutoffRellichField_divergence_norm
+#print axioms projected_rellich_moment_limit
+#print axioms projected_green_moment_limit
+#print axioms flat_tangential_strong_trace_zero
+#print axioms graphProjected_rellich_diagonal
+#print axioms weak_patch_cutoff_gradient_sq_integrable
+#print axioms signed_projected_flux_test_of_weak_rellich
+#print axioms cutoff_bulk_cap_scale

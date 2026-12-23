@@ -1,0 +1,21 @@
+import MathProofs.WassersteinW118UniquenessAudit
+import MathProofs.WassersteinPublishedOriginalScope
+import MathProofs.WassersteinPublishedKineticTests
+import MathProofs.WassersteinPublishedTraceCorrespondence
+import MathProofs.WassersteinPublishedMinimizerCorrespondence
+import MathProofs.WassersteinPublishedBoundaryMinimum
+
+/-! Release-audit entry point for the original Wasserstein manuscript.
+The reader-facing statement and the exact singular disk construction are
+audited alongside the kinetic/metric trace correspondence. -/
+namespace WassersteinHarmonicMapUniqueness
+#print axioms canonical_fixed_pole_surface_L2_reverse_holder
+#print axioms actual_metric_trace_uniqueness
+#print axioms published_singular_disk_metric_counterexample
+#print axioms published_positive_ac_boundary_uniqueness
+#print axioms published_smooth_singular_disk_full_example
+#print axioms admissibleVelocity_iff_vector_C1
+#print axioms kinetic_boundary_c1_iff_surface_transport_trace
+#print axioms published_metric_and_vector_boundary_minimization_iff
+#print axioms actual_c1_boundary_term_uniqueness
+end WassersteinHarmonicMapUniqueness
