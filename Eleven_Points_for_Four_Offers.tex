@@ -1,0 +1,239 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\title{Eleven Support Points Suffice for Four-Offer Order Information}
+\author{Maximilien Laval-Mullen}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We compare two optimal one-choice stopping values for four independent,
+nonnegative integrable offers arriving in uniformly random order: the value
+when the permutation is announced in advance and the value when labels
+are disclosed only at arrival. We prove that the means of all four
+offers and both stopping values can be preserved exactly by replacing
+each marginal distribution with one supported on at most eleven points.
+The proof first matches a finite panel of nineteen continuation
+thresholds and then pools adjacent knots of a stop-loss interpolant.
+Eleven is sharp for an arbitrary mean-plus-nineteen-threshold panel,
+although we do not claim that it is necessary for the special four-offer
+payoff pair. The reduction turns the unrestricted four-offer comparison
+into an exact finite-dimensional problem. The mathematical statements
+are checked in Lean 4.
+\end{abstract}
+
+\section{The two information structures}
+Let $X_1,\ldots,X_4$ be independent nonnegative integrable random
+variables, and let an independent uniformly random permutation specify
+their arrival order. The gambler can accept at most one observed
+offer, with no recall. All four marginal laws are known.
+
+In the \emph{hidden-order} model the gambler learns the label of an offer
+when it arrives, but not the order of the remaining labels. In the
+\emph{revealed-order} model the whole permutation is announced before
+the first offer. We denote the respective optimal expected payoffs by
+$H_4$ and $R_4$. This comparison keeps the permutation random in both
+models and changes only the information available to the policy. It is
+different from comparisons of free order selection with random order
+and from the usual prophet ratio to the expected maximum
+\cite{gms,cs}.
+
+For each $i$, define the stage function
+\[
+ T_i(t)=\E\max(X_i,t),\qquad t\ge0.
+\]
+If $S$ is a set of as-yet-unseen labels and $H(S)$ is the hidden-order
+value for those labels, independence and uniform order give
+\[
+ H(\varnothing)=0,\qquad
+ H(S)=\frac1{|S|}\sum_{i\in S}T_i(H(S\setminus\{i\})).
+\]
+Backward induction gives the revealed-order value as the average of
+$T_{i_1}(T_{i_2}(T_{i_3}(T_{i_4}(0))))$ over the 24 permutations.
+These recurrences are exact: at an observed offer either accept its
+value or take the conditional continuation value; randomization cannot
+improve the larger of the two. In particular $0\le H_4\le R_4<\infty$.
+
+\begin{theorem}[Four-offer exact reduction]\label{thm:main}
+For every such quadruple there exist four independent nonnegative
+random variables $Y_1,\ldots,Y_4$, each with at most eleven support
+points, such that $\E Y_i=\E X_i$ for all $i$ and
+\[
+ H_4(Y_1,\ldots,Y_4)=H_4(X_1,\ldots,X_4),\qquad
+ R_4(Y_1,\ldots,Y_4)=R_4(X_1,\ldots,X_4).
+\]
+Consequently the attainable retention ratios $H_4/R_4$ for $R_4>0$
+are identical in the integrable and eleven-point classes.
+\end{theorem}
+
+\section{An exact finite panel}
+For real-valued stage functions $A,B,C$ write
+\[
+ p(A,B)=A(B(0)),\qquad m(A,B)=\tfrac12(p(A,B)+p(B,A)),
+\]
+and
+\[
+ h(A,B,C)=\tfrac13\{A(m(B,C))+B(m(C,A))+C(m(A,B))\}.
+\]
+Fix one offer, whose other three stage functions are $A,B,C$.
+All continuation thresholds other than the terminal cutoff are in
+the following panel (entries may coincide):
+\begin{center}
+\begin{tabular}{llr}
+\textbf{Remaining labels} & \textbf{Continuation} & \textbf{Count}\\ \hline
+one & $A(0),B(0),C(0)$ & 3\\
+two, revealed & $p(U,V)$, distinct labels & 6\\
+two, hidden & $m(U,V)$, unordered pairs & 3\\
+three, revealed & $U(p(V,W))$, permutations & 6\\
+three, hidden & $h(A,B,C)$ & 1\\ \hline
+& Total & 19
+\end{tabular}
+\end{center}
+The mean is the value at zero. Each entry is nonnegative.
+
+\begin{lemma}[Linear finite-panel compression]\label{lem:linear}
+Given $k$ arbitrary real thresholds $t_1,\ldots,t_k$ and a
+nonnegative integrable $X$, there is a nonnegative law with at most
+$k+1$ support points, the same mean, and the same values of
+$\E\max(X,t_j)$ at every threshold.
+\end{lemma}
+\begin{proof}
+Partition the sample space by the number of thresholds not exceeding
+$X$. This gives at most $k+1$ measurable cells. If two outcomes have
+the same count, the sets of thresholds below their values coincide:
+the sets are nested as the value increases, and nested finite sets
+of equal cardinality are identical. Therefore on each cell every
+hinge $x\mapsto\max(x,t_j)$ is affine, either the identity or a
+constant. Replace the law on each positive-mass cell by its
+conditional mean and retain the cell masses. All these expectations,
+and the mean, are preserved. Null cells contribute nothing.
+\end{proof}
+
+\section{Eleven points from nineteen cutoffs}
+\begin{lemma}[Nineteen-threshold panel]\label{lem:panel}
+For any nonnegative integrable $X$ and nineteen nonnegative
+thresholds, its mean and all nineteen stage values can be matched
+with at most eleven support points.
+\end{lemma}
+\begin{proof}
+First apply Lemma~\ref{lem:linear}, giving a finite law. Sort
+the thresholds $t_1\le\cdots\le t_{19}$, and choose a finite
+$B$ no smaller than the largest threshold and the finite support.
+Form the 21 knots
+\[
+ g_0=0,\quad g_j=t_j\;(1\le j\le19),\quad g_{20}=B.
+\]
+For a support value between consecutive distinct knots, replace it
+by the mean-preserving mixture of the two endpoints. Values equal
+to knots need no splitting. Every hinge at a panel threshold is
+affine on each such interval, so this preserves the mean and all
+the hinge averages. Coincident knots do not affect the argument.
+We obtain a law on the 21 knots with nonnegative masses summing to
+one.
+
+Pool the consecutive pairs $(g_0,g_1),(g_2,g_3),\ldots,
+(g_{18},g_{19})$ and keep the last knot $g_{20}$. Replace each
+pair by its mass-weighted mean and total mass. Again, no panel hinge
+has a breakpoint strictly between the two adjacent knots, so all
+19 hinge expectations and the mean are preserved. There are ten
+pairs and one singleton, hence at most eleven support points.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For each original offer take its own panel of nineteen continuations,
+computed using the \emph{original} three other stage functions.
+Use Lemma~\ref{lem:panel} to produce its eleven-point replacement.
+Choose the replacement variables independently, on a product space.
+
+To verify simultaneous replacement, first note that their means
+match. All ordered two-label continuations therefore agree, since
+each outer stage is evaluated at a matching original mean. The
+hidden two-label averages agree as well. Ordered three-label
+continuations agree by applying the next outer stage at one of
+the original ordered-pair panel entries; hidden three-label
+continuations agree by applying the outer stage to the matching
+hidden two-label average. Finally the four-label values agree:
+each first stage is applied to an original three-label continuation,
+revealed or hidden, included in its panel. Thus both entire
+dynamic programs agree exactly. No approximation or limit is
+needed. The finite-law class is a subclass of the integrable class,
+proving equality of attainable ratios.
+\end{proof}
+
+\section{Sharpness of the abstract panel}
+\begin{theorem}[A sharp nineteen-threshold panel]\label{thm:sharp}
+There is a nonnegative law on eleven points whose mean and
+stage values at $1,2,\ldots,19$ cannot be matched with ten points.
+\end{theorem}
+\begin{proof}
+Take $X$ uniform on $\{0,2,4,\ldots,20\}$. Define eleven
+nonnegative functions on $[0,\infty)$:
+\begin{align*}
+ f_0(x)&=\max(x,1)-\max(x,0),\\
+ f_i(x)&=\max(x,2i-1)+\max(x,2i+1)-2\max(x,2i)
+          &&(1\le i\le9),\\
+ f_{10}(x)&=\max(x,19)-19.
+\end{align*}
+Each is a linear combination of panel hinges, the mean, or a
+constant. For each $i$, $f_i(2i)=1$. The positive sets of these
+eleven probes are pairwise disjoint: the left endpoint probe is
+positive for $x<1$, the interior tents for $2i-1<x<2i+1$, and the
+right endpoint probe for $x>19$. Hence $\E f_i(X)>0$ for every $i$.
+For any law with the same panel and mean all eleven expectations
+remain strictly positive. Each must then have positive mass in a
+different one of the eleven disjoint positive sets, which is
+impossible for a ten-point law.
+\end{proof}
+Theorem~\ref{thm:sharp} establishes sharpness for arbitrary
+mean-plus-nineteen-threshold panels, not for the special panels
+that arise from four stopping laws. In particular it does not
+identify the sharp four-offer retention ratio. The exact reduction
+is a structural step toward that question, extending the earlier
+three-offer four-point reduction \cite{three}.
+
+\section{Formal verification and reproduction}
+The accompanying Lean 4.22 sources use pinned Mathlib and the
+existing order-value stage formalization. Their principal statements
+are
+\begin{quote}\small\ttfamily
+integral\_stage\_exact\_linear\_panel\\
+integral\_four\_exact\_eleven\_point\\
+eleven\_point\_panel\_sharp
+\end{quote}
+The replay module imports the
+complete proof chain and prints the axiom dependencies. From the
+repository root, with the distribution of Lean specified by
+\texttt{lean-toolchain} installed, run
+\begin{verbatim}
+lake exe cache get
+lake build MathProofs.OrderValueFourOfferRelease
+\end{verbatim}
+The audit uses only Lean's standard axioms (propositional
+extensionality, classical choice, and quotient soundness).
+
+\paragraph{Author and computational assistance.}
+This manuscript is prepared for Maximilien Laval-Mullen; mathematical
+exploration, formalization, and technical drafting were assisted by
+OpenAI's ChatGPT agent. This is a working mathematical note, not a
+claim of peer review or priority.
+
+\begin{thebibliography}{9}
+\bibitem{gms}
+G. Giambartolomei, F. Mallmann-Trenn, and R. Saona,
+\emph{Prophet Inequalities: Separating Random Order from Order Selection},
+\url{https://arxiv.org/abs/2304.04024}.
+\bibitem{cs}
+A. Cristi and B. Ziliotto,
+\emph{Prophet inequalities require only a constant number of samples},
+Mathematical Programming (2026), doi:10.1007/s10107-026-02437-y.
+\bibitem{three}
+M. Laval-Mullen, \emph{Four Support Points Suffice for Three-Offer
+Order Information}, December 2026,
+\url{https://github.com/max-lavalmullen/math}.
+\end{thebibliography}
+\end{document}

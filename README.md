@@ -4,6 +4,9 @@ Welcome to `max-lavalmullen/math`, a growing collection of mathematical notes an
 
 ## Proof Index
 
+- **Eleven Support Points Suffice for Four-Offer Order Information** — [PDF](./Eleven_Points_for_Four_Offers.pdf) · [LaTeX](./Eleven_Points_for_Four_Offers.tex) · [Lean 4](./MathProofs/OrderValueFourOfferRelease.lean) · [Sharp panel example](./MathProofs/OrderValueElevenPointSharpPanel.lean)
+  Eleven atoms per offer preserve all four means and both optimal stopping values exactly. The arbitrary nineteen-threshold panel bound is sharp; the four-offer retention ratio and the minimum support required for its special panels remain open.
+
 - **Extremizers Beyond Finite Laws for Three Equal-Mean Offers in Hidden Random Order** — [PDF](./Integrable_Equal_Mean_Extremizers.pdf) · [LaTeX](./Integrable_Equal_Mean_Extremizers.tex) · [Lean 4](./MathProofs/OrderValueEqualMeansIntegrableRelease.lean)
   Extends the sharp equal-mean extremizer classification from finite laws to arbitrary nonnegative integrable unit-mean sequences. An exact mean-and-continuation approximation preserves the sorting of the offers, the four-point joint limit, and the escaped mean. This does not resolve the unequal-mean problem.
 
