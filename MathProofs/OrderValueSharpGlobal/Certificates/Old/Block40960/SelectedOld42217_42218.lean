@@ -1,0 +1,9 @@
+import MathProofs.OrderValueSharpGlobal.Core.FastStability
+open SharpIntervals OrderValueDyadic
+set_option maxHeartbeats 800000000
+set_option maxRecDepth 120000
+namespace FrozenSelectedOld
+theorem packet_r11111110110111101 : StabilityCoverBox ![⟨893353197568,962072674304⟩,⟨893353197568,962072674304⟩,⟨962072674304,1030792151040⟩,⟨824633720832,1099511627776⟩,⟨824633720832,1099511627776⟩,⟨549755813888,1099511627776⟩,⟨0,1099511627776⟩,⟨0,1099511627776⟩] := by
+  exact packedFastStability_cover (s := "01205OO56O7O6O7O3OOO33OOO2406O7O5OO5OOO336OO7OO5OO12416O7O5OO5OOO41O5OOO2405OO1OO5OO405OO3OO5OO") (by decide +kernel)
+#print axioms packet_r11111110110111101
+end FrozenSelectedOld

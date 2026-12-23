@@ -1,0 +1,386 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pos}[1]{[#1]_+}
+\newcommand{\Kstar}{\kappa_*}
+\newcommand{\rhostar}{\rho_*}
+\title{The Sharp Price of Hidden Random Order for Three Independent Offers}
+\author{Maximilien Laval-Mullen}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Three independent nonnegative integrable offers arrive in uniformly random order and at most one may be accepted. We study the ratio of the best online payoff when labels are learned on arrival to the best online payoff when the entire permutation is announced in advance. The exact infimum of this ratio is
+\[
+\rhostar=\frac{267+4\sqrt{102}}{321}=0.9576262297\ldots.
+\]
+Two binary offers and one sure offer approach it, but no nonzero integrable triple attains it. We also characterize all extremizing sequences after sorting and normalizing the means: the low offer converges to zero in probability while retaining a positive escaping mean; the middle law approaches a specific two-point law in Wasserstein distance; the highest offer converges in $L^1$ to the sure unit offer. The lower bound uses a finite, outward-rounded rational certificate based on capped expectations, dual stopping-row bounds, and an analytic estimate near the rare-spike limit. The complete root certificate and the exact theorem statements have been verified in Lean 4.
+\end{abstract}
+
+\section{Model and result}
+Let $X_1,X_2,X_3$ be independent nonnegative integrable random variables with known laws. A uniformly random permutation of their labels is independent of the values. Both decision-makers observe a value only on arrival; acceptance is irrevocable, and rejecting all offers pays zero. Let $H$ be the optimal expected value when only the arriving label is observed and $R$ be the expected optimum when the permutation is announced in advance. The comparison is not to a clairvoyant observer of values, nor to an agent that chooses the most favorable permutation. If $R=0$, all three laws are zero almost surely. Otherwise define the retention $H/R$.
+
+The order-selection and prophet-secretary literature studies several distinct comparators \cite{separating,bubna,online,samples}. Singhal’s recent sharp prophet-secretary theorem concerns the ratio to the expected maximum, not the announced-permutation online optimum considered here \cite{singhal}. Selection of an arrival order and information about a random order are also not interchangeable. Our earlier note proves a $95\%$ universal guarantee for the particular average announced-order comparator \cite{general}.
+
+Set
+\[
+ \Kstar=\frac{200-16\sqrt{102}}{217},\qquad
+ \rhostar=\frac{4}{4+\Kstar},\qquad
+ \lambda=2^{-40}.
+\]
+Rationalization gives the displayed expression for $\rhostar$.
+
+\begin{theorem}[Sharp retention and nonattainment]\label{thm:main}
+For every triple with $R>0$, $H>\rhostar R$. The greatest lower bound of $H/R$, over all independent nonnegative integrable triples with positive $R$, is $\rhostar$. The same infimum is obtained over finitely supported triples, and is not attained in either class.
+\end{theorem}
+
+\begin{theorem}[quantitative separation]\label{thm:stability}
+Normalize and sort the means as $a\le b\le 1$. Write $C_X(t)=\E\min(X,t)$ and denote the normalized laws by $X,Y,Z$. Define
+\begin{align*}
+ S={}&C_X(1)+\{C_X(b)-bC_X(1)\}+\{a-C_Y(a)\}+\{a-C_Z(a)\}\\
+ &+\{b-C_Z(b)-(b/a)(a-C_Z(a))\}+(a-a_*)^2,\\
+ a_*={}&\frac{8-\Kstar}{16-9\Kstar}.
+\end{align*}
+Here $b/a=0$ at $a=0$. Then
+\[
+ H\ge \rhostar R+\frac{\lambda S}{12+3\Kstar}.
+\]
+For unnormalized laws apply the same bound after dividing all values by the largest mean, and rescale payoffs.
+\end{theorem}
+\begin{theorem}[middle-mean stability]
+Under the same normalization define $\Delta=3\Kstar H-12(R-H)$. If
+$\Delta<\lambda/625$, then
+\[
+ |b-(1-a/2)|\le 2(5/\lambda+1)\Delta .
+\]
+In particular every sequence approaching the sharp retention ratio has
+normalized ordered means converging to $(a_*,1-a_*/2,1)$. The preceding
+score gives $a\to a_*$; this new bound controls the middle mean.
+\end{theorem}
+\begin{theorem}[endpoint concentration]
+In the normalized model,
+\[
+ \E\min(X,1)\le \lambda^{-1}\Delta.
+\]
+If $\Delta<\lambda/625$, then
+\[
+ \E|Z-1|\le (541/\lambda+124)\Delta .
+\]
+These conclusions hold for all integrable nonnegative independent
+offers. In particular along any extremizing sequence the lowest offer
+collapses to zero in probability while its positive mean is carried
+by its escaping tail, and the highest offer converges to one in $L^1$.
+\end{theorem}
+\begin{theorem}[middle-law concentration]
+With $c=1+a/2$ and $q=(b-a)/(c-a)$, if
+$\Delta<\lambda/625$, every real 1-Lipschitz test $f$ satisfies
+\[
+ \big|\E f(Y)-[(1-q)f(a)+qf(c)]\big|
+ \le 2(789/\lambda+180)\Delta .
+\]
+Thus every extremizing sequence of normalized middle laws converges
+in the 1-Wasserstein metric to the two-point distribution with
+support $a_*,1+a_*/2$ and upper probability
+$(1-a_*/2-a_*)/(1-a_*/2)$.
+\end{theorem}
+
+
+\begin{theorem}[joint and tail classification]
+For every separately 1-Lipschitz real-valued test $f$ on $\mathbb R^3$
+with $|f|\le1$, if $\Delta<\lambda/625$, then
+\[
+ \left|\E f(X,Y,Z)-\{(1-q)f(0,a,1)+qf(0,c,1)\}\right|
+ \le(2121/\lambda+484)\Delta .
+\]
+Here $c=1+a/2$ and $q=(b-a)/(c-a)$. Put
+$a_*=(24-2\sqrt{102})/7$ and $q_*=(23-2\sqrt{102})/11$.
+As $H/R\to\rhostar$, all these joint tests converge to the mixture
+of $(0,a_*,1)$ and $(0,1+a_*/2,1)$ with probabilities $1-q_*,q_*$.
+Moreover, for every fixed $t>0$, $\Pr(X>t)\to0$; for every fixed
+$t\ge1$, $\E[X\mathbf 1_{X>t}]\to a_*$. In particular the escaped
+mean does not vanish.
+\end{theorem}
+\begin{theorem}[exact extremizer characterization]
+For any sequence of mean-normalized, sorted independent nonnegative
+integrable triples, with positive $R$, the following are equivalent:
+\begin{enumerate}
+\item $H/R\to\rhostar$;
+\item for every fixed $t\ge0$, the three stopping-stage functions
+converge respectively to
+\[
+ \begin{split}
+ F_*(t)&=a_*+t,\\
+ G_*(t)&=(1-q_*)\max(a_*,t)+q_*\max(1+a_*/2,t),\\
+ J_*(t)&=\max(1,t).
+ \end{split}
+\]
+\item the following five scalar statistics converge:
+\[
+\begin{aligned}
+ \E X&\to a_*, & \E Y&\to 1-a_*/2,\\
+ \E\min(X,1)&\to0,& \E|Z-1|&\to0,\\
+ \E\operatorname{dist}(Y,\{a_*,1+a_*/2\})&\to0.
+\end{aligned}
+\]
+\end{enumerate}
+The implications from (2) or (3) to (1) do not require the global cover.
+\end{theorem}
+
+\section{Exact dynamic program and witness}
+Let $\mu_i=\E X_i$, $T_i(t)=\E\max(X_i,t)$, and $A_{ij}=T_i(\mu_j)$. For first label $i$, denote the ordered pair of continuations from the other two labels by $L_i\le U_i$, and their average by $M_i$. Backward induction gives
+\[
+ H=\tfrac13\sum_iT_i(M_i),\qquad
+ R=\tfrac16\sum_i\{T_i(L_i)+T_i(U_i)\}.
+\]
+These formulas are exact because the permutation and all offers are independent. Randomization does not improve a stopping decision beyond selecting the larger conditional expectation.
+
+For the matching upper witness, put
+\[
+ q_*=(23-2\sqrt{102})/11,\qquad a=2(1-q_*)/(3-q_*).
+\]
+Let $Z=1$, let $Y$ equal $a$ with probability $1-q_*$ and $1+a/2$ with probability $q_*$, and let $X$ equal $a/e$ with probability $e$ and zero otherwise. Then $\E Y=1-a/2$. For sufficiently small $e>0$, the exact dynamic program yields
+\begin{align*}
+ h_0&=1+a/2+q_*a/12,& r_0&=h_0+a(1+q_*)/12,\\
+ h_1&=(1+q_*a/4+(1-q_*)/2)/3,&
+ r_1&=(4-a/2+q_*a/2)/6,\\
+ H&=h_0-eh_1,&R&=r_0-er_1.
+\end{align*}
+The spike stage is affine on all relevant continuations: for $0\le t\le a/e$, $T_X(t)=a+(1-e)t$. Substituting $a$ and $q_*$ in the ratio gives $h_0/r_0=\rhostar$ and $R>0$ for small $e$. The Lean result \texttt{rare\_family\_approaches} verifies the upper witness, with no numerical approximation. In particular no larger uniform retention factor is possible.
+
+\section{Eight bounded coordinates for the lower bound}
+After rescaling, let $\E X=a\le\E Y=b\le\E Z=1$. Write
+\[
+ x=C_X(b),\ y=C_Y(a),\ z=C_Z(a),\quad
+ p=C_X(1),\ u=C_Y(1),\ v=C_Z(b).
+\]
+The capped expectations are nonnegative, nondecreasing, concave, and $1$-Lipschitz. They are bounded by the mean and the cutoff. Thus there exist eight numbers in $[0,1]$,
+\[
+ (b,\theta,k_x,k_y,k_z,k_p,k_u,k_v),
+\]
+with
+\begin{align*}
+ a&=b\theta,\quad x=ak_x,\quad y=ak_y,\quad z=ak_z,\\
+ p&=x+k_p\min\{a(1-k_x),1-b,\theta k_x(1-b)\},\\
+ u&=y+k_u\min\{(b-y)_+,1-a,k_y(1-a)\},\\
+ v&=z+k_v\min\{(b-z)_+,b(1-\theta),k_zb(1-\theta)\}.
+\end{align*}
+For zero denominators one chooses the coefficient to be one when the lower cutoff is zero; all the identities continue to hold. The proof uses the following general construction. If $C(t)=t\rho$ and $0\le t\le U$, put $g=U-t$, $A=\min(\mu,U)-C(t)$, and $M=\min(A,g,\rho g)$. Concavity and the capped-expectation bounds imply $0\le C(U)-C(t)\le M$. Set $k=(C(U)-C(t))/M$ when $M>0$ and zero otherwise, and $q=M/g$ when $g>0$. At coincident cutoffs use $k=1,q=\rho$. The effective cutoff slope is $s=kq$, with $q\le\rho$, $gq\le A$, and $k,q\in[0,1]$. At a coincident cutoff $t=U>0$ the ratio $C(U)/U$ serves as the slope bound; at $t=U=0$ use one. These cases are checked in \texttt{cutoff\_representation}.
+
+\section{Stopping-row inequalities}
+Define $J_i=2\E[\max(X_i,L_i)+\max(X_i,U_i)-2\max(X_i,M_i)]$ and $H_i=T_i(M_i)$, so $\sum_iJ_i=12(R-H)$ and $\sum_iH_i=3H$. The tent integrand in $J_i$ is zero outside $[L_i,U_i]$, with height $U_i-L_i$ at its midpoint.
+For each row let $\ell$ be the larger remaining mean, $m$ the smaller remaining mean, and let $w,z'$ be the two capped expectations from the other labels. The row continuations are $\ell+m-\max(w,z')$ and $\ell+m-\min(w,z')$. Define $d=|w-z'|$, $\delta=(m-(w+z')/2)_+$ and $E=(\mu-C(\ell))_+$. The relevant $E$ and $\delta$ are nonnegative. There exists an effective tent slope $r\ge0$ such that
+\[
+ J_i=dr,\quad r\le kq,\quad \delta r\le E,\quad
+ H_i\ge \ell+\delta+\pos{E-\delta kq},\quad H_i\ge\mu .
+\]
+For $d=0$ choose $r=0$. Otherwise the pointwise tent is bounded by $d$ times the upper-tail indicator at the lower continuation. This tail probability is at most the cutoff slope on the preceding interval. Also $\delta$ times the tent is bounded by $d(X_i-\ell)_+$, giving the second constraint. Finally the excess above the midpoint is bounded below by the excess above $\ell$ minus $\delta kq$, and is nonnegative. These facts give the stated row bounds, formalized by \texttt{single\_law\_rows}. The row parameters $(\mu,C(\ell),\ell,m,w,z')$ are $(a,p,1,b,u,v)$, $(b,u,1,a,p,z)$ and $(1,v,b,a,x,y)$.
+
+\begin{lemma}[Dual row enclosure]\label{lem:dual}
+For any nonnegative multipliers $\alpha,\beta$, let
+\[
+ s_\beta=k\{\beta A+(1-\beta g)_+\rho\}.
+\]
+Then for $K\ge0$,
+\begin{align*}
+ J_i-KH_i\le {}&\alpha E+(d-\alpha\delta)_+s_\beta\\
+ &-K\max\{\ell+\delta,\mu,\ell+E+(1-s_\beta)\delta\}.
+\end{align*}
+\end{lemma}
+\begin{proof}
+From $gq\le A$, $0\le q\le\rho$ and $\beta\ge0$,
+\[
+ q=\beta gq+(1-\beta g)q\le\beta A+(1-\beta g)_+\rho.
+\]
+Thus $r\le kq\le s_\beta$. Similarly
+\[
+ dr=\alpha\delta r+(d-\alpha\delta)r\le\alpha E+(d-\alpha\delta)_+s_\beta.
+\]
+The three lower bounds on the stopping value follow respectively by dropping the positive part, using the mean, and replacing $kq$ by the larger $s_\beta$. Subtracting $KH_i$ proves the assertion. This argument uses no division by a gap or deficit.
+\end{proof}
+One may fix any of the three stopping lower bounds on the entire box. In the third case the upper bound can be factored as
+\[
+ \big((d-\alpha\delta)_++K\delta\big)s_\beta+(\alpha-K)E-K(\ell+\delta),
+\]
+reducing interval dependence. In the numerical search the multipliers are selected as nonnegative dyadic rationals using the midpoint only. Their correctness is not assumed: the proof uses the inequality for every legal multiplier and checks the resulting constant-parameter enclosure. This distinction makes the certificate independent of any floating-point heuristic.
+
+\section{Separating the near-extremal region}
+The rational numerical target is $K_0=1769950275/10^{10}<\Kstar$, close enough to give a tight certificate away from the zero-deficit limit. On boxes yielding
+\[
+ \sum_i J_i-K_0\sum_i H_i\le0,
+\]
+the strict rational gap supplies the desired stability penalty. Indeed $S\le6$ in the normalized model, $H\ge1$, and the exact arithmetic lemma \texttt{numeric\_six\_penalties} converts this gap into $\sum_iJ_i-3\Kstar H\le-\lambda S$. The cap inequalities and concavity give $S\ge C_X(1)\ge0$.
+
+Near the extremal limit a strict rational target cannot suffice. Define $W=x-bp$, $Y_d=a-y$, $Z_d=a-z$, $D=b-v-(b/a)Z_d$, and $V=b-v$. In a guarded region where $0<a<b<1$, $p\le z$, $x\le y$, put
+\begin{align*}
+ s&=(p-x)/(1-b),& e&=K(1-s)/2-s,\\
+ t_2&=(a-p+Z_d)/2,&d_2&=a-p-Z_d,\\
+ t_3&=(a+Y_d-x)/2,&d_3&=a-Y_d-x,\\
+ B&=b-a+Y_d,&q&=1-a.
+\end{align*}
+\begin{align*}
+ C&=(d_2-et_2)B/(q+t_2)-K(2+a-p+t_2)-eV,\\
+ F_1&=C+d_3(b-a+Z_d-V)/(b-a)-K,\\
+ F_2&=C+d_3(1-b+V)/t_3-K(b+t_3),\\
+ \tau&=1-\frac{a-Ka/4}{(1-a/2)(2+K)}.
+\end{align*}
+The guards include $t_2,t_3>0$, $e\ge0$, $et_2\le d_2$, $0\le\tau\le1$. The rowwise deficit bridge bounds the objective by $\min(F_1,F_2)$, hence by the convex combination $\tau F_1+(1-\tau)F_2$. With $p,W,Y_d,Z_d,D$ set to zero, its rational expression is
+\[
+ \frac{9a^2K-16a^2-2aK+16a-24K}{4(2-a)}.
+\]
+At $K=\Kstar$ it has a double zero at $a=a_*$ and admits a quadratic negative reserve. A finite-difference enclosure along the five nonnegative deficit coordinates, shifted by $2^{-40}$ per coordinate, certifies the strengthened estimate with reserve $2^{-22}(a-a_*)^2$. The full guarded identity, step enclosures and reserve arithmetic are checked by \texttt{sharp\_stability\_from\_guarded\_envelope}, \texttt{stabilityPacket\_sound} and \texttt{stabilityLeaf\_law}. In this region the exact algebraic value of $K$ is enclosed by rational endpoints; the reserve is kept explicitly, not inferred from a near-zero approximate objective.
+
+\paragraph{An independent middle-mean estimate.} When $1/2\le a\le3/5$ and $a\le b\le 1$, the row inequalities also yield
+\begin{align*}
+12(R-H)-3\Kstar H
+ &\le -\tfrac{14}{8}(a-a_*)^2
+       -\tfrac12|b-(1-a/2)|\\
+ &\quad+5p+(a-y)+2(b-v)
+ \le -\tfrac{14}{8}(a-a_*)^2
+       -\tfrac12|b-(1-a/2)|+5S .
+\end{align*}
+This proof does not divide by $b-a$ or $1-b$, including at their endpoints.
+To see the key algebra, set $A=a(1-K/4)/(1-a/2)$ and
+$C=A(b-a)-K(2+3a/2)$. The first two row objectives sum to at most
+$C+3p+(a-y)$: combine the cutoff slope and excess bounds for the second
+row while retaining the first-row cap deficit. For the third row use
+the smaller of $a-K$ and $2(1-b)-K(b+a/2)+2(b-v)+2p$.
+The two affine expressions without deficit terms agree at $b=1-a/2$,
+at the baseline displayed above, and have slopes $A$ and $A-(2+K)$.
+Since $1/2\le A\le1$ for $0\le K\le1/5$, the smaller has a loss
+of at least $|b-(1-a/2)|/2$. This independent inequality is verified
+in Lean as \texttt{shoulder\_actual\_bound}. Combining it with the
+global inequality $\Delta\ge\lambda S$ proves the
+middle-mean claim; the stated small-gap condition ensures
+$1/2\le a\le3/5$. The formalized claim
+\texttt{shoulder\_near\_optimal} uses the same
+verified global cover.
+For the endpoint estimates, the score immediately controls $p=\E\min(X,1)$.
+A refinement of the first affine branch retains the nonnegative slacks
+of the second tent-slope constraint, the excess constraint and the
+three stopping lower bounds, as well as $1-r_3$. Their sum is bounded
+by $20(13/\lambda+3)\Delta$. In particular the third stopping value
+minus one is bounded by that quantity. At its actual midpoint
+$M_3=b+a-(x+y)/2$, we have
+$|M_3-1|\le |b-(1-a/2)|+(p+a-y)/2$.
+The stage function is 1-Lipschitz in the cutoff and
+$\E|Z-1|=2(T_Z(1)-1)$, yielding the explicit constant.
+The exact panel reduction can preserve the highest offer's stage
+at $1$ in addition to the two online values and the means, so this
+argument applies to integrable laws without approximation.
+The two endpoint inequalities were verified in
+\texttt{integral\_shoulder\_lowest\_truncated} and
+\texttt{integral\_shoulder\_highest\_stage}, together with their
+integral identities.
+
+For the middle law, let $c=1+a/2$. Pointwise, the normalized cutoff
+increment $(\min(t,1)-\min(t,a))/(1-a)$ dominates the normalized tent
+with endpoints $1,1+a$. Their difference, together with the outside
+tails $(a-t)_+$ and $(t-c)_+$, bounds the distance to $\{a,c\}$.
+The actual second-row tent differs from the nominal tent by at most
+$4(p+a-z)$ in expected height. The retained cutoff and excess slacks
+give $(u-y)-(1-a)r_2=L-E\le L$. As $a\in[1/2,3/5]$, these facts give
+\[
+ \E\operatorname{dist}(Y,\{a,c\})
+ \le 9S+3(L+P_2)\le(789/\lambda+180)\Delta.
+\]
+The affine interpolant of $f$ at $a,c$ has slope at most one in
+absolute value. Its pointwise error is at most twice the distance
+to those endpoints; its expectation is exactly the binary value
+with mean $b$. There is an exact stage representation of distance:
+\[
+ \operatorname{dist}(t,\{a,c\})
+ =2\max(t,a)-2\max(t,(a+c)/2)+2\max(t,c)-t-c.
+\]
+Retaining this three-strike panel in the finite compression transfers
+the distance bound to integrable laws. The theorem
+\texttt{integral\_shoulder\_middle\_test} formally checks the
+quantitative test inequality.
+
+\paragraph{Joint law, escape, and the converse.}
+Successively replace the first, second, and third variables of the
+joint test by their limiting-model counterparts. Independence permits
+iterated expectation. The bounded first-coordinate test incurs
+at most $2\E\min(X,1)$, the middle-coordinate test incurs
+$2(789/\lambda+180)\Delta$, and the highest-coordinate test
+incurs $\E|Z-1|$. Adding these three bounds gives the joint
+constant. For $t>0$ the tail inequality
+$\min(t,1)\Pr(X>t)\le\E\min(X,1)$ holds; for $t\ge1$,
+\[
+ 0\le \E X-\E[X\mathbf 1_{X>t}]\le t\E\min(X,1).
+\]
+Together with $0\le R\le3$, the gap tending to zero, and the
+normalized mean limits, this proves the joint and tail assertions.
+
+For the necessity of the stage limits, the low stage satisfies
+$0\le a+t-T_X(t)\le\max(t,1)\E\min(X,1)$ for $t\ge0$.
+The middle stage is an instance of the 1-Lipschitz test bound, and
+$|T_Z(t)-\max(1,t)|\le\E|Z-1|$. For sufficiency, all actual
+stage functions are 1-Lipschitz. If $s_n\to s\ge0$, then
+$|T_n(s_n)-T_*(s)|\le|s_n-s|+|T_n(s)-T_*(s)|\to0$.
+Apply this argument recursively to the finitely many stage
+compositions and averages in the stopping dynamic program. The
+limiting values are precisely $h_0,r_0$ of the upper witness, with
+$r_0>0$ and $h_0/r_0=\rhostar$. Thus the characterization is
+not merely a necessary concentration condition.
+The finite-statistic version is equivalent to the stage formulation:
+the three-strike distance identity at the fixed pair
+$a_*,1+a_*/2$ yields the middle distance limit from the stage limits.
+Conversely, interpolate any middle stop-loss test at these two
+fixed points; its error is bounded by twice that distance, and the
+middle mean fixes the interpolation weight. The low capped mean and
+the high absolute deviation give the other two stage limits directly.
+
+The joint quantitative and tail arguments, and the converse
+stage-value computation, have separate Lean theorems.
+
+\section{Certificate and proof checker}
+The half-open versus closed boundary convention is immaterial: we use closed dyadic boxes, their two children overlap on the splitting hyperplane, and each point of the parent belongs to at least one child. Starting with $[0,1]^8$, the verified finite tree repeatedly bisects one coordinate. Every leaf is justified by one of the checked local criteria: elementary row bounds, tighter dual/hinge and projection bounds, centered pathwise finite differences, the multiplier enclosure of Lemma~\ref{lem:dual}, its factored variant, or the analytic local estimate above.
+
+All interval endpoints are integers with a common power-of-two denominator; multiplication and division use outward rounding, and a positive denominator guard is checked before division. For a finite difference the enclosure stores both a range and a slope range. The product identity
+\[
+ f(y)g(y)-f(x)g(x)=f(y)(g(y)-g(x))+g(x)(f(y)-f(x))
+\]
+provides the exact step rule, and minimum or maximum secants lie between the component secant slopes when the active branch changes. A path moves one coordinate at a time from the midpoint to an arbitrary point, with prior coordinates ranging over their intervals and untouched coordinates held fixed. This is a finite-difference argument, independent of differentiability at kinks. Projection certificates may enclose the first six coordinates of several full boxes and apply to all their remaining coordinates; containment is checked in integer arithmetic.
+
+\paragraph{The complete machine-checked certificate.}
+The final tree has 316,723 leaves versus 1,239,370 in the initial partition. Its 110,435 frontier regions are covered by 253,526 reused elementary or analytic leaves and 63,197 tighter numerical or factored local leaves. All local claims and the entire partition were checked using exact integer arithmetic in Lean. An unindexed proof bundle stores each covered rectangle and a proof of its coverage, and internal-node checks verify each coordinate split against the actual leaf rectangle. The 231 disjoint block certificates were joined hierarchically to avoid an unnecessarily large single expression. The final root theorem has type \texttt{FlexibleCoverBox unit}, with \texttt{unit} the literal full eight-dimensional unit cube. It is not a finite floating-point sample or a statistical test.
+
+The source project comprises 5,188 repository-local Lean modules, including the transitive source dependencies of the certificate and the analytic theorems. The pinned toolchain is Lean 4.22.0 with Mathlib at commit
+\begin{center}\small\ttfamily 79e94a093aff4a60fb1b1f92d9681e407124c2ca\end{center}
+The proof checks use kernel reduction, not native evaluation axioms. The nineteen final axiom reports contain only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The main statements are
+\begin{quote}\small\ttfamily
+final\_integrable\_glb\\
+final\_integrable\_nonattainment\\
+final\_integrable\_stability\\
+final\_integrable\_five\_statistics\_iff
+\end{quote}
+The source and a SHA-256 manifest accompany this manuscript. From the problem's \texttt{Lean/} directory, run:
+\begin{quote}\small\ttfamily
+lake exe cache get\\
+python3 replay.py --jobs 2
+\end{quote}
+This rebuilds the exact source dependency graph and checks the final reports. The formal certificate is extensive; the replay can take substantial time and memory.
+
+\section{Conclusion and integrable laws}
+The verified root implies that each normalized triple satisfies
+\[
+ 12(R-H)-3\Kstar H\le-\lambda S.
+\]
+Rearrangement proves Theorem~\ref{thm:stability}. If $a>0$, $C_X(1)>0$ for a nonnegative law of positive mean, so the normalized lower bound is strict. If $a=0$, the zero offer may be ignored: with two remaining offers, arriving labels identify the last label, so no additional information about the permutation can improve an optimal stopping decision, and $H=R$. Thus the ratio strictly exceeds $\rhostar$ whenever $R>0$.
+
+The exact four-support-point reduction for three offers preserves each mean and the five adaptive stop-loss evaluations per replaced law used by the exact dynamic program. It maps integrable nonnegative laws to finite laws with the same $H,R$, and finite laws are included among integrable laws. The Lean equality \texttt{integral\_ratios\_eq\_finite} therefore transfers both the greatest lower bound and its strict nonattainment without a limiting approximation. Together with the binary-offer upper witness, this proves Theorem~\ref{thm:main}.
+
+\paragraph{Author and computational assistance.} The manuscript is prepared for Maximilien Laval-Mullen; substantial mathematical exploration, code and formalization assistance was provided by OpenAI's ChatGPT agent. The author should review the final proof and attribution before any external submission. This is AI-assisted independent mathematical research; no claim of external peer review or priority is made.
+\begin{thebibliography}{9}
+\bibitem{separating} G. Giambartolomei, F. Mallmann-Trenn and R. Saona. \emph{Prophet Inequalities: Separating Random Order from Order Selection}. arXiv:2304.04024.
+\bibitem{bubna} A. Bubna and A. Chiplunkar. \emph{Prophet Inequality: Order Selection Beats Random Order}. ACM EC, 2023. doi:10.1145/3580507.3597687.
+\bibitem{online} P. D\"utting, E. Gergatsouli, R. Rezvan, Y. Teng and A. Tsigonias-Dimitriadis. \emph{Prophet Secretary Against the Online-Optimal}. arXiv:2305.11144.
+\bibitem{samples} A. Cristi and B. Ziliotto. \emph{Prophet inequalities require only a constant number of samples}. Mathematical Programming, 2026. doi:10.1007/s10107-026-02437-y.
+\bibitem{singhal} N. Singhal. \emph{The sharp prophet secretary inequality}. arXiv:2612.26657v2, December 2026.
+\bibitem{general} M. Laval-Mullen. \emph{A 95\% Guarantee for Hidden Random Order with Three Offers}. Working note, December 2026. \url{https://github.com/max-lavalmullen/math}.
+\end{thebibliography}
+\end{document}
