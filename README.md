@@ -6,6 +6,7 @@ Welcome to my collection of mathematical proofs and research notes. Each problem
 
 ### Optimal stopping and order information
 
+- **[Cardinality-Free Payoff-Cap Approximation for the Price of Hidden Random Order](./cardinality-free-cap-retention/)** — [PDF](./cardinality-free-cap-retention/Cardinality_Free_Cap_Retention.pdf) · [LaTeX](./cardinality-free-cap-retention/Cardinality_Free_Cap_Retention.tex) · [Lean](./cardinality-free-cap-retention/Lean/)
 - **[The Sharp Payoff-Cap Approximation Error for Finite-Horizon Order Information](./sharp-payoff-cap-order-information/)** — [PDF](./sharp-payoff-cap-order-information/Sharp_Payoff_Cap_Approximation.pdf) · [LaTeX](./sharp-payoff-cap-order-information/Sharp_Payoff_Cap_Approximation.tex) · [Lean](./sharp-payoff-cap-order-information/Lean/)
 - **[Compactification and Escaping First Moments in Finite-Horizon Order Information](./compactification-of-order-information/)** — [PDF](./compactification-of-order-information/Compactification_of_Order_Information.pdf) · [LaTeX](./compactification-of-order-information/Compactification_of_Order_Information.tex) · [Lean](./compactification-of-order-information/Lean/)
 - **[Sharp Moment-Constrained Panel Compression and Attainment in Finite-Horizon Order Information](./moment-constrained-order-information/)** — [PDF](./moment-constrained-order-information/Moment_Constrained_Order_Information.pdf) · [LaTeX](./moment-constrained-order-information/Moment_Constrained_Order_Information.tex) · [Lean](./moment-constrained-order-information/Lean/)

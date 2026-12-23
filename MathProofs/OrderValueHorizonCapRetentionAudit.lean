@@ -1,0 +1,23 @@
+import MathProofs.OrderValueHorizonJensen
+import MathProofs.OrderValueHorizonCapFactor
+import MathProofs.OrderValueHorizonCapRetention
+
+#print axioms OrderValue.headLists_perm
+#print axioms OrderValue.freeStage_jensen_list
+#print axioms OrderValue.revealedSetAvg_head
+#print axioms OrderValue.revealedSetAvg_head_avg
+#print axioms OrderValue.hidden_le_revealedSetAvg
+#print axioms OrderValue.compactified_hidden_le_revealed
+#print axioms OrderValue.closure_hidden_le_revealed
+#print axioms OrderValue.finite_hidden_le_revealed
+#print axioms OrderValue.capFactor_union_bound
+#print axioms OrderValue.capStage_relative
+#print axioms OrderValue.hidden_cap_factor
+#print axioms OrderValue.revealed_cap_factor
+#print axioms OrderValue.cap_factor_both_values
+#print axioms OrderValue.ratio_from_one_sided_factors
+#print axioms OrderValue.ratio_from_one_sided_additive
+#print axioms OrderValue.compactified_cap_retention
+#print axioms OrderValue.closure_cap_retention
+#print axioms OrderValue.fixed_infimum_cap_witness
+#print axioms OrderValue.normalized_global_cap_witness

@@ -1,0 +1,135 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\title{Cardinality-Free Payoff-Cap Approximation for the Price of Hidden Random Order}
+\author{Maximilien Laval-Mullen (project lead)\\ Research and formalization with an OpenAI assistant}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We establish a quantitative reduction of the unrestricted order-information retention problem to bounded finite laws, with no factor depending on the horizon or the number of compression slots. For independent nonnegative integrable offers of prescribed means $m_i$ and a payoff cap $B\ge\max_i m_i$, the retention ratio of any compactified value pair with positive total mean admits a finite bounded approximation with unchanged means and absolute error at most $1-\prod_i(1-m_i/B)$. We also obtain a complementary estimate from the exact additive approximation error. For the global normalized mean problem, $\sum_i m_i=1$, the unrestricted infimum has a capped finite witness within $1/B$ for every $B\ge1$, even if the infimum is not attained by ordinary integrable laws. The certificate concerns the ratio of two online information structures, not competitive performance against a prophet.
+\end{abstract}
+
+\section{Definitions and main result}
+There are $n\ge1$ independent abstract nonnegative real offers with known distributions, arriving in a uniformly random permutation independent of their values. Rejections are irrevocable and at most one offer may be accepted. Let $H$ and $R$ be the optimal expected rewards when only the arriving labels, or the complete order in advance, are known, respectively. If the total mean is positive, the retention ratio is $q=H/R$. Write $\mathcal P_m$ for the attainable set of $(H,R)$ at prescribed means $m_i\ge0$, and $\rho(m)$ for its infimum of $H/R$.
+
+The related prophet-secretary algorithms of D\"utting et al. \cite{duetting} approximate the online optimum using discretization; the free-order literature \cite{hill,bubna} compares stopping-order selection and random order against the expected maximum payoff. Allaart \cite{allaart} studies advance knowledge of a random number of observations. None of these comparisons is the precise fixed-mean joint hidden/revealed permutation ratio considered here.
+
+For $B>0$, $B\ge\max_i m_i$, define
+\[
+p(S)=\prod_{i\in S}(1-m_i/B),\quad
+s(S)=\sum_{i\in S}m_i,\quad
+e(S)=s(S)-B(1-p(S)).
+\]
+
+\begin{theorem}[Uniform capped ratio approximation]\label{thm:ratio}
+Fix a mean vector with at least one positive entry. Every pair $(h,r)\in\overline{\mathcal P_m}$ admits an ordinary finite-law realization $(h_B,r_B)$ with the same means and payoffs in $[0,B]$, using at most the $k_n$ slots of the unrestricted panel compression in \cite{compact}, such that
+\[
+\left|\frac{h}{r}-\frac{h_B}{r_B}\right|
+\le \min\left(1-p([n]),\ \frac{e([n])}{\max_i m_i}\right).
+\]
+In particular there are capped finite laws whose retention ratio is at least $\rho(m)$ and at most $\rho(m)$ plus this bound.
+\end{theorem}
+
+\begin{theorem}[Global normalized error certificate]\label{thm:global}
+Let $\rho_n$ be the infimum over all independent nonnegative integrable offers with $\sum_i m_i=1$. For every $B\ge1$, there exist normalized means and finite marginals supported in $[0,B]$ with retention ratio $q_B$ satisfying
+\[
+0\le q_B-\rho_n\le 1/B.
+\]
+Consequently restricting the global search to capped finite marginals loses at most $1/B$ in its infimum. This error is independent of $n$ and $k_n$. No claim that it is the sharp ratio-approximation error is made.
+\end{theorem}
+
+\section{Compact coordinates and comparison of the two values}
+We use the exact finite-dimensional compactification of \cite{compact}. Each closed-region pair at means $m_i$ has coordinates $(a_{ij},b_{ij})$ with nonnegative entries, $\sum_j a_{ij}=1$ and $\sum_j b_{ij}=m_i$. Define
+\[
+F_i(t)=\sum_j\max(b_{ij},a_{ij}t).
+\]
+The Bellman recursions for ordered lists $L$ and remaining label sets $S$ are
+\[
+r_F(iL)=F_i(r_F(L)),\qquad
+h_F(S)=\frac1{|S|}\sum_{i\in S}F_i(h_F(S\setminus\{i\})),
+\]
+with empty-list and empty-set values zero. The revealed-order value for $S$ is the average $\bar r_F(S)$ of $r_F(L)$ over every permutation of $S$. We have $H=h_F([n])$ and $R=\bar r_F([n])$.
+
+\begin{lemma}[Information comparison]\label{lem:info}
+For every compactified coordinate vector, $0\le H\le R$. If $\max_i m_i>0$, then $R\ge\max_i m_i>0$.
+\end{lemma}
+\begin{proof}
+Every stage is nonnegative, nondecreasing and convex in its continuation. Group all permutations of a nonempty $S$ by their first label. Each group consists exactly of the permutations of $S\setminus\{i\}$ after its first label $i$, and the groups have equal size. Thus
+\[
+\bar r_F(S)=\frac1{|S|}\sum_{i\in S}\frac1{(|S|-1)!}
+  \sum_{L\in\operatorname{Perm}(S\setminus\{i\})}F_i(r_F(L)).
+\]
+Convexity and the induction hypothesis imply that each inner average is at least $F_i(\bar r_F(S\setminus\{i\}))\ge F_i(h_F(S\setminus\{i\}))$. Induction from the empty set gives the result. Every stage is at least both $m_i$ and $t$ for nonnegative $t$, from the row sums. Each full ordered recursion therefore has value at least $m_i$ for each label $i$.
+\end{proof}
+
+\section{Multiplicative value bounds}
+Use the mean-proportional cap transformation of \cite{cap}, with $\varepsilon_i=m_i/B$:
+\[
+a'_{ij}=(1-\varepsilon_i)a_{ij}+b_{ij}/B,\qquad b'_{ij}=b_{ij}.
+\]
+This gives genuine finite laws with original means, locations $b_{ij}/a'_{ij}$ at positive masses, and support in $[0,B]$. Their stages $G_i$ satisfy
+\[
+0\le F_i(t)-G_i(t)\le\varepsilon_i t\quad(t\ge0).
+\]
+In addition, $G_i(ct)\ge cG_i(t)$ when $0\le c\le1$, because $\max(b,ac t)\ge c\max(b,at)$ for nonnegative $a,b$. Since $F_i(t)\ge t$, it follows that
+\[
+G_i(u)\ge (1-\varepsilon_i)cF_i(t)\quad
+\hbox{whenever }u\ge ct,\ t\ge0,\ 0\le c\le1.
+\]
+
+\begin{lemma}[Product retention of each stopping value]\label{lem:factor}
+The transformed values satisfy
+\[
+p([n])H\le H_B\le H,\qquad p([n])R\le R_B\le R.
+\]
+\end{lemma}
+\begin{proof}
+The upper inequalities follow by monotonicity and $G_i\le F_i$. For the lower inequalities, induct over the remaining label set $S$, either in a specified order or in the hidden-order average. If the capped continuation $u$ on $S\setminus\{i\}$ is at least $c t$ for $c=p(S\setminus\{i\})$, the preceding stage inequality yields $G_i(u)\ge p(S)F_i(t)$. The product identity is independent of the chosen first label, so averaging preserves the inequality. The empty-set base holds with zero values. Finally average over full permutations for the revealed-order case.
+\end{proof}
+
+\section{Ratio and infimum control}
+By Lemma~\ref{lem:info}, both ratios $q=H/R$ and $q_B=H_B/R_B$ lie in $[0,1]$; the transformed means are unchanged, so both denominators are positive. Lemma~\ref{lem:factor} gives $p([n])q\le q_B$ and $p([n])q_B\le q$. Consequently $|q-q_B|\le1-p([n])$.
+
+For the complementary estimate, the exact additive theorem \cite{cap} gives $0\le H-H_B\le e([n])$ and $0\le R-R_B\le e([n])$ for this same transformation. The identity
+\[
+q-q_B=\frac{(H-H_B)-q_B(R-R_B)}{R}
+\]
+has two terms in its numerator between zero and $e([n])$. Thus $|q-q_B|\le e([n])/R\le e([n])/\max_i m_i$. This proves the pairwise part of Theorem~\ref{thm:ratio}.
+
+The compactified minimum theorem \cite{compact} shows that the unrestricted fixed-mean greatest lower bound is attained in the closed-region model, even if it is not attained by an ordinary law. Apply the same cap transformation to a minimizing compactified point. The transformed pair is ordinarily attainable; hence $q_B\ge\rho(m)$ by the defining lower-bound property. The pairwise approximation theorem now gives the claimed finite witness.
+
+For the variable normalized mean problem, \cite{compact} also proves existence of a compactified minimizer with a normalized mean vector fixed in its approximation. Each $m_i\le1\le B$, so the above transformation is available at that vector. The elementary product bound
+\[
+1-\prod_i(1-m_i/B)\le \sum_i m_i/B=1/B
+\]
+follows by induction since every $m_i/B\in[0,1]$. This proves Theorem~\ref{thm:global}.
+
+The finite cap certificate can be useful when bounding the unrestricted ratio through a certified bounded-domain optimization: a computed rigorous lower bound on that domain, minus $1/B$, is a lower bound for the normalized unrestricted problem. It does not by itself give an efficient global optimization algorithm or a numerical solution for horizons beyond those already resolved.
+
+\section{Formal verification}
+The accompanying Lean 4 proof groups the exact list of permutations by its first label, verifies the finite stage Jensen inequality, proves the general hidden-versus-revealed comparison and both multiplicative value bounds, and then verifies the ratio and fixed/global infimum witness statements against the actual attainable set. The earlier exact finite compression and compactification are used with their original assumptions. There is no outside peer review or assertion of historical priority.
+
+\begin{thebibliography}{9}
+\bibitem{compact} M. Laval-Mullen (project lead), with an OpenAI assistant.
+\emph{Compactification and Escaping First Moments in Finite-Horizon Order Information}, 2026.
+\href{https://github.com/max-lavalmullen/math/tree/bfd968f1a5c305fc14ab28d2662fc6aef866b90b/compactification-of-order-information}{Proof and source}.
+\bibitem{cap} M. Laval-Mullen (project lead), with an OpenAI assistant.
+\emph{The Sharp Payoff-Cap Approximation Error for Finite-Horizon Order Information}, 2026.
+\href{https://github.com/max-lavalmullen/math/tree/a38111e9605d8b830fa434f57ed9dafc9398b996/sharp-payoff-cap-order-information}{Proof and source}.
+\bibitem{duetting} P. D\"utting, E. Gergatsouli, R. Rezvan, Y. Teng, and A. Tsigonias-Dimitriadis.
+\emph{Prophet Secretary Against the Online Optimal}, 2023.
+\href{https://arxiv.org/abs/2305.11144}{arXiv:2305.11144}.
+\bibitem{hill} T. P. Hill. Prophet inequalities and order selection in optimal stopping problems. \emph{Proc. Amer. Math. Soc.}, 1983.
+\href{https://digitalcommons.calpoly.edu/rgp_rsr/100/}{Article}.
+\bibitem{bubna} A. Bubna and A. Chiplunkar. Prophet Inequality: Order selection beats random order. ACM EC, 2023.
+\href{https://doi.org/10.1145/3580507.3597687}{DOI:10.1145/3580507.3597687}.
+\bibitem{allaart} P. C. Allaart. An application of prophet regions to optimal stopping with a random number of observations. \emph{Optimization}, 2006.
+\href{https://doi.org/10.1080/02331930410001716829}{DOI:10.1080/02331930410001716829}.
+\end{thebibliography}
+\end{document}
