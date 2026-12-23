@@ -1,0 +1,124 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\title{The Sharp Payoff-Cap Approximation Error for Finite-Horizon Order Information}
+\author{Maximilien Laval-Mullen (project lead)\\ Research and formalization with an OpenAI assistant}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the exact worst-case additive approximation error incurred when independent nonnegative integrable offers of prescribed means are replaced by offers bounded by a common payoff ceiling. Both the optimal stopping value with hidden random order and the value with the whole order announced can be approximated simultaneously, from below, with the original means unchanged. The sharp uniform error is
+\[
+\sum_i m_i-B\left(1-\prod_i(1-m_i/B)\right),
+\]
+where $B>0$ is at least the largest prescribed mean. This constant is attained as a separation of the compactified joint attainable region from the bounded region, and cannot be decreased even if arbitrary bounded distributions are permitted. A mean-proportional transformation of mass coordinates establishes the upper bound without the support-size factor of uniform mass smoothing.
+\end{abstract}
+
+\section{Setting and theorem}
+Consider $n\ge2$ independent nonnegative integrable real offers $X_1,\ldots,X_n$ with prescribed means $m_i\ge0$, arriving in an independent uniformly random permutation. Only one offer may be accepted, and rejection is irrevocable. The optimal expected reward is $H$ if labels are learned on arrival, or $R$ if the entire permutation is announced in advance. Let $\mathcal P_m$ be the joint attainable set of $(H,R)$, and let $\mathcal P_{m,B}$ be the subset attained using marginals supported in $[0,B]$, where $B>0$ and $B\ge\max_i m_i$.
+
+For $S\subseteq[n]$ write
+\[
+s(S)=\sum_{i\in S}m_i,\qquad
+C(S)=B\left(1-\prod_{i\in S}(1-m_i/B)\right),\qquad
+e(S)=s(S)-C(S).
+\]
+We prove the following exact, simultaneous approximation theorem.
+
+\begin{theorem}[Sharp uniform payoff-cap error]\label{thm:main}
+For every $(h,r)\in\overline{\mathcal P_m}$, there exists $(h_B,r_B)\in\mathcal P_{m,B}$ with
+\[
+0\le h-h_B\le e([n]),\qquad 0\le r-r_B\le e([n]).
+\]
+The approximating marginals may be chosen finite, with at most the $k_n$ slots of the unrestricted panel compression in \cite{compact}. Moreover, there is a point in $\overline{\mathcal P_m}$ whose \emph{both} coordinate differences from every point of $\mathcal P_{m,B}$ are at least $e([n])$. Thus the constant cannot be improved even by allowing arbitrary bounded integrable marginals.
+\end{theorem}
+
+The problem differs from the classical additive prophet comparison of expected supremum and stopping value for a fixed family of bounded random variables \cite{hill}, and from algorithmic approximation to the online optimum under random arrival \cite{duetting}. Here the comparison is between entire joint attainable regions, at the same fixed vector of means. The order-information benchmark does not include complete foresight. We make no claim of historical priority for the elementary convexity inequality behind the sharp example.
+
+\section{Transforming compactified mass coordinates}
+By the exact compactification \cite{compact}, each pair in $\overline{\mathcal P_m}$ is represented by arrays $a_{ij},b_{ij}\ge0$, $1\le i\le n$, $1\le j\le k_n$, satisfying
+\[
+\sum_j a_{ij}=1,\qquad \sum_j b_{ij}=m_i.
+\]
+The stage function of label $i$ is $F_i(t)=\sum_j\max(b_{ij},a_{ij}t)$. A zero mass with positive first moment is an escaped mean, not an ordinary atom. The values in this model are obtained by the finite Bellman recursions: $r(\emptyset)=h(\emptyset)=0$,
+\[
+r(iL)=F_i(r(L)),\qquad
+h(S)=\frac1{|S|}\sum_{i\in S}F_i(h(S\setminus\{i\})).
+\]
+Take $R$ to be the uniform average over the $n!$ full permutations and $H=h([n])$.
+
+Define new masses and unchanged first moments by
+\[
+\varepsilon_i=m_i/B,\qquad
+a'_{ij}=(1-\varepsilon_i)a_{ij}+b_{ij}/B,\qquad b'_{ij}=b_{ij}.
+\]
+Each row of $a'$ is nonnegative, sums to one, and satisfies $b'_{ij}\le B a'_{ij}$. Thus the row is realized by a finite distribution with masses $a'_{ij}$ and locations $b_{ij}/a'_{ij}$ at positive masses, and location zero at zero mass. Its support is in $[0,B]$ and its mean is precisely $m_i$. Let $G_i(t)=\sum_j\max(b_{ij},a'_{ij}t)$ denote the new stages.
+
+\begin{lemma}[One-sided stage inequality]\label{lem:stage}
+For every $t\ge0$,
+\[
+0\le F_i(t)-G_i(t)\le\varepsilon_i t.
+\]
+\end{lemma}
+\begin{proof}
+Since $a'_{ij}\ge(1-\varepsilon_i)a_{ij}$, each $\max(b_{ij},a'_{ij}t)$ is at least
+$\max(b_{ij},a_{ij}t)-\varepsilon_i a_{ij}t$. Summation proves the upper bound on the loss.
+
+If $m_i=0$, all $b_{ij}=0$ and the transformation changes nothing. Otherwise $a'_{ij}=(1-\varepsilon_i)a_{ij}+\varepsilon_i b_{ij}/m_i$. Convexity of $a\mapsto\max(b_{ij},at)$ gives
+\[
+G_i(t)\le (1-\varepsilon_i)F_i(t)
++\varepsilon_i\sum_j\max(b_{ij},b_{ij}t/m_i)
+=(1-\varepsilon_i)F_i(t)+\varepsilon_i\max(m_i,t).
+\]
+The row-sum conditions imply $F_i(t)\ge\max(m_i,t)$, so $G_i(t)\le F_i(t)$.
+\end{proof}
+
+\section{Exact accumulation of stopping-value errors}
+Every stage $F_i$ is nondecreasing and $1$-Lipschitz in $t$, and $F_i(t)\le m_i+t$ when $t\ge0$. The same properties hold for $G_i$. Thus any continuation on labels $S$ lies in $[0,s(S)]$ under either recursion. Let $v$ and $u$ be the continuation values of the original and capped families on the remaining labels, respectively. If $0\le u\le v\le s(S\setminus\{i\})$ and $v-u\le e(S\setminus\{i\})$, then Lemma~\ref{lem:stage} and the Lipschitz bound yield
+\begin{align*}
+0&\le F_i(v)-G_i(u)\\
+&\le (v-u)+\varepsilon_i u\\
+&=(1-\varepsilon_i)(v-u)+\varepsilon_i v\\
+&\le(1-\varepsilon_i)e(S\setminus\{i\})
++\varepsilon_i s(S\setminus\{i\})=e(S).
+\end{align*}
+The last equality is an exact algebraic identity from the product defining $e$. The empty-set error is zero. Induction therefore bounds the loss by $e(S)$ for each fixed remaining ordered list of distinct labels $S$, and for each hidden-order remaining label set $S$, since every term in the next-stage average obeys the same bound. Averaging the full revealed-order values over permutations preserves the bound. This proves the upper part of Theorem~\ref{thm:main}.
+
+\section{Why the constant is sharp}
+For every label, take the compactified row with mass $1$ and first moment $0$ in one slot, and mass $0$ and first moment $m_i$ in a second slot; all remaining slots have both coordinates zero. The compactification has at least two slots for $n\ge2$. The stages are $F_i(t)=m_i+t$ for $t\ge0$. Both Bellman recursions give the value $s([n])$, so the point $(s([n]),s([n]))$ belongs to the closed attainable region, by \cite{compact}.
+
+For any actual random variable $Y_i\in[0,B]$ almost surely with mean $m_i$, the convex function $x\mapsto\max(x,t)$ is bounded above on the interval by its endpoint chord, for $0\le t\le B$:
+\[
+\max(x,t)\le x+(1-x/B)t.
+\]
+After integration the stage is bounded by $m_i+(1-m_i/B)t$. Every continuation has value between zero and $B$. The recurrence
+\[
+C(S)=m_i+(1-m_i/B)C(S\setminus\{i\})
+\]
+holds for every $i\in S$, with $C(\emptyset)=0$ and $0\le C(S)\le B$. Induction therefore bounds both the hidden-order value and every revealed-order value by $C([n])$, for all bounded integrable marginals. This shows both coordinate separations are at least $s([n])-C([n])$, proving the lower part of Theorem~\ref{thm:main}. The transformed pure escaped-mean rows have masses $1-m_i/B$ at zero and $m_i/B$ at $B$. These are exactly the marginals attaining $C([n])$ for both stopping values: each stage is the endpoint chord on $[0,B]$. Hence the bound is sharp simultaneously in the two coordinates.
+
+\section{Interpretation and formal verification}
+In the supremum norm on $\R^2$, Theorem~\ref{thm:main} gives the exact worst-case distance to the capped joint region: the directed distance from the unrestricted closed region is $e([n])$. The reverse directed distance is zero because every capped pair is already attainable by unrestricted marginals. The conclusion also applies to the unrestricted \emph{actual} region in the sense of a supremum, by density in its closure; the bounded set need not contain the limiting unrestricted extremizer. For a single offer, both values equal its mean, and the approximation error is zero.
+
+This is an additive approximation theorem for the two stopping values, not a sharp retention-ratio theorem. The elementary endpoint-chord argument is classical; the role of the compactified transformation is to obtain a simultaneous, mean-preserving approximation of every point with exactly the sharp constant, even at escaped-mean coordinates.
+
+The accompanying Lean 4 development uses the exact compactification and the two Bellman recursions. It verifies the mass and cap identities, the one-sided stage inequality, the sharp product recurrence, the hidden and revealed induction, and the sharpness witness against arbitrary almost-sure bounded integrable marginal laws. The final closure theorems quantify over the actual unrestricted pair region, not merely an example of a compactified model. Reproducible source and a pinned toolchain accompany the manuscript; there has been no outside peer review.
+
+\begin{thebibliography}{9}
+\bibitem{compact} M. Laval-Mullen (project lead), with an OpenAI assistant.
+\emph{Compactification and Escaping First Moments in Finite-Horizon Order Information}, 2026.
+\href{https://github.com/max-lavalmullen/math/tree/bfd968f1a5c305fc14ab28d2662fc6aef866b90b/compactification-of-order-information}{Proof and source}.
+\bibitem{hill} T. P. Hill and R. P. Kertz.
+Additive comparisons of stop rule and supremum expectations of uniformly bounded independent random variables.
+\emph{Proc. Amer. Math. Soc.} 83(3), 582--585, 1981.
+\href{https://doi.org/10.1090/S0002-9939-1981-0627697-3}{doi:10.1090/S0002-9939-1981-0627697-3}.
+\bibitem{duetting} P. D\"utting, E. Gergatsouli, R. Rezvan, Y. Teng, and A. Tsigonias-Dimitriadis.
+\emph{Prophet Secretary Against the Online Optimal}, 2023.
+\href{https://arxiv.org/abs/2305.11144}{arXiv:2305.11144}.
+\end{thebibliography}
+\end{document}
