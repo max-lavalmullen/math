@@ -1,0 +1,29 @@
+import MathProofs.OrderValueFourBernoulli.BernVertexAllRawCert
+namespace FourBernoulliIntervals
+set_option maxHeartbeats 800000000
+set_option maxRecDepth 100000
+private def cert_AllVertexPart_r0110010000100100010001000011 : BernAllVtxCert := (.vertex 351534079)
+theorem AllVertexPart_r0110010000100100010001000011 : eq4AllCover ⟨⟨0,2199023255552⟩,⟨241892558110720,244091581366272⟩,⟨178120883699712,180319906955264⟩,⟨2199023255552,4398046511104⟩⟩ := BernAllVtxCert.rawSound cert_AllVertexPart_r0110010000100100010001000011 _ (by decide +kernel)
+#print axioms AllVertexPart_r0110010000100100010001000011
+private def cert_AllVertexPart_r01100100001001000100010001 : BernAllVtxCert := (.splitQ (.vertex 351534079) (.splitZ (.splitE (.splitP (.splitQ (.vertex 351534079) (.vertex 351532031)) (.vertex 351534079)) (.vertex 351534079)) (.vertex 351534079)))
+theorem AllVertexPart_r01100100001001000100010001 : eq4AllCover ⟨⟨0,2199023255552⟩,⟨244091581366272,246290604621824⟩,⟨175921860444160,180319906955264⟩,⟨0,4398046511104⟩⟩ := BernAllVtxCert.rawSound cert_AllVertexPart_r01100100001001000100010001 _ (by decide +kernel)
+#print axioms AllVertexPart_r01100100001001000100010001
+private def cert_AllVertexPart_r0110010000100100010001001 : BernAllVtxCert := (.vertex 351534079)
+theorem AllVertexPart_r0110010000100100010001001 : eq4AllCover ⟨⟨2199023255552,4398046511104⟩,⟨241892558110720,246290604621824⟩,⟨175921860444160,180319906955264⟩,⟨0,4398046511104⟩⟩ := BernAllVtxCert.rawSound cert_AllVertexPart_r0110010000100100010001001 _ (by decide +kernel)
+#print axioms AllVertexPart_r0110010000100100010001001
+private def cert_AllVertexPart_r011001000010010001000101 : BernAllVtxCert := (.vertex 351534079)
+theorem AllVertexPart_r011001000010010001000101 : eq4AllCover ⟨⟨0,4398046511104⟩,⟨241892558110720,246290604621824⟩,⟨175921860444160,180319906955264⟩,⟨4398046511104,8796093022208⟩⟩ := BernAllVtxCert.rawSound cert_AllVertexPart_r011001000010010001000101 _ (by decide +kernel)
+#print axioms AllVertexPart_r011001000010010001000101
+private def cert_AllVertexPart_r01100100001001000100011 : BernAllVtxCert := (.vertex 351532031)
+theorem AllVertexPart_r01100100001001000100011 : eq4AllCover ⟨⟨0,4398046511104⟩,⟨241892558110720,246290604621824⟩,⟨180319906955264,184717953466368⟩,⟨0,8796093022208⟩⟩ := BernAllVtxCert.rawSound cert_AllVertexPart_r01100100001001000100011 _ (by decide +kernel)
+#print axioms AllVertexPart_r01100100001001000100011
+private def cert_AllVertexPart_r011001000010010001001 : BernAllVtxCert := (.splitP .patch (.splitQ (.vertex 351534079) (.vertex 351532031)))
+theorem AllVertexPart_r011001000010010001001 : eq4AllCover ⟨⟨4398046511104,8796093022208⟩,⟨237494511599616,246290604621824⟩,⟨175921860444160,184717953466368⟩,⟨0,8796093022208⟩⟩ := BernAllVtxCert.rawSound cert_AllVertexPart_r011001000010010001001 _ (by decide +kernel)
+#print axioms AllVertexPart_r011001000010010001001
+private def cert_AllVertexPart_r01100100001001000101 : BernAllVtxCert := (.vertex 351532031)
+theorem AllVertexPart_r01100100001001000101 : eq4AllCover ⟨⟨0,8796093022208⟩,⟨237494511599616,246290604621824⟩,⟨175921860444160,184717953466368⟩,⟨8796093022208,17592186044416⟩⟩ := BernAllVtxCert.rawSound cert_AllVertexPart_r01100100001001000101 _ (by decide +kernel)
+#print axioms AllVertexPart_r01100100001001000101
+private def cert_AllVertexPart_r0110010000100100011 : BernAllVtxCert := (.vertex 351532031)
+theorem AllVertexPart_r0110010000100100011 : eq4AllCover ⟨⟨0,8796093022208⟩,⟨237494511599616,246290604621824⟩,⟨184717953466368,193514046488576⟩,⟨0,17592186044416⟩⟩ := BernAllVtxCert.rawSound cert_AllVertexPart_r0110010000100100011 _ (by decide +kernel)
+#print axioms AllVertexPart_r0110010000100100011
+end FourBernoulliIntervals

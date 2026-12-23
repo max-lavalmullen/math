@@ -1,0 +1,107 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{The Sharp Price of Hidden Random Order with Two Sure Offers and Two Equal-Mean Random Offers}
+\author{Maximilien Laval-Mullen}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Four independent nonnegative offers arrive in a uniformly random order. Two have arbitrary integrable laws of mean one and two are constant one. We compare optimal stopping with the permutation disclosed at time zero and with only the arriving labels disclosed. The sharp hidden-to-disclosed value ratio is
+\[
+ c=-\frac12+\frac{3\sqrt6}{5}=0.9696938456\ldots .
+\]
+The proof reduces the infinite-dimensional optimization over laws to a two-variable piecewise rational inequality. A three-atom rare-tail family approaches the constant. The lower bound is strict for every integrable finite-mean instance. This resolves the specified two-sure-offer subclass, not the general four-offer problem.
+\end{abstract}
+\section{Model and result}
+Let the two arbitrary nonnegative independent offers have means one and stopping maps
+\[
+A(t)=\mathbb E\max(X,t),\qquad B(t)=\mathbb E\max(Y,t),
+\]
+with the other two maps $D(t)=\max(1,t)$. We write $H$ and $R$ for the optimal expected reward when labels are learned on arrival or the full permutation is revealed in advance, respectively. Neither decision-maker sees future realized values. Zero is the payoff if all offers are rejected. Because the common mean is one, $H\ge1$ and $R\ge1$. The same ratio applies to a different common positive mean by scaling all four offers by its reciprocal.
+
+\begin{theorem}
+For all nonnegative integrable $X,Y$ of mean one, $H/R>c$. The infimum of $H/R$ over such pairs of laws is exactly $c$, already approached by pairs supported on at most two and three points, respectively. No such integrable pair attains the infimum.
+\end{theorem}
+
+\section{Exact reduction of the two payoffs}
+Put $x=A(1)-1$ and $y=B(1)-1$; then $x,y\in[0,1]$. For any subset of the four labels, the optimal hidden-order payoff is the average, over the possible first label, of its stopping map evaluated at the optimal remaining-set payoff. Revealed-order payoffs average the compositions of the four stopping maps over the 24 permutations. Applying these recursions, a sure offer has no effect on a continuation of at least one, and
+\begin{align*}
+4H={}&A(1+2y/3)+B(1+2x/3)\\
+&+\tfrac23\{A(1+y/2)+B(1+x/2)+(2+x+y)/2\},\\
+4R={}&2+x+y+A(1+y)+B(1+x).
+\end{align*}
+For example, the hidden value of a subset containing $A$ and two sure offers is $(2A(1)+1)/3$; that of a subset containing $A,B$ and one sure offer is $[A((B(1)+1)/2)+B((A(1)+1)/2)+(A(1)+B(1))/2]/3$. For $R$, conditional on $A$ preceding $B$, the latter precedes a sure last offer in half of the relative orderings, yielding the terms $A(B(1))$ and $A(1)$ with equal weights.
+
+\section{An exact lower envelope}
+For $t\ge1$, the pointwise inequality $\max(X,t)\ge X+t[\max(X,1)-X]$ gives $A(t)\ge1+xt$. The stopping map is nondecreasing and one-Lipschitz. Thus $A(s)-s\ge A(t)-t$ for $s\le t$. Define
+\[
+k_A=A(1+y)-(1+y)\ge0,
+\quad U(x,y)=\max\{0,x-(1-x)2y/3\},
+\quad V(x,y)=\max\{0,x-(1-x)y/2\}.
+\]
+At the two continuation levels the preceding inequalities imply
+\begin{align*}
+A(1+2y/3)&\ge1+2y/3+\max\{k_A,x-(1-x)2y/3\},\\
+A(1+y/2)&\ge1+y/2+V(x,y).
+\end{align*}
+Since $0<c<1$ and $k_A\ge0$,
+\[
+\max\{k_A,x-(1-x)2y/3\}\ge c k_A+(1-c)U(x,y).
+\]
+Indeed, the maximum bounds both $k_A$ and $U(x,y)$ and hence their convex combination. Repeat with $A,B$ exchanged and substitute into the exact formulas. We obtain
+\[
+4(H-cR)\ge N(x,y)-c M(x,y),
+\]
+where
+\begin{align*}
+N(x,y)&=4+\tfrac43(x+y)+U(x,y)+U(y,x)+\tfrac23[V(x,y)+V(y,x)],\\
+M(x,y)&=4+2(x+y)+U(x,y)+U(y,x).
+\end{align*}
+This step retains the actual constraints imposed by integrability and the common mean while removing the full laws from the inequality.
+
+\section{Solving the two-variable inequality}
+Symmetry permits $0\le x\le y\le1$. Then both hinges with first argument $y$ are nonnegative before clipping. The signed quantity $3(N-cM)$ is one of the following three expressions:
+\begin{align*}
+P_1(x,y)&=6(xy+x+y+2)-c(4xy+7x+7y+12),\\
+P_2(x,y)&=4xy+3x+8y+12-c(2xy+4x+9y+12),\\
+P_3(x,y)&=3xy+x+9y+12-c(2xy+4x+9y+12).
+\end{align*}
+Their respective $x$-intervals at fixed $y$ are
+\[
+[2y/(2y+3),y],\quad [y/(y+2),2y/(2y+3)],\quad[0,y/(y+2)].
+\]
+All three are affine in $x$, so nonnegativity at the endpoints suffices. The endpoint $x=0$ gives $(1-c)(9y+12)>0$. Clearing positive denominators at the other endpoints reduces the checks to
+\begin{align*}
+q_d(y)&=3(y^2+2y+2)-c(y+2)(2y+3),\\
+q_u(y)&=6(4y^2+9y+6)-c(22y^2+59y+36),\\
+q_l(y)&=12y^2+31y+24-c(y+2)(11y+12).
+\end{align*}
+For a real quadratic $q(y)=a y^2+b y+d$ with $a>0$, $4a q(y)=(2ay+b)^2+4ad-b^2$. Substituting $c=-1/2+3\sqrt6/5$ gives the respective positive leading coefficients $4-6\sqrt6/5$, $35-66\sqrt6/5$, $35/2-33\sqrt6/5$, and the discriminant complements
+\[
+\frac{5159}{100}-21\sqrt6>0,\qquad
+-\frac{8833}{100}+\frac{183\sqrt6}{5}>0,\qquad 0.
+\]
+These signs follow from rational bounds on $\sqrt6$. Thus every endpoint is nonnegative, giving $N-cM\ge0$ on the whole square. The vanishing endpoint of the lower polynomial occurs at $y=(30\sqrt6-24)/67$, $x=y/(y+2)$.
+
+\section{Why finite-mean equality is impossible}
+If either $x$ or $y$ is zero, then $N=M>0$, and the signed bound is strict. Otherwise order them so that $y\ge x>0$. The hinge $U(y,x)$ is strictly positive. In the bound for $B(1+2x/3)$, if $k_B\ne U(y,x)$, then the convex combination of these two numbers lies strictly below their maximum because $0<c<1$. If they are equal, $k_B>0$, so $\mathbb E[(Y-(1+x))_+]>0$. On that positive-excess event, the expected excess at $1+2x/3$ strictly exceeds the excess at $1+x$; on the complement, it cannot be smaller. Hence the one-Lipschitz inequality used for $B$ is strict. In either case the payoff inequality is strict. This argument applies to arbitrary integrable laws, not merely finite supports.
+
+\section{Sharpness by finite laws}
+Let $r=\sqrt6$, $b=(11-3r)/5$, $p=(10r-5)/23$, $w=(152r-269)/335$, and $e_n=1/(n+1)$. Write $X_s$ for the unit-mean law on $\{0,1/s\}$ with probability $s$ at the nonzero atom. Let the independent laws be $X_b$ and the mixture $w\mathcal L(X_p)+(1-w)\mathcal L(X_{e_n})$, in addition to two sure ones. All means are exactly one, with supports at most two and three. The second stopping map is
+\[
+ w\max\{t,1+(1-p)t\}+(1-w)\max\{t,1+(1-e_n)t\}.
+\]
+It converges pointwise, and on bounded continuation panels, to $\max\{1-w+t,1+(1-wp)t\}$. By the finite Bellman recursion, the payoffs converge to
+\[
+ H_\infty=\frac{153}{134}+\frac{53r}{268},\qquad
+ R_\infty=\frac{45}{67}+\frac{55r}{134}.
+\]
+These are exact evaluations of the preceding two-sure formulas. Their ratio equals $c$. The limiting map need not correspond to an ordinary integrable law of mean one: a positive mean contribution escapes to infinity along the vanishing-probability rare tail. No exchange of an infinite stopping horizon with a limit is needed.
+
+\section{Scope, verification and related work}
+Our benchmark is the order-aware stopping decision-maker, not a prophet told realized values. See Ezra, Feldman, Gravin and Tang, \href{https://arxiv.org/abs/2202.09215}{arXiv:2202.09215}, concerning worst-case order information, and Giambartolomei, Mallmann-Trenn and Saona, \href{https://arxiv.org/abs/2304.04024}{arXiv:2304.04024}, Section 1.4, for disclosed versus order-aware random order. The equal-mean two-sure subclass here is distinct from the worst-case-order and prophet comparisons. We do not assert that the unrestricted four-offer infimum equals this value. The Lean 4.22.0 proof verifies the exact finite-law and arbitrary integrable-law ratio bounds, strictness, the explicit sequence, and the greatest-lower-bound and nonattainment statements. For the integrable proof, an exact finite-panel reduction preserves each mean and both Bellman values; it replaces the two arbitrary marginals by laws with at most eleven points each. The complete proof uses only propositional extensionality, classical choice and quotient soundness as axioms. The manuscript and formalization were developed through AI-assisted mathematical research commissioned by Maximilien Laval-Mullen. This is not external peer review.
+\end{document}

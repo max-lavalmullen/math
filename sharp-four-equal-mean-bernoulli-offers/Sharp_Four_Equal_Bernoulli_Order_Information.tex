@@ -1,0 +1,175 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.87in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\rhoStar}{\rho_*}
+\title{The Sharp Price of Hidden Random Order for Four Equal-Mean Bernoulli Offers}
+\author{Maximilien Laval-Mullen}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We compare two optimal stopping values under a uniformly random permutation of four independent, nonnegative, unit-mean offers. In one model the decision-maker learns the identities only as offers arrive; in the other the entire permutation is announced, but not the realized values. For the class in which each offer takes values $0,1/p_i$ with probabilities $1-p_i,p_i$, the sharp retention ratio is
+\[
+\rhoStar=\frac{816+100\sqrt3}{1019}=0.9707606288\ldots.
+\]
+The extremal limit has one rare offer whose probability tends to zero, the other probabilities are $2-2\sqrt3/3$, $(3-\sqrt3)/2$, and $1$. No instance with all four probabilities strictly positive attains that limit. The proof combines exact local multilinear formulas with a rational fixed-policy vertex certificate for the complement. This resolves the specified Bernoulli subclass, not the general four-offer problem.
+\end{abstract}
+
+\section{Model and statement}
+The four offers are independent, their laws are known, and their permutation is uniform and independent of their values. A decision-maker who observes one offer at a time may accept it irrevocably or reject it and continue, with payoff zero if all are rejected. Let $H$ and $R$ be the optimal expected rewards, respectively when the permutation is hidden and when it is revealed at time zero. Revealing the order does not reveal the numerical outcomes. In particular $0\le H\le R$.
+
+For $s\in(0,1]$ let $X_s$ have $\Pr(X_s=1/s)=s$ and $\Pr(X_s=0)=1-s$. Its mean is one. On nonnegative continuation values $t$ the stopping operator is
+\[
+F_s(t)=\mathbb E\max(X_s,t)=\max\{t,1+(1-s)t\}.
+\]
+Write $F_0(t)=1+t$ for the continuous rare-spike extension, and $D(t)=\max(1,t)=F_1(t)$ for the sure offer. The values for $X_e,X_p,X_q,X_{1-z}$ are continuous functions of $(e,p,q,z)\in[0,1]^4$ through these operators. No finite random variable with mean one is represented by $F_0$; it is a stage-function limit only.
+
+\begin{theorem}[Sharp Bernoulli subclass]
+For $e,p,q,1-z\in(0,1]$, $H/R>\rhoStar$. The infimum over these probabilities is $\rhoStar$. The lower bound extends to the closed stage-function cube $[0,1]^4$, and, up to relabeling, the only equality point is on its boundary at
+\[
+(e,p,q,z)=(0,2-2\sqrt3/3,(3-\sqrt3)/2,0).
+\]
+Consequently the worst retention ratio for arbitrary four equal-mean integrable independent offers cannot exceed $\rhoStar$. This is an upper bound on that broader infimum, not a universal four-offer guarantee.
+\end{theorem}
+
+\section{Exact dynamic programming}
+Given stage maps $F_i$, let $h(\varnothing)=0$ and
+\[
+h(S)=|S|^{-1}\sum_{i\in S}F_i(h(S\setminus\{i\})).
+\]
+Then $H=h(\{0,1,2,3\})$. The revealed-permutation value is
+\[
+R=\frac1{24}\sum_{\pi\in S_4}
+ F_{\pi_1}\bigl(F_{\pi_2}(F_{\pi_3}(F_{\pi_4}(0)))\bigr).
+\]
+Both values are invariant under arbitrary relabeling of the four Bernoulli maps. Every summand of $R$ is at least one, since each stage map has value one at zero and is at least the continuation. Thus $R\ge1$, so ratio comparisons are equivalent to signed payoff comparisons. We may assume $0\le e\le q\le p\le1-z\le1$.
+
+\section{Exact local inequality near the extremizer}
+We first work on the face $z=0$.
+Define $U=p(3-q)-2$, $V=q(4-p)-2$, and $V_e=V-eq$. In the rectangle
+\[
+0\le e\le1/32,\qquad 53/64\le p\le55/64,\qquad39/64\le q\le42/64,
+\]
+the exact Bellman formulas are
+\begin{align*}
+24H_e={}&pq-6p-12q+58-e(pq-4p-8q+28)\\
+ &+(1-e)\max(-U,0)+\max(-V_e,0),\\
+24R_e={}&4pq-8p-16q+62-e(pq-5p-7q+29).
+\end{align*}
+One obtains these identities by resolving each maximum in the recursion in the four chambers determined by the signs of $U,V_e$. Every other comparison is a multilinear polynomial nonnegative on the rectangle: evaluating its eight vertices suffices by multilinear interpolation. The formal proof checks the individual comparisons and identities.
+
+At $e=0$ the two hinges are $U,V$. Write $r=\sqrt3$, $P=2-2r/3$, $Q=(3-r)/2$, and $c=\rhoStar$. Set
+\[
+G(p,q)=(1-4c)pq+(-6+8c)p+(-12+16c)q+58-62c.
+\]
+Then $24(H_0-cR_0)=G+\max(-U,0)+\max(-V,0)$ and $G(P,Q)=0$. Put
+\begin{align*}
+D_p&=12-3p-4Q,\\
+A&=(1-4c)Q-6+8c,\quad B_p=(1-4c)p-12+16c,\\
+C_p&=A(4-p)+B_p Q,\quad E_p=Ap+B_p(3-Q).
+\end{align*}
+Solving the two exact secant identities for $p-P,q-Q$ gives
+$D_pG=C_pU+E_pV$. For $0\le p\le1$, $D_p>0$ and both $C_p,E_p$ lie in $[0,D_p]$; these affine inequalities reduce to their endpoint checks. For any $0\le a\le D$,
+\[
+a u+D\max(-u,0)\ge0.
+\]
+Hence $H_0-cR_0\ge0$ on this local formula region, without differentiating at the hinges. The endpoint coefficients in fact satisfy $C_p,E_p,D_p-C_p,D_p-E_p\ge1/8$ by the same affine interpolation. Thus equality forces $U=V=0$. The invertible secant identities then give $p=P,q=Q$. Together with the positive $e$ and $z$ slopes proved below, this identifies the only equality point in the sorted local region.
+
+For positive $e$ in the rectangle, subtracting the base identity gives
+\begin{align*}
+24(H_e-cR_e)={}&24(H_0-cR_0)+e\bigl[-pq+4p+8q-28\\
+ &+c(pq-5p-7q+29)-\max(-U,0)\bigr]\\
+ &+\max(-V_e,0)-\max(-V,0).
+\end{align*}
+The last difference is nonnegative. The bracket is at least $1/10$ throughout the rectangle: each of the two cases for $U$ is bilinear in $(p,q)$, so it suffices to check four corners using the exact rational bounds
+$1732050807/10^9\le r\le1732050808/10^9$. This proves $H_e-cR_e\ge e/240$ locally, strict for $e>0$.
+
+The entire local four-dimensional box is obtained by adding $0\le z\le 1/32$. Set $U_z=p(3-q+z)-2$. The full local formulas are
+\begin{align*}
+24H_{e,z}={}&pq-6p-12q+58-e(pq-4p-8q+28)\\
+ &+z(eq-4e-2q+6)+(1-e)\max(-U_z,0)+\max(-V_e,0),\\
+24R_{e,z}={}&4pq-8p-16q+62-e(pq-5p-7q+29)\\
+ &+z(ep+eq-4e+pq-2p-3q+6).
+\end{align*}
+The four chambers and sixteen-vertex checks follow the same procedure with the changed variable $z$. Since $U_z=U+pz$ and $p,z\ge0$, the hinge satisfies $\max(-U_z,0)-\max(-U,0)\ge-pz$. The difference of the two signed margins is therefore bounded below by
+\[
+24(H_{e,z}-cR_{e,z})-24(H_e-cR_e)
+\ge z\bigl[eq-4e-2q+6-c(ep+eq-4e+pq-2p-3q+6)-(1-e)p\bigr].
+\]
+The bracket is at least one: it is separately affine in $(e,p,q)$, so the exact eight corner checks, using rational bounds on $c$, suffice. Combining with the face inequality yields
+\[
+H_{e,z}-cR_{e,z}\ge e/240+z/24.
+\]
+
+\section{Global fixed-policy vertex certificate}
+A fixed hidden-order policy selects, for each arriving label and remaining set of labels, one of the two stage branches $t$ or $1+(1-s_i)t$. The branch is a choice to reject the offer unconditionally or accept its positive realization and continue when its realization is zero. Its expected value $H_m$ is computed by the same remaining-set recursion as $H$ with these branches fixed. In particular $H_m\le H$.
+
+\begin{lemma}
+For every fixed policy $m$, $H_m$ is separately affine on the probability cube. The optimal revealed-order value $R$ is separately convex there.
+\end{lemma}
+\begin{proof}
+Every term of the recursion uses an individual label at most once along each branch. The continuation at a stage is independent of that stage's parameter. When varying any one parameter, affine operations and multiplication by a fixed scalar preserve affinity; at a stage with the varied parameter the branch is affine in that parameter. This proves the first assertion by induction. For the second, a stage with fixed parameter $s\in[0,1]$ is convex and nondecreasing in its continuation, being the maximum of two affine nondecreasing functions. At the stage where $s$ varies the continuation is independent of $s$ and the result is the maximum of affine functions of $s$. Composition with subsequent outer monotone convex stages and averaging preserve separate convexity.
+\end{proof}
+It follows that for $\widehat c=1067362599210/2^{40}>c$, the function $\widehat c R-H_m$ is separately convex. On any axis-aligned box, a separately convex function is bounded above by the maximum over its vertices: apply one-dimensional convexity in each coordinate in turn. Thus if
+\[
+\widehat c R(v)\le H_m(v)\qquad\text{for every vertex }v,
+\]
+the desired signed inequality holds throughout the box and is strict relative to $c$ since $R\ge1$. The argument also applies with $s_4=1-z$, which reverses that coordinate but preserves separate convexity.
+
+We subdivide the closed cube by exact dyadic bisections. Each leaf is either excluded by the ordering constraints, contained in the analytic local box, or certified by a fixed policy and its sixteen rational vertex inequalities. The frozen certificate contains 2401 nodes and 1201 leaves: 374 order-excluded leaves, 4 local leaves and 823 fixed-policy leaves. An independently implemented exact rational replay checked 13168 vertex inequalities; the smallest positive signed margin was $172312209047/9007199254740992$. The policy is encoded as bits for the chosen branch for each remaining set and arriving label. Neither how this policy is found nor whether it is optimal at the midpoint enters the proof. Only the exact vertex checks and the soundness of the partition matter.
+
+The tree and policy file SHA-256 digests are respectively:
+\begin{verbatim}
+821614666a7499f721f482874819cac5dc59afc8d890e57482cdc02966e7b94c
+139187a2300ed041bc35f31f4698f0099de480f7ee164c7e4681c3b5c5e54a7c
+\end{verbatim}
+The Lean certificate proceeds by exact rational computation with kernel reduction and composition of the box-cover lemmas. The 91 certificate modules cover 271 disjoint subtrees and all 1,201 leaves. The full cover and final theorem are kernel-checked in Lean 4.22.0, using only the standard axioms of propositional extensionality, classical choice, and quotient soundness.
+
+\section{Sharpness and finite nonattainment}
+At $(0,P,Q,0)$ direct evaluation yields
+\[
+H=\frac{4+\sqrt3}{3},\qquad
+R=\frac{19}{12}+\frac{2\sqrt3}{9}.
+\]
+Their ratio is exactly $\rhoStar$. For every $n\ge0$ take $e_n=1/(n+1)$ and the two other probabilities $P,Q$. All four offers have exact unit means; the fourth is constant one. Their stage functions converge pointwise, and both finite compositions of maxima and affine operations are continuous in $e$. Thus the ratios tend to $\rhoStar$. The strict inequality on every positive-probability instance follows from the local slope bound when in the local box and the positive signed margin elsewhere.
+
+\section{Scope and related work}
+The online benchmark is an order-aware decision-maker, not a prophet told realized values. Ezra, Feldman, Gravin and Tang introduced the order-competitive ratio with worst-case ordering (\href{https://arxiv.org/abs/2202.09215}{arXiv:2202.09215}; journal DOI \href{https://doi.org/10.1137/24M1708917}{10.1137/24M1708917}); Chen, Sun and Tang studied randomized algorithms (\href{https://arxiv.org/abs/2406.15192}{arXiv:2406.15192}). Here the order is uniform, and we compare the two exact expected stopping values, not the worst-order guarantee. Bubna and Chiplunkar distinguish prior order information from order selection and a prophet benchmark (\href{https://arxiv.org/abs/2211.04145}{arXiv:2211.04145}); Giambartolomei, Mallmann-Trenn and Saona discuss the distinction between disclosed and order-aware random order in Section 1.4 (\href{https://arxiv.org/abs/2304.04024}{arXiv:2304.04024}). The present result addresses the four-offer unit-mean Bernoulli class, not arbitrary integrable offers or any adversarial permutation. The broader four-offer equal-mean problem remains open in this research program. In fact, the Bernoulli sharp guarantee does not extend to all equal-mean laws, as the following exact finite example proves. We make no categorical priority claim.
+
+One cannot simply replace the largest probability by one as a monotonicity reduction: the exact tuple $(1/10,1/2,1/2,1/2)$ has ratio $115/117$, whereas $(1/10,1/2,1/2,1)$ has the larger ratio $995/1002$. The full box argument is needed even though a sure offer appears in the extremizing sequence.
+
+\subsection*{A three-atom counterexample to the unrestricted extension}
+Let $X_1$ be unit-mean Bernoulli with positive probability $73/100$. Let $X_2$ have values $0,20/17,10000$ with probabilities $74493/100000,51/200,7/100000$, respectively. These probabilities sum to one and its mean is exactly one. Let $X_3=X_4=1$. The exact Bellman recursions give
+\[
+H=\frac{65268211}{40000000},\qquad R=\frac{67297711}{40000000},
+\qquad \frac H R=\frac{65268211}{67297711}<0.97<\rhoStar.
+\]
+The actual finite laws, their equal means, both values and the strict comparison are machine checked. Thus the restriction to scaled Bernoulli offers is mathematically essential, rather than merely a convenience of the proof.
+
+\subsection*{A stronger rare-mixture upper witness for arbitrary equal means}
+An explicit sequence reduces the unrestricted equal-mean upper bound further. Put $r=\sqrt6$ and
+\[
+b=\frac{11-3r}{5},\quad p=\frac{10r-5}{23},\quad w=\frac{152r-269}{335},\quad e_n=\frac1{n+1}.
+\]
+All parameters are admissible probabilities, with $0<w<1$. Use $X_1=X_b$ as above; independently draw $X_2$ from the mixture $w\mathcal L(X_p)+(1-w)\mathcal L(X_{e_n})$. The other two offers are sure ones. The second offer is an ordinary finite three-atom law for each $n$ (with coincident atoms combined), and every mean is exactly one. Its stopping operator is
+\[
+M_n(t)=wF_p(t)+(1-w)F_{e_n}(t)
+\longrightarrow M(t)=\max\{1-w+t,\,1+(1-wp)t\}.
+\]
+Here $wp=(91-30r)/67$. Continuity of the finite Bellman recursions in the stage parameter and exact algebra give
+\[
+H_n\longrightarrow \frac{153}{134}+\frac{53r}{268},
+\qquad R_n\longrightarrow \frac{45}{67}+\frac{55r}{134}.
+\]
+Consequently their ratio tends to
+\[
+-\frac12+\frac{3\sqrt6}{5}=0.9696938456\ldots.
+\]
+The finite distributions, unit means, exact stage identity, both limiting payoffs and the ratio convergence have been formalized in Lean. In particular this is a rigorous upper bound on the worst unrestricted equal-mean retention factor, strictly less than the sharp Bernoulli factor. We do not assert that it is the unrestricted sharp factor.
+
+\paragraph{Verification and attribution.} This manuscript and formalization were developed through AI-assisted mathematical research commissioned by Maximilien Laval-Mullen. The public source project includes the Lean proof, tree and replay instructions, and the PDF and \LaTeX\ source. This machine verification is not external peer review.
+\end{document}
