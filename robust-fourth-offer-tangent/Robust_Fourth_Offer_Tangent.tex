@@ -1,0 +1,329 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pos}[1]{(#1)_+}
+\title{Robust Directional Stability under Contamination, Atom Spreading, and Rare-Spike Rates}
+\author{Maximilien Laval-Mullen (project lead)\\ Research and formalization with an OpenAI assistant}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend the sharp local four-offer order-information stability theorem to a substantially larger class of perturbations. Each of the original three offers may be contaminated at first order by an arbitrary fixed integrable law. The two middle atoms and the high sure payoff may each spread according to arbitrary signed integrable shifts, clipped at zero, and the low rare-offer probability may vanish at any finite first-order rate. The fourth offer has small positive mean and an arbitrary fixed mixture law. Despite these additional directions, the sharp first-order additive gap from the three-offer retention constant remains $(27-2\sqrt{102})/321$. A finite max-epigraph certificate with 32 exact nonnegative weights proves the result; at ties the correct directional stage is an expected maximum rather than a maximum of average slopes. The same sharp ratio derivative and eventual strict inequality follow. This theorem concerns the indicated local law families, not the unrestricted four-offer infimum.
+\end{abstract}
+
+\section{Order information and the base instance}
+There are independent nonnegative integrable offers with known distributions, arriving in a uniform random permutation independent of values. At most one payoff can be accepted without recall. Let $H(S)$ be the optimal expected reward for the hidden order (only arrived labels are known), and $R(S)$ the corresponding expectation when the permutation is announced in advance. For the stage function $F_i(t)=\E\max(X_i,t)$, $t\ge0$, backward induction gives
+\[
+ H(\varnothing)=0,\qquad
+ H(S)=\frac1{|S|}\sum_{i\in S} F_i(H(S\setminus\{i\})),
+ \qquad
+ R(S)=\frac1{|S|!}\sum_{\pi}F_{\pi_1}\circ\cdots\circ F_{\pi_{|S|}}(0).
+\]
+The comparator $R$ is itself online in the values, unlike the usual expected maximum in prophet inequalities. The relation between the two random-order information structures is discussed in \cite{bubna}; order selection is a different optimization \cite{agrawal,hill}.
+
+Let
+\[
+ s=\sqrt{102},\quad a=(24-2s)/7,\quad c=1+a/2,\quad
+ q=(23-2s)/11,\quad \rho=(267+4s)/321.
+\]
+The limiting stage triple from the sharp three-offer result \cite{three} is
+\[
+ A(t)=a+t,\quad B(t)=(1-q)\max(a,t)+q\max(c,t),\quad C(t)=\max(1,t).
+\]
+The first stage is a compactified escaped first moment; appending the zero offer gives
+\[
+ R_0=391/77-57s/154,\qquad
+ H_0=289/77-113s/462=\rho R_0.
+\]
+Our previous local theorem \cite{local} allowed simultaneous affine movement of the mean and two middle levels and a rare fourth mixture. It did not cover changes in the first-three law shapes. The purpose of this note is to include arbitrary first-order contamination, random rather than deterministic movement of the original atoms, and arbitrary finite first-order spike probability.
+
+\section{Main theorem}
+\begin{theorem}[Sharp robust directional margin]\label{thm:main}
+Fix real $d_a,d_q$, nonnegative rates $\lambda_0,\lambda_1,\lambda_2$, integrable nonnegative laws $X_0,X_1,X_2,Y$ with $M=\E Y>0$, and arbitrary signed integrable random shifts $Z_l,Z_c,Z_h$. Let $p(\epsilon)>0$ for all sufficiently small $\epsilon>0$, with
+\[
+ p(\epsilon)\longrightarrow0,\qquad p(\epsilon)/\epsilon\longrightarrow\kappa\in[0,\infty).
+\]
+For each sufficiently small positive $\epsilon$, define four independent offers with the following marginal laws (all mixtures are independent draws):
+\begin{enumerate}
+\item First form a Bernoulli payoff equal to $(a+\epsilon d_a)/p(\epsilon)$ with probability $p(\epsilon)$ and zero otherwise. Replace it with $X_0$ with probability $\epsilon\lambda_0$.
+\item Form the mixture of $\pos{a+\epsilon Z_l}$ and $\pos{c+\epsilon Z_c}$ with respective probabilities $1-q-\epsilon d_q$ and $q+\epsilon d_q$. Replace this mixture with $X_1$ with probability $\epsilon\lambda_1$.
+\item Begin with $\pos{1+\epsilon Z_h}$ and replace it with $X_2$ with probability $\epsilon\lambda_2$.
+\item Use $Y$ with probability $\epsilon/M$, and zero otherwise.
+\end{enumerate}
+Write $H_\epsilon,R_\epsilon$ for their four-offer values. The one-sided limits exist and satisfy
+\begin{align}
+ \lim_{\epsilon\downarrow0}\frac{H_\epsilon-\rho R_\epsilon}{\epsilon}
+ &\ge\gamma:=\frac{27-2s}{321}>0,\\
+ \lim_{\epsilon\downarrow0}\frac{H_\epsilon/R_\epsilon-\rho}{\epsilon}
+ &\ge\frac{\gamma}{R_0}.
+\end{align}
+Both constants are sharp within the stated family. Equality holds in the limiting slopes when $p(\epsilon)=\epsilon^2$, $\lambda_i=0$, $d_a=-a/2$, $d_q=0$, $Z_l=(1-a)/2$, $Z_c=-a/4$, $Z_h=0$, and $Y=a/2$ almost surely. Therefore for each fixed choice of the laws and other directions, the ratio strictly exceeds $\rho$ at all sufficiently small positive $\epsilon$.
+\end{theorem}
+
+Numerically, $\gamma=0.0211868851\ldots$, and $\gamma/R_0=0.0158135437\ldots$. The latter slope is measured per unit of fourth-offer mean in the normalization of the base high offer at $1$. Signed shifts need not be bounded, and their negative tails do not produce negative payoffs because the offers are clipped at zero. The laws $X_i,Y,Z_l,Z_c,Z_h$ and rates are fixed as $\epsilon\downarrow0$. This is not a theorem about arbitrary moving laws or unbounded first-order directions.
+
+\section{Jet calculus for arbitrary integrable shifts}
+Say that $f$ has right jet $(v,d)$ if $f(\epsilon)\to v$ and $(f(\epsilon)-v)/\epsilon\to d$. Sums and products obey the usual first-order rules. Define $P_Z(t)=\E\max(Z,t)$ for a real integrable $Z$. It is continuous, $P_Z(t)\ge\max(\E Z,t)$, and
+\[
+ P_Z(t)\to\E Z\quad(t\to-\infty),\qquad
+ P_Z(t)-t\to0\quad(t\to+\infty).
+\]
+Indeed $P_Z(t)-t=\E(Z-t)_+$, and $P_Z(t)-\E Z=\E(t-Z)_+$. The former at $+\infty$, the latter at $-\infty$, converge by dominated convergence (bounded by $|Z|$ on the respective half-lines). Continuity follows from the one-Lipschitz maximum in its second argument.
+
+For a positive base atom $x$ and nonnegative strike $t_\epsilon$ with right jet $(v,d)$, the stage of its clipped shift, for $\epsilon>0$, is
+\[
+ \E\max((x+\epsilon Z)_+,t_\epsilon)
+ = x+\epsilon P_Z((t_\epsilon-x)/\epsilon).
+\]
+The right jet is
+\[
+ \begin{cases}(x,\E Z),&v<x,\\
+ (v,d),&v>x,\\
+ (x,P_Z(d)),&v=x.
+ \end{cases}
+\]
+At an isolated left strike $(t_\epsilon-x)/\epsilon\to-\infty$, giving the first rule; at an isolated right strike subtract $t_\epsilon$ and apply the vanishing right tail. At equality the rescaled strike converges to $d$, so continuity gives the third rule. This is valid for all integrable real shifts, not just finite or bounded ones.
+
+The rare first stage eventually equals
+\[
+ A_\epsilon(t_\epsilon)=a+\epsilon d_a+t_\epsilon-p(\epsilon)t_\epsilon
+\]
+since the positive rare payoff goes to infinity and $t_\epsilon$ remains bounded. Its right jet is $(a+v,d_a+d-\kappa v)$. The fourth stage is exactly $t+\epsilon g(t)$ on nonnegative strikes, where $g(t)=\E(Y-t)_+/M$, so its jet is $(v,d+g(v))$.
+
+Finally let the uncontaminated stage have jet $(w,b)$ at the continuation $t_\epsilon$ with jet $(v,d)$. Contamination at probability $\epsilon\lambda_i$ by $X_i$ changes the stage to
+\[
+ (1-\epsilon\lambda_i)F_i^\epsilon(t_\epsilon)+
+              \epsilon\lambda_i\E\max(X_i,t_\epsilon).
+\]
+Write $U_i(t)=\lambda_i\E(X_i-t)_+$. The new jet is
+\[
+ (w,b+U_i(v)+\lambda_i(v-w)).
+\]
+All stages are ordinary nonnegative-payoff stages for small $\epsilon$: the means and mixing probabilities are valid by their limits, and the clipped payoffs are integrable. Each stage dominates its nonnegative continuation strike, so all strikes in both recursions remain nonnegative. Starting at the terminal jet $(0,0)$ and using the above rules through the finite recursions proves the existence of all jets and $R_\epsilon\to R_0$.
+
+\section{The finite directional certificate}
+For the scaled excess functions $U_i$, nonnegativity, antitonicity, convexity and the slope constraint
+\[
+ U_i(t)-U_i(v)\le\lambda_i(v-t)\quad(t\le v)
+\]
+follow directly from the maximum. The corresponding normalized fourth excess $g$ has $g(0)=1$, is convex and nonincreasing, and is nonnegative. We use only values at the finite baseline strike panels. Define $d_l=\E Z_l,d_c=\E Z_c,d_h=\E Z_h$.
+
+The following tables specify the exact calculation. All coefficients lie in $\mathbb Q(s)$, so equality and signs can be checked with $s^2=102$ and the rational enclosure $10.099504938\le s\le10.099504939$. The order of the four stage functions is labeled $0,1,2,3$ (first, middle, high, fourth).
+
+\subsection{Strike panels}
+The nine positive fourth strikes $t_j$ are indexed as in the previous paper:
+\[
+\renewcommand{\arraystretch}{1.5}\begin{array}{c|c@{\quad}c|c@{\quad}c|c}
+3&\frac{24}{7}-\frac{2}{7}s&1&-\frac{5}{7}+\frac{1}{7}s&0&1\\
+2&\frac{317}{77}-\frac{47}{154}s&6&\frac{557}{77}-\frac{47}{77}s&4&\frac{19}{7}-\frac{1}{7}s\\
+5&\frac{289}{77}-\frac{113}{462}s&7&\frac{31}{7}-\frac{2}{7}s&8&\frac{821}{77}-\frac{69}{77}s\\
+\end{array}
+\]
+Write $g_j=g(t_j)$, so $g_0=g(1)$, not $g(0)$. For the three contamination panels use coordinates $\tau_{ij}$ and $u_{ij}=U_i(\tau_{ij})$:
+\[
+\renewcommand{\arraystretch}{1.5}\begin{array}{c|ccccc}
+ i\backslash j&0&1&2&3&4\\\hline
+0&0&-\frac{5}{7}+\frac{1}{7}s&1&\frac{317}{77}-\frac{47}{154}s&\frac{557}{77}-\frac{47}{77}s\\
+1&0&\frac{24}{7}-\frac{2}{7}s&1&\frac{19}{7}-\frac{1}{7}s&\frac{31}{7}-\frac{2}{7}s\\
+2&0&\frac{24}{7}-\frac{2}{7}s&-\frac{5}{7}+\frac{1}{7}s&1&\frac{19}{7}-\frac{1}{7}s\\
+\end{array}
+\]
+These panels are obtained by evaluating all four-stage hidden subsets and all 24 announced permutations at the base stages. No other contamination values enter the first-order computation.
+
+\subsection{Coupled kink variables}
+When a shifted atom's base equals its continuation, the jet uses the expected maximum, not merely the maximum of the two means. Write $z_i=P_{Z_{j(i)}}(v_i)$ with $j(i)=c,l,l,h,c,h,l,l$ for $i=0,\ldots,7$. The incoming direction $v_i$ is the following affine expression; the $z$'s are evaluated in increasing order:
+\begin{align*}
+v_0&=\frac{1}{2}d_{a}+d_{h}+\frac{1}{6}g_{0}+\frac{1}{3}g_{4}\\
+&\quad -\frac{1}{2}\kappa+(-\frac{12}{7}+\frac{1}{7}s)\lambda_0+(\frac{5}{7}-\frac{1}{7}s)\lambda_2+\frac{1}{2}u_{0,2}\\
+&\quad +\frac{1}{2}u_{2,0}+\frac{1}{2}u_{2,1}.
+\end{align*}
+\begin{align*}
+v_1&=\frac{1}{2}+d_{a}+\frac{1}{2}g_{3}+(-\frac{24}{7}+\frac{2}{7}s)\lambda_0\\
+&\quad +u_{0,0}.
+\end{align*}
+\begin{align*}
+v_2&=d_{a}+(-\frac{24}{7}+\frac{2}{7}s)\lambda_0+u_{0,0}.
+\end{align*}
+\begin{align*}
+v_3&=\frac{1}{2}d_{a}+(\frac{23}{11}-\frac{2}{11}s)d_{c}+(-\frac{6}{11}+\frac{1}{11}s)d_{l}+(-\frac{5}{7}+\frac{1}{7}s)d_{q}\\
+&\quad +\frac{1}{3}g_{0}+\frac{1}{6}g_{1}+(\frac{5}{14}-\frac{1}{14}s)\kappa+(-\frac{12}{7}+\frac{1}{7}s)\lambda_0\\
+&\quad +(\frac{17}{7}-\frac{2}{7}s)\lambda_1+\frac{1}{2}u_{0,1}+\frac{1}{2}u_{1,0}+\frac{1}{2}u_{1,1}\\
+&\quad +(-\frac{4}{11}+\frac{2}{33}s)z_{1}+(-\frac{2}{11}+\frac{1}{33}s)z_{2}.
+\end{align*}
+\begin{align*}
+v_4&=\frac{1}{2}d_{a}+d_{h}-\frac{1}{2}\kappa+(-\frac{12}{7}+\frac{1}{7}s)\lambda_0\\
+&\quad +(\frac{5}{7}-\frac{1}{7}s)\lambda_2+\frac{1}{2}u_{0,2}+\frac{1}{2}u_{2,0}+\frac{1}{2}u_{2,1}.
+\end{align*}
+\begin{align*}
+v_5&=\frac{1}{2}d_{a}+(\frac{23}{11}-\frac{2}{11}s)d_{c}+(-\frac{6}{11}+\frac{1}{11}s)d_{l}+(-\frac{5}{7}+\frac{1}{7}s)d_{q}\\
+&\quad +(\frac{5}{14}-\frac{1}{14}s)\kappa+(-\frac{12}{7}+\frac{1}{7}s)\lambda_0+(\frac{17}{7}-\frac{2}{7}s)\lambda_1+\frac{1}{2}u_{0,1}\\
+&\quad +\frac{1}{2}u_{1,0}+\frac{1}{2}u_{1,1}+(-\frac{6}{11}+\frac{1}{11}s)z_{2}.
+\end{align*}
+\begin{align*}
+v_6&=1+d_{a}+(-\frac{24}{7}+\frac{2}{7}s)\lambda_0+u_{0,0}.
+\end{align*}
+\begin{align*}
+v_7&=d_{a}+g_{3}+(-\frac{24}{7}+\frac{2}{7}s)\lambda_0+u_{0,0}.
+\end{align*}
+
+At a tie, $z_i\ge d_{j(i)}$ and $z_i\ge v_i$ by the two elementary lower bounds on the shift stage function. Generally $z_i$ can be strictly above the deterministic maximum; our proof does not replace it by that maximum. In particular $z_1,z_2$ enter the incoming direction for $z_3$ and cannot be reordered or independently rounded.
+
+To illustrate the coupled calculation, consider the two-label hidden continuation consisting of the low rare offer and the high shifted offer. Its base value is $1+a/2=c$. If the next middle upper atom is compared with this continuation, the base values coincide. The derivative of the continuation is precisely the incoming direction $v_4$. In the analogous three-label continuation containing the fourth offer, the derivative becomes $v_0$; the extra terms are $g_0/6+g_4/3$. Thus the upper shift profile is sampled at two different incoming directions, even though its unperturbed strike is the same. Treating them as a single constant mean would be incorrect.
+
+Each entry in the incoming-direction list follows from one of the following elementary updates: a rare-stage update adds $d_a-\kappa v$, an isolated shifted-atom update chooses a slope from the appropriate tail, a tied update inserts a $z_i$, a mixture update adds its change in weights multiplied by the difference of the base values, and contamination contributes $U_i(v)+\lambda_i(v-w)$. The final fourth-stage update adds $g(v)$. The hidden and announced derivatives share the $z_i$ where their base and incoming direction coincide. This reuse is essential to the coefficient identity below.
+\clearpage
+\subsection{Exact additive gap derivative}
+Propagating the right jets through the hidden and revealed recursions, then subtracting $\rho$ times the revealed derivative, gives a linear expression $D_*$ with the following coefficients. Unlisted variables have coefficient zero. Its constant term is zero.
+\begin{center}\small\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{lc}\toprule
+Variable & Coefficient\\\midrule
+$d_{a}$ & $-\frac{1423}{3531}+\frac{233}{10593}s$\\
+$d_{c}$ & $-\frac{1432}{3531}+\frac{38}{1177}s$\\
+$d_{h}$ & $-\frac{670}{1177}+\frac{137}{3531}s$\\
+$d_{l}$ & $\frac{398}{3531}-\frac{27}{1177}s$\\
+$d_{q}$ & $-\frac{271}{4494}-\frac{65}{6741}s$\\
+$g_{0}$ & $-\frac{3913}{28248}+\frac{5}{2354}s$\\
+$g_{1}$ & $-\frac{89}{2568}-\frac{1}{1926}s$\\
+$g_{2}$ & $\frac{1}{12}$\\
+$g_{4}$ & $-\frac{2263}{14124}+\frac{299}{21186}s$\\
+$g_{5}$ & $\frac{1}{4}$\\
+$g_{6}$ & $-\frac{89}{1284}-\frac{1}{963}s$\\
+$g_{7}$ & $-\frac{89}{856}-\frac{1}{642}s$\\
+$g_{8}$ & $-\frac{89}{2568}-\frac{1}{1926}s$\\
+$\kappa$ & $-\frac{383}{3531}+\frac{515}{21186}s$\\
+$\lambda_0$ & $\frac{49996}{24717}-\frac{1570}{8239}s$\\
+$\lambda_1$ & $\frac{1627}{4494}-\frac{157}{6741}s$\\
+$\lambda_2$ & $\frac{6733}{49434}-\frac{985}{148302}s$\\
+\bottomrule\end{tabular}\qquad \begin{tabular}{lc}\toprule
+Variable & Coefficient\\\midrule
+$u_{0,1}$ & $-\frac{89}{642}-\frac{2}{963}s$\\
+$u_{0,2}$ & $-\frac{1621}{3531}+\frac{277}{10593}s$\\
+$u_{0,3}$ & $\frac{1}{3}$\\
+$u_{0,4}$ & $-\frac{89}{642}-\frac{2}{963}s$\\
+$u_{1,0}$ & $-\frac{89}{642}-\frac{2}{963}s$\\
+$u_{1,2}$ & $-\frac{71}{642}-\frac{4}{963}s$\\
+$u_{1,3}$ & $\frac{1}{3}$\\
+$u_{1,4}$ & $-\frac{89}{642}-\frac{2}{963}s$\\
+$u_{2,0}$ & $-\frac{917}{2354}+\frac{377}{10593}s$\\
+$u_{2,1}$ & $-\frac{244}{3531}+\frac{26}{3531}s$\\
+$u_{2,2}$ & $-\frac{71}{642}-\frac{4}{963}s$\\
+$u_{2,3}$ & $\frac{1}{3}$\\
+$u_{2,4}$ & $-\frac{89}{642}-\frac{2}{963}s$\\
+$z_{0}$ & $\frac{23}{44}-\frac{1}{22}s$\\
+$z_{3}$ & $\frac{1}{4}$\\
+$z_{4}$ & $\frac{23}{132}-\frac{1}{66}s$\\
+$z_{5}$ & $\frac{1}{12}$\\
+\bottomrule\end{tabular}\end{center}
+
+This expression is derived by computing the 24 revealed composition jets, the subset recursion jets for the hidden value, and subtracting the first derivatives. Each original stage is evaluated at the base strike of its continuation; the previously listed incoming directions retain the appropriate random-shift stage at each tie. The Lean proof enumerates the revealed compositions in four six-permutation blocks and separately calculates the hidden recursion. Thus the coefficient expression is an identity of the actual stopping-value jets, not an optimization relaxation alone.
+
+\section{A nonnegative linear certificate}
+To specify the certificate compactly, enumerate 74 slacks $h_0,\ldots,h_{73}$ as follows.
+Use the value vector and matching strike vector
+\[
+\begin{aligned}
+ w&=(1,g_3,g_1,g_0,g_2,g_6,g_4,g_5,g_7,g_8),\\
+ r&=(0,t_3,t_1,t_0,t_2,t_6,t_4,t_5,t_7,t_8).
+\end{aligned}
+\]
+\begin{align*}
+ h_j&=w_j-w_{j+1}\quad(0\le j\le8),\qquad h_9=w_9,\\
+ h_{10+j}&=\frac{w_{j+2}-w_{j+1}}{r_{j+2}-r_{j+1}}-
+ \frac{w_{j+1}-w_j}{r_{j+1}-r_j}\quad(0\le j\le7).
+\end{align*}
+For each contamination panel $i=0,1,2$, put $b_i=18+13i$ and
+$\delta_{ij}=\tau_{i,j+1}-\tau_{ij}$:
+\begin{align*}
+ h_{b_i}&=\lambda_i,\qquad h_{b_i+1}=u_{i4},\\
+ h_{b_i+2+j}&=u_{ij}-u_{i,j+1}\quad(0\le j\le3),\\
+ h_{b_i+6+j}&=\delta_{ij}\lambda_i-u_{ij}+u_{i,j+1}
+                   \quad(0\le j\le3),\\
+ h_{b_i+10+j}&=\frac{u_{i,j+2}-u_{i,j+1}}{\delta_{i,j+1}}
+       -\frac{u_{i,j+1}-u_{ij}}{\delta_{ij}}\quad(0\le j\le2).
+\end{align*}
+Finally,
+\[
+ h_{57+2i}=z_i-d_{j(i)},\quad
+ h_{58+2i}=z_i-v_i\quad(0\le i\le7),\qquad h_{73}=\kappa.
+\]
+All slacks are nonnegative: the first two groups use the excess profile properties; the last group uses the expected-maximum inequalities and the nonnegative spike-rate limit.
+
+The following coefficients $\mu_i$ are nonnegative in $\mathbb Q(s)$; unlisted indices have multiplier zero.
+\begin{center}\small\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{rc}\toprule
+$i$ & $\mu_i$\\\midrule
+3&$\frac{1139}{14124}+\frac{833}{63558}s$\\
+7&$\frac{881}{3531}-\frac{23}{21186}s$\\
+8&$\frac{4111}{28248}-\frac{28}{10593}s$\\
+9&$\frac{261}{2354}-\frac{67}{21186}s$\\
+11&$-\frac{465}{749}+\frac{139}{2247}s$\\
+12&$-\frac{2887}{6741}+\frac{2333}{53928}s$\\
+13&$-\frac{3217}{74151}+\frac{647}{148302}s$\\
+14&$\frac{725299}{1631322}-\frac{285353}{6525288}s$\\
+15&$-\frac{17537}{1631322}+\frac{7031}{6525288}s$\\
+20&$\frac{8725}{25894}-\frac{785}{25894}s$\\
+23&$\frac{89}{642}+\frac{2}{963}s$\\
+28&$\frac{6273}{16478}-\frac{911}{24717}s$\\
+29&$\frac{16598}{24717}-\frac{6515}{98868}s$\\
+32&$\frac{20}{321}+\frac{1}{642}s$\\
+36&$\frac{43}{214}+\frac{7}{1926}s$\\
+37&$\frac{103}{1284}-\frac{11}{3852}s$\\
+\bottomrule\end{tabular}\qquad \begin{tabular}{rc}\toprule
+$i$ & $\mu_i$\\\midrule
+42&$\frac{629}{2247}-\frac{113}{4494}s$\\
+45&$-\frac{7}{321}+\frac{5}{642}s$\\
+49&$\frac{25}{214}+\frac{19}{1926}s$\\
+52&$\frac{703}{2354}-\frac{433}{21186}s$\\
+54&$-\frac{33281}{24717}+\frac{2197}{16478}s$\\
+55&$-\frac{7288}{24717}+\frac{246}{8239}s$\\
+57&$\frac{2401}{14124}-\frac{175}{10593}s$\\
+58&$\frac{2491}{7062}-\frac{613}{21186}s$\\
+59&$-\frac{1586}{10593}+\frac{169}{10593}s$\\
+60&$\frac{18}{107}-\frac{4}{321}s$\\
+61&$\frac{98}{10593}+\frac{37}{21186}s$\\
+63&$\frac{57}{428}-\frac{19}{1926}s$\\
+64&$\frac{25}{214}+\frac{19}{1926}s$\\
+65&$\frac{23}{132}-\frac{1}{66}s$\\
+67&$\frac{1}{12}$\\
+73&$-\frac{15571}{49434}+\frac{1119}{32956}s$\\
+\bottomrule\end{tabular}\end{center}
+
+The exact certificate is
+\[
+ D_* - \frac{27-2s}{321}=\sum_{i=0}^{73}\mu_i h_i.
+\]
+To verify it, rationalize each secant denominator and compare each coefficient including the constant term in $\mathbb Q[s]/(s^2-102)$. The stated rational enclosure proves the sign of each multiplier. The companion Lean theorem checks this identity and every multiplier sign, and the independent rational checker reconstructs the 39 contamination slacks and checks the coefficient identity. Consequently the additive derivative is at least $\gamma$. The identity relies on no particular distribution of the signed atom shifts: only the two epigraph inequalities are used at each tie, allowing arbitrary dispersion of the shifts. The sharp gap inequality remains valid for every finite rare-probability rate $\kappa$.
+
+\section{Sharpness and remaining scope}
+Take $\lambda_i=0$, $p(\epsilon)=\epsilon^2$, and the fixed deterministic shifts in Theorem~\ref{thm:main}. Then $\kappa=0$ and all $u_{ij}=0$. The signed shift stage functions reduce to ordinary maxima, and the construction is precisely the sharp directional witness of \cite{local}. For sufficiently small positive $\epsilon$ the shifted positive levels need no clipping. Hence the exact gap slope is $\gamma$ and, since $R_\epsilon\to R_0>0$,
+\[
+ \frac{H_\epsilon/R_\epsilon-\rho}{\epsilon}
+ =\frac{(H_\epsilon-\rho R_\epsilon)/\epsilon}{R_\epsilon}
+ \longrightarrow D_*/R_0 .
+\]
+This proves both sharp lower derivatives and the strictly positive eventual ratio gap.
+
+The first-order cone considered here has multiple features absent from the earlier deterministic-level result: arbitrary shape contamination of each law, unbounded signed shift distributions with finite first moments, and any finite first-order rate of the low rare-spike probability. It rules out deterioration along all such fixed law families. It does not show that every near-extremal sequence of four-offer laws admits this parametrization (for example the contamination law itself could depend on $\epsilon$). Nor does it give a lower bound for configurations a fixed positive distance from the three-offer boundary. These are separate questions on the way to a global four-offer theorem.
+
+\section{Reproducibility and credits}
+The companion Lean project proves the exact rare-rate jet, integrable-shift tail limits via dominated convergence, clipped stage correspondence, normalized excess and contamination-shape properties, the coupled derivative recursions, exact 32-weight certificate, ordinary mixture parameter validity, actual-law ratio theorem and sharp witness. It uses pinned Mathlib and the usual axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The certificate and symbolic data are available for an independent rational check. The mathematical claims use the stopping recursions justified in Section 1. This is independently developed repository research, not an externally peer-reviewed publication. Maximilien Laval-Mullen directed the research project and its release requirements; an OpenAI assistant developed the derivations, formal proof and manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{three} M. Laval-Mullen and OpenAI assistant, \emph{The Sharp Price of Hidden Random Order for Three Independent Offers}, December 2026.
+\href{https://github.com/max-lavalmullen/math/tree/8704cccfed3c0a77ab89f4c320d924a86862e0ac/sharp-three-independent-offers}{Repository research note}.
+\bibitem{local} M. Laval-Mullen and OpenAI assistant, \emph{Sharp First-Order Stability of the Three-Offer Order-Information Extremizer under a Fourth Offer}, December 2026.
+\href{https://github.com/max-lavalmullen/math/tree/48ff8254620895022a2e2c42ea66276b4bf87989/fourth-offer-local-stability}{Repository research note}.
+\bibitem{bubna} A. Bubna and A. Chiplunkar, \emph{Prophet Inequalities: Separating Random Order from Order Selection}, \href{https://arxiv.org/abs/2304.04024}{arXiv:2304.04024}.
+\bibitem{hill} T. P. Hill, \emph{Prophet Inequalities and Order Selection in Optimal Stopping Problems}, 1983.
+\href{https://digitalcommons.calpoly.edu/rgp_rsr/100/}{Accessible author paper}.
+\bibitem{agrawal} S. Agrawal, J. Sethuraman and X. Zhang, \emph{On Optimal Ordering in the Optimal Stopping Problem}, EC 2020.
+\href{https://doi.org/10.1145/3391403.3399484}{DOI:10.1145/3391403.3399484}.
+\end{thebibliography}
+
+
+\end{document}
