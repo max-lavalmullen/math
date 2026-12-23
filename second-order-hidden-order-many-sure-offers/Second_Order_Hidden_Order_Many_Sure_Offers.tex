@@ -1,0 +1,159 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\title{The Second-Order Price of Hidden Random Order with Many Sure Offers}
+\author{Maximilien Laval-Mullen}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two arbitrary independent nonnegative integrable offers of mean one and $m$ sure unit offers arrive in a uniformly random permutation. We compare optimal stopping with the permutation disclosed at the outset to optimal stopping with labels revealed upon arrival. Building on the exact finite-horizon formula, we establish the sharp second-order asymptotic expansion of the worst-case retention ratio, prove that the ratio is strictly increasing for every positive integer $m$, and determine the asymptotic locations of all maximizing breakpoint parameters. The second-order constant is explicit and positive. The proof uses a nonnegative exact deficit decomposition and two sharp arithmetic--geometric mean inequalities; it needs no uniform Taylor expansion or numerical certificate. The results and their transfer to integrable laws are formalized in Lean 4.
+\end{abstract}
+
+\section{Result}
+Let $X,Y$ be independent nonnegative random variables with $\E X=\E Y=1$. Alongside them are $m$ labeled deterministic unit offers. A uniformly random permutation, independent of all values, gives the arrival order. Upon each arrival a decision-maker observes its label and value, and must either accept it irrevocably and stop, or reject it. Rejecting everything pays zero. Let $H_m$ be the optimal expected reward in this model, and $R_m$ the optimal expected reward when the permutation is disclosed beforehand, but the realizations are not. This is a different comparator from the prophet (who knows all values), from an optimal online policy with the same information, and from a decision-maker permitted to choose the order \cite{esfandiari,separating,online,singhal}.
+Define $\rho_m=\inf H_m/R_m$, over the two independent integrable unit-mean laws, and set
+\[
+ \lambda_m=(m+1)(1-\rho_m),\quad c=\sqrt{11}-3,
+ \quad y_* =\frac{\sqrt{11}-1}{5},\quad
+ D_0(y)=1+2y+\frac32y^2.
+\]
+The prior sharp first-order result is $\lambda_m\to c$ \cite{first}; a subsequent exact finite formula permits all positive integer horizons \cite{finite}. Here we strengthen both.
+\begin{theorem}\label{th:main}
+For every integer $m\ge1$, $\rho_{m+1}>\rho_m$. Moreover,
+\[
+ \boxed{\displaystyle
+ \lim_{m\to\infty}\sqrt m\,[c-\lambda_m]
+ =g:=\frac{y_*[\sqrt2+(1-y_*)\sqrt{2+c}]}{D_0(y_*)}.}
+\]
+Equivalently,
+\[
+ \rho_m=1-\frac{c}{m+1}+\frac{g}{(m+1)\sqrt m}
+       +o(m^{-3/2}).
+\]
+Here $c\simeq 0.3166247904$ and $g\simeq0.4596991480$.
+\end{theorem}
+
+\section{Finite formula and strict monotonicity}
+Write $a_j=j/(j+1)$, $e_j=(j-1)a_j/2$ and $t_j=ma_j-e_j$. The exact finite formula of \cite{finite} states that $\lambda_m$ is the maximum over $1\le r\le m$, $0\le l\le r$ and $0\le y\le1$ of the diagonal quotients
+\[
+ d_{m,r}(y)=\frac{2t_r y(1-y)}{m+2+[2(m+1)-ma_r]y+ma_r y^2}
+\]
+and breakpoint quotients
+\begin{equation}\label{eq:b}
+ b_{m,r,l}(y)=\frac{y[t_l+a_l t_r(1-y)]}
+ {m+2+[m+1+a_l(m+2)+a_l(m+2-ma_r)/2]y+a_l(m+1+ma_r/2)y^2}.
+\end{equation}
+All maxima in the closed interval exist. They describe the supremum of envelope losses, not a maximizing actual pair of distributions.
+
+We use a restricted version of the same formula: for $m\ge2$, the maximum for horizon $m+1$ can be taken over $r\le m$. Indeed, the weighted-quantile step in the finite formula uses cumulative weights $\sum_{j=1}^r(j+1)=r(r+3)/2$ and threshold $p=(m+1)(1+\lambda/2)$ at an envelope loss $0\le\lambda\le c<1$. Since
+\[
+ p\le\tfrac32(m+1)\le\tfrac12 m(m+3),
+\]
+a quantile at index at most $m$ suffices. The common-quantile improvement and endpoint reduction of \cite{finite} therefore bound every nonnegative envelope candidate by a restricted diagonal or breakpoint quotient. Negative envelope losses cannot maximize; the restricted candidates contain positive values. Conversely each restricted candidate is bounded by the unrestricted supremum, also at $y=1$ by continuity. This proves equality of the restricted maximum and $\lambda_{m+1}$.
+
+At any fixed endpoint, the loss $1-\rho$ represented by its quotient divided by $m+1$ has form
+\[
+ L_m=\frac{mP-E}{(m+1)(D+mC/2)},
+\]
+where $P,E,D,C$ depend on the endpoint but not on $m$. In the diagonal case,
+\[
+ P=2a_r y(1-y),\quad E=2e_r y(1-y),\quad
+ D=2+2y,\quad C=2[1+(2-a_r)y+a_r y^2].
+\]
+In the breakpoint case, with $a=a_r$, $b=a_l$,
+\begin{align*}
+ P&=y[b+ba(1-y)],& E&=y[e_l+b e_r(1-y)],\\
+ D&=2+(1+3b)y+by^2,& C&=2[1+(1+b+b(1-a)/2)y+b(1+a/2)y^2].
+\end{align*}
+At a positive maximizing candidate, $P>0$, $D>0$, $E\ge0$, and $C>D$. In fact $C-D=2y(1-a_r+a_r y)>0$ for the diagonal, and $C-D=y(1-ba)+b(1+a)y^2>0$ for the breakpoint. Since $r\le m$ and $l\le r$, $E\le(m-1)P/2$. Cross multiplying the difference $L_m-L_{m+1}$ gives numerator
+\[
+ \left(\frac{m-1}{2}P-E\right)[D+C(m+1)]
+       +\frac{P(m+1)}2(C-D)>0.
+\]
+The denominators are positive. Choose a positive maximizing closed endpoint for $\lambda_{m+1}$ from the restricted set; positivity follows from the diagonal test $r=1,y=1/2$. It is a legal endpoint for $m$, so the strict inequality proves $1-\rho_{m+1}<1-\rho_m$ for $m\ge2$.
+For $m=1$, the test $r=l=1,y=3/4$ gives $\lambda_1>62/1000$. For $m=2$, all seven candidate quadratics satisfy $d_{2,r}(y),b_{2,r,l}(y)\le93/1000$ on $[0,1]$. To verify the latter, multiply the denominators by $93/1000$ and subtract the numerators: for $l=0$ the difference is nonnegative by its coefficients; for each of the five other candidates the resulting quadratic has positive leading coefficient and negative discriminant. Thus $\rho_1<0.969\le\rho_2$ as well.
+
+\section{An exact deficit identity}
+For $0\le b,y\le1$, put
+\[
+ F_b(y)=\frac{b y(2-y)}{1+(1+b)y+\tfrac32 b y^2},\quad
+ A(y)=y[(2-y)-F_1(y)(1+\tfrac32y)],\quad
+ C(y)=y(1-y)(1+F_1(y)/2).
+\]
+The identity $c-F_1(y)=(3c+2)(y-y_*)^2/(2D_0(y))$ follows from $c^2+6c=2$. In particular $F_1(y_*)=c$, and $c(1+\tfrac32y_*)=1-y_*$ implies $A(y_*)=y_*>0$.
+
+For a breakpoint in \eqref{eq:b}, write $a=a_r$, $b=a_l$ and denote its denominator by $D_m$. Since $t_j\le m a_j$, its numerator is at most $m b y(2-y)$, while
+\begin{equation}\label{eq:D}
+ \frac{D_m}{m}=D_0(y)-(1-b)y(1+\tfrac32y)+\frac{b(1-a)y(1-y)}2
+                      +\frac{2+(1+3b)y+by^2}{m}.
+\end{equation}
+The latter is at least the denominator of $F_b(y)$, hence $b_{m,r,l}(y)\le F_b(y)\le F_1(y)\le c$. The middle comparison follows from
+\[
+ F_1(y)-F_b(y)=
+ \frac{(1-b)y(2-y)(1+y)}{D_0(y)[1+(1+b)y+\tfrac32by^2]}.
+\]
+On the diagonal, $d_{m,r}(y)\le 2y(1-y)/(1+y+y^2)\le31/100<c$. Since $\lambda_m\to c$, for all sufficiently large $m$ every maximizing endpoint is a breakpoint. Select any maximizing triple $(r_m,l_m,y_m)$. The exact square gap bounds $(y_m-y_*)^2$ by $9(c-\lambda_m)/(3c+2)$, so $y_m\to y_*$. The expression for $F_1-F_b$ and $0<y_*<1$ imply $b\to1$. Because $a\ge b$, $a\to1$ as well. Equation \eqref{eq:D} gives $D_m/m\to D_0(y_*)$.
+
+Define the rescaled parameters
+\[
+ L=\frac{l+1}{\sqrt m},\quad R=\frac{r+1}{\sqrt m},\quad
+ J(a,b,y)=F_1(y)[2+(1+3b)y+by^2]-by-ba y(1-y).
+\]
+Using $1-a_j=1/(j+1)$ and $t_j=a_j[m-(j+1)/2+1]$ in \eqref{eq:b} yields the following \emph{exact} identity for every breakpoint:
+\begin{equation}\label{eq:gap}
+ \sqrt m\,[F_1(y)-b_{m,r,l}(y)]=\frac{\displaystyle
+ A(y)/L+byL/2+b C(y)/R+ba y(1-y)R/2+J(a,b,y)/\sqrt m}{D_m/m}.
+\end{equation}
+To see this directly, multiply the left-hand gap by $D_m$, expand using \eqref{eq:D}, and cancel the term $m[F_1(y)D_0(y)-y(2-y)]$, which is zero. The remaining terms are $m(1-b)A(y)+mb(1-a)C(y)+by(l+1)/2+ba y(1-y)(r+1)/2+J$. Divide by $\sqrt m$ and use the definitions of $L,R$. This exact identity avoids an assumption that the optimizing indices initially have order $\sqrt m$.
+
+\section{Matching lower and upper limits}
+At a maximizing breakpoint, eventually $A(y)>0$, and all the four terms in the numerator of \eqref{eq:gap} are nonnegative apart from the bounded residual $J/\sqrt m$. The arithmetic--geometric mean inequality implies
+\[
+ A(y)/L+byL/2+bC(y)/R+ba y(1-y)R/2
+ \ge 2\sqrt{A(y)by/2}+2\sqrt{bC(y)ba y(1-y)/2}.
+\]
+At the limiting parameters $a=b=1,y=y_*$ the right-hand side equals
+$y_*[\sqrt2+(1-y_*)\sqrt{2+c}]$. Consequently the right-hand side of \eqref{eq:gap}, with the first four terms replaced by their lower bound, converges to $g$. Using $F_1(y)\le c$ proves
+$\liminf\sqrt m(c-\lambda_m)\ge g$.
+
+For the matching upper bound, choose instead
+\[
+ l=\lfloor\sqrt{2m}\rfloor,\qquad r=\lfloor\sqrt{(2+c)m}\rfloor,
+ \qquad y=y_*.
+\]
+For all sufficiently large $m$, $0\le l\le r\le m$, so this is a legal breakpoint. Now $L\to\sqrt2$, $R\to\sqrt{2+c}$, $a,b\to1$; the four terms in \eqref{eq:gap} converge exactly to the arithmetic--geometric mean lower bound. Since $F_1(y_*)=c$ and the candidate is bounded by $\lambda_m$, we get $\limsup\sqrt m(c-\lambda_m)\le g$. The two limits prove Theorem~\ref{th:main}.
+
+\section{Location of every maximizing breakpoint}
+\begin{theorem}\label{th:loc}
+For any sequence of exact maximizing breakpoints $(r_m,l_m,y_m)$ at sufficiently large $m$,
+\[
+ \frac{l_m+1}{\sqrt m}\to\sqrt2,\qquad
+ \frac{r_m+1}{\sqrt m}\to\sqrt{2+c},\qquad
+ y_m-y_*=o(m^{-1/4}).
+\]
+\end{theorem}
+The lower and upper limits just proved imply that the scaled gap $\sqrt m(F_1(y_m)-\lambda_m)$ tends to $g$. Subtracting from the full scaled gap shows $\sqrt m(c-F_1(y_m))\to0$. The exact square-gap identity and $D_0(y_m)\to D_0(y_*)>0$ give the claimed rate for $y_m$.
+
+Furthermore both arithmetic--geometric mean deficits in \eqref{eq:gap} are nonnegative and their sum tends to zero, by multiplying the convergent exact gap by $D_m/m$, then subtracting the convergent residual and both limiting lower bounds. Each deficit thus vanishes. For positive sequences $u_m\to u>0$, $v_m\to v>0$, $s_m>0$ satisfying
+\[
+ \delta_m=u_m/s_m+v_m s_m-2\sqrt{u_m v_m}\to0,
+\]
+the bound $v_ms_m\le\delta_m+2\sqrt{u_mv_m}$ makes $s_m$ bounded above. The identity
+$\delta_m s_m=(\sqrt{u_m}-\sqrt{v_m}s_m)^2$ gives $s_m\to\sqrt{u/v}$. Apply it first with $u_m=A(y_m)$ and $v_m=by_m/2$, and then with $u_m=bC(y_m)$ and $v_m=ba y_m(1-y_m)/2$. The limiting quotients are respectively $2$ and $2+c$. This proves Theorem~\ref{th:loc}, including all choices of maximizers, with no uniqueness assumption at finite $m$.
+
+\paragraph{Formal verification and attribution.}
+The accompanying Lean 4 project uses Lean 4.22.0 and pinned Mathlib. The entrypoint \texttt{ManySureSecondOrderRelease.lean} audits the greatest lower bound for integrable laws, strict monotonicity, the sharp second-order limit, the explicit location $y_*$, and both optimizing-parameter convergence assertions. All use only the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. From \texttt{Lean/}, run \texttt{lake exe cache get} and \texttt{python3 replay.py --jobs 2} to reconstruct the exact source dependency closure. Independent AI-assisted mathematical research commissioned by Maximilien Laval-Mullen; proof development, coding and formalization assistance from OpenAI's ChatGPT agent. No external peer review or priority claim is made.
+
+\begin{thebibliography}{9}
+\bibitem{esfandiari} H. Esfandiari, M. Hajiaghayi, V. Liaghat and M. Monemizadeh. \emph{Prophet Secretary}. SIAM Journal on Discrete Mathematics 31 (2017), doi:10.1137/15M1029394.
+\bibitem{separating} G. Giambartolomei, F. Mallmann-Trenn and R. Saona. \emph{Prophet Inequalities: Separating Random Order from Order Selection}. arXiv:2304.04024.
+\bibitem{online} \emph{Prophet Secretary Against the Online Optimal}. ACM EC 2023, doi:10.1145/3580507.3597736.
+\bibitem{singhal} N. Singhal. \emph{The sharp prophet secretary inequality}. arXiv:2612.26657v2, December 2026.
+\bibitem{first} M. Laval-Mullen. \emph{The Sharp Asymptotic Price of Hidden Random Order with Many Sure Offers}. Working note, December 2026. \url{https://github.com/max-lavalmullen/math/tree/main/sharp-asymptotic-hidden-order-many-sure-offers}.
+\bibitem{finite} M. Laval-Mullen. \emph{The Sharp Price of Hidden Random Order with Any Number of Sure Offers}. Working note, December 2026. \url{https://github.com/max-lavalmullen/math/tree/main/sharp-finite-hidden-order-many-sure-offers}.
+\end{thebibliography}
+\end{document}
