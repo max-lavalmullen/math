@@ -6,6 +6,7 @@ Welcome to my collection of mathematical proofs and research notes. Each problem
 
 ### Optimal stopping and order information
 
+- **[Sharp First-Order Stability of the Three-Offer Order-Information Extremizer under a Fourth Offer](./fourth-offer-local-stability/)** — [PDF](./fourth-offer-local-stability/Fourth_Offer_Local_Stability.pdf) · [LaTeX](./fourth-offer-local-stability/Fourth_Offer_Local_Stability.tex) · [Lean](./fourth-offer-local-stability/Lean/)
 - **[The Sharp Price of Hidden Random Order for Three Independent Offers](./sharp-three-independent-offers/)** — [PDF](./sharp-three-independent-offers/Sharp_Three_Offer_Order_Information.pdf) · [LaTeX](./sharp-three-independent-offers/Sharp_Three_Offer_Order_Information.tex) · [Lean](./sharp-three-independent-offers/Lean/)
 - **[Cardinality-Free Payoff-Cap Approximation for the Price of Hidden Random Order](./cardinality-free-cap-retention/)** — [PDF](./cardinality-free-cap-retention/Cardinality_Free_Cap_Retention.pdf) · [LaTeX](./cardinality-free-cap-retention/Cardinality_Free_Cap_Retention.tex) · [Lean](./cardinality-free-cap-retention/Lean/)
 - **[The Sharp Payoff-Cap Approximation Error for Finite-Horizon Order Information](./sharp-payoff-cap-order-information/)** — [PDF](./sharp-payoff-cap-order-information/Sharp_Payoff_Cap_Approximation.pdf) · [LaTeX](./sharp-payoff-cap-order-information/Sharp_Payoff_Cap_Approximation.tex) · [Lean](./sharp-payoff-cap-order-information/Lean/)
