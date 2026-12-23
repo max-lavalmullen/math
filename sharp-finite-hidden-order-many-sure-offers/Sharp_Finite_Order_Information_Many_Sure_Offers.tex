@@ -1,0 +1,204 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pos}[1]{[#1]_+}
+\title{The Sharp Price of Hidden Random Order with Any Number of Sure Offers}
+\author{Maximilien Laval-Mullen}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Two arbitrary independent nonnegative integrable offers of mean one and $m$ sure unit offers arrive in a uniformly random permutation. We compare optimal stopping with the permutation disclosed at the outset to optimal stopping with the labels revealed only when they arrive. We determine the sharp retention ratio for every integer $m\ge1$ by a finite maximum of explicit algebraic quantities. No positive-mean instance attains the infimum, but three-point marginal laws approach it. A weighted-quantile argument reduces the exact four-parameter optimization to finitely many rational quadratics in one variable; these have closed-form maxima. This complements the sharp asymptotic result for this class. The exact finite-horizon formula, nonattainment, and transfer to integrable laws are formalized in Lean 4.
+\end{abstract}
+
+\section{Result and explicit formula}
+Let $X,Y$ be independent nonnegative integrable random variables with $\E X=\E Y=1$. In addition to these two offers there are $m$ labeled offers equal to one. The order is uniformly random and independent of all offer values. The decision-maker may accept at most one offer, immediately and irrevocably; rejecting all offers pays zero. Let $H_m$ be the optimal expected payoff with arriving labels and values observed, and $R_m$ the expected optimal payoff with the entire permutation announced before any values. The benchmark $R_m$ is neither the prophet's expected maximum nor the value of a decision-maker allowed to choose the order. The latter comparators feature in the order-selection and prophet-secretary literature \cite{separating,bubna,singhal}. Here we isolate the value of order information.
+
+Define $\rho_m=\inf H_m/R_m$, where the infimum is over the two arbitrary unit-mean offers. For integers $0\le j\le m$ set
+\[
+ a_j=\frac{j}{j+1},\quad
+ e_j=\frac{j(j-1)}{2(j+1)},\quad
+ t_j=ma_j-e_j=\frac{j(2m-j+1)}{2(j+1)}.
+\]
+Given coefficients $A,B,C,D,F$ with $A\ge B\ge0$, $C>0$, $D,F\ge0$, let
+\[
+ f(z)=\frac{Az-Bz^2}{C+Dz+Fz^2},\quad
+ P=BC,\quad K=AF+BD,\quad S=AC.
+\]
+Define
+\[
+ z_*=
+ \begin{cases}
+ 1,&S\ge2P+K,\\[2pt]
+ \displaystyle\frac{S}{P+\sqrt{P^2+SK}},&S<2P+K,
+ \end{cases}
+ \qquad M(A,B,C,D,F)=f(z_*).
+\]
+In the second branch the denominator is strictly positive. There are two types of candidate:
+\begin{align*}
+ D_r&=M\bigl(2t_r,2t_r,m+2,2(m+1)-ma_r,ma_r\bigr),\\
+ B_{r,l}&=M\left(
+ t_l+a_l t_r,\ a_l t_r,\ m+2,\right.\\[-2pt]
+ &\hspace{35mm}\left.
+ m+1+a_l(m+2)+\tfrac12a_l(m+2-ma_r),\ 
+ a_l(m+1+\tfrac12ma_r)
+ \right).
+\end{align*}
+Here $1\le r\le m$ and $0\le l\le r$.
+
+\begin{theorem}[Exact finite-horizon order information]\label{th:main}
+For every $m\ge1$,
+\[
+ \boxed{\displaystyle
+ \rho_m=1-\frac{1}{m+1}
+ \max_{1\le r\le m}\left\{D_r,\ \max_{0\le l\le r} B_{r,l}\right\}.}
+\]
+Every actual pair of independent integrable nonnegative unit-mean laws satisfies $H_m/R_m>\rho_m$. The same infimum is obtained over finitely supported laws, including a sequence in which each law has at most three points in its support. When $m=0$, the ratio is one for every pair.
+\end{theorem}
+The maximum runs over at most $m(m+5)/2$ explicit candidates; it requires neither optimization over probability laws nor a numerical certificate. Table~\ref{tab:values} illustrates the result. For $m=1,2$ it agrees with our earlier equal-mean three-offer and two-sure four-offer formulas: $(26+8\sqrt{34})/75$ and $-1/2+3\sqrt6/5$, respectively \cite{three,four}. For large $m$ the prior result gives $(m+1)(1-\rho_m)\to\sqrt{11}-3$ \cite{asymptotic}.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{r r r r}
+\toprule
+$m$ & Sharp $\rho_m$ & $r$ & $l$\\
+\midrule
+1    & 0.9686348688 & 1 & 1\\
+2    & 0.9696938457 & 2 & 1\\
+3    & 0.9717171300 & 2 & 2\\
+5    & 0.9761602889 & 3 & 2\\
+10   & 0.9833859287 & 4 & 4\\
+20   & 0.9896349771 & 6 & 5\\
+50   & 0.9950536841 & 10 & 9\\
+100  & 0.9973194621 & 14 & 13\\
+\bottomrule
+\end{tabular}
+\caption{Illustrative numerical evaluations of the finite algebraic formula. The maximizing branch in these examples is $B_{r,l}$. The theorem, not the numerical evaluations, supplies the guarantee.}
+\label{tab:values}
+\end{table}
+
+\section{Exact reduction to two stop-loss envelopes}
+Write $A_0(s)=\E\max(X,s)$ and $B_0(s)=\E\max(Y,s)$. Set $x=A_0(1)-1$, $y=B_0(1)-1$ and $D_0=2+x+y$. For $1\le j\le m$ put
+\[
+ C_j=A_0(1+a_jy)+B_0(1+a_jx),\quad C=A_0(1+y)+B_0(1+x).
+\]
+Backward induction on the remaining labeled set, and averaging over all announced permutations, respectively give
+\[
+ (m+1)(m+2)H_m=D_0+\sum_{j=1}^m(j+1)C_j,\qquad
+ (m+2)R_m=D_0+\tfrac m2 C.
+\]
+These identities for the actual stopping models were verified in \cite{asymptotic}. Put
+\[
+ k=A_0(1+y)-(1+y),\quad h=B_0(1+x)-(1+x).
+\]
+For actual laws $0\le x,y<1$: the upper inequality is strict because a nonnegative law of positive mean has positive expectation of its minimum with one. Likewise
+\[
+ \max(0,x-(1-x)y)\le k\le x,\qquad
+ \max(0,y-(1-y)x)\le h\le y.
+\]
+The upper bounds follow from the $1$-Lipschitz property of stop-loss functions. For $1\le s\le1+y$,
+\[
+ A_0(s)\ge E_{x,k}(s):=\max(1+xs,s+k).
+\]
+The first term follows by extrapolating the convex stop-loss function from $0,1$; the second follows from its Lipschitz bound between $s$ and $1+y$. The same holds for $B_0$ with $y,h$. The envelopes match the values at both endpoints. Consequently replacing the stopping stages with the envelopes does not increase $H_m$ and leaves $R_m$ unchanged.
+
+Conversely every feasible envelope is approached pointwise by genuine unit-mean three-point laws. For example, mix a unit-mean scaled Bernoulli with positive probability $p=(1-x)/(1-k)$ and one with positive probability $\epsilon$, with mixture weights $1-k,k$. Its stop-loss approaches
+\[
+ (1-k)\max(1+(1-p)s,s)+k(1+s)=E_{x,k}(s)
+\]
+for each fixed nonnegative $s$ as $\epsilon\downarrow0$. At each fixed $m$ the finitely many stage compositions converge. This shows that the envelope optimization is exact as an infimum, not merely a relaxation. The case $x=1$ or $y=1$ is accessible as a limit of feasible parameters below one when needed.
+
+For $1\le j\le m$, define
+\[
+ q_j(x,y)=x-(1-x)a_jy.
+\]
+For the envelopes the scaled loss $\Lambda=(m+1)(1-H_m/R_m)$ is $N/L$, where
+\begin{align}
+ N&=m(x+y-k-h)-\sum_{j=1}^m(j+1)
+ \left(\pos{q_j(x,y)-k}+\pos{q_j(y,x)-h}\right),\label{eq:N}\\
+ L&=2+x+y+\tfrac m2(2+x+y+k+h).\label{eq:L}
+\end{align}
+This follows by subtracting the formulas for the two values and using the explicit maximum in each envelope.
+
+\section{A common weighted quantile}
+Fix $x,y$ and any feasible $k,h$ giving scaled loss $\lambda\ge0$ (negative losses cannot maximize the positive worst-case loss). To maximize $N-\lambda L$, minimize separately in the two envelope offsets expressions of the form
+\[
+ p s+\sum_{j=1}^m(j+1)\pos{q_j-s},
+ \qquad p=m+\frac{m\lambda}{2}.
+\]
+The $q_j$ decrease with $j$. For any $r$ satisfying
+\[
+ \sum_{j<r}(j+1)\le p\le\sum_{j\le r}(j+1),
+\]
+a minimizer over the feasible offset interval is $\max(0,q_r)$. Indeed, to its left the active terms with $j\le r$ have total weight at least $p$; to its right the terms with $j<r$ have weight at most $p$. Truncation at zero and the lower constraint from $q_\infty$ cause no difficulty since $q_r\ge q_\infty$. The same index $r$ works for both offsets. Such an $r$ exists: the prior universal scaled-loss bound is $\lambda\le\sqrt{11}-3<1$, so $0\le p\le m(m+3)/2$. The loss cannot be reduced by taking this common quantile, because $N-\lambda L$ originally vanishes and $L$ is positive after the replacement. Thus it suffices to consider
+\[
+ k=\pos{q_r(x,y)},\qquad h=\pos{q_r(y,x)},\qquad 1\le r\le m.
+\]
+
+\section{Breakpoints and rational quadratics}
+By symmetry suppose $0\le x\le y<1$. Then $q_r(y,x)\ge0$. The signs in the remaining maximum functions can change only at
+\[
+ x=b_l(y):=\frac{a_l y}{1+a_l y},\qquad 0\le l\le r.
+\]
+On each interval between consecutive breakpoints below $b_r(y)$ the first offset is zero, the signs of $q_j(x,y)$ are fixed, and the second offset equals $q_r(y,x)$. On the interval $[b_r(y),y]$ both offsets equal their untruncated quantiles; the signs of $q_j-q_r$ depend only on whether $j\le r$. Thus $N$ and $L$ are affine in $x$ on each such interval. A ratio of affine functions with positive denominator at both endpoints is bounded above by the larger endpoint ratio, by cross multiplication and linear interpolation. This proves it is enough to take $x=y$ or $x=b_l(y)$ for $0\le l\le r$.
+
+For clarity, the weighted sum identity underlying the coefficient formulas is
+\[
+ \sum_{j=1}^m(j+1)\pos{d(a_l-a_j)}=d e_l
+ \quad(0\le l\le m,\ d\ge0).
+\]
+Only $j<l$ contribute, and summing $(j+1)(a_l-a_j)$ gives $e_l$. If $x=y$, equations \eqref{eq:N}--\eqref{eq:L} and this identity yield
+\[
+ N=2t_r y(1-y),\qquad
+ L=m+2+(2(m+1)-ma_r)y+ma_r y^2 .
+\]
+If $x=b_l(y)$, $k=0$ and $h=q_r(y,x)$. Since $x=(1-x)a_l y$, the same summation gives
+\begin{align*}
+ (1+a_l y)N&=y\{t_l+a_l t_r(1-y)\},\\
+ (1+a_l y)L&=m+2+
+ \{m+1+a_l(m+2)+\tfrac12 a_l(m+2-ma_r)\}y\\
+ &\qquad+a_l(m+1+\tfrac12ma_r)y^2.
+\end{align*}
+These are exactly the diagonal and breakpoint coefficient lists of Theorem~\ref{th:main}.
+
+It remains to maximize each rational quadratic. For $0\le u,v\le1$, direct multiplication gives
+\[
+ (Av-Bv^2)(C+Du+Fu^2)-(Au-Bu^2)(C+Dv+Fv^2)
+ =(v-u)\{S-P(u+v)-Kuv\}.
+\]
+If $S\ge2P+K$, take $v=1$. The last expression is nonnegative for every $u\in[0,1]$. Otherwise the stated $z_*$ lies in $(0,1)$ and solves $2Pz_*+Kz_*^2=S$. Taking $v=z_*$ makes the last expression equal to $(z_*-u)^2(P+Kz_*)\ge0$. The maxima on the closed interval are also the suprema on $[0,1)$ by continuity, using $y_n=z_*(1-1/(n+1))$. All coefficient lists satisfy the claimed nonnegativity conditions. The finite maximum of these suprema is the exact scaled loss. Combining the envelope limit with the two actual stopping identities gives the stated sharp infimum, including its finite-law sharpness.
+
+\section{Nonattainment}
+For $m\ge1$ the maximum scaled loss is positive (already the diagonal branch with $r=1$ and $y=1/2$ gives a positive value). If $x=0$ or $y=0$, the corresponding envelope constraints force zero possible scaled loss. Therefore an attaining law would have $0<x\le y<1$.
+
+Suppose first $h<q_m(y,x)$. The latter quantity is strictly positive as $0<x\le y<1$. Increasing $h$ to $q_m(y,x)$ strictly increases $N-\lambda L$ at the original envelope ratio $\lambda$, since every weighted hinge is active throughout the increase and
+\[
+ \sum_{j=1}^m(j+1)-m-m\lambda/2=m(m+1-\lambda)/2>0.
+\]
+The resulting envelope has strictly larger scaled loss. Thus an actual maximizer cannot have $h<q_m(y,x)$.
+
+On the other hand, if $h\ge q_m(y,x)>0$, then $B_0(1+x)>1+x$. For an earlier threshold $s=1+a_m x<1+x$, the stop-loss increment is strictly less than the threshold increment: the event $Y>1+x$ has positive probability and contributes no increase to $\max(Y,t)$ when $t$ moves from $s$ to $1+x$. Hence
+\[
+ B_0(s)>s+h=E_{y,h}(s).
+\]
+The equality on the right follows from $h\ge q_m(y,x)$. The positive weight $m+1$ on this cutoff gives strictly greater actual hidden value than the envelope value, whereas the disclosed value is identical. In either case the actual scaled loss is strictly smaller than the envelope supremum.
+
+The exact finite panel transfer of \cite{asymptotic} preserves both actual stopping values and both means for integrable laws. It follows that nonattainment, as well as the greatest lower bound, holds without bounded support or a continuity assumption. This finishes the theorem.
+
+\paragraph{Formal verification and attribution.}
+The accompanying Lean 4 project uses Lean 4.22.0 and pinned Mathlib. The entrypoint is \texttt{ManySureFiniteRelease.lean}; the eleven final axiom reports, including \texttt{exact\_integrable\_retention} and \texttt{exact\_integrable\_nonattainment}, use only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. From the project's \texttt{Lean/} directory, run \texttt{lake exe cache get} and \texttt{python3 replay.py --jobs 2} to replay all 70 exact source modules. This is independent AI-assisted mathematical research commissioned by Maximilien Laval-Mullen, with proof development, coding and formalization assistance from OpenAI's ChatGPT agent. No external peer review or priority claim is made.
+
+\begin{thebibliography}{9}
+\bibitem{separating} G. Giambartolomei, F. Mallmann-Trenn and R. Saona. \emph{Prophet Inequalities: Separating Random Order from Order Selection}. arXiv:2304.04024.
+\bibitem{bubna} A. Bubna and A. Chiplunkar. \emph{Prophet Inequality: Order Selection Beats Random Order}. ACM EC, 2023. doi:10.1145/3580507.3597687.
+\bibitem{singhal} N. Singhal. \emph{The sharp prophet secretary inequality}. arXiv:2612.26657v2, December 2026.
+\bibitem{three} M. Laval-Mullen. \emph{The Sharp Price of Hidden Random Order for Three Equal-Mean Offers}. Working note, December 2026. \url{https://github.com/max-lavalmullen/math/tree/main/equal-mean-sharp-order-information}.
+\bibitem{four} M. Laval-Mullen. \emph{The Sharp Price of Hidden Random Order for Four Equal-Mean Offers with Two Sure Offers}. Working note, December 2026. \url{https://github.com/max-lavalmullen/math/tree/main/sharp-four-equal-mean-with-two-sure-offers}.
+\bibitem{asymptotic} M. Laval-Mullen. \emph{The Sharp Asymptotic Price of Hidden Random Order with Many Sure Offers}. Working note, December 2026. \url{https://github.com/max-lavalmullen/math/tree/main/sharp-asymptotic-hidden-order-many-sure-offers}.
+\end{thebibliography}
+\end{document}
