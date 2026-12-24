@@ -1,0 +1,93 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\title{Asymptotic Rigidity of Extremal Panels for Hidden Random Order}
+\author{Maximilien Laval-Mullen (project lead)\\Research and formalization with an OpenAI assistant}
+\date{December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+For a finite panel of deterministic nonnegative offers and a single nonnegative integrable random offer arriving in independent uniform random order, compare the optimal online stopping values with and without advance knowledge of the permutation. We derive quantitative necessary conditions for panels approaching the sharp first- and second-order loss. The normalized sure values concentrate at one, the distinguished highest sure value tends to two, and the random law loses its entire normalized first moment to unbounded values. Second-order optimality forces a unique normalized rank-crossing location. These statements concern all integrable laws and permit arbitrary inactive labels.
+\end{abstract}
+\section{Setting}
+An irrevocable stopping rule sees each offer and its identity on arrival. It may take the offer or continue; rejecting everything pays zero. Let $H$ and $R$ be its optimal expected reward when the permutation is respectively hidden until arrival or announced beforehand. Neither policy sees future realizations of the single random offer $X$. This is a different comparator from the expected maximum in the prophet secretary problem \cite{prophet,special}, the computational approximation of the hidden-order optimum \cite{online}, or selecting an order in advance \cite{order}.
+
+Write $F(t)=\E\max(X,t)$, $\mu=F(0)$ and $B$ for the largest sure amount, distinguishing one label realizing it. Retain the $m$ other labels $c_i$ for which $F(c_i)\ge B$ (the active labels). All formulae below refer to these active labels; inactive labels are allowed in $H,R$. Put
+\begin{gather*}
+ x_i=B-\max(c_i,\mu),\quad y_i=F(c_i)-B,\quad
+ d=\frac1m\sum_i x_i,\quad \bar y=\frac1m\sum_i y_i,\\
+ C=\frac{B+F(B)}2,\quad e=C-\frac52d,\quad N=(m+1)(m+2).
+\end{gather*}
+Set $L=m(1-H/R)$. The sharp asymptotic loss over arbitrary one-random-offer panels is $L\le 2/5-2\sqrt{10}/(25\sqrt m)+o(m^{-1/2})$, with matching actual finite-law sequences \cite{second}. This paper concerns necessary structure, not the exact extremizer at each finite horizon.
+
+\section{First-order rigidity}
+\begin{theorem}[Finite necessary bounds]
+For $m\ge1$, $R>0$ and $L\ge\ell>0$, one has $d>0$, $e\ge0$, and
+\[
+ 0\le \frac ed\le \frac{m^2}{N\ell}-\frac52.
+\]
+In addition,
+\begin{align*}
+ d&\le\mu\le d+2e,& 2d&\le B\le2d+2e,&3d&\le F(B)\le3d+2e,\\
+ 0&\le\bar y\le2e/3,& d&\le c_i\quad(1\le i\le m),\\
+ \frac1m\sum_i|c_i-\mu|&\le4e,& \E\min(X,\mu)&\le4e.
+\end{align*}
+For $A\ge1$, $\E\min(X,A\mu)\le4Ae$.
+\end{theorem}
+\begin{proof}
+If $\mu\ge B$ the two values coincide, contrary to $\ell>0$. Otherwise discard inactive labels. This preserves $R$ and can only reduce $H$, so the pruned panel's scaled loss is at least $L$. The averaged recurrence sums of \cite{second} give $N(R-H_{\rm pruned})=\sum_{r=1}^m g_r\le md$ and $R\ge C$. Thus $\ell NR\le m^2d$. Positivity of $R,\ell$ forces $d>0$ and
+\(C\le R\le m^2d/(N\ell).\)
+The two structural inequalities for each active label yield $2d+\bar y\le B$ and $3d+2\bar y\le F(B)$. Consequently $e\ge0$, $B\le2d+2e$, $F(B)\le3d+2e$ and $\bar y\le2e/3$. Subtracting $5d/2$ from the bound on $C$ proves the estimate for $e/d$.
+
+The inequalities $B\le F(c_i)\le \mu+c_i$ and $\max(c_i,\mu)\ge c_i$ give $x_i\le\mu$. Also $x_i\le B-\mu$. Averaging gives $d\le\mu\le B-d\le d+2e$, and activity now implies $c_i\ge B-\mu\ge d$. Since the average of $\max(c_i,\mu)$ is $B-d$, we have
+\[
+ \frac1m\sum_i|c_i-\mu|\le \frac1m\sum_i(c_i-d)+(\mu-d)\le B-2d+\mu-d\le4e.
+\]
+The stop-loss stage is 1-Lipschitz. For each $c_i\ge d$, $B\le F(c_i)\le F(d)+c_i-d$. Taking the average and using $\overline{c_i}\le B-d$ gives $F(d)\ge2d$. As $\mu\ge d$, monotonicity yields $F(\mu)\ge F(d)\ge2d$. The pointwise identity $\min(X,\mu)+\max(X,\mu)=X+\mu$ shows $\E\min(X,\mu)=2\mu-F(\mu)\le2(\mu-d)\le4e$. Finally $\min(X,A\mu)\le A\min(X,\mu)$ pointwise for $A\ge1$ and $X\ge0$.
+\end{proof}
+In particular normalized price errors are bounded by $4e/d$ for $|B/\mu-2|$ and by $6e/d$ for $|F(B)/\mu-3|$, while the two normalized averages in the last line are bounded by $4e/d$. Along any sequence with $m\to\infty$ and $L\to2/5$, take $\ell=L$ eventually. The bound forces $e/d\to0$. Thus the empirical active sure distribution concentrates in mean absolute deviation at one after division by $\mu$; the top sure offer and its stage tend to two and three. For every fixed $A\ge1$, $\E\min(X/\mu,A)\to0$ although $\E(X/\mu)=1$. This precise capped-first-moment statement rules out uniformly integrable extremizing laws. It does not impose a two-point support assumption.
+
+\section{Second-order rigidity of the rank crossing}
+After pruning, let $v_r$ be the uniform average over $r$-subsets $S$ of the scaled clipped revealed continuation increment
+\[
+ V(S)=(r+1)(R_B(S)-B),\qquad
+ R_B(S)=\E_{\pi}\max(B,\text{optimal announced-order value on }S\cup\{X\}).
+\]
+As proved in \cite{second}, $v_r/r$ is nondecreasing. Let $t$ be the first positive rank with $v_t\ge d$. Put $z=\sqrt m$, $b=\sqrt{2/5}$, $\Delta=z(2/5-L)$ and $u=t/z$.
+\begin{theorem}[Quantitative crossing rigidity]
+If $m\ge1$, $R>0$, $0<K$ and $\Delta\le K<z/5$, then $d>0$, $t$ exists, and $0<\Delta$. Moreover
+\[
+ \frac1{90K}\le u\le36K,\qquad
+ (u-b)^2\le72K\left[\Delta\left(\frac52\frac N{m^2}+\frac{90K}{z}\right)-b\right].
+\]
+In particular every sequence with $m\to\infty$ and $\Delta\to2b/5$ satisfies $t/\sqrt m\to b$.
+\end{theorem}
+\begin{proof}
+If $d=0$ the scaled loss is nonpositive. If no crossing occurs, the convex-rank estimate gives $L\le1/5$. Either case contradicts $K<z/5$. The crossing-sum lemma of \cite{second} gives
+\[
+ L\le\frac{m(m+1-t/2)}Q,\qquad Q=\frac52N+\frac{m(m+1)}{2t}-\frac{t-1}2>0.
+\]
+This is valid for the full panel, because pruning can only increase the loss. The exact identity
+\[
+ \frac25Q-m(m+1-t/2)=\frac{m^2}{5t}+\frac{mt}2+2m+\frac m{5t}-\frac t5+\frac{11}5
+\]
+has nonnegative remainder after the first two terms. Multiplication by $z/m^2$ yields the key inequality
+\[
+ \frac1{5u}+\frac u2=b+\frac{(u-b)^2}{2u}\le\Delta\frac Q{m^2}.
+\]
+Here $0<\Delta$, $Q\le3N$ and $N\le6m^2$. Therefore $1/(5u)+u/2\le18K$, whence $1/(90K)\le u\le36K$. Also $Q/m^2\le(5/2)N/m^2+1/t\le(5/2)N/m^2+90K/z$. Hence the squared displacement is bounded by $2u$ times the bracket of the theorem, which is nonnegative; applying $u\le36K$ concludes. If $\Delta\to2b/5$, choose a fixed $K>2b/5$. Eventually $K<z/5$, and the bracket tends to zero, proving the convergence.
+\end{proof}
+The limiting rank crossing has a unique normalized location even when microscopic sure values exhibit symmetry breaking at finite horizons. Neither conclusion determines the full finite profile or the third-order price expansion.
+
+\section{Formal verification}
+The accompanying self-contained project was replayed on Lean 4.22.0 with pinned Mathlib: 76 source modules, including the 18 final named statements, with 257 named axiom reports. All reported dependencies are among \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The actual-integrable finite bounds, capped-moment inequality, scalar crossing and limit estimates are included. The independent finite-panel rational checker is supplementary, not a substitute for proof. See the accompanying README for exact sources and replay instructions. No external peer review is claimed.
+\begin{thebibliography}{9}
+\bibitem{prophet} H. Esfandiari et al., \emph{Prophet Secretary}, SIAM J. Discrete Math. 31 (2017), \url{https://doi.org/10.1137/15M1029394}.
+\bibitem{special} S. Li, Z. Liang, and J. Ye, \emph{Prophet Secretary with One Special Item}, December 2026, \url{https://arxiv.org/abs/2612.24472}. The special item is deterministic and the other items i.i.d.; the comparator is the expected maximum.
+\bibitem{online} P. D\"utting, E. Gergatsouli, R. Rezvan, Y. Teng, and A. Tsigonias-Dimitriadis, \emph{Prophet Secretary Against the Online Optimal}, EC 2023, \url{https://doi.org/10.1145/3580507.3597736}.
+\bibitem{order} A. Bubna and A. Chiplunkar, \emph{Prophet Inequality: Order Selection Beats Random Order}, EC 2023, \url{https://arxiv.org/abs/2211.04145}.
+\bibitem{second} M. Laval-Mullen (project lead), \emph{The Sharp Second-Order Price of Hidden Random Order with One Random Offer and Arbitrary Sure Offers}, December 2026, \url{https://github.com/max-lavalmullen/math/tree/5e62f138fc9e6b03e82a3c8891a720a138e37f1b/second-order-active-sure-offers}.
+\end{thebibliography}
+\end{document}
