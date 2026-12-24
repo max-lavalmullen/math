@@ -1,0 +1,26 @@
+import MathProofs.OrderValueSureSymmetry.InfiniteGroupWitness
+#print axioms OrderValue.HeterogeneousSure.hidden_nonempty_ge_cap
+#print axioms OrderValue.HeterogeneousSure.active_H_gap_eq
+#print axioms OrderValue.HeterogeneousSure.subsetG_eq_min
+#print axioms OrderValue.HeterogeneousSure.subsetV_group_closed
+#print axioms OrderValue.HeterogeneousSure.inverse_count_incidence
+#print axioms OrderValue.HeterogeneousSure.inverse_count_sum_le
+#print axioms OrderValue.HeterogeneousSure.inverse_count_average_le
+#print axioms OrderValue.HeterogeneousSure.miss_count_average
+#print axioms OrderValue.HeterogeneousSure.chooseRatio_step
+#print axioms OrderValue.HeterogeneousSure.chooseRatio_sum
+#print axioms OrderValue.HeterogeneousSure.group_count_mean
+#print axioms OrderValue.HeterogeneousSure.group_min_small
+#print axioms OrderValue.HeterogeneousSure.group_min_large
+#print axioms OrderValue.HeterogeneousSure.groupGap_avg_lower
+#print axioms OrderValue.HeterogeneousSure.sum_capped_rank
+#print axioms OrderValue.HeterogeneousSure.sum_small_count
+#print axioms OrderValue.HeterogeneousSure.groupGap_sum_lower
+#print axioms OrderValue.HeterogeneousSure.group_actual_estimates
+#print axioms OrderValue.HeterogeneousSure.repeated_scaled_second_order
+#print axioms OrderValue.HeterogeneousSure.heterogeneous_strict_numeric
+#print axioms OrderValue.HeterogeneousSure.group_numeric_lower
+#print axioms OrderValue.HeterogeneousSure.group_numeric_positive
+#print axioms OrderValue.HeterogeneousSure.group_numeric_retention
+#print axioms OrderValue.HeterogeneousSure.repeated_family_second_order
+#print axioms OrderValue.HeterogeneousSure.infinite_heterogeneous_witness

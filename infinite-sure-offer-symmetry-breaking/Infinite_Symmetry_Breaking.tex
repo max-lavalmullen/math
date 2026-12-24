@@ -1,0 +1,125 @@
+\documentclass[10pt]{article}
+\usepackage[top=.55in,bottom=.55in,left=.82in,right=.82in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\title{Infinite Symmetry Breaking in the Price of Hidden Random Order}
+\author{Maximilien Laval-Mullen (project lead)\\ Research and formalization with an OpenAI assistant}
+\date{December 2026}
+\begin{document}
+\maketitle
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt minus 1pt}
+\setlength{\belowdisplayshortskip}{3pt plus 1pt minus 1pt}
+\begin{abstract}
+For every integer $k\ge20$, we construct an actual finite panel with one two-point random offer and $k^4+1$ deterministic offers whose loss from hidden rather than announced random order exceeds that of every panel with $k^4$ identical lower deterministic offers. The separation occurs at second order: the scaled loss of the repeated-lower family is at most $2/5-2/(5k^2)$, whereas our explicit heterogeneous panel exceeds that bound. The proof uses exact count-group stopping recurrences and weighted deletion incidence, rather than a numerical optimization of a selected finite horizon.
+\end{abstract}
+\section{Model and result}
+An independent collection of labeled offers arrives in uniformly random order. The decision maker sees the current label and payoff and either accepts immediately or rejects irrevocably; at most one offer can be accepted, and rejection of all offers pays zero. Let $H$ and $R$ be the optimal expected rewards when the permutation is hidden until labels arrive or announced in advance, respectively. Neither decision maker sees future payoff realizations. This is a comparison of two information structures under the same random permutation, not selection of a favorable order or comparison with the hindsight prophet \cite{agrawal,orderselection}.
+\begin{theorem}
+Let $k\ge20$ be an integer and $m=k^4$. For every finite nonnegative random offer and every repeated-lower panel, consisting of $m$ equal lower sure offers and one highest sure offer, its loss $\ell=1-H/R$ when $R>0$ satisfies
+\[
+ m\ell\le\frac25-\frac{2}{5k^2}.
+\]
+In contrast, an actual finite panel with exactly $m$ active lower labels satisfies
+\[
+ m\ell>\frac25-\frac{2}{5k^2}.
+\]
+Explicitly, take $X=k^6$ with probability $k^{-6}$ and zero otherwise, one highest sure offer $B=2-k^{-6}$, $k^3$ lower sure offers $1+k^{-2}$, and $k^4-k^3$ lower sure offers $1$. Thus heterogeneous lower sure values improve on the entire repeated-lower finite-law family at infinitely many horizons.
+\end{theorem}
+This strengthens the earlier finite-horizon symmetry-breaking example \cite{prior}. It does not characterize the unrestricted second-order optimum, the earliest horizon of symmetry breaking, or the multiple-random-offer case.
+\section{The repeated-lower comparison}
+Our earlier repeated-lower family theorem in \cite{prior} gives the exact maximum (as a supremum) of $\ell$ for $m$ equal lower sure offers as $\max_{0\le j\le m}L_m(j)$, where
+\[
+ L_m(j)=\frac{j(2m-j+1)}{(m+1)((5m+10)j+4m+6)}.
+\]
+Let $z=k^2$, so $m=z^2$. For $0\le j\le m$, the numerator is nonnegative, hence
+\[
+ mL_m(j)\le\frac{j(2m-j+1)}{(5m+10)j+4m+6}
+ \le \frac25-\frac{2}{5z}.
+\]
+The last comparison follows on multiplying positive denominators: the difference of the right and left cross-products is
+\[
+ 5z(j-z)^2+(15z-20)j+(3z-8)z^2+12(z-1)\ge0
+\]
+for $z\ge4$. This bound covers all cutoffs, hence every finite-law repeated-lower panel, independently of the shape of the random offer.
+\section{Exact subset gaps}
+Write $p=k^{-6}$, $q=1-p$, $s=k^{-2}$, and $F(t)=\E\max(X,t)$. On $[0,k^6]$, $F(t)=1+qt$. Let $B=1+q$, and the two lower levels be $d=1$, $a=1+s$. Every lower label is active, since $F(d)=B$ and $F(a)\ge B$. Moreover $2a\le B+d$, so the hidden value of any nonempty lower subset together with $X$ is at least $a$. Indeed a singleton has value $(F(c_i)+\max(c_i,1))/2\ge(B+d)/2\ge a$; the hidden recurrence propagates this lower bound to larger subsets. Consequently accepting a lower sure label never strictly improves on continuation when a nonempty lower subset remains.
+
+ For a subset $S$ of the lower labels let $r=|S|$, $I=I(S)$ count its high lower labels, $H(S)$ be the hidden value without the highest sure offer, and $R_B(S)$ the announced value clipped below at $B$ without that offer. Let $H^+(S),R^+(S)$ denote the full values with the highest sure offer. Define
+\begin{align*}
+ V(S)&=(r+1)(R_B(S)-B),\\
+ G(S)&=(r+1)(R_B(S)-\max(B,H(S))),\\
+ D(S)&=(r+1)(r+2)(R^+(S)-H^+(S)),\\
+ E(S)&=(r+1)(r+2)(R^+(S)-C),\qquad C=(B+F(B))/2.
+\end{align*}
+At the empty set, $V,D,E$ vanish. The exact deletion recurrences for nonempty $S$, derived by conditioning on the first arrival \cite{prior}, are
+\[
+ V(S)=F(\max_{i\in S}c_i)-B+\frac1r\sum_{i\in S}V(S-i),\quad
+ D(S)=G(S)+\frac1r\sum_{i\in S}D(S-i),
+\]
+and $E(S)=V(S)+r^{-1}\sum_{i\in S}E(S-i)$. For the two lower types, the $V$ recurrence solves exactly to
+\[
+ V(S)=(r+1)qs\frac{I}{I+1}.
+\]
+For $I=0$ it vanishes; otherwise substitute the candidate into the recurrence, separating the $I$ deletions of a high label and $r-I$ deletions of a low label. Since no lower clamp binds on nonempty suffixes, the hidden gap recurrence is also an equality:
+\[
+ (r+1)(R_B(S)-H(S))=r^{-1}\sum_{i\in S}(B-c_i)=q-sI/r .
+\]
+The singleton identity starts the induction, and the arithmetic mean of the means over all one-label deletions is the original mean. Clipping the hidden value below at $B$ merely takes the minimum with $V$, so
+\begin{equation}
+ G(S)=\min\left((r+1)qs\frac{I}{I+1},\ q-sI/r\right).\label{gap}
+\end{equation}
+Let $\E_r$ denote averaging over uniformly chosen size-$r$ subsets of the $m$ lower labels. Each one-label deletion gives a uniform subset of size $r-1$. Averaging the recurrences and iterating yields, for $N=(m+1)(m+2)$,
+\begin{equation}
+ N(R-H)=\sum_{r=1}^m\E_r G(S),\qquad
+ N(R-C)=\sum_{r=1}^m\E_r V(S).\label{sum}
+\end{equation}
+As $I\le r$, $V(S)\le rqs$ and therefore $R\le C+s/2\le 5/2+s/2$.
+
+\section{Two exact incidence estimates}
+Put $A=k^3$ and $b=m-A$. The uniform subset count $I$ satisfies $\E_r I=rA/m$, by double-counting membership of a fixed label. We use two stronger exact combinatorial facts:
+\begin{align}
+ \E_r\frac1{I+1}&\le\frac{m+1}{(A+1)(r+1)},\label{inv}\\
+ \sum_{r=1}^m\Pr_r(I=0)&=\frac b{A+1}.\label{miss}
+\end{align}
+For \eqref{inv}, count pairs consisting of an $(r+1)$-subset $T$ and a marked high label $i\in T$, weighting the pair by $1/I(T)$. Each $T$ contributes $1$ if it hits a high label and $0$ otherwise. Equivalently delete $i$ and sum over size-$r$ subsets $S$. The latter contribution is $(A-I(S))/(I(S)+1)=(A+1)/(I(S)+1)-1$. Thus $(A+1)\sum_{|S|=r}(I(S)+1)^{-1}\le\binom mr+\binom m{r+1}=\binom{m+1}{r+1}$, proving \eqref{inv}. For \eqref{miss}, write $u_r=\binom br/\binom mr$ for $0\le r\le m$ and $u_{m+1}=0$. Then $(m-r)u_{r+1}=(b-r)u_r$ (both sides zero for $r>b$), so $(A+1)u_r=(m-r+1)u_r-(m-r)u_{r+1}$. Summing from $r=1$ gives $m u_1=b$, as asserted.
+
+\section{A uniform strictly larger loss}
+For $r\le2z$, \eqref{gap} gives the pointwise lower bound
+\[
+ G(S)\ge q\min(1,sr)-qs\frac{r+1}{I+1}-sI/r .
+\]
+For $r>2z$, whenever $I\ge1$, $(r+1)sI/(I+1)>1$, and hence
+$G(S)\ge q(1-\mathbf1_{I=0})-sI/r$ (also true for $I=0$).
+By \eqref{inv} the total reciprocal penalty over the first $2z$ ranks is at most $2q(m+1)/(A+1)$. By \eqref{miss} the total no-hit penalty is at most $qb/(A+1)$; allowing it on all ranks can only reduce the lower bound. Finally the sum of $s\E_r I/r$ equals $sA$. Because $s=1/z$,
+\[
+ \sum_{r=1}^m\min(1,sr)=m-\frac{z-1}2.
+\]
+Together these give
+\begin{align*}
+ N(R-H)&\ge q\left(m-\frac{z-1}2-\frac{2(m+1)}{A+1}-\frac b{A+1}\right)-sA\\
+ &\ge m-\frac z2-4k-\frac12.
+\end{align*}
+The second estimate uses $(m+1)/(A+1)\le k$, $b/(A+1)\le k$, $sA=k$, $p m=k^{-2}\le1$. Our numerator lower bound is positive for $k\ge20$, while $R>0$ and $R\le 5/2+s/2$. Consequently
+\[
+ m\ell \ge \frac{k^4(k^4-k^2/2-4k-1/2)}
+ {(k^4+1)(k^4+2)(5/2+1/(2k^2))}
+ >\frac25-\frac{2}{5k^2}.
+\]
+After multiplying positive denominators the strict inequality reduces to positivity of
+\[
+ k^8(3k^2-40k-33)+k^4(24k^2-14)+16k^2+4,
+\]
+which holds for every $k\ge20$. This proves the claimed infinite separation.
+
+\section{Verification and scope}
+The associated Lean 4 project proves the exact subset gap, weighted-deletion reciprocal and zero-hit identities, the lower and upper estimates, and the finite-law construction at arbitrary integer $k\ge20$. The repeated-family bound is instantiated from its exact finite-law maximum theorem. The final statements apply to actual labeled panels, not only to relaxed recurrences; the independently replayed source closure and standard-axiom audit accompany the paper. The result is AI-assisted independent mathematical research, not a claim of external peer review.
+\begin{thebibliography}{9}
+\bibitem{agrawal} S. Agrawal, J. Sethuraman, and X. Zhang, \emph{On Optimal Ordering in the Optimal Stopping Problem}, EC 2020, \url{https://arxiv.org/abs/1911.05096}.
+\bibitem{orderselection} \emph{Prophet Inequality: Order selection beats random order}, EC 2023, \url{https://doi.org/10.1145/3580507.3597687}.
+\bibitem{prior} M. Laval-Mullen, project led independent research, \emph{The Sharp Price of Hidden Random Order with One Random Offer and Arbitrary Sure Offers}, \emph{Exact Active-Cardinality Bounds and the All-Horizon Asymptotic Price of Hidden Random Order}, and \emph{Symmetry Breaking in the Price of Hidden Random Order}, December 2026. \url{https://github.com/max-lavalmullen/math}.
+\end{thebibliography}
+\end{document}
