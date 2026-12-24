@@ -1,0 +1,160 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.82in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pp}[1]{(#1)_+}
+\title{The Fourth-Order Cost of Two-Level Hidden-Order Stopping Panels}
+\author{Maximilien Laval-Mullen (project lead)\\Research and formalization with an OpenAI assistant}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the fourth-order cost of an explicit, optimally scaled two-level family in the one-random-offer stopping problem. Let $m$ be the number of active sure labels other than a largest sure amount, $u=m^{-1/4}$, $b=\sqrt{2/5}$ and $\alpha=\sqrt b$. For any fixed nonnegative shift $s$, the fourth-order cost converges to $-12/25+(s-\alpha/b)^2/(5b)$. Furthermore, no integer parameter sequence in this family with leading optimal width and high-label density improves on $-12/25$, even when its rescaled shifts are unbounded. A finite-population reciprocal estimate gives an exact constant-order clipping correction without a central limit theorem. The results are verified in Lean 4. We do not assert that the fourth-order coefficient is sharp over arbitrary sure-offer populations or arbitrary random-offer laws.
+\end{abstract}
+
+\section{Model and result}
+Let $H$ and $R$ denote the optimal expected stopping payoffs with a uniform arrival permutation hidden and announced in advance, respectively. In either case, observations are seen sequentially, and the decision maker can stop once. The advance information is the label permutation, not the realized random value; thus this comparison differs from the prophet secretary model \cite{secretary}. The exact third-order result and the rigidity theorem for one random offer plus heterogeneous sure offers are given in \cite{third,rigidity}.
+
+Set $w=m^{1/4}$, $u=1/w$, $b=\sqrt{2/5}$ and $\alpha=\sqrt b$. Our explicit normalized family has one random offer $X$ taking the value $u^{-8}$ with probability $u^8$ and zero otherwise. Put $q=1-u^8$. There is a largest sure amount $B=1+q$, and among the remaining $m$ sure amounts there are $a$ copies of $1+1/t$ and $m-a$ copies of $1$, with integers $4\le t\le m$ and $1\le a<m$. All these $m$ labels are active, since $F(c)=\E\max(X,c)=1+qc$ on $[0,B]$ and $F(1)=B$. For these panels let
+\[
+ v=t u^2,\qquad h=a u^3,\qquad
+ \mathcal C_4=\frac{2/5-m(1-H/R)-(2b/5)u^2-(4/(5\alpha))u^3}{u^4}.
+\]
+\begin{theorem}[Exact shifted witness and within-class optimality]\label{main}
+For every $s\ge0$, let $t=\lfloor b w^2+s w\rfloor$ and $a=\lfloor\alpha w^3\rfloor$. For all sufficiently large integers $m$ the described panel is valid, and
+\[
+ \mathcal C_4\longrightarrow -\frac{12}{25}+\frac{(s-\alpha/b)^2}{5b}.
+\]
+In particular the optimum among these shifts occurs uniquely at $s=\alpha/b$ and has limit $-12/25$.
+
+More generally, for arbitrary integer sequences $t,a$ with $v\to b$ and $h\to\alpha$, the normalized two-level family above satisfies
+\[
+ \liminf_{m\to\infty}\mathcal C_4\ \ge\ -\frac{12}{25}.
+\]
+The latter assertion makes no rate assumption on $v-b$ or $h-\alpha$.
+\end{theorem}
+All the asymptotics concern integer $m\to\infty$, not only a selected subsequence of perfect powers. The sharp fourth-order lower bound for arbitrary panels remains a distinct question.
+
+\section{Exact finite-population identities}
+For $1\le r\le m$ choose a uniform $r$-subset of the lower sure labels; let $I_r$ be its number of high labels. Its increment supply and average deficit, respectively, are
+\[
+ V_r=q\frac{r+1}{t}\frac{I_r}{I_r+1},\qquad
+ D_r=q-\frac{I_r}{tr}.
+\]
+The exact dynamic-programming rank identities are
+\begin{equation}\label{payoffs}
+ N(R-H)=g:=\sum_{r=1}^m\E\min(V_r,D_r),\qquad
+ R=\frac{1+q+1+q(1+q)}2+\frac{\sum_{r=1}^m\E V_r}{N},\quad
+ N=(m+1)(m+2).
+\end{equation}
+For clarity, these use the rank recursions in \cite{third,rigidity}: conditional on a subset of $r$ lower sure labels, the summed revealed surplus equals the expected contribution of its prefix maxima. The expected number of nonempty prefixes containing a high label is $(r+1)I_r/(I_r+1)$, since the expected first position among $I_r$ distinguished labels is $(r+1)/(I_r+1)$ (with the empty-high case giving zero contribution). The subset surplus above $B$ is thus $V_r$. The corresponding gap increment is $\min(V_r,D_r)$, because every lower sure amount is dominated by the nonempty hidden continuation; indeed the continuation is at least $(2+q)/2\ge1+1/t$ for $t\ge4$ and $q\ge1/2$. Averaging the deletion recurrence telescopes to \eqref{payoffs}, with the two-label base $(B+F(B))/2$. The full subset recurrence, including the domination argument, is kernel-checked as \texttt{group\_actual\_exact\_payoffs}.
+
+Write $J_r=\binom{m-a}{r+1}/\binom{m+1}{r+1}$, with the convention that a binomial coefficient outside its support is zero. Hypergeometric averaging gives
+\[
+ \E\frac1{1+I_r}=\frac{m+1}{(a+1)(r+1)}(1-J_r),\quad
+ \E I_r=ra/m.
+\]
+The first formula follows by replacing $\binom ai/(i+1)$ by $\binom{a+1}{i+1}/(a+1)$ in the hypergeometric sum and extending the sum to include the missing index zero. For $k\le m$ put
+\[
+ M_k=\sum_{r=1}^k J_r
+ =\frac{m+2}{a+2}\left(1-\frac{\binom{m-a}{k+2}}{\binom{m+2}{k+2}}\right)-1-\frac{m-a}{m+1}.
+\]
+This identity is a telescoping ratio of binomial coefficients. In particular $M_m=(m+2)/(a+2)-1-(m-a)/(m+1)$.
+
+Define the two clipping errors
+\[
+ K_-=\sum_{r=1}^t\E\pp{V_r-D_r},\qquad
+ K_+=\sum_{r=t+1}^m\E\pp{D_r-V_r},\qquad K=K_-+K_+.
+\]
+Using the exact reciprocal sum and $\sum_{r=1}^k(r+1)=k(k+3)/2$ gives
+\begin{align}
+ g&=q\frac{t+3}{2}-q\frac{m+1}{a+1}
+    +\frac{q(m+1)}{t(a+1)}M_t\notag
+    \\ &\quad+(m-t)\left(q-\frac{a}{tm}\right)-K,\\
+ \sum_{r=1}^m\E V_r&=\frac{qm(m+3)}{2t}
+    -\frac{qm(m+1)}{t(a+1)}
+    +\frac{q(m+1)}{t(a+1)}M_m.\label{allV}
+\end{align}
+The offset $+3$ in the low-rank sum is necessary for the fourth-order constant.
+
+\section{Clipping correction at constant scale}
+\begin{lemma}\label{clip}
+If $v=t u^2\to b$ and $h=a u^3\to\alpha$, then
+\[
+ uM_t,\ uM_m\to1/\alpha,\qquad K_-\to0,\qquad K_+\to\frac{1}{2b\alpha^2}.
+\]
+\end{lemma}
+\begin{proof}
+The no-hit probability in $M_t$ is at most
+$[1+(t+2)(a+2)/(m+2)]^{-1}$: each factor in its falling-factorial product is at most $(m-a)/(m+2)$, and $(1-x)^k\le(1+kx)^{-1}$ for $0\le x\le1$. This vanishes, and the formulas for $M_t,M_m$ give the first limits. For $r<t$, $V_r\le q$ and $\pp{V_r-D_r}\le I_r/(tr)$; for $r=t$ add at most $q/t$. Thus $K_-\le a/m+q/t\to0$.
+
+For $r\ge t+1$ write $S=qm/(ta)$, $d=q/t$, $\eta=m/(at)$. Define $\mu=ra/m+1$ and
+\[
+ B_r=\frac{\mu(m+1)}{(a+1)(r+1)},\qquad
+ A_r=\frac{q(r+1)}{t\mu}.
+\]
+Direct algebra gives $0\le B_r-1\le\eta$, $0\le A_r\le S$ and $S-A_r\le S\eta$. For $y=(I_r+1)/\mu$ we have $\E y=1$, $\E(1/y)\le B_r$. The elementary inequality
+\[
+ |1/y-1|\le\frac{\varepsilon}{y}+\frac{y+1/y-2}{4\varepsilon},\qquad\varepsilon>0,
+\]
+follows by expanding $(|1-y|-2\varepsilon)^2\ge0$. Taking expectations bounds the relative reciprocal error by $\varepsilon B_r+(B_r-1)/(4\varepsilon)$. Since $x\mapsto\pp{x}$ is 1-Lipschitz and
+\[
+ D_r-V_r=A_r\frac{\mu}{I_r+1}-d(r+1-t)-\frac{I_r}{tr},
+\]
+the expected high clipping at each rank differs from $\pp{S-d(r+1-t)}$ by at most
+\begin{equation}\label{cliperr}
+ S[\varepsilon(1+\eta)+\eta/(4\varepsilon)+\eta]+a/(tm).
+\end{equation}
+
+The high tail is summable. Put $C=6q(m+1)(m+2)(m+3)/(t(a+1)(a+2)(a+3))$. If $r>t$, $D_r-V_r\le q(A-H)$ with $A=(r+1)/(t(I_r+1))$ and $H=(r+1-t)/t>0$. Pointwise $(A-H)_+\le A^3/H^2$. The factorial moment bound
+\[
+ \E[(I_r+1)^{-3}]\le
+ \frac{6(m+1)(m+2)(m+3)}{(a+1)(a+2)(a+3)(r+1)(r+2)(r+3)}
+\]
+follows by $1/(i+1)^3\le6/((i+1)(i+2)(i+3))$ and summing the shifted hypergeometric mass. Consequently the expected high clipping is at most $C/(r+1-t)^2$.
+
+For a prefix of $n$ high ranks containing the crossing of the deterministic triangular profile, its sum is $kS-dk(k+3)/2$ when there are $k$ terms up to the crossing, where $d(k+1)\le S\le d(k+2)$. Its absolute difference from $S^2/(2d)$ is at most $3S/2+2d$. Summing \eqref{cliperr} and the tail yields
+\[
+ \left|K_+-\frac{S^2}{2d}\right|
+ \le n\{S[\varepsilon(1+\eta)+\eta/(4\varepsilon)+\eta]+a/(tm)\}
+          +3S/2+2d+C/(n+1).
+\]
+Choose $c=u^{1/4}$, $n=\lfloor c^{-5}\rfloor$, $\varepsilon=c^2$. Eventually $n\le m-t$ and $S/d=m/a\le n+1$. The orders $S=O(c^4)$, $\eta=O(c^4)$, $a/(tm)=O(c^{12})$, $d=O(c^8)$ and $C=O(c^{-4})$ show the bound tends to zero. Finally $S^2/(2d)=qm^2/(2ta^2)\to1/(2b\alpha^2)$.
+\end{proof}
+
+\section{The fourth-order calculation}
+Let $L=uM_t$, $M=uM_m$, $D_0=(1+u^4)(1+2u^4)$. Exactly, not merely as a formal Taylor series,
+\begin{align*}
+ u^4g&=1-\frac{vu^2}{2}-\left(\frac1h+\frac hv\right)u^3+g_4u^4,\\
+ R&=5/2+\frac{u^2}{2v}+R_4u^4,\\
+ g_4&=-u^4+\frac{vu^6}{2}+\frac{3q}{2}
+ \\ &\quad +\frac{u^2+h(-u^3+u^7+u^{11})}{h(h+u^3)}
+ \\ &\quad +\frac{q(1+u^4)L}{v(h+u^3)}+hu-K,\\
+ R_4&=-2u^4+\frac{u^{12}}2-\frac{3u^6+3u^{10}}{2vD_0}
+ \\ &\quad -\frac{q(1+u^4)u}{v(h+u^3)D_0}
+ +\frac{q(1+u^4)M u^4}{v(h+u^3)D_0}.
+\end{align*}
+These follow by substitution into \eqref{allV} and \eqref{payoffs}. By Lemma \ref{clip}, $g_4\to3/2+1/(2b\alpha^2)$ and $R_4\to0$.
+
+Put $d_4=R_4+3R+2u^4R$, so $D_0R=5/2+u^2/(2v)+d_4u^4=:D$ with $d_4\to15/2$. The normalized price satisfies $m(1-H/R)=u^4g/D$. Writing $x=(v-b)/u$, exact cancellation yields
+\begin{align}
+ D\mathcal C_4={}&\frac{(x-h/b)^2}{2v}+\frac{(h-\alpha)^2}{bhu}
+ -\frac{h^2}{2vb^2}+\frac25d_4-g_4-\frac{b}{5v}\notag
+ \\ &\quad -\frac{2u}{5\alpha v}
+ -\left(\frac{2b}{5}u^2+\frac4{5\alpha}u^3\right)d_4.\label{cancellation}
+\end{align}
+The identity uses $b^2=2/5$ and $\alpha^2=b$. The remaining terms (beginning with $-h^2/(2vb^2)$), divided by $D$, converge to $-12/25$. Since the two squares are nonnegative, the general lower bound follows. For the rounded shifted family $x\to s$ and $(h-\alpha)^2/u\to0$ by the floor errors bounded by one; dividing the surviving square by $D\to5/2$ gives $(s-\alpha/b)^2/(5b)$. This proves Theorem \ref{main}. 
+
+\section*{Reproducibility and scope}
+The associated Lean project contains the exact rank identities, reciprocal and cubic bounds, finite triangular approximation, integer-parameter validity, all remainder identities and convergence, and the two final claims \texttt{actual\_fourth\_order\_matching} and \texttt{fourthGeneric\_eventual\_lower}. The latter covers all integer sequences with the specified leading scales; \texttt{fourthGeneric\_actual\_price\_shape} establishes realizability by the prescribed two-point law and sure amounts. The source and a supplementary exact-arithmetic checker are provided in the repository. This is AI-assisted independent research, commissioned and directed by Maximilien Laval-Mullen; it is not externally peer reviewed.
+
+\begin{thebibliography}{9}
+\bibitem{third} M. Laval-Mullen (project lead), Research with an OpenAI assistant, \emph{The Exact Third-Order Price of Hidden Random Order}, 2026. \url{https://github.com/max-lavalmullen/math/tree/main/exact-third-order-price}.
+\bibitem{rigidity} M. Laval-Mullen (project lead), Research with an OpenAI assistant, \emph{Rigidity of Sharp Hidden-Order Stopping Panels}, 2026. \url{https://github.com/max-lavalmullen/math/tree/main/sharp-hidden-order-rigidity}.
+\bibitem{secretary} H. Esfandiari, M. Hajiaghayi, V. Liaghat and M. Monemizadeh, \emph{Prophet Secretary}, SIAM J. Discrete Math. 31 (2017), 1685--1701. \href{https://doi.org/10.1137/15M1029394}{doi:10.1137/15M1029394}.
+\end{thebibliography}
+\end{document}
