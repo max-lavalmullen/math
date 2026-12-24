@@ -1,0 +1,112 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+\title{The Sharp Price of Hidden Random Order at the First Symmetry-Breaking Cardinality}
+\author{Maximilien Laval-Mullen (project lead)\\Research and formalization with an OpenAI assistant}
+\date{December 2026}
+\maketitle
+\begin{abstract}
+For a uniformly random labelled order of one arbitrary nonnegative integrable offer and finitely many sure offers, the first active cardinality at which repeated lower sure values cease to be extremal is 42. We determine the exact heterogeneous optimum at that cardinality, an infimal hidden-to-announced retention of approximately $99.25913\%$. Three count-partition cuts and the strengthened stop-loss secant inequality give a sharp rational upper certificate for loss. The matching limit uses eleven sure values $2231/2196$, thirty-one values 1, the highest sure value $17/9$, and a rare-spike two-point random offer. The exact limiting recurrence table and the perturbation bound transport it to genuine finite distributions; no unattained relaxed stage is asserted to be a random law. The retention infimum is not attained by any actual panel with positive announced value. The proof is independently reproducible in Lean 4 and exact rational arithmetic.
+\end{abstract}
+\section{Result and setting}
+The decision-maker is presented a finite, uniformly randomly permuted list of labelled, independent offers, of which exactly one is a nonnegative integrable random variable $X$ and the rest are sure amounts. On each arrival one may accept and stop, or reject irrevocably; rejection of all offers pays zero. Let $H$ and $R$ be the optimal expected rewards, respectively when the permutation is hidden and when it is revealed before values arrive. This differs from a comparison with an omniscient prophet or the choice of a preferred order \cite{orderselection,prophet}.
+Write $F(t)=\mathbb E\max(X,t)$ and $\mu=F(0)$. Distinguish a highest sure label of value $B$, and call a remaining sure label of value $c$ active if $F(c)\ge B$. Our preceding results determine the exact extremal retention for 1--41 active lower labels and show that the first strict separation from the repeated-lower family is 42 \cite{threshold}. Here we solve the unrestricted heterogeneous problem at that very cardinality.
+\begin{theorem}
+Over all such panels with exactly 42 active lower sure labels and positive $R$,
+\[
+ \inf\frac HR=\rho_*:=\frac{45406349082953}{45745262998392}
+ \quad\text{and}\quad
+ \sup\left(1-\frac HR\right)=\frac{338913915439}{45745262998392}.
+\]
+These bounds are sharp through finite two-point laws with 44 labelled offers, and the infimum is not attained when $R>0$. No restriction on the other (inactive) sure labels or the integrable random law is needed for the upper bound.
+\end{theorem}
+Numerically the retention is about $99.2591278458\%$, compared to the best repeated-lower retention $36578/36851\approx99.2591788554\%$. This computes the sharp value itself, not just another separating example.
+\section{Rational certificate for the upper bound}
+If $\mu\ge B$ there is no information gain from announcing the order. Otherwise discard the inactive lower labels: the announced value is unchanged and the hidden value cannot increase \cite{threshold}. Relabel the 42 active sure values in descending order. Define
+\[
+ x_i=B-\max(c_i,\mu),\quad y_i=F(c_i)-B,\quad C=F(B).
+\]
+Both are nonnegative, $x_i$ increases with rank, and $y_i$ decreases. Besides
+\[
+ x_i+y_i\le\mu,\quad x_i+\mu\le B,\quad
+ 2x_i+y_i\le B,\quad 3x_i+2y_i\le C,\quad B+y_i\le C,
+\]
+the stop-loss secant yields $B-\mu+2x_i+2y_i\le C$.
+For any subset $S$ of size $r>0$, let $V(S)$ denote the announced increment above $B$ multiplied by $r+1$, and $G(S)$ the corresponding clipped hidden versus announced gap multiplied by $r+1$, without the highest label; see \cite{threshold}. Then
+\[
+ V(S)=y_{\min S}+r^{-1}\sum_{i\in S}V(S\setminus i),\quad
+ G(S)\le V(S),\quad G(S)\le r^{-1}\sum_{i\in S}x_i.
+\]
+With $N=43\cdot44$ and bars denoting uniform cardinality averages,
+\[
+ N(R-H)=\sum_{r=1}^{42}\bar G_r,\qquad
+ R=\frac{B+C}{2}+\sum_{i=1}^{42}\frac{y_i}{(i+1)(i+2)}.
+\]
+The revealed rank coefficient follows by counting the highest-ranked member of sub-subsets and summing the averaged revealed recurrence.
+For a cut into top $u$ labels and remaining $v=42-u$, condition on counts $a,b$ from these blocks. The conditional gap obeys
+\[
+ G_{ab}\le V_{ab},\quad
+ G_{ab}\le\frac{a\bar x_{\rm top}+b\bar x_{\rm lower}}{a+b}.
+\]
+The cell weight in the sum of cardinality averages is
+$w_{ab}=\binom ua\binom vb/\binom{42}{a+b}$ for $a+b>0$, zero at the origin. As in \cite{threshold}, if the deficit bound is chosen on cells with $b\ge t_a$, then the remaining $V$-weighted cells are eliminated by the exact reverse deletion flow
+\[
+ \beta_{ab}=w^V_{ab}+\frac{a+1}{a+b+1}\beta_{a+1,b}
+                  +\frac{b+1}{a+b+1}\beta_{a,b+1}.
+\]
+Here $w^V$ is the weight of the cells choosing $V$ rather than the deficit bound, and out-of-range coefficients are zero. The weighted sum of $V$ becomes the weighted sum of the one-step conditional rank-maximum surplus, whose coefficients are binomial ratios. Each cut gives a valid linear row in $B,C,\mu,x,y,D$ for $D=R-H$.
+The three cut rows in the supplied exact certificate are determined by the cut sizes and thresholds in Table~\ref{tab}. A nonnegative rational weighted sum of 87 nonzero structural, ordering and cut rows is exactly $D-(1-\rho_*)R$. Each row is nonpositive on every actual panel, proving the upper bound. The certificate file contains every rational multiplier; the checker independently computes both the hypergeometric sums and the adjoint-flow coefficients before checking equality at each coordinate.
+\begin{table}[h]
+\centering
+\begin{tabular}{rl}
+\toprule Top block $u$ & Minimum lower count $t_a$ (in order $a=0,\ldots,u$)\\\midrule
+12 & \texttt{9,7,6,5,4,2,1,0,0,0,0,0,0}\\
+11 & \texttt{8,7,6,5,3,2,1,0,0,0,0,0}\\
+11 & \texttt{9,7,6,5,3,2,1,0,0,0,0,0}\\
+\bottomrule
+\end{tabular}
+\caption{The three exact count-partition cuts.}\label{tab}
+\end{table}
+\section{Matching limit and finite-law realization}
+Set the two lower sure amounts to $c=2231/2196$ repeated eleven times and $d=1$ repeated thirty-one times, $B=17/9$. First use the affine limiting stage $F_0(t)=1+t$ for the recurrence calculation. For counts $(i,j)$, put $r=i+j$ and $t_{ij}=\max(\{0\}\cup\{c:i>0\}\cup\{d:j>0\})$. Write $H_{ij},R_{ij}$ for the hidden and $B$-clipped announced values without the highest label. Write $H^+_{ij},R^+_{ij}$ for the full values. The exact group recurrences are
+\begin{align*}
+(r+1)H_{ij}&=F_0(t_{ij})+i\max(c,H_{i-1,j})+j\max(d,H_{i,j-1}),\\
+(r+1)R_{ij}&=\max(B,F_0(t_{ij}))+iR_{i-1,j}+jR_{i,j-1},\\
+(r+2)H^+_{ij}&=F_0(B)+\max(B,H_{ij})+i\max(c,H^+_{i-1,j})+j\max(d,H^+_{i,j-1}),\\
+(r+2)R^+_{ij}&=F_0(B)+R_{ij}+iR^+_{i-1,j}+jR^+_{i,j-1}.
+\end{align*}
+Terms with zero coefficient are omitted. The 384-state table has the exact final values
+\[
+ H^+_{11,31}=\frac{45406349082953}{18681736746816},\qquad
+ R^+_{11,31}=\frac{1537897}{628056}.
+\]
+The ratio is $\rho_*$. The rational table is independently checked by direct hypergeometric evaluation of the clipped gap and the revealed increment. The affine stage is only a limit, not a probability law.
+To realize it, take the genuine random variable $X_p=1/p$ with probability $p$ and zero otherwise. For $0<p\le1/100$ and $0\le t\le2$, its stage is $F_p(t)=1+(1-p)t$. All thresholds $0,c,d,B$ lie in this range, so $|F_0(t)-F_p(t)|\le2p$. All lower labels remain active because $F_p(1)\ge1.99>17/9$.
+\begin{lemma}
+For fixed sure offers, a uniform change of at most $\delta$ in the stage at the deterministic thresholds changes each of the four stopping recurrences $H,R,H^+,R^+$ by at most $\delta$.
+\end{lemma}
+\begin{proof}
+Induct on subset size. In the first two recurrences, the stage term changes by at most $\delta$, and each of the $r$ deletion terms changes by at most $\delta$ using the induction hypothesis and the nonexpansiveness of $\max$. Division by $r+1$ gives the asserted bound. In the full recurrences there are $r+2$ terms counted with multiplicity, including the already controlled unclipped-subset value and the stage at $B$. The same argument applies, and the empty set is included.\end{proof}
+The lemma, proved directly for labelled recurrences in Lean, yields $|H_p-H_0|\le2p$ and $|R_p-R_0|\le2p$, and $R_0>2$. Thus $H_p/R_p\to\rho_*$ as $p\downarrow0$, establishing sharpness with actual finite laws. In particular every positive $\epsilon$ has an explicit witness by taking $p=\min(1/100,\epsilon/16)$.
+\section{Strict nonattainment}
+The exact upper certificate uses the deficit-surplus row $x_i+y_i-\mu\le0$ with strictly positive weight at the third descending label. If $0<\mu<B$, activity implies $c_i>0$. For an actual nonnegative variable of positive mean,
+\[
+ F(c_i)=\mu+c_i-\mathbb E\min(X,c_i)<\mu+c_i.
+\]
+The strict inequality holds because $\mathbb P(X>0)>0$ and $c_i>0$. Consequently
+\[
+ x_i+y_i-\mu=F(c_i)-\max(c_i,\mu)-\mu<0 .
+\]
+All other certificate rows are nonpositive and their multipliers nonnegative, so the complete summed inequality is strict. If $\mu=0$, the random offer is zero almost surely and there is no announcement gain; if $\mu\ge B$ there is likewise no gain. Since $\rho_*<1$ and $R>0$, both cases give strict retention as well. Pruning inactive labels preserves the announced value and cannot increase the hidden value, so the conclusion holds for the original full panel. This verifies nonattainment, not merely sharpness by a limiting construction.
+\section{Verification}
+The included Lean 4 source project checks the rational cut certificate, the arbitrary-integrable labelled model, the affine table, the actual rare-spike approximation, and strict nonattainment, with pinned toolchain and Mathlib and a standard-axiom audit. The independent Python checker reconstructs both the cut rows and the exact recurrence table without optimization software. This is AI-assisted independent mathematical research, not a claim of external peer review.
+\begin{thebibliography}{9}
+\bibitem{orderselection} S. Agrawal, J. Sethuraman, and X. Zhang, \emph{On Optimal Ordering in the Optimal Stopping Problem}, EC 2020, \url{https://arxiv.org/abs/1911.05096}.
+\bibitem{prophet} A. Bubna and A. Chiplunkar, \emph{Prophet Inequality: Order selection beats random order}, EC 2023, \url{https://doi.org/10.1145/3580507.3597687}.
+\bibitem{threshold} M. Laval-Mullen, project-led research, \emph{The First Symmetry-Breaking Cardinality in Hidden Random Order}. December 2026. \url{https://github.com/max-lavalmullen/math/tree/6e4b225d0cf652b67afa91c16cd179a85f354624/first-symmetry-breaking-cardinality}.
+\end{thebibliography}
+\end{document}

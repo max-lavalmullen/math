@@ -6,6 +6,7 @@ Welcome to my collection of mathematical proofs and research notes. Each problem
 
 ### Optimal stopping and order information
 
+- **[The Sharp Price of Hidden Random Order at the First Symmetry-Breaking Cardinality](./sharp-first-symmetry-breaking-retention/)** — [PDF](./sharp-first-symmetry-breaking-retention/Sharp_First_Breaking_Retention.pdf) · [LaTeX](./sharp-first-symmetry-breaking-retention/Sharp_First_Breaking_Retention.tex) · [Lean](./sharp-first-symmetry-breaking-retention/Lean/)
 - **[The First Symmetry-Breaking Cardinality in Hidden Random Order](./first-symmetry-breaking-cardinality/)** — [PDF](./first-symmetry-breaking-cardinality/First_Symmetry_Breaking.pdf) · [LaTeX](./first-symmetry-breaking-cardinality/First_Symmetry_Breaking.tex) · [Lean](./first-symmetry-breaking-cardinality/Lean/)
 - **[Polynomial-Size Subset Averaging Certificates for Hidden Random Order](./polynomial-subset-averaging/)** — [PDF](./polynomial-subset-averaging/Polynomial_Subset_Averaging.pdf) · [LaTeX](./polynomial-subset-averaging/Polynomial_Subset_Averaging.tex) · [Lean](./polynomial-subset-averaging/Lean/)
 - **[The Sharp Second-Order Price of Hidden Random Order with One Random Offer and Arbitrary Sure Offers](./second-order-active-sure-offers/)** — [PDF](./second-order-active-sure-offers/Sharp_Second_Order_Active_Sure_Offers.pdf) · [LaTeX](./second-order-active-sure-offers/Sharp_Second_Order_Active_Sure_Offers.tex) · [Lean](./second-order-active-sure-offers/Lean/)

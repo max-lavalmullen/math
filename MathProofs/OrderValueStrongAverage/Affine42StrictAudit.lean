@@ -1,0 +1,11 @@
+import MathProofs.OrderValueStrongAverage.Actual42
+import MathProofs.OrderValueStrongAverage.Affine42Witness
+import MathProofs.OrderValueStrongAverage.Strict42
+#print axioms OrderValue.HeterogeneousSure.active_42_exact_bound
+#print axioms OrderValue.HeterogeneousSure.active_42_pruned_bound
+#print axioms OrderValue.HeterogeneousSure.actual_integrable_42_active
+#print axioms OrderValue.HeterogeneousSure.StrongAverage.affine42_actual_near
+#print axioms OrderValue.HeterogeneousSure.Affine42.actual_group42
+#print axioms OrderValue.HeterogeneousSure.actual_integrable_42_strict
+#print axioms OrderValue.HeterogeneousSure.StrongAverage.strong_active_42_strict
+#print axioms OrderValue.HeterogeneousSure.StrongAverage.recurrences_le_shift
