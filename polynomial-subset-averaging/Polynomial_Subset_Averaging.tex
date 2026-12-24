@@ -1,0 +1,110 @@
+\documentclass[10pt]{article}
+\usepackage[top=.65in,bottom=.65in,left=.82in,right=.82in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\title{Polynomial-Size Subset Averaging Certificates for Hidden Random Order}
+\author{Maximilien Laval-Mullen (project lead)\\ Research and formalization with an OpenAI assistant}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We reduce the exponentially many subset constraints in the one-random-offer price-of-order-information problem to a polynomial-size rational certificate system, with $3m+3$ variables and $9m-2$ rows for $m$ active lower sure labels. The system certifies sharp retention constants at every active cardinality from 5 through 19, valid for arbitrary nonnegative integrable random offers and arbitrary deterministic labels, and sharp via actual two-point laws. The certificate is exact, with a reproducible rational arithmetic checker and Lean 4 verification of the full stopping-model claims.
+\end{abstract}
+\section{Setting and statement}
+Labels arrive in a uniformly random permutation; on observing a label and its value the decision maker must accept or reject immediately, accepting at most one. Rejection of all offers pays zero. Let $H$ and $R$ be the optimal expected rewards when the permutation is disclosed only as it unfolds or in advance, respectively. Neither decision maker sees unrealized random offers. This differs from choosing an order or comparing against a prophet who knows all realizations \cite{agrawal,orderselection}.
+There is one nonnegative integrable offer $X$, of mean $\mu$, and at least one labeled deterministic offer. Set $F(t)=\E\max(X,t)$ and designate a highest deterministic value $B$. The active cardinality $m$ counts other sure labels with $F(c_i)\ge B$. Our preceding results \cite{previous} give exact constants for $m\le4$ and the all-horizon scaled loss limit $2/5$.
+\begin{theorem}
+For each $5\le m\le19$, $H\ge\rho_m R$ with the sharp constant $\rho_m$ in Table~\ref{tab}. Every bound is sharp as an infimum among actual panels with $R>0$ and exactly $m$ active lower labels.
+\end{theorem}
+\begin{table}[h]
+\centering
+\begin{tabular}{rcc|rcc}
+\toprule
+$m$ & $\rho_m$ & $j$ & $m$ & $\rho_m$ & $j$\\
+\midrule
+5 & $31/32$ & 2 & 13 & $1230/1253$ & 4\\
+6 & $34/35$ & 2 & 14 & $563/573$ & 4\\
+7 & $329/338$ & 3 & 15 & $1597/1624$ & 4\\
+8 & $275/282$ & 3 & 16 & $3597/3655$ & 4\\
+9 & $337/345$ & 3 & 17 & $1622/1647$ & 5\\
+10 & $1216/1243$ & 3 & 18 & $5411/5491$ & 5\\
+11 & $911/930$ & 4 & 19 & $1197/1214$ & 5\\
+12 & $2129/2171$ & 4 &&&\\
+\bottomrule
+\end{tabular}
+\caption{Sharp retention and a repeated-lower witness cutoff $j$ (ties allowed).}\label{tab}
+\end{table}
+\section{Subset recurrences}
+For each subset $S$ of the lower labels let $r=|S|$, $c(S)=\max(\{0\}\cup\{c_i:i\in S\})$. Write $H(S),R_B(S)$ for the hidden value and average announced value clipped below at $B$, respectively, without the highest sure label. Write $H^+(S),R^+(S)$ for the two full-order values including $B$. The exact recurrences are
+\begin{align*}
+(r+1)H(S)&=F(c(S))+\sum_{i\in S}\max(c_i,H(S\setminus i)),\\
+(r+1)R_B(S)&=\max(B,F(c(S)))+\sum_{i\in S}R_B(S\setminus i),\\
+(r+2)H^+(S)&=F(B)+\max(B,H(S))+\sum_{i\in S}\max(c_i,H^+(S\setminus i)),\\
+(r+2)R^+(S)&=F(B)+R_B(S)+\sum_{i\in S}R^+(S\setminus i).
+\end{align*}
+Here $S\setminus i$ abbreviates $S\setminus\{i\}$. Since $H^+(S)\ge B$, the third maximum simplifies to $H^+(S\setminus i)$. If $\mu\ge B$ then $H^+=R^+$. Otherwise prune all inactive labels: $R^+$ is unchanged and $H^+$ cannot increase under pruning \cite{previous}. It suffices to study exactly $m$ active labels with $\mu\le B$.
+
+Define $x_i=B-\max(c_i,\mu)$, $y_i=F(c_i)-B$, and $C=(B+F(B))/2$. Relabel so $c_1\ge\dots\ge c_m$; then $x_i$ increases and $y_i$ decreases. The stage $F$ is nondecreasing, convex, and $1$-Lipschitz with $\max(t,\mu)\le F(t)\le t+\mu$. The following consequences, already proved in the earlier recurrence analysis, will be used:
+\[
+ x_i+y_i\le\mu,\quad x_i+\mu\le B,\quad
+ 2x_i+y_i\le B,\quad 3x_i+2y_i\le F(B),\quad B+y_i\le F(B).
+\]
+The fourth follows from the sharp active-pair bound in \cite{previous}; all remain valid with ties.
+
+Write $N_r=(r+1)(r+2)$ and define
+\begin{align*}
+ V(S)&=(r+1)(R_B(S)-B),\\
+ G(S)&=(r+1)(R_B(S)-\max(B,H(S))),\\
+ D(S)&=N_r(R^+(S)-H^+(S)),\\
+ E(S)&=N_r(R^+(S)-C).
+\end{align*}
+At the empty set, $V,D,E$ vanish. For $r>0$, subtracting the preceding recurrences gives
+\begin{align}
+ V(S)&=y_{\min S}+r^{-1}\sum_{i\in S}V(S\setminus i),\label{vrec}\\
+ D(S)&=G(S)+r^{-1}\sum_{i\in S}D(S\setminus i),\label{drec}\\
+ E(S)&=V(S)+r^{-1}\sum_{i\in S}E(S\setminus i).\label{erec}
+\end{align}
+Also $G(S)\le V(S)$ directly, and $G(S)\le r^{-1}\sum_{i\in S} x_i$ by induction from the first two recurrences: on a singleton $(r+1)(R_B-H)=x_i$, and the average of the deletion means equals the full mean. The max with $B$ can only reduce the gap.
+
+\section{Polynomial-size rational system}
+For $r\in\{1,\ldots,m\}$, let $\bar V_r,\bar G_r,\bar D_r,\bar E_r$ denote averages over the uniformly chosen $r$-subsets of the active label set. Every pair of an $r$-subset and a distinguished label in it corresponds bijectively to an $(r-1)$-subset and an outside label. In particular the deletion average induces a uniform $(r-1)$-subset. Thus averaging the three recurrences gives
+\[
+ \bar V_r=\bar V_{r-1}+\sum_{i=1}^{m-r+1}
+ \frac{\binom{m-i}{r-1}}{\binom mr}y_i,\qquad
+ \bar D_r=\bar G_r+\bar D_{r-1},\quad
+ \bar E_r=\bar V_r+\bar E_{r-1}.
+\]
+The coefficient of $y_i$ is the probability that the smallest (highest ranked) label of an $r$-subset is $i$: the remaining $r-1$ labels are chosen among the $m-i$ lower-ranked labels. Also averaging the two upper bounds for $G$ gives
+\[
+ \bar G_r\le\frac1m\sum_{i=1}^{m}x_i,\qquad \bar G_r\le\bar V_r .
+\]
+Here every label belongs to exactly $\binom{m-1}{r-1}$ subsets, so the first inequality retains the full mean. Set $v_{ri}=\sum_{t=1}^r\binom{m-i}{t-1}/\binom mt$ (a coefficient is interpreted as zero when $t-1>m-i$). Then $\bar V_r=\sum_i v_{ri}y_i$. For $N=(m+1)(m+2)$, define the two linear forms
+\[
+ P=\frac1N\sum_{r=1}^m\bar G_r=R-H,\quad
+ Q=\frac{B+F(B)}2+\frac1N\sum_{r=1}^m\sum_i v_{ri}y_i=R.
+\]
+The system has variables $B,F(B),\mu,x_1,\ldots,x_m,y_1,\ldots,y_m,\bar G_1,\ldots,\bar G_m$; there are $5m$ structural rows, $2(m-1)$ ordering rows, and $2m$ averaged gap rows. In contrast with per-subset certificates, this construction requires only $O(m)$ rows and variables, with coefficients given by binomial ratios. It is a relaxation, not an assertion that every feasible point corresponds to an actual stage.
+
+For each $m$ in the stated range, the certificate data specify a vector $w$ of nonnegative rational row weights, and a nonnegative coordinate residual $u$ supported at nonnegative coordinates of the recurrence variables. With each row written $a_l\cdot v\le0$, the independently checkable identity is
+\[
+ \sum_l w_l a_l=P-(1-\rho_m)Q+u.
+\]
+The formal proof establishes the actual inequalities, nonnegativities and expression identities and combines the rational coefficients using exact algebra. It follows that $R-H=P\le (1-\rho_m)Q$, proving the upper bound. The accompanying checker reconstructs all binomial vectors, rows and both objective forms from scratch and verifies the rational identities; no optimization software or floating-point arithmetic is needed for verification.
+
+\section{Sharpness}
+For a two-point law $X=1/p$ with probability $p$ and zero otherwise, take all $m$ lower sure values equal to 1 and the highest one equal to $B=1+j/(j+1)$. Choose $0<p\le\min(1/2,1/(j+1))$; all $m$ lower labels are active. The exact limiting repeated-sure loss as $p\downarrow0$, already established by actual finite-law recurrences \cite{previous}, is
+\[
+ L_m(j)=\frac{j(2m-j+1)}{(m+1)((5m+10)j+4m+6)}.
+\]
+At the cutoffs in the table, $L_m(j)=1-\rho_m$. The Lean sharpness theorems use these actual two-point laws and prove arbitrarily close attainment. They also allow arbitrary integrable $X$ for the upper bounds by instantiating the actual stop-loss stage. The result does not prove exact retention for all larger finite cardinalities: indeed the repeated-lower family is not universally extremal, as demonstrated in the symmetry-breaking result \cite{previous}.
+
+\section{Reproducibility}
+The Lean 4 project gives the averaged deletion identity, rank-max coefficient formula, exact real-variable certificates, actual-integrable and pruning wrappers, and finite-law sharpness theorems. All published claims have the independent exact source replay and transitive standard-axiom audit included in the repository. The certificate data and standalone Python checker are provided with the paper. This is AI-assisted independent mathematical research, not a claim of external peer review.
+\begin{thebibliography}{9}
+\bibitem{agrawal} S. Agrawal, J. Sethuraman, and X. Zhang, \emph{On Optimal Ordering in the Optimal Stopping Problem}, EC 2020, \url{https://arxiv.org/abs/1911.05096}.
+\bibitem{orderselection} \emph{Prophet Inequality: Order selection beats random order}, EC 2023, \url{https://doi.org/10.1145/3580507.3597687}.
+\bibitem{previous} M. Laval-Mullen, project led independent research, \emph{The Sharp Price of Hidden Random Order with One Random Offer and Arbitrary Sure Offers}, \emph{Exact Active-Cardinality Bounds and the All-Horizon Asymptotic Price of Hidden Random Order}, and \emph{Symmetry Breaking in the Price of Hidden Random Order}, December 2026. \url{https://github.com/max-lavalmullen/math}.
+\end{thebibliography}
+\end{document}

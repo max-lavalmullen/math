@@ -1,0 +1,88 @@
+import MathProofs.OrderValueActiveCounts.SmallChoose
+import MathProofs.OrderValueActiveCounts.DeletionIncidence
+import MathProofs.OrderValueActiveCounts.SubsetAverages
+import MathProofs.OrderValueActiveCounts.RankMaxSums
+import MathProofs.OrderValueActiveCounts.AverageActiveRecurrences
+import MathProofs.OrderValueActiveCounts.AdditionalActiveWitnesses
+import MathProofs.OrderValueActiveCounts.AverageExact5
+import MathProofs.OrderValueActiveCounts.AverageExact6
+import MathProofs.OrderValueActiveCounts.AverageExact7
+import MathProofs.OrderValueActiveCounts.AverageExact8
+import MathProofs.OrderValueActiveCounts.AverageExact9
+import MathProofs.OrderValueActiveCounts.AverageExact10
+import MathProofs.OrderValueActiveCounts.AverageExact11
+import MathProofs.OrderValueActiveCounts.AverageExact12
+import MathProofs.OrderValueActiveCounts.AverageExact13
+import MathProofs.OrderValueActiveCounts.AverageExact14
+import MathProofs.OrderValueActiveCounts.AverageExact15
+import MathProofs.OrderValueActiveCounts.AverageExact16
+import MathProofs.OrderValueActiveCounts.AverageExact17
+import MathProofs.OrderValueActiveCounts.AverageExact18
+import MathProofs.OrderValueActiveCounts.AverageExact19
+import MathProofs.OrderValueActiveCounts.AverageDual17
+import MathProofs.OrderValueActiveCounts.AverageWeights17
+import MathProofs.OrderValueActiveCounts.AverageDual18
+import MathProofs.OrderValueActiveCounts.AverageWeights18
+import MathProofs.OrderValueActiveCounts.AverageDual19
+import MathProofs.OrderValueActiveCounts.AverageWeights19
+import MathProofs.OrderValueActiveCounts.FiniteActiveWitnesses
+#print axioms OrderValue.HeterogeneousSure.active_5_exact_bound
+#print axioms OrderValue.HeterogeneousSure.active_5_pruned_bound
+#print axioms OrderValue.HeterogeneousSure.actual_integrable_5_active
+#print axioms OrderValue.HeterogeneousSure.active_5_sharpness
+#print axioms OrderValue.HeterogeneousSure.active_6_exact_bound
+#print axioms OrderValue.HeterogeneousSure.active_6_pruned_bound
+#print axioms OrderValue.HeterogeneousSure.actual_integrable_6_active
+#print axioms OrderValue.HeterogeneousSure.active_6_sharpness
+#print axioms OrderValue.HeterogeneousSure.active_7_exact_bound
+#print axioms OrderValue.HeterogeneousSure.active_7_pruned_bound
+#print axioms OrderValue.HeterogeneousSure.actual_integrable_7_active
+#print axioms OrderValue.HeterogeneousSure.active_7_sharpness
+#print axioms OrderValue.HeterogeneousSure.active_8_exact_bound
+#print axioms OrderValue.HeterogeneousSure.active_8_pruned_bound
+#print axioms OrderValue.HeterogeneousSure.actual_integrable_8_active
+#print axioms OrderValue.HeterogeneousSure.active_8_sharpness
+#print axioms OrderValue.HeterogeneousSure.active_9_exact_bound
+#print axioms OrderValue.HeterogeneousSure.active_9_pruned_bound
+#print axioms OrderValue.HeterogeneousSure.actual_integrable_9_active
+#print axioms OrderValue.HeterogeneousSure.active_9_sharpness
+#print axioms OrderValue.HeterogeneousSure.active_10_exact_bound
+#print axioms OrderValue.HeterogeneousSure.active_10_pruned_bound
+#print axioms OrderValue.HeterogeneousSure.actual_integrable_10_active
+#print axioms OrderValue.HeterogeneousSure.active_10_sharpness
+#print axioms OrderValue.HeterogeneousSure.active_11_exact_bound
+#print axioms OrderValue.HeterogeneousSure.active_11_pruned_bound
+#print axioms OrderValue.HeterogeneousSure.actual_integrable_11_active
+#print axioms OrderValue.HeterogeneousSure.active_11_sharpness
+#print axioms OrderValue.HeterogeneousSure.active_12_exact_bound
+#print axioms OrderValue.HeterogeneousSure.active_12_pruned_bound
+#print axioms OrderValue.HeterogeneousSure.actual_integrable_12_active
+#print axioms OrderValue.HeterogeneousSure.active_12_sharpness
+#print axioms OrderValue.HeterogeneousSure.active_13_exact_bound
+#print axioms OrderValue.HeterogeneousSure.active_13_pruned_bound
+#print axioms OrderValue.HeterogeneousSure.actual_integrable_13_active
+#print axioms OrderValue.HeterogeneousSure.active_13_sharpness
+#print axioms OrderValue.HeterogeneousSure.active_14_exact_bound
+#print axioms OrderValue.HeterogeneousSure.active_14_pruned_bound
+#print axioms OrderValue.HeterogeneousSure.actual_integrable_14_active
+#print axioms OrderValue.HeterogeneousSure.active_14_sharpness
+#print axioms OrderValue.HeterogeneousSure.active_15_exact_bound
+#print axioms OrderValue.HeterogeneousSure.active_15_pruned_bound
+#print axioms OrderValue.HeterogeneousSure.actual_integrable_15_active
+#print axioms OrderValue.HeterogeneousSure.active_15_sharpness
+#print axioms OrderValue.HeterogeneousSure.active_16_exact_bound
+#print axioms OrderValue.HeterogeneousSure.active_16_pruned_bound
+#print axioms OrderValue.HeterogeneousSure.actual_integrable_16_active
+#print axioms OrderValue.HeterogeneousSure.active_16_sharpness
+#print axioms OrderValue.HeterogeneousSure.active_17_exact_bound
+#print axioms OrderValue.HeterogeneousSure.active_17_pruned_bound
+#print axioms OrderValue.HeterogeneousSure.actual_integrable_17_active
+#print axioms OrderValue.HeterogeneousSure.active_17_sharpness
+#print axioms OrderValue.HeterogeneousSure.active_18_exact_bound
+#print axioms OrderValue.HeterogeneousSure.active_18_pruned_bound
+#print axioms OrderValue.HeterogeneousSure.actual_integrable_18_active
+#print axioms OrderValue.HeterogeneousSure.active_18_sharpness
+#print axioms OrderValue.HeterogeneousSure.active_19_exact_bound
+#print axioms OrderValue.HeterogeneousSure.active_19_pruned_bound
+#print axioms OrderValue.HeterogeneousSure.actual_integrable_19_active
+#print axioms OrderValue.HeterogeneousSure.active_19_sharpness
