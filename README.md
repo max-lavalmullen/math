@@ -6,6 +6,7 @@ Welcome to my collection of mathematical proofs and research notes. Each problem
 
 ### Optimal stopping and order information
 
+- **[Reentrant Symmetry in the Sharp Price of Hidden Random Order](./reentrant-symmetry-hidden-order/)** — [PDF](./reentrant-symmetry-hidden-order/Reentrant_Symmetry_Hidden_Order.pdf) · [LaTeX](./reentrant-symmetry-hidden-order/Reentrant_Symmetry_Hidden_Order.tex) · [Lean](./reentrant-symmetry-hidden-order/Lean/)
 - **[Quantitative Rigidity at the First Symmetry-Breaking Cardinality in Hidden Random Order](./rigidity-first-symmetry-breaking-retention/)** — [PDF](./rigidity-first-symmetry-breaking-retention/Rigidity_First_Breaking_Retention.pdf) · [LaTeX](./rigidity-first-symmetry-breaking-retention/Rigidity_First_Breaking_Retention.tex) · [Lean](./rigidity-first-symmetry-breaking-retention/Lean/)
 - **[The Sharp Price of Hidden Random Order at the First Symmetry-Breaking Cardinality](./sharp-first-symmetry-breaking-retention/)** — [PDF](./sharp-first-symmetry-breaking-retention/Sharp_First_Breaking_Retention.pdf) · [LaTeX](./sharp-first-symmetry-breaking-retention/Sharp_First_Breaking_Retention.tex) · [Lean](./sharp-first-symmetry-breaking-retention/Lean/)
 - **[The First Symmetry-Breaking Cardinality in Hidden Random Order](./first-symmetry-breaking-cardinality/)** — [PDF](./first-symmetry-breaking-cardinality/First_Symmetry_Breaking.pdf) · [LaTeX](./first-symmetry-breaking-cardinality/First_Symmetry_Breaking.tex) · [Lean](./first-symmetry-breaking-cardinality/Lean/)
