@@ -1,0 +1,126 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\begin{document}
+\title{The First Symmetry-Breaking Cardinality in Hidden Random Order}
+\author{Maximilien Laval-Mullen (project lead)\\
+Research and formalization with an OpenAI assistant}
+\date{December 2026}
+\maketitle
+\begin{abstract}
+For a uniformly random labelled order of one arbitrary nonnegative integrable offer and finitely many sure offers, the optimal hidden-order payoff is compared with the optimal payoff knowing the entire order in advance. We determine the first positive active cardinality at which repeated lower sure values cease to be extremal: it is exactly 42. A stronger stop-loss secant inequality yields sharp bounds at active cardinalities 20--37 via the linear-size averaged subset system. At 38--41, a refined coupling conditions on the number of labels in two rank blocks, and an exact adjoint deletion-flow certificate closes the remaining relaxation gap. Earlier sharp bounds cover cardinalities 1--19; a previously certified 44-offer witness breaks repeated-lower extremality at 42. All new bounds are exact infima with actual finite two-point laws, verified by independently replayable Lean 4 and rational-arithmetic certificates.
+\end{abstract}
+\section{Result and setting}
+An agent sees independent labelled offers in uniformly random order and can accept at most one. Rejection of all offers pays zero. Exactly one offer is a nonnegative integrable random variable $X$, with stop-loss stage $F(t)=\E\max(X,t)$ and $\mu=F(0)$. The remaining values are deterministic. Distinguish a highest sure offer $B$ and count the other labels $c_i$ for which $F(c_i)\ge B$; this count is $m$. Let $H$ and $R$ be the optimal expected rewards when the permutation is hidden and announced, respectively. We study $H/R$ when $R>0$, not a prophet comparison or freedom to choose the order \cite{orderselection,prophet}.
+For positive integer $m$ put
+\[
+ L_m(j)=\frac{j(2m-j+1)}{(m+1)((5m+10)j+4m+6)},\qquad
+ \ell_m=\max_{0\le j\le m}L_m(j).
+\]
+\begin{theorem}For every integer $1\le m\le41$, the infimum of $H/R$ over the specified class with exactly $m$ active lower labels is $1-\ell_m$. It is approached by actual finite two-point distributions with repeated lower sure values. At $m=42$ there is an actual finite panel with $H/R<1-\ell_{42}$. Thus 42 is the first positive active cardinality with strictly worse retention than the repeated-lower optimum.\end{theorem}
+The new finite constants (previous results cover $1$--$19$) are in Table~\ref{tab}. This is not a classification of the global heterogeneous optimum at 42 or beyond, or of panels with multiple random offers.
+\begin{table}[h]
+\centering
+\begin{tabular}{rrr|rrr}
+\toprule $m$&$1-\ell_m$&$j$ & $m$&$1-\ell_m$&$j$\\\midrule
+20 & $366/371$ & 5 & 31 & $17749/17920$ & 6\\
+21 & $76/77$ & 5 & 32 & $6288/6347$ & 6\\
+22 & $7881/7981$ & 5 & 33 & $22961/23171$ & 7\\
+23 & $2857/2892$ & 5 & 34 & $3474/3505$ & 7\\
+24 & $929/940$ & 5 & 35 & $12857/12969$ & 7\\
+25 & $11773/11908$ & 6 & 36 & $27149/27380$ & 7\\
+26 & $4228/4275$ & 6 & 37 & $4089/4123$ & 7\\
+27 & $649/656$ & 6 & 38 & $30136/30381$ & 7\\
+28 & $14608/14761$ & 6 & 39 & $7922/7985$ & 7\\
+29 & $5207/5260$ & 6 & 40 & $33279/33538$ & 7\\
+30 & $5556/5611$ & 6 & 41 & $4987/5025$ & 7\\
+\bottomrule
+\end{tabular}
+\caption{New exact retention constants and maximizing repeated-family cutoff.}\label{tab}
+\end{table}
+\section{Stronger stop-loss geometry}
+If $\mu\ge B$, announcing order yields no gain. Otherwise inactive labels can be pruned without improving the worst-case ratio \cite{previous}. Assume $\mu\le B$; for each active label let
+\[
+ x_i=B-\max(c_i,\mu),\quad y_i=F(c_i)-B,\quad C=F(B).
+\]
+Both nonnegative; sorting sure values in descending order sorts $x_i$ increasingly and $y_i$ decreasingly. The stage obeys monotonicity, $F(t)\le\mu+t$ for $t\ge0$, and convex secant inequality $B(F(A)-\mu)\le A(C-\mu)$ for $0\le A\le B$.
+\begin{lemma}
+Every active label satisfies $B-\mu+2x_i+2y_i\le C$.
+\end{lemma}
+\begin{proof}Put $A=\max(c_i,\mu)$, so $A=B-x_i$, $0\le A\le B$, and $F(A)\ge B$. As $\mu\le A$ and $F(A)\le A+\mu$, $B\le2A$. For $A>0$, the secant property gives
+\[
+ C\ge\mu+\frac BA(F(A)-\mu)
+ \ge 2F(A)-\mu-2A+B.
+\]
+The second inequality follows by factoring the difference as
+$(2A-B)(1-(F(A)-\mu)/A)\ge0$. Monotonicity gives $F(A)\ge F(c_i)$, which proves the assertion. If $A=0$, then $B=0$ and all terms vanish.\end{proof}
+This strictly strengthens the earlier linear bound $3x_i+2y_i\le C$ by the nonnegative slack $B-\mu-x_i$. Retain the other structural inequalities
+$x_i+y_i\le\mu$, $x_i+\mu\le B$, $2x_i+y_i\le B$, $B+y_i\le C$.
+\section{Averaged deletion recurrences}
+For each subset $S$ of the active set, write $r=|S|$, $c(S)=\max(\{0\}\cup\{c_i:i\in S\})$. Let $R_B(S)$ be the announced-order value without highest label clipped at $B$ and $H(S)$ the corresponding hidden-order value. As in \cite{average}, set
+\[
+ V(S)=(r+1)(R_B(S)-B),\quad
+ G(S)=(r+1)(R_B(S)-\max(B,H(S))).
+\]
+For $r>0$,
+\[
+ V(S)=y_{\min S}+\frac1r\sum_{i\in S}V(S\setminus i),\quad
+ G(S)\le V(S),\quad G(S)\le\frac1r\sum_{i\in S}x_i.
+\]
+Both functions vanish at the empty set. Let $\bar V_r,\bar G_r$ be the averages over uniformly chosen size-$r$ subsets. The recurrence for the full values gives, with $N=(m+1)(m+2)$,
+\[
+ N(R-H)=\sum_{r=1}^m\bar G_r,\qquad
+ NR=\tfrac N2(B+C)+\sum_{r=1}^m\bar V_r.
+\]
+Uniform deletion and descending ranks yield coefficients
+$v_{ri}=\sum_{t=1}^r\binom{m-i}{t-1}/\binom mt$ (one-indexed),
+so $\bar V_r=\sum_i v_{ri}y_i$ and $\bar G_r\le\sum_i x_i/m$.
+At $m=20$--$37$ the stronger geometric row suffices: weighted nonnegative linear combinations of the structural, order, and two averaged gap rows certify
+$N(R-H)\le\ell_m NR$. The exact rational certificates are supplied with the paper.
+\section{Count-partition refinement}
+For the last four cardinalities, split the descending labels into a top block of size $u$ and a lower block of size $v=m-u$. Condition on taking exactly $a$ and $b$ labels from the two blocks; write $V_{ab},G_{ab}$ for the conditional averages. Let $Y_{ab}$ be the conditional mean of $y_{\min S}$, zero at $(0,0)$. If $a>0$, $Y_{ab}$ is the rank maximum mean of a uniform $a$-subset of the top block; otherwise it is the corresponding mean of the lower block. Counting subset/deletion pairs within each block gives
+\[
+ V_{ab}=Y_{ab}+\frac{a}{a+b}V_{a-1,b}+\frac{b}{a+b}V_{a,b-1}
+ \quad(a+b>0).
+\]
+Terms with zero numerator are zero. Also $G_{ab}\le V_{ab}$ and
+\[
+ G_{ab}\le\frac{a\bar x_{\rm top}+b\bar x_{\rm lower}}{a+b}.
+\]
+The weight of this cell in the sum of cardinality averages is
+$w_{ab}=\binom ua\binom vb/\binom m{a+b}$ for $a+b>0$, zero at the origin. Hence $N(R-H)=\sum_{a,b}w_{ab}G_{ab}$.
+Choose either upper bound for each nonempty cell. Set $w^X_{ab}=w_{ab}$ if the deficit average was chosen, zero otherwise; $w^V=w-w^X$. The selected bound is
+\[
+ N(R-H)\le\sum_{a,b}w^X_{ab}\frac{a\bar x_{\rm top}+b\bar x_{\rm lower}}{a+b}
+          +\sum_{a,b}w^V_{ab}V_{ab}.
+\]
+Compute the adjoint flow in descending $a+b$:
+\[
+ \beta_{ab}=w^V_{ab}+\frac{a+1}{a+b+1}\beta_{a+1,b}
+                       +\frac{b+1}{a+b+1}\beta_{a,b+1}.
+\]
+Outside the rectangle coefficients vanish. The value at $(0,0)$ is immaterial. Multiplying the recurrence for $V$ by $\beta$, summing, and shifting the two deletion sums gives the exact identity
+$\sum w^V_{ab}V_{ab}=\sum\beta_{ab}Y_{ab}$.
+Thus each selected count cut gives a linear inequality in $x,y$ and $N(R-H)$, with explicit rational coefficients. Combining two or three such inequalities and structural rows proves the sharp bounds at $38$--$41$. A separate arithmetic checker computes the conditional sub-subset means directly by hypergeometric sums and compares to the adjoint, then checks the full certificate. This is a relaxation, not a claim that arbitrary feasible $x,y$ are realizable stop-loss stages.
+\section{Sharpness and the threshold}
+For all displayed cardinalities, the previously established repeated-lower limiting construction uses $m$ sure values equal to 1, $B=1+j/(j+1)$ and the two-point variable $X=1/p$ with probability $p$, zero otherwise. For sufficiently small positive $p$ all lower labels are active and the retention tends to $1-L_m(j)$ as $p\downarrow0$ \cite{previous}. The table attains the upper certificates, so the infima are exact. Earlier sharp results give the same comparison for $1\le m\le19$.
+At $m=42$, a published exact finite witness has eleven lower sure values $127/125$, thirty-one lower values $1$, highest value $17/9$, and $X=10000$ with probability $1/10000$, zero otherwise. Its exact retention is
+\[
+ \frac{542741395021733729}{546792327166403948}
+ <\frac{36578}{36851}=1-\ell_{42}.
+\]
+The latter is the sharp retention over the entire repeated-lower family at that cardinality \cite{break}. Together with the new exact smaller-cardinality bounds, this identifies the first positive active count at which equality of lower sure values is suboptimal for the extremal problem.
+\section{Verification}
+The included Lean 4 source project formalizes the stronger stage inequality, the disjoint-block subset incidence, averaged deletion, rank-max and adjoint identities, the full exact rational certificate and realized arbitrary-integrable stopping model. The actual finite two-point witnesses and the 42-label comparison use the original labelled-model theorems. All named final statements are checked by a pinned Lean/Mathlib source replay; no unproved assumptions or external solver decisions are used by the kernel. The independent Python checker also verifies the certificates using exact rational arithmetic. This is AI-assisted independent mathematical research, not a claim of external peer review.
+\begin{thebibliography}{9}
+\bibitem{orderselection} S. Agrawal, J. Sethuraman, and X. Zhang, \emph{On Optimal Ordering in the Optimal Stopping Problem}, EC 2020, \url{https://arxiv.org/abs/1911.05096}.
+\bibitem{prophet} A. Bubna and A. Chiplunkar, \emph{Prophet Inequality: Order selection beats random order}, EC 2023, \url{https://doi.org/10.1145/3580507.3597687}.
+\bibitem{previous} M. Laval-Mullen, project-led research, \emph{The Sharp Price of Hidden Random Order with One Random Offer and Arbitrary Sure Offers}; \emph{Exact Active-Cardinality Bounds and the All-Horizon Asymptotic Price of Hidden Random Order}. December 2026. \url{https://github.com/max-lavalmullen/math}.
+\bibitem{average} M. Laval-Mullen, project-led research, \emph{Polynomial-Size Subset Averaging Certificates for Hidden Random Order}. December 2026. \url{https://github.com/max-lavalmullen/math/tree/3e19aea72badbb9fadd7c3f7fa9cb60204a5ff60/polynomial-subset-averaging}.
+\bibitem{break} M. Laval-Mullen, project-led research, \emph{Symmetry Breaking in the Price of Hidden Random Order}. December 2026. \url{https://github.com/max-lavalmullen/math/tree/3d37ca4e70795a1c34296a020fa80f81bd0a8c71/sure-offer-symmetry-breaking}.
+\end{thebibliography}
+\end{document}
