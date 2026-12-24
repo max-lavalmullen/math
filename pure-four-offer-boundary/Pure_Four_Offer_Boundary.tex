@@ -1,0 +1,134 @@
+\documentclass[10pt]{article}
+\usepackage[top=.68in,bottom=.68in,left=.77in,right=.77in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{The Sharp Price of Hidden Random Order on the Pure Four-Offer Compactified Boundary}
+\author{Maximilien Laval-Mullen (project lead)\\ Research and formalization with an OpenAI assistant}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We consider the four-offer compactification of independent nonnegative first-moment stopping models. Each offer is either a sure payoff or a pure escaped-first-moment stage, the latter obtained as a limit of ever rarer, ever larger payoffs. The hidden-order optimum retains at least $24/25$ of the optimum with the random permutation announced in advance, and this constant is attained by a compactified boundary point. The proof reduces to the two-affine, two-sure case, for which a finite rational convex-dominance certificate establishes the bound. The class therefore cannot contain a global four-offer extremizer with retention below $24/25$.
+\end{abstract}
+
+\section{Statements}
+As in \cite{online}, a decision-maker observes independent known labeled offers in uniform random order, accepts at most one immediately and irrevocably, and receives zero without acceptance. We compare hidden order (labels appear on arrival) and announced order (the permutation is known before any offers arrive). In either problem the backward induction at an offer is its stop-loss stage $F_i(t)=\mathbb E\max(X_i,t)$.
+
+The closure of feasible pairs of stopping values at fixed means includes stages with escaped first moments \cite{compact}. Fix four nonnegative parameters $a_i$. A \emph{pure} stage on $t\ge0$ is either $F_i(t)=a_i+t$ or $F_i(t)=\max(a_i,t)$. We refer to the first as pure escaped and the second as sure; the two coincide when $a_i=0$. Let $H$ and $R$ be the hidden and revealed values obtained by applying the same Bellman recursions as in the actual game.
+
+\begin{theorem}
+Every such pure four-stage model represents a point in the closure of actual stopping-value pairs at the prescribed means $a_i$. For all choices of pure stages,
+\[
+ 24R\le25H.
+\]
+The constant is sharp: the stages $t$, $1+t$, $\max(1,t)$, $\max(3/2,t)$ yield $H=2$, $R=25/12$. The result concerns this subclass of the compactification, not arbitrary four independent laws.
+\end{theorem}
+
+For the closure claim, place unit mass at coordinate zero, the entire mean in coordinate zero for a sure stage and in a zero-mass coordinate one for an escaped stage. In mass/first-moment coordinates $(p_j,u_j)$, the stage is $\sum_j\max(u_j,p_jt)$, which agrees with the specified pure formula on $t\ge0$. Both models have nonnegative continuation levels by backward induction and hence exactly equal stopping values. All coordinates belong to the fixed-mean compactification: each $p_j\in[0,1]$, $u_j\in[0,a_i]$, sums $\sum_jp_j=1,\sum_j u_j=a_i$, and zero budget coordinates. The closure correspondence in \cite{compact} shows this is a limit of genuine finite independent nonnegative offers with the same means.
+
+\section{Reduction to two escaped and two sure}
+Permuting offer labels leaves both uniform-permutation averages unchanged. If all stages are sure, the two values equal the largest payoff. If exactly one is escaped, the arbitrary-horizon one-random-stage theorem \cite{hetero} applies: its argument requires a nondecreasing stage, $F(t)\ge t$, nonnegative $F(0)$, $F(t)\le F(0)+t$ for $t\ge0$, and $b(F(a)-F(0))\le a(F(b)-F(0))$ for $0\le a\le b$. An affine stage satisfies every condition, including the last with equality. When three stages are affine and one is sure, the affine stages add their means on continuation. Direct backward induction yields the same hidden and revealed expressions. The case of four affine stages is immediate; both values equal their mean sum. (The zero parameter can occur in either class.)
+
+It remains to consider $A(t)=a+t$, $B(t)=b+t$, $C(t)=\max(c,t)$, $D(t)=\max(d,t)$, with $0\le a\le b$ and $0\le c\le d$, by relabeling within types. Set $z=(a,b,c,d)$.
+
+\section{Exact finite certificate}
+For any nonempty subset $S$ of the four labels, define hidden continuation values by
+\[
+ H(S)=\frac1{|S|}\sum_{i\in S}F_i(H(S\setminus\{i\})),\quad H(\varnothing)=0.
+\]
+Revealed value is $R=\frac1{24}\sum_{\pi}F_{\pi_1}\circ F_{\pi_2}\circ F_{\pi_3}\circ F_{\pi_4}(0)$, summed over all permutations. Each expression is a maximum of finitely many linear forms: composing with an affine stage adds a coefficient unit vector, and composing with a sure stage inserts the corresponding unit vector as an alternative. Sums of maxima are maxima of finite Minkowski sums.
+
+The explicit construction of the scaled hidden sets is as follows. Write $e_i$ for unit coefficient vectors and $D_\varnothing=\{0\}$. To obtain $D_S$ with $r=|S|$, form the Minkowski sum, over $i\in S$, of
+\[
+ \begin{cases}
+ (r-1)!e_i+D_{S\setminus\{i\}},&i\text{ affine},\\
+ \{(r-1)!e_i\}\cup D_{S\setminus\{i\}},&i\text{ sure}.
+ \end{cases}
+\]
+Then $\max_{u\in D_S}u\cdot z=r!H(S)$. The scaled announced set $E$ is obtained by the analogous fixed-order composition for each of the 24 permutations and then taking their Minkowski sum. Thus $\max_{v\in E}v\cdot z=24R$.
+
+At each step we may discard coefficient vector $u$ whenever another $v$ dominates it. The exact dominance test is coordinatewise inequality $T(v)\ge T(u)$, where $T(u)=(u_1+u_2,u_2,u_3+u_4,u_4)$, since $z$ ranges over the cone parametrized by $(a,b-a,c,d-c)\ge0$. Repeated application produces 56 nondominated hidden vectors and 49 announced vectors. Ten of the hidden vectors suffice for the certificate:
+\[
+\begin{array}{c|rrrr@{\quad}c|rrrr}
+h_{1}&12&12&0&24&h_{2}&13&13&4&20\\
+h_{3}&15&16&8&16&h_{4}&16&16&10&14\\
+h_{5}&17&20&4&16&h_{6}&19&20&6&14\\
+h_{7}&19&24&4&12&h_{8}&20&20&2&16\\
+h_{9}&20&20&8&12&h_{10}&24&24&4&8\\
+\end{array}
+\]
+For each announced vector $v$, Appendix~A specifies a convex combination $w_v$ of these ten hidden vectors such that $25T(w_v)\ge24T(v)$ coordinatewise. Therefore $24v\cdot z\le25w_v\cdot z\le25\cdot24H$. Maximizing over the announced vectors proves the theorem. All certificate weights are rational, nonnegative, and sum to one; each of the four inequalities is exact. The finite Lean proof reconstructs the hidden lower policy forms from the Bellman recurrences and verifies every announced branch with exact arithmetic, not numerical optimization.
+
+For sharpness, take $(a,b,c,d)=(0,1,1,3/2)$. Substitution into the two recurrences gives $H=2$, $R=25/12$. Because the corresponding stage panel belongs to the compactification these values are limits of genuine finite-law stopping pairs. In particular the pure class has no point with retention less than $24/25$, ruling it out as a minimizer of any global problem whose infimum is below that number.
+
+\section*{Formal verification and contributions}
+Lean 4.22 and pinned Mathlib independently checked 63 exact source modules and 21 final statements (227 standard-only axiom reports: \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). Maximilien Laval-Mullen directs the research project; the OpenAI assistant contributed derivation, formalization and writing.
+
+\begin{thebibliography}{9}\small
+\bibitem{online} P. D\"utting, E. Gergatsouli, R. Rezvan, Y. Teng, and A. Tsigonias-Dimitriadis. Prophet Secretary Against the Online Optimal. \emph{ACM EC}, 2023. \href{https://arxiv.org/abs/2305.11144}{arXiv:2305.11144}.
+\bibitem{compact} M. Laval-Mullen and OpenAI assistant. Compactification and Escaping First Moments in Finite-Horizon Order Information. 2026. \href{https://github.com/max-lavalmullen/math/tree/main/compactification-of-order-information}{Research note}.
+\bibitem{hetero} M. Laval-Mullen and OpenAI assistant. The Sharp Price of Hidden Random Order with One Random Offer and Arbitrary Sure Offers. 2026. \href{https://github.com/max-lavalmullen/math/tree/main/heterogeneous-sure-offers}{Research note}.
+\end{thebibliography}
+\clearpage
+\appendix
+\section{Rational convex-dominance certificate}
+Every row certifies $25T(w_v)-24T(v)\ge0$. The indices of $h_i$ refer to the ten vectors above, and all displayed weights sum to one. The recursion in Section 3 independently generates the full nondominated sets.
+\begin{center}\small\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{@{}ll@{}}\toprule
+Announced vector $v$ & Hidden convex combination $w_v$\\\midrule
+$(12,12,0,24)$ & $\tfrac{47}{50}h_{1}+\tfrac{3}{50}h_{10}$ \\
+$(12,13,1,23)$ & $\tfrac{23}{25}h_{1}+\tfrac{2}{25}h_{10}$ \\
+$(13,13,0,23)$ & $\tfrac{22}{25}h_{1}+\tfrac{3}{25}h_{10}$ \\
+$(14,14,2,22)$ & $\tfrac{29}{35}h_{1}+\tfrac{24}{175}h_{6}+\tfrac{6}{175}h_{10}$ \\
+$(14,15,3,21)$ & $\tfrac{16}{25}h_{1}+\tfrac{3}{25}h_{3}+\tfrac{6}{25}h_{6}$ \\
+$(14,16,4,20)$ & $\tfrac{2}{5}h_{1}+\tfrac{9}{25}h_{3}+\tfrac{6}{25}h_{5}$ \\
+$(14,18,3,18)$ & $\tfrac{2}{5}h_{1}+\tfrac{12}{25}h_{6}+\tfrac{3}{25}h_{10}$ \\
+$(14,19,4,17)$ & $\tfrac{6}{25}h_{1}+\tfrac{18}{25}h_{6}+\tfrac{1}{25}h_{7}$ \\
+$(15,15,2,21)$ & $\tfrac{131}{175}h_{1}+\tfrac{24}{175}h_{6}+\tfrac{4}{35}h_{10}$ \\
+$(15,16,3,20)$ & $\tfrac{3}{5}h_{1}+\tfrac{9}{25}h_{6}+\tfrac{1}{25}h_{10}$ \\
+$(15,16,5,19)$ & $\tfrac{2}{5}h_{1}+\tfrac{9}{25}h_{3}+\tfrac{6}{25}h_{6}$ \\
+$(15,17,4,19)$ & $\tfrac{2}{5}h_{1}+\tfrac{3}{25}h_{3}+\tfrac{12}{25}h_{6}$ \\
+$(15,19,5,16)$ & $\tfrac{7}{25}h_{1}+\tfrac{3}{5}h_{6}+\tfrac{3}{25}h_{10}$ \\
+$(16,16,2,20)$ & $\tfrac{117}{175}h_{1}+\tfrac{24}{175}h_{6}+\tfrac{34}{175}h_{10}$ \\
+$(16,16,6,18)$ & $\tfrac{2}{5}h_{1}+\tfrac{9}{25}h_{4}+\tfrac{6}{25}h_{9}$ \\
+$(16,17,3,19)$ & $\tfrac{13}{25}h_{1}+\tfrac{9}{25}h_{6}+\tfrac{3}{25}h_{10}$ \\
+$(16,17,5,18)$ & $\tfrac{2}{5}h_{1}+\tfrac{3}{25}h_{3}+\tfrac{12}{25}h_{6}$ \\
+$(16,19,6,15)$ & $\tfrac{7}{25}h_{1}+\tfrac{3}{5}h_{6}+\tfrac{3}{25}h_{10}$ \\
+$(17,17,0,19)$ & $\tfrac{16}{25}h_{1}+\tfrac{9}{25}h_{10}$ \\
+$(17,17,4,18)$ & $\tfrac{13}{25}h_{1}+\tfrac{9}{25}h_{9}+\tfrac{3}{25}h_{10}$ \\
+$(18,18,2,18)$ & $\tfrac{173}{350}h_{1}+\tfrac{12}{175}h_{6}+\tfrac{3}{25}h_{8}+\tfrac{111}{350}h_{10}$ \\
+$(18,19,3,17)$ & $\tfrac{6}{25}h_{1}+\tfrac{18}{25}h_{6}+\tfrac{1}{25}h_{7}$ \\
+$(18,20,4,16)$ & $\tfrac{4}{25}h_{1}+\tfrac{18}{25}h_{6}+\tfrac{3}{25}h_{7}$ \\
+$(18,22,3,14)$ & $\tfrac{6}{25}h_{1}+\tfrac{2}{5}h_{7}+\tfrac{9}{25}h_{10}$ \\
+$(18,23,4,13)$ & $\tfrac{4}{25}h_{1}+\tfrac{3}{5}h_{7}+\tfrac{6}{25}h_{10}$ \\
+\bottomrule\end{tabular}\qquad
+\begin{tabular}{@{}ll@{}}\toprule
+Announced vector $v$ & Hidden convex combination $w_v$\\\midrule
+$(19,19,2,17)$ & $\tfrac{41}{125}h_{1}+\tfrac{72}{125}h_{7}+\tfrac{12}{125}h_{8}$ \\
+$(19,20,3,16)$ & $\tfrac{29}{125}h_{1}+\tfrac{36}{125}h_{6}+\tfrac{12}{25}h_{7}$ \\
+$(19,20,5,15)$ & $\tfrac{1}{5}h_{1}+\tfrac{3}{5}h_{6}+\tfrac{1}{5}h_{10}$ \\
+$(19,21,4,15)$ & $\tfrac{2}{25}h_{1}+\tfrac{18}{25}h_{6}+\tfrac{1}{5}h_{7}$ \\
+$(19,22,2,14)$ & $\tfrac{6}{25}h_{1}+\tfrac{2}{5}h_{7}+\tfrac{9}{25}h_{10}$ \\
+$(19,23,3,13)$ & $\tfrac{4}{25}h_{1}+\tfrac{12}{25}h_{7}+\tfrac{9}{25}h_{10}$ \\
+$(19,23,5,12)$ & $\tfrac{12}{25}h_{6}+\tfrac{4}{25}h_{7}+\tfrac{9}{25}h_{10}$ \\
+$(19,24,4,12)$ & $\tfrac{2}{25}h_{1}+\tfrac{3}{5}h_{7}+\tfrac{8}{25}h_{10}$ \\
+$(20,20,2,16)$ & $\tfrac{7}{25}h_{1}+\tfrac{9}{25}h_{8}+\tfrac{9}{25}h_{10}$ \\
+$(20,20,6,14)$ & $\tfrac{52}{125}h_{4}+\tfrac{46}{125}h_{8}+\tfrac{27}{125}h_{10}$ \\
+$(20,21,3,15)$ & $\tfrac{23}{125}h_{1}+\tfrac{96}{125}h_{7}+\tfrac{6}{125}h_{8}$ \\
+$(20,21,5,14)$ & $\tfrac{3}{25}h_{1}+\tfrac{3}{5}h_{6}+\tfrac{7}{25}h_{10}$ \\
+$(20,23,2,13)$ & $\tfrac{4}{25}h_{1}+\tfrac{12}{25}h_{7}+\tfrac{9}{25}h_{10}$ \\
+$(20,23,6,11)$ & $\tfrac{12}{25}h_{6}+\tfrac{3}{25}h_{7}+\tfrac{2}{5}h_{10}$ \\
+$(20,24,3,12)$ & $\tfrac{2}{25}h_{1}+\tfrac{14}{25}h_{7}+\tfrac{9}{25}h_{10}$ \\
+$(20,24,5,11)$ & $\tfrac{6}{25}h_{6}+\tfrac{9}{25}h_{7}+\tfrac{2}{5}h_{10}$ \\
+$(21,21,4,14)$ & $\tfrac{2}{25}h_{1}+\tfrac{4}{25}h_{4}+\tfrac{2}{5}h_{8}+\tfrac{9}{25}h_{10}$ \\
+$(21,24,4,11)$ & $\tfrac{2}{25}h_{1}+\tfrac{9}{25}h_{7}+\tfrac{14}{25}h_{10}$ \\
+$(22,24,4,9)$ & $\tfrac{1}{25}h_{1}+\tfrac{24}{25}h_{10}$ \\
+$(23,23,2,10)$ & $\tfrac{1}{10}h_{1}+\tfrac{9}{10}h_{10}$ \\
+$(23,23,6,8)$ & $\tfrac{3}{25}h_{2}+\tfrac{22}{25}h_{10}$ \\
+$(23,24,3,9)$ & $\tfrac{1}{25}h_{1}+\tfrac{24}{25}h_{10}$ \\
+$(23,24,5,8)$ & $\tfrac{1}{25}h_{2}+\tfrac{24}{25}h_{10}$ \\
+$(24,24,4,8)$ & $1h_{10}$ \\
+\bottomrule\end{tabular}
+\end{center}
+\end{document}

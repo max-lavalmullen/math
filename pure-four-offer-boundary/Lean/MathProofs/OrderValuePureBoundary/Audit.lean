@@ -1,0 +1,22 @@
+import MathProofs.OrderValuePureBoundary.FourPureCompact
+#print axioms OrderValue.TwoEscapedTwoSure.affine_two_sure_bound
+#print axioms OrderValue.TwoEscapedTwoSure.affine_two_sure_sharp
+#print axioms OrderValue.TwoEscapedTwoSure.three_affine_one_sure
+#print axioms OrderValue.TwoEscapedTwoSure.four_affine
+#print axioms OrderValue.TwoEscapedTwoSure.one_affine_three_sure
+#print axioms OrderValue.TwoEscapedTwoSure.h4_swap01
+#print axioms OrderValue.TwoEscapedTwoSure.h4_swap12
+#print axioms OrderValue.TwoEscapedTwoSure.h4_swap23
+#print axioms OrderValue.TwoEscapedTwoSure.all_sure_eq
+#print axioms OrderValue.TwoEscapedTwoSure.two_affine_any
+#print axioms OrderValue.TwoEscapedTwoSure.pure4_bound
+#print axioms OrderValue.TwoEscapedTwoSure.pure4_actual_bound
+#print axioms OrderValue.TwoEscapedTwoSure.pure4_actual_sharp
+#print axioms OrderValue.TwoEscapedTwoSure.pureData_admissible
+#print axioms OrderValue.TwoEscapedTwoSure.pureData_stage
+#print axioms OrderValue.TwoEscapedTwoSure.hidden_nonnegative_congr
+#print axioms OrderValue.TwoEscapedTwoSure.revealed_nonnegative_congr
+#print axioms OrderValue.TwoEscapedTwoSure.pureData_values
+#print axioms OrderValue.TwoEscapedTwoSure.pureValues_in_closure
+#print axioms OrderValue.four_hidden_bridge
+#print axioms OrderValue.four_revealed_bridge
