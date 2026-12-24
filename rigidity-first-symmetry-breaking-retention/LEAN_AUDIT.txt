@@ -1,0 +1,31 @@
+Lean 4.22.0 / Mathlib pinned manifest. Exact public source dependency closure: 279 kernel-checked modules (189 new canonical sources); 560 named axiom reports, within propext, Classical.choice, Quot.sound. All 15 final statements verified. Independent source replay with receipt-bound reused dependencies.
+
+'OrderValue.HeterogeneousSure.StrongAverage.profile42_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.StrongAverage.profile42_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.StrongAverage.profile42_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.StrongAverage.active42_sorted_stability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OrderValue.HeterogeneousSure.StrongAverage.selected_truncation_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OrderValue.HeterogeneousSure.StrongAverage.selected_truncation_bound_simple' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OrderValue.HeterogeneousSure.StrongAverage.truncated_expectation_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OrderValue.HeterogeneousSure.StrongAverage.tail_from_truncation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OrderValue.HeterogeneousSure.StrongAverage.affine42_actual_near' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OrderValue.HeterogeneousSure.active42_pruned_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.actual_integrable_42_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.actual_integrable_42_normalized' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OrderValue.HeterogeneousSure.actual_integrable_42_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.bounded_mean_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.actual_integrable_42_cap_gap' depends on axioms: [propext, Classical.choice, Quot.sound]

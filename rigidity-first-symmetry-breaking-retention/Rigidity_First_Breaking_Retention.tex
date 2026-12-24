@@ -1,0 +1,147 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\begin{document}
+\title{Quantitative Rigidity at the First Symmetry-Breaking Cardinality in Hidden Random Order}
+\author{Maximilien Laval-Mullen (project lead)\\Research and formalization with an OpenAI assistant}
+\date{December 2026}
+\maketitle
+\begin{abstract}
+The sharp price of hiding a uniformly random labelled order for one arbitrary nonnegative integrable offer and finitely many sure offers with 42 active lower labels was recently computed. We prove that its normalized extremal profile is unique, and give explicit quantitative stability estimates for every actual near-extremizer, including panels with extra inactive labels. The 87 positive dual constraints and the normalization equation form an invertible rational system. A certified signed inverse gives a uniform coordinate error of at most $217086$ times the gap from the optimum. The actual sure values obey a corresponding bound, while a positive deficit row controls the truncated first moment and the probability of every fixed positive normalized payoff. Thus the optimal profile forces both the two-tier deterministic geometry and an escaping first moment in the random offer. The exact certificate and the actual integrable stopping statements are verified in Lean 4.
+\end{abstract}
+\section{Model and stability theorem}
+The decision-maker observes a uniformly random labelled permutation of one nonnegative integrable random offer $X$ and finitely many nonnegative deterministic offers. On each arrival the realized value may be accepted, ending the process, or irrevocably rejected. Rejection of all offers pays zero. Let $H$ and $R$ be the optimal expected rewards, respectively when the permutation is unknown until arrivals occur and when it is revealed in advance. This is different from the comparison with an omniscient prophet or choosing the order of observation \cite{orderselection,prophet}.
+Write $F(t)=\E\max(X,t)$ and $\mu=F(0)=\E X$. Choose a highest sure label of value $B$. A remaining sure label of value $c$ is active when $F(c)\ge B$. Our preceding exact result \cite{sharp} establishes that with exactly 42 active lower labels and $R>0$ the infimal retention is
+\[
+\rho=\frac{45406349082953}{45745262998392}.
+\]
+This infimum is not attained by an actual panel. Here we determine how every near-extremizer must approach it.
+\begin{theorem}[Actual-law rigidity]
+Let $R>0$, exactly 42 lower sure labels be active, and let
+\[
+ \epsilon=H/R-\rho,\quad u=\frac{628056}{1537897},\quad
+ b=\frac{1186328}{1537897},\quad C_*=\frac{1814384}{1537897},
+ \qquad K=217086.
+\]
+There is no assumption on the number or values of inactive labels. If $\epsilon\le u/(6K)$, then $\epsilon\ge0$ and, after sorting the active lower values $c_1\ge\cdots\ge c_{42}$,
+\begin{align*}
+ |B/R-b|&\le K\epsilon,&
+ |F(B)/R-C_*|&\le K\epsilon,&
+ |\mu/R-u|&\le K\epsilon,\\
+ |c_i/R-v_i|&\le3K\epsilon,&&
+ v_i=\begin{cases}
+ 638066/1537897,&1\le i\le11,\\
+ 628056/1537897,&12\le i\le42.
+ \end{cases}
+\end{align*}
+For every $t>0$, the normalized random offer obeys
+\[
+ \mathbb P(X/R\ge t)\ \le\ \frac{2262\epsilon}{\min(u/2,t)}.
+\]
+In particular, along any sequence approaching the sharp retention (with arbitrary positive $R$), the normalized active sure values have the single indicated limiting profile. The normalized random offer tends to zero in probability, although its mean tends to the strictly positive $u$. Dividing the limiting sure amounts by that mean gives highest sure value $17/9$, eleven lower values $2231/2196$, and thirty-one lower values $1$.
+\end{theorem}
+The constants are explicit certified stability constants; we do not claim they are optimal. The rare-spike sequence of \cite{sharp} realizes the limiting profile, so the rigidity statement refers to a nonempty class of asymptotically extremal panels.
+\section{From the sharp certificate to an invertible system}
+Set $D=R-H$, $C=F(B)$, $x_i=B-\max(c_i,\mu)$ and $y_i=F(c_i)-B$. First work on a panel containing just the highest label, the random offer, and the 42 sorted active lower labels, with $\mu\le B$. The coordinate vector is in the order
+\[
+ z=(B,C,\mu,x_1,\ldots,x_{42},y_1,\ldots,y_{42},D)\in\R^{88}.
+\]
+We do not impose $R=1$ yet. In these coordinates the announced value is linear:
+\[
+ r(z)=\frac{B+C}{2}+\sum_{i=1}^{42}\frac{y_i}{(i+1)(i+2)}=R.
+\]
+The sharp certificate of \cite{sharp} gives 87 valid homogeneous inequalities $a_jz\le0$ and strictly positive rational weights $w_j$. The structural rows are selected from
+\[
+ x_i+y_i-\mu,\quad x_i+\mu-B,\quad 2x_i+y_i-B,\quad
+ 3x_i+2y_i-C,\quad B+y_i-C,\quad B-\mu+2x_i+2y_i-C,
+\]
+and the descending-rank ordering rows. The three remaining rows are the count-partition cuts of \cite{sharp}. In all three rows the coefficient of $D$ is one; the deficit and surplus coefficients are the exact conditional hypergeometric sums (each divided by $43\cdot44$). The original rational certificate satisfies
+\[
+ \sum_{j=1}^{87}w_j a_jz=D-(1-\rho)r(z).
+\]
+Let $A$ be the $88\times88$ rational matrix with first 87 rows $a_j$ in certificate order and final row $r$. The supplied certificate gives a rational matrix $I$ for which $IA=AI=\mathrm{Id}_{88}$. Every entry is checked by exact arithmetic; the Lean proof uses the left-inverse identities, converting sparse integer column inner products into rational equations. The last column $z_*=Ie_{88}$ is
+\[
+ B_*=b,\quad C_*=\frac{1814384}{1537897},\quad \mu_*=u,
+ \quad D_*=1-\rho,
+\]
+with
+\[
+\begin{array}{c|cc}
+ & i\le11&i\ge12\\\midrule
+ x_{*i}&548262/1537897&558272/1537897\\
+ y_{*i}&79794/1537897&69784/1537897
+\end{array}
+\]
+and $x_{*i}+y_{*i}=u$ for every $i$. The exact inverse verifies, for each $1\le i\le88$ and $1\le j\le87$,
+\[
+ |I_{ij}|\le217086 w_j.
+\]
+The largest of these finitely many ratios is between 217085 and 217086. No floating-point determinant, rank decision or linear programming solver is used for these identities.
+\begin{lemma}[Stability of the certified face]
+If $a_jz\le0$ for all 87 rows and $r(z)=R$, then, setting $\eta=(1-\rho)R-D\ge0$,
+\[
+ \|z-Rz_*\|_\infty\le K\eta.
+\]
+In particular, on $R=1$, the optimal face consists of one point whenever the sharp loss is attained in the relaxation.
+\end{lemma}
+\begin{proof}
+Put $s_j=-a_jz\ge0$. The certificate gives $\sum_j w_js_j=\eta$. Since $Az=(-s_1,\dots,-s_{87},R)^\top$, the left-inverse identity gives
+\[
+ z_i-Rz_{*i}=-\sum_{j=1}^{87}I_{ij}s_j.
+\]
+Taking absolute values and using the certified coefficient bound proves the claim. In Lean, the $D$ coordinate is represented as the sum of the cardinality-averaged clipped gaps divided by $43\cdot44$; the normalization row is reconstructed from the announced recurrence. The conversion therefore uses the actual stopping values, rather than a surrogate gap.
+\end{proof}
+\section{Actual strikes and the escaping mean}
+The effective strike in the certificate is $\max(c_i,\mu)=B-x_i$. We must recover the actual sure amount, particularly at the kink $c_i=\mu$. The elementary stop-loss bounds give
+\[
+ B+y_i-\mu\le c_i\le B-x_i.
+\]
+At the limiting profile the two endpoints agree because $x_{*i}+y_{*i}=u$. The face-stability estimate thus squeezes the actual amount between $v_iR-3K\eta$ and $v_iR+2K\eta$, where $v_i=b-x_{*i}$. This gives the claimed absolute bound, including the 31 lower-tier values at the kink.
+More directly, the fifth selected row in the certificate (the deficit row at the third descending label) is $x_3+y_3-\mu\le0$ and has positive multiplier
+\[
+ w=\frac{723198525079}{1635393152192514}>\frac1{2262}.
+\]
+Its contribution to the nonnegative weighted slack gives
+\[
+ w(\mu-x_3-y_3)\le\eta.
+\]
+Since $\mu+c_3-F(c_3)=\E\min(X,c_3)\le\mu-x_3-y_3$, this gives
+\[
+ \E\min(X,c_3)\le2262\eta.
+\]
+This argument is valid for an arbitrary nonnegative integrable law, not just for the finite-support approximations.
+\section{Inactive labels and normalization}
+For the original panel, write $R,H$ and $\eta=H-\rho R$. If $\mu\ge B$, the revealed and hidden values agree, so the near-optimality assumption is impossible because $1-\rho>u/(6K)$. Otherwise prune all inactive labels as in \cite{sharp}. The announced value is unchanged, and the hidden value cannot increase. The pruned gap $\eta'$ therefore lies between zero and $\eta$; the preceding estimates on the 42 active labels with $\eta'$ remain true with $\eta$. Sorting is accomplished by a bijective enumeration of the active set.
+By the sure-value estimate and the assumed $\eta/R\le u/(6K)$, every active lower amount is at least $(u/2)R$. In particular $c_3\ge(u/2)R$. For $t>0$, on the event $X\ge tR$ one has
+\[
+ \min(X,c_3)\ge R\min(t,u/2).
+\]
+Taking expectations, applying the selected-row bound, and dividing by $R\min(t,u/2)>0$ yields the asserted probability estimate. Normalizing all the other bounds by $R$ completes the proof.
+The two simultaneous limits $X/R\to0$ in probability and $\E X/R\to u>0$ quantify the escape of first moment. In fact there is an explicit separation under any fixed normalized payoff cap.
+\begin{theorem}[Cap obstruction]
+If additionally $X/R\le M$ almost surely for some $M\ge0$, with no near-optimality assumption, then
+\[
+ \epsilon\ge \min\left\{\frac{u}{6K},\frac{3u/4}{K+9048M/u}\right\}>0.
+\]
+\end{theorem}
+\begin{proof}
+If $\epsilon>u/(6K)$ the result is immediate. Otherwise set $Y=X/R$ and $t=u/4$. The pointwise bound $Y\le t+M\mathbf{1}_{\{Y\ge t\}}$ and the normalized tail estimate give
+\[
+ u-K\epsilon\le \E Y\le u/4+M\mathbb P(Y\ge u/4)
+ \le u/4+9048M\epsilon/u.
+\]
+Rearrangement proves the bound. Thus bounded normalized payoffs cannot approach the unrestricted optimum. The cap theorem and its expectation inequality are also formalized for arbitrary probability spaces.
+\end{proof}
+\section{Reproducibility}
+The independent checker reconstructs all rational sharp-certificate rows and then checks two matrix products ($2\cdot7744$ exact identities), the 7656 signed inverse-to-weight inequalities, and the normalized profile. The self-contained Lean project checks the sparse integer identities, transports them to actual stopping recurrences, audits the dual weights and truncated expectation, and proves the sorted, pruned, and normalized statements for arbitrary integrable laws. The Lean proof uses only standard axioms of Mathlib: \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. This is AI-assisted independent mathematical research, not a claim of external peer review.
+\begin{thebibliography}{9}
+\bibitem{orderselection} S. Agrawal, J. Sethuraman, and X. Zhang, \emph{On Optimal Ordering in the Optimal Stopping Problem}, EC 2020, \url{https://arxiv.org/abs/1911.05096}.
+\bibitem{prophet} H. Esfandiari, M. Hajiaghayi, V. Liaghat, and M. Monemizadeh, \emph{Prophet Secretary}, SIAM J. Discrete Math. 31 (2017), \url{https://doi.org/10.1137/15M1029394}.
+\bibitem{sharp} M. Laval-Mullen (project lead), \emph{The Sharp Price of Hidden Random Order at the First Symmetry-Breaking Cardinality}, December 2026. \url{https://github.com/max-lavalmullen/math/tree/d7fffd73b5d053fe077ad636e993aa7b99d112d0/sharp-first-symmetry-breaking-retention}.
+\end{thebibliography}
+\end{document}

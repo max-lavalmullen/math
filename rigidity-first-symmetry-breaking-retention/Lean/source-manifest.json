@@ -1,0 +1,2175 @@
+{
+  "mathlib_revision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+  "final_module": "MathProofs.OrderValueStrongAverage.StabilityCapAudit",
+  "final_theorems": [
+    "OrderValue.HeterogeneousSure.StrongAverage.profile42_face",
+    "OrderValue.HeterogeneousSure.StrongAverage.profile42_unique",
+    "OrderValue.HeterogeneousSure.StrongAverage.profile42_stable",
+    "OrderValue.HeterogeneousSure.StrongAverage.active42_sorted_stability",
+    "OrderValue.HeterogeneousSure.StrongAverage.selected_truncation_bound",
+    "OrderValue.HeterogeneousSure.StrongAverage.selected_truncation_bound_simple",
+    "OrderValue.HeterogeneousSure.StrongAverage.truncated_expectation_eq",
+    "OrderValue.HeterogeneousSure.StrongAverage.tail_from_truncation",
+    "OrderValue.HeterogeneousSure.StrongAverage.affine42_actual_near",
+    "OrderValue.HeterogeneousSure.active42_pruned_stability",
+    "OrderValue.HeterogeneousSure.actual_integrable_42_stability",
+    "OrderValue.HeterogeneousSure.actual_integrable_42_normalized",
+    "OrderValue.HeterogeneousSure.actual_integrable_42_strict",
+    "OrderValue.HeterogeneousSure.bounded_mean_tail",
+    "OrderValue.HeterogeneousSure.actual_integrable_42_cap_gap"
+  ],
+  "modules": {
+    "MathProofs.OrderValueStrongAverage.StabilityCapAudit": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCapAudit.lean",
+      "sha256": "a90f4f821e8332e0a25a418c726c0a165bcd61d700375d12c6d45b3d94fdaab0",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityFace",
+        "MathProofs.OrderValueStrongAverage.StabilityBounded",
+        "MathProofs.OrderValueStrongAverage.Affine42Witness"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityFace": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityFace.lean",
+      "sha256": "00f10c1aca9c6a140a975926b429766e4903453a86a4b55bd0684f940a9f5610",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityEncode",
+        "MathProofs.OrderValueStrongAverage.StabilityProfile"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityEncode": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityEncode.lean",
+      "sha256": "29ecd1d45f52e4badcbfe0cd747af9abf9fd1d08f8d622513f2924b0e13d26e5",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityInterpret"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInterpret": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInterpret.lean",
+      "sha256": "d1362dfe559b7214e6ff60cfaa6c336d6e588edfd5db7e7fe40e913535a9b90b",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityBase",
+        "MathProofs.OrderValueHeterogeneousSure.Strict"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityBase": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityBase.lean",
+      "sha256": "89c5eda014b26e5d2e1e111476a59639b055787c8b376c7a9ed57d9c4e5f6bdd",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.Cert42"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.Cert42": {
+      "path": "MathProofs/OrderValueStrongAverage/Cert42.lean",
+      "sha256": "6ff0245dd6c67ca65b7201fea11fe78dc816f88f69cb4526009a37a6dfed1ccd",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.ExtendedCertificate"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.ExtendedCertificate": {
+      "path": "MathProofs/OrderValueStrongAverage/ExtendedCertificate.lean",
+      "sha256": "b14ab05b60efabbbd735110970b5b25fd5d5d5f4d79c9259bd330f010983cca5",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.CutData"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.CutData": {
+      "path": "MathProofs/OrderValueStrongAverage/CutData.lean",
+      "sha256": "fa12034cae9a21a9cd6f92fb2f29e46d90b01f6bcf8e39645131c4e5546fdf81",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.CountCut"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.CountCut": {
+      "path": "MathProofs/OrderValueStrongAverage/CountCut.lean",
+      "sha256": "b99bc92dd06af7e8ce0372f01ef2961bb30d90bce303f8d93d0e6cddd63efaca",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.BlockRank",
+        "MathProofs.OrderValueStrongAverage.BlockFlow"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.BlockRank": {
+      "path": "MathProofs/OrderValueStrongAverage/BlockRank.lean",
+      "sha256": "df57c4ce547f0896094f869d84bb6800923e2743adf109e15c74d155cca6c835",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.BlockRecurrences"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.BlockRecurrences": {
+      "path": "MathProofs/OrderValueStrongAverage/BlockRecurrences.lean",
+      "sha256": "456a83166c510a04755f635fd28dd928ade53a63c02340da955095dc976f4685",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.PairAverage"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.PairAverage": {
+      "path": "MathProofs/OrderValueStrongAverage/PairAverage.lean",
+      "sha256": "e80014491f0b7fd9f157b2cfaab54de9d629b4e49d46aef28ae8615888b0bdb9",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.BlockAverage"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.BlockAverage": {
+      "path": "MathProofs/OrderValueStrongAverage/BlockAverage.lean",
+      "sha256": "c1022f32cc38e72579ddeb8c99af921c54e91f7dfd043ca465129ff08957ec9d",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.Model"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.Model": {
+      "path": "MathProofs/OrderValueStrongAverage/Model.lean",
+      "sha256": "53452b49ec8ad8fc8605e51f4750dd2ccce43777d17f57efec45b170dcc6bbce",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.Certificate",
+        "MathProofs.OrderValueActiveCounts.SortedRecurrences"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.Certificate": {
+      "path": "MathProofs/OrderValueStrongAverage/Certificate.lean",
+      "sha256": "e1245093205396018618c575fdf06cd5467b4be810a274b4b86698770a46c517",
+      "imports": [
+        "MathProofs.OrderValueActiveCounts.AverageActiveRecurrences",
+        "MathProofs.OrderValueStrongAverage.StrongBounds"
+      ]
+    },
+    "MathProofs.OrderValueActiveCounts.AverageActiveRecurrences": {
+      "path": "MathProofs/OrderValueActiveCounts/AverageActiveRecurrences.lean",
+      "sha256": "bdccb0bcb902e236f31d52e33443e05dbe6a72e28fd0a13afb98428f67c316ad",
+      "imports": [
+        "MathProofs.OrderValueActiveCounts.SubsetAverages",
+        "MathProofs.OrderValueActiveCounts.RankMaxSums"
+      ]
+    },
+    "MathProofs.OrderValueActiveCounts.SubsetAverages": {
+      "path": "MathProofs/OrderValueActiveCounts/SubsetAverages.lean",
+      "sha256": "fb2ee6f719aa5e8edd2815c40b384919c643993e159b53fd2ba37a328ce7e94e",
+      "imports": [
+        "MathProofs.OrderValueActiveCounts.DeletionIncidence"
+      ]
+    },
+    "MathProofs.OrderValueActiveCounts.DeletionIncidence": {
+      "path": "MathProofs/OrderValueActiveCounts/DeletionIncidence.lean",
+      "sha256": "b8ba5482c9c5ee01c71dfa14c0132c0aff33f6c79297a62219bb3d6884711dfd",
+      "imports": [
+        "MathProofs.OrderValueActiveCounts.ActiveSubset"
+      ]
+    },
+    "MathProofs.OrderValueActiveCounts.ActiveSubset": {
+      "path": "MathProofs/OrderValueActiveCounts/ActiveSubset.lean",
+      "sha256": "604860f6ff60b9255af35b640bcf2e7cf3cde1e871d22bc93b381539d419f7c4",
+      "imports": [
+        "MathProofs.OrderValueHeterogeneousSure.Main",
+        "MathProofs.OrderValueHeterogeneousSure.RevealedRefined"
+      ]
+    },
+    "MathProofs.OrderValueHeterogeneousSure.Main": {
+      "path": "MathProofs/OrderValueHeterogeneousSure/Main.lean",
+      "sha256": "bf2c496bd1ca53e9433c336cf1fa94e3825ae28b04bbb990056494e4e6854fb4",
+      "imports": [
+        "MathProofs.OrderValueHeterogeneousSure.Prune",
+        "MathProofs.OrderValueHeterogeneousSure.ActualModel"
+      ]
+    },
+    "MathProofs.OrderValueHeterogeneousSure.Prune": {
+      "path": "MathProofs/OrderValueHeterogeneousSure/Prune.lean",
+      "sha256": "5196662f429ce79e512ec98d6a520d43cc146ce1e3a40d17b7699a121ac289a0",
+      "imports": [
+        "MathProofs.OrderValueHeterogeneousSure.Bound"
+      ]
+    },
+    "MathProofs.OrderValueHeterogeneousSure.Bound": {
+      "path": "MathProofs/OrderValueHeterogeneousSure/Bound.lean",
+      "sha256": "2563f71806c45d1d383e167433faa5d893bb8b8e6941aae634033ee9ccff668f",
+      "imports": [
+        "MathProofs.OrderValueHeterogeneousSure.Active"
+      ]
+    },
+    "MathProofs.OrderValueHeterogeneousSure.Active": {
+      "path": "MathProofs/OrderValueHeterogeneousSure/Active.lean",
+      "sha256": "50e3a65a7d352511ca6e39dbee27a4a6641b0701cb6c798e9ef17d8d6ea8776a",
+      "imports": [
+        "MathProofs.OrderValueHeterogeneousSure.Recurrence"
+      ]
+    },
+    "MathProofs.OrderValueHeterogeneousSure.Recurrence": {
+      "path": "MathProofs/OrderValueHeterogeneousSure/Recurrence.lean",
+      "sha256": "e69ef709585e99c9d42e60036f1328cabd0b896d1bf0a28e3c324ca83aaa059d",
+      "imports": [
+        "MathProofs.OrderValueHeterogeneousSure.Algebra"
+      ]
+    },
+    "MathProofs.OrderValueHeterogeneousSure.Algebra": {
+      "path": "MathProofs/OrderValueHeterogeneousSure/Algebra.lean",
+      "sha256": "a7121d851fd4e6f82bf930181036964760e4ae6f903cc00e61bb8565bdebbb94",
+      "imports": [
+        "MathProofs.OrderValueHorizonJensen"
+      ]
+    },
+    "MathProofs.OrderValueHorizonJensen": {
+      "path": "MathProofs/OrderValueHorizonJensen.lean",
+      "sha256": "cfe3bcd404ca50e0bdd4b80c22a79dfecb519f149f467b24fe39540b7914b660",
+      "imports": [
+        "MathProofs.OrderValueHorizonApproximationRate"
+      ]
+    },
+    "MathProofs.OrderValueHorizonApproximationRate": {
+      "path": "MathProofs/OrderValueHorizonApproximationRate.lean",
+      "sha256": "e1d8b6fa23b86c71c711ad8fcca4cf19b87ab9876f5966acbef3254ea2394ae0",
+      "imports": [
+        "MathProofs.OrderValueHorizonEscape"
+      ]
+    },
+    "MathProofs.OrderValueHorizonEscape": {
+      "path": "MathProofs/OrderValueHorizonEscape.lean",
+      "sha256": "44bb1d094c1bb9194ad4dd336d9b0ccd11f0f2030d3709b6b56a352ec131370a",
+      "imports": [
+        "MathProofs.OrderValueHorizonClosure"
+      ]
+    },
+    "MathProofs.OrderValueHorizonClosure": {
+      "path": "MathProofs/OrderValueHorizonClosure.lean",
+      "sha256": "afc0c2076fea247cca9b8f04201cfaec93be9dd909927d0dafd99505292910cd",
+      "imports": [
+        "MathProofs.OrderValueHorizonCompactification"
+      ]
+    },
+    "MathProofs.OrderValueHorizonCompactification": {
+      "path": "MathProofs/OrderValueHorizonCompactification.lean",
+      "sha256": "402b147349eed4bf6d4ef8feada44186c6839666ad0625477172ddc1ff31fcce",
+      "imports": [
+        "MathProofs.OrderValueMomentHorizonRange"
+      ]
+    },
+    "MathProofs.OrderValueMomentHorizonRange": {
+      "path": "MathProofs/OrderValueMomentHorizonRange.lean",
+      "sha256": "4c3532e6d5f05f4e9a131c223b9a2123c2cb88075fc20d924349a90fe2979892",
+      "imports": [
+        "MathProofs.OrderValueMomentHorizonAttainment",
+        "MathProofs.OrderValueExactTransfer"
+      ]
+    },
+    "MathProofs.OrderValueMomentHorizonAttainment": {
+      "path": "MathProofs/OrderValueMomentHorizonAttainment.lean",
+      "sha256": "2bb215d9f7f71b0fb99d34df4cd5916ac0cd8e54414e3997de8bad86ddad9b3d",
+      "imports": [
+        "MathProofs.OrderValueMomentCompactData"
+      ]
+    },
+    "MathProofs.OrderValueMomentCompactData": {
+      "path": "MathProofs/OrderValueMomentCompactData.lean",
+      "sha256": "7ab9dbcf74da749edf602e74613ac8e664bd5199ea4695f7e6dc4abb11907de6",
+      "imports": [
+        "MathProofs.OrderValueMomentHorizon"
+      ]
+    },
+    "MathProofs.OrderValueMomentHorizon": {
+      "path": "MathProofs/OrderValueMomentHorizon.lean",
+      "sha256": "454c8164dafb160025ad2963012f5b41a8d11902f19fe3f1e25d8c716d0033ed",
+      "imports": [
+        "MathProofs.OrderValueMomentPanelCompression"
+      ]
+    },
+    "MathProofs.OrderValueMomentPanelCompression": {
+      "path": "MathProofs/OrderValueMomentPanelCompression.lean",
+      "sha256": "cea71306c1487d02e0d94844dbbeadee4de8af20a4ff73e98d8953f71b1eeb72",
+      "imports": [
+        "MathProofs.OrderValueMomentPanelPartition"
+      ]
+    },
+    "MathProofs.OrderValueMomentPanelPartition": {
+      "path": "MathProofs/OrderValueMomentPanelPartition.lean",
+      "sha256": "b12371db178d6a157c0f64d8f48251da01461a052bd94a6c51ffd2d45196b430",
+      "imports": [
+        "MathProofs.OrderValueHorizonExactReduction"
+      ]
+    },
+    "MathProofs.OrderValueHorizonExactReduction": {
+      "path": "MathProofs/OrderValueHorizonExactReduction.lean",
+      "sha256": "1284525415372046db5acc0cbf70cd0de442dc88378f390d65752ef5f255734a",
+      "imports": [
+        "MathProofs.OrderValueHorizonPanels"
+      ]
+    },
+    "MathProofs.OrderValueHorizonPanels": {
+      "path": "MathProofs/OrderValueHorizonPanels.lean",
+      "sha256": "65baa7c32ba8b95a25246253ba058d70872aff1f1aeff0778ac8d53ece1cb548",
+      "imports": [
+        "MathProofs.OrderValueSharpExpressionCompression"
+      ]
+    },
+    "MathProofs.OrderValueSharpExpressionCompression": {
+      "path": "MathProofs/OrderValueSharpExpressionCompression.lean",
+      "sha256": "46bd3d9a48125894591e73109bd3a34e0629efe8d6c7d7829ed860b9920fedc0",
+      "imports": [
+        "MathProofs.OrderValueStageExpressionCompression",
+        "MathProofs.OrderValueGenericPanelLower"
+      ]
+    },
+    "MathProofs.OrderValueStageExpressionCompression": {
+      "path": "MathProofs/OrderValueStageExpressionCompression.lean",
+      "sha256": "a2082eb9a554f14701a7b2a27eea6bd5d6f663609311ad6909ffb2f7f2a4534a",
+      "imports": [
+        "MathProofs.OrderValueFourOfferCompression"
+      ]
+    },
+    "MathProofs.OrderValueFourOfferCompression": {
+      "path": "MathProofs/OrderValueFourOfferCompression.lean",
+      "sha256": "9e8a17d0c259567d4f598009eb6fadb152c9cb64e4e427ca280a20aa3e9098c2",
+      "imports": [
+        "MathProofs.OrderValueLinearPanelCompression"
+      ]
+    },
+    "MathProofs.OrderValueLinearPanelCompression": {
+      "path": "MathProofs/OrderValueLinearPanelCompression.lean",
+      "sha256": "afd62c74fb11415a26c94f3d8722e1e3a5943fcf6307cd7f66b979231306a686",
+      "imports": [
+        "MathProofs.OrderValueRareExactPanel"
+      ]
+    },
+    "MathProofs.OrderValueRareExactPanel": {
+      "path": "MathProofs/OrderValueRareExactPanel.lean",
+      "sha256": "c1f31114d2eefebd98d8daf5446a4e3854e27859293629708362f3c47997dbee",
+      "imports": [
+        "MathProofs.OrderValueRarePanelPartition"
+      ]
+    },
+    "MathProofs.OrderValueRarePanelPartition": {
+      "path": "MathProofs/OrderValueRarePanelPartition.lean",
+      "sha256": "43d0d7eed50676254ee7fa2893c8dbcec8bce4ae8f25de1d8ee9a4b2388f043b",
+      "imports": [
+        "MathProofs.OrderValueRareCellMean"
+      ]
+    },
+    "MathProofs.OrderValueRareCellMean": {
+      "path": "MathProofs/OrderValueRareCellMean.lean",
+      "sha256": "561ce79a9266eabde544ad3048841f3df098d1548c95b491efd1b86de7dd25de",
+      "imports": [
+        "MathProofs.OrderValueLimit"
+      ]
+    },
+    "MathProofs.OrderValueLimit": {
+      "path": "MathProofs/OrderValueLimit.lean",
+      "sha256": "9f4908daa81383a9a29bc5e2264dd4806b2f893f1ca3a4a7dbba78b435a2a64b",
+      "imports": [
+        "MathProofs.OrderValueCounterexample",
+        "MathProofs.OrderValueSpread"
+      ]
+    },
+    "MathProofs.OrderValueCounterexample": {
+      "path": "MathProofs/OrderValueCounterexample.lean",
+      "sha256": "a5764b44a172710a34d8a0e4748086ded7df3b7cab44468576a70164bb365844",
+      "imports": [
+        "MathProofs.OrderValueTree"
+      ]
+    },
+    "MathProofs.OrderValueTree": {
+      "path": "MathProofs/OrderValueTree.lean",
+      "sha256": "83ec4e10ddcc405e6bd44b38389eff9486058cb80aa70354b59e92d8aa8ef30f",
+      "imports": [
+        "MathProofs.OrderValueIndex",
+        "MathProofs.OrderValuePositions"
+      ]
+    },
+    "MathProofs.OrderValueIndex": {
+      "path": "MathProofs/OrderValueIndex.lean",
+      "sha256": "da2510233c60bc92fe17125c3ea767a049afda8d66bc9fa7401524cf0d1ccfd3",
+      "imports": [
+        "MathProofs.OrderValueSharp"
+      ]
+    },
+    "MathProofs.OrderValueSharp": {
+      "path": "MathProofs/OrderValueSharp.lean",
+      "sha256": "b2a32d3690c416f3b9f468a467ed1b6f7db04dc2266ad94869d5caf45fcfcb3e",
+      "imports": [
+        "MathProofs.OrderValueBound"
+      ]
+    },
+    "MathProofs.OrderValueBound": {
+      "path": "MathProofs/OrderValueBound.lean",
+      "sha256": "f91f1e2f685c433de5f3417ee4696c750a3c175209e3eca0cfab94da210a84b6",
+      "imports": [
+        "MathProofs.OrderValueShape"
+      ]
+    },
+    "MathProofs.OrderValueShape": {
+      "path": "MathProofs/OrderValueShape.lean",
+      "sha256": "27f870b2dd09a258cb760cf384d97934b65394d7cdd949a1dc464b51b9491b2c",
+      "imports": [
+        "MathProofs.OrderValueFamily"
+      ]
+    },
+    "MathProofs.OrderValueFamily": {
+      "path": "MathProofs/OrderValueFamily.lean",
+      "sha256": "f218ea947773cb2ddc49a72cb834598b5bd5aec14ed17d58d51ef4c5b1bac9c6",
+      "imports": [
+        "MathProofs.OrderValueModel"
+      ]
+    },
+    "MathProofs.OrderValueModel": {
+      "path": "MathProofs/OrderValueModel.lean",
+      "sha256": "33456f1d41a14765c804ef90d97e9e4424cdcdb04176433eff09407f266b6dc7",
+      "imports": [
+        "MathProofs.OrderValueCore"
+      ]
+    },
+    "MathProofs.OrderValueCore": {
+      "path": "MathProofs/OrderValueCore.lean",
+      "sha256": "ed284054efaa0193893c0c41b3a08b44dbdbf2aa314a5e5fc48606bba7382f64",
+      "imports": []
+    },
+    "MathProofs.OrderValuePositions": {
+      "path": "MathProofs/OrderValuePositions.lean",
+      "sha256": "b6c295a75e83cfb7864e18da497074593e093258b94ab2c913d5f38b362661c9",
+      "imports": [
+        "MathProofs.OrderValueFamily"
+      ]
+    },
+    "MathProofs.OrderValueSpread": {
+      "path": "MathProofs/OrderValueSpread.lean",
+      "sha256": "adfc38b7d5f476fd720a764e3b68fd9bf5557ca7a5b0927887f48ef7bcae3eee",
+      "imports": [
+        "MathProofs.OrderValueCounterexample"
+      ]
+    },
+    "MathProofs.OrderValueGenericPanelLower": {
+      "path": "MathProofs/OrderValueGenericPanelLower.lean",
+      "sha256": "28c47a0ae4de64b1a76f1710705aa38273183f432107af637e6d737a4d81a417",
+      "imports": [
+        "MathProofs.OrderValueGenericSharpPanel"
+      ]
+    },
+    "MathProofs.OrderValueGenericSharpPanel": {
+      "path": "MathProofs/OrderValueGenericSharpPanel.lean",
+      "sha256": "747905a1fc7f7c3e78327a40d1d8c58fad596add1e396f9d6ff17856ec3defad",
+      "imports": [
+        "MathProofs.OrderValueFourOfferElevenPoint"
+      ]
+    },
+    "MathProofs.OrderValueFourOfferElevenPoint": {
+      "path": "MathProofs/OrderValueFourOfferElevenPoint.lean",
+      "sha256": "06eff0214e1a332c0d95a91350ee37d0209db69c317af77133dd6d0539f42145",
+      "imports": [
+        "MathProofs.OrderValueFourOfferCompression",
+        "MathProofs.OrderValueKnotMixture"
+      ]
+    },
+    "MathProofs.OrderValueKnotMixture": {
+      "path": "MathProofs/OrderValueKnotMixture.lean",
+      "sha256": "41605dbccbd5c22da5a2968119d848c5f02459003b55f7f7f8439b720e4c01f6",
+      "imports": [
+        "MathProofs.OrderValueThresholdInterpolation"
+      ]
+    },
+    "MathProofs.OrderValueThresholdInterpolation": {
+      "path": "MathProofs/OrderValueThresholdInterpolation.lean",
+      "sha256": "f9a4777bacfa8ef7d8d67dbb700b316ce665ac4a44cd1fb29057f9321a63d9a3",
+      "imports": [
+        "MathProofs.OrderValueBoundedExactPanel"
+      ]
+    },
+    "MathProofs.OrderValueBoundedExactPanel": {
+      "path": "MathProofs/OrderValueBoundedExactPanel.lean",
+      "sha256": "33f70116d086c947af66aab46f39cce2f078587afac443789a6f3df9614ea1dd",
+      "imports": [
+        "MathProofs.OrderValueRarePanelPartition"
+      ]
+    },
+    "MathProofs.OrderValueExactTransfer": {
+      "path": "MathProofs/OrderValueExactTransfer.lean",
+      "sha256": "d0ecaa883273ab22cf7484ed88548c7fb46b472d70e9765cc745737e77bd8b3c",
+      "imports": [
+        "MathProofs.OrderValueLimit",
+        "MathProofs.OrderValueFourAtomModel"
+      ]
+    },
+    "MathProofs.OrderValueFourAtomModel": {
+      "path": "MathProofs/OrderValueFourAtomModel.lean",
+      "sha256": "d04cf82a34a9ddace4cb3815681d66f8411802d1da8fbe784bc7d04d570cf3a9",
+      "imports": [
+        "MathProofs.OrderValueEnvelopeSharp",
+        "MathProofs.OrderValueTreeBridge"
+      ]
+    },
+    "MathProofs.OrderValueEnvelopeSharp": {
+      "path": "MathProofs/OrderValueEnvelopeSharp.lean",
+      "sha256": "f37eb89eeed96f383e4b0a742d5348b57e6f6f28a2914897f27a6ac740127712",
+      "imports": [
+        "MathProofs.OrderValueEnvelopeBasics"
+      ]
+    },
+    "MathProofs.OrderValueEnvelopeBasics": {
+      "path": "MathProofs/OrderValueEnvelopeBasics.lean",
+      "sha256": "40e7087abe9d324ed193c10822f56cd1530eadecfdc8c9eab93ec5a768831eee",
+      "imports": [
+        "MathProofs.OrderValueCapParam"
+      ]
+    },
+    "MathProofs.OrderValueCapParam": {
+      "path": "MathProofs/OrderValueCapParam.lean",
+      "sha256": "af4ebb13bad10cd974f07b52c1ff14aae5cb5bb91d8953aeecc69f7beacbead4",
+      "imports": [
+        "MathProofs.OrderValueCoincident"
+      ]
+    },
+    "MathProofs.OrderValueCoincident": {
+      "path": "MathProofs/OrderValueCoincident.lean",
+      "sha256": "7abfa29958e0d94343ef944216d34f72fa39497c0ab17b75a876064e9c9bc734",
+      "imports": [
+        "MathProofs.OrderValueExactEnvelope"
+      ]
+    },
+    "MathProofs.OrderValueExactEnvelope": {
+      "path": "MathProofs/OrderValueExactEnvelope.lean",
+      "sha256": "af29498b054f6edb897b4be410959f26aca9c620f9db28321629df96c8f59d03",
+      "imports": [
+        "MathProofs.OrderValueDoubleCutoff"
+      ]
+    },
+    "MathProofs.OrderValueDoubleCutoff": {
+      "path": "MathProofs/OrderValueDoubleCutoff.lean",
+      "sha256": "c46d211a5fbeedce9470e312e8721607a25e5a13c6ff3d1950ea49b9380899bf",
+      "imports": [
+        "MathProofs.OrderValueTentCap"
+      ]
+    },
+    "MathProofs.OrderValueTentCap": {
+      "path": "MathProofs/OrderValueTentCap.lean",
+      "sha256": "989d761630c3e275e0b6bc314c9dee15d23905b33e5f0178f63f91e7c27a0b7f",
+      "imports": [
+        "MathProofs.OrderValueCapConcavity"
+      ]
+    },
+    "MathProofs.OrderValueCapConcavity": {
+      "path": "MathProofs/OrderValueCapConcavity.lean",
+      "sha256": "87eb2c575a42207f8f41f1f5fb41e8a565b14e218559a270ab6b633f2760557a",
+      "imports": [
+        "MathProofs.OrderValueSpread"
+      ]
+    },
+    "MathProofs.OrderValueTreeBridge": {
+      "path": "MathProofs/OrderValueTreeBridge.lean",
+      "sha256": "8d8e09204e056be09da977f4b74ef0d61c39c7a2cd37b7f609f62ab1c1845ea7",
+      "imports": [
+        "MathProofs.OrderValueEnvelopeBasics"
+      ]
+    },
+    "MathProofs.OrderValueHeterogeneousSure.ActualModel": {
+      "path": "MathProofs/OrderValueHeterogeneousSure/ActualModel.lean",
+      "sha256": "bee002de42975899ed70df1a34e4f703ba715d37840ff6c74d1ddabf26665f8e",
+      "imports": [
+        "MathProofs.OrderValueHeterogeneousSure.ActualBase",
+        "MathProofs.OrderValueHeterogeneousSure.Recurrence"
+      ]
+    },
+    "MathProofs.OrderValueHeterogeneousSure.ActualBase": {
+      "path": "MathProofs/OrderValueHeterogeneousSure/ActualBase.lean",
+      "sha256": "0e76e5b3f2176634999a1c0baef1ed577af470109bb0076af742a19bc93e0a41",
+      "imports": [
+        "MathProofs.OrderValueHeterogeneousSure.Algebra"
+      ]
+    },
+    "MathProofs.OrderValueHeterogeneousSure.RevealedRefined": {
+      "path": "MathProofs/OrderValueHeterogeneousSure/RevealedRefined.lean",
+      "sha256": "d89f41093df8f8075cf8b2e9402aff42d2122e9f9e1589e73fa1c8f6b9789a0e",
+      "imports": [
+        "MathProofs.OrderValueHeterogeneousSure.Active"
+      ]
+    },
+    "MathProofs.OrderValueActiveCounts.RankMaxSums": {
+      "path": "MathProofs/OrderValueActiveCounts/RankMaxSums.lean",
+      "sha256": "7f5b9d0d41cf50e6cf37a655d539477fde81cf851575396647834bfe8a98013f",
+      "imports": [
+        "MathProofs.OrderValueActiveCounts.ActiveSubset"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StrongBounds": {
+      "path": "MathProofs/OrderValueStrongAverage/StrongBounds.lean",
+      "sha256": "ceade627542277481126883a29252f5cd84cc0b2440e8ae78c19f099b23f3dd0",
+      "imports": [
+        "MathProofs.OrderValueHeterogeneousSure.Algebra"
+      ]
+    },
+    "MathProofs.OrderValueActiveCounts.SortedRecurrences": {
+      "path": "MathProofs/OrderValueActiveCounts/SortedRecurrences.lean",
+      "sha256": "af0c6aa07b22c8f0abc7ae76044a6502d9240236206943d29d81a782af6b736c",
+      "imports": [
+        "MathProofs.OrderValueHeterogeneousSure.Main"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.BlockFlow": {
+      "path": "MathProofs/OrderValueStrongAverage/BlockFlow.lean",
+      "sha256": "358207b8d0bfe5f40b42cd6b1b1eb5cff98d0b4805ec95b14e131ed7d9fdf6c3",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.BlockSum"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.BlockSum": {
+      "path": "MathProofs/OrderValueStrongAverage/BlockSum.lean",
+      "sha256": "f38b26dc901a57996aa7491e3c802b161ee2b87c55b8372c401e5e9a943de6ca",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.BlockRecurrences"
+      ]
+    },
+    "MathProofs.OrderValueHeterogeneousSure.Strict": {
+      "path": "MathProofs/OrderValueHeterogeneousSure/Strict.lean",
+      "sha256": "6d7386755ae48a2d6b426cad829868428b4f7def0d387f758c9fc9bdb91563d7",
+      "imports": [
+        "MathProofs.OrderValueHeterogeneousSure.Main"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityProfile": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityProfile.lean",
+      "sha256": "d950452473a74c78d17e66970698bbd19d22f6957da346c9a09724e3acb10dcd",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityInv00",
+        "MathProofs.OrderValueStrongAverage.StabilityInv01",
+        "MathProofs.OrderValueStrongAverage.StabilityInv02",
+        "MathProofs.OrderValueStrongAverage.StabilityInv03",
+        "MathProofs.OrderValueStrongAverage.StabilityInv04",
+        "MathProofs.OrderValueStrongAverage.StabilityInv05",
+        "MathProofs.OrderValueStrongAverage.StabilityInv06",
+        "MathProofs.OrderValueStrongAverage.StabilityInv07",
+        "MathProofs.OrderValueStrongAverage.StabilityInv08",
+        "MathProofs.OrderValueStrongAverage.StabilityInv09",
+        "MathProofs.OrderValueStrongAverage.StabilityInv10",
+        "MathProofs.OrderValueStrongAverage.StabilityInv11",
+        "MathProofs.OrderValueStrongAverage.StabilityInv12",
+        "MathProofs.OrderValueStrongAverage.StabilityInv13",
+        "MathProofs.OrderValueStrongAverage.StabilityInv14",
+        "MathProofs.OrderValueStrongAverage.StabilityInv15",
+        "MathProofs.OrderValueStrongAverage.StabilityInv16",
+        "MathProofs.OrderValueStrongAverage.StabilityInv17",
+        "MathProofs.OrderValueStrongAverage.StabilityInv18",
+        "MathProofs.OrderValueStrongAverage.StabilityInv19",
+        "MathProofs.OrderValueStrongAverage.StabilityInv20",
+        "MathProofs.OrderValueStrongAverage.StabilityInv21",
+        "MathProofs.OrderValueStrongAverage.StabilityInv22",
+        "MathProofs.OrderValueStrongAverage.StabilityInv23",
+        "MathProofs.OrderValueStrongAverage.StabilityInv24",
+        "MathProofs.OrderValueStrongAverage.StabilityInv25",
+        "MathProofs.OrderValueStrongAverage.StabilityInv26",
+        "MathProofs.OrderValueStrongAverage.StabilityInv27",
+        "MathProofs.OrderValueStrongAverage.StabilityInv28",
+        "MathProofs.OrderValueStrongAverage.StabilityInv29",
+        "MathProofs.OrderValueStrongAverage.StabilityInv30",
+        "MathProofs.OrderValueStrongAverage.StabilityInv31",
+        "MathProofs.OrderValueStrongAverage.StabilityInv32",
+        "MathProofs.OrderValueStrongAverage.StabilityInv33",
+        "MathProofs.OrderValueStrongAverage.StabilityInv34",
+        "MathProofs.OrderValueStrongAverage.StabilityInv35",
+        "MathProofs.OrderValueStrongAverage.StabilityInv36",
+        "MathProofs.OrderValueStrongAverage.StabilityInv37",
+        "MathProofs.OrderValueStrongAverage.StabilityInv38",
+        "MathProofs.OrderValueStrongAverage.StabilityInv39",
+        "MathProofs.OrderValueStrongAverage.StabilityInv40",
+        "MathProofs.OrderValueStrongAverage.StabilityInv41",
+        "MathProofs.OrderValueStrongAverage.StabilityInv42",
+        "MathProofs.OrderValueStrongAverage.StabilityInv43",
+        "MathProofs.OrderValueStrongAverage.StabilityInv44",
+        "MathProofs.OrderValueStrongAverage.StabilityInv45",
+        "MathProofs.OrderValueStrongAverage.StabilityInv46",
+        "MathProofs.OrderValueStrongAverage.StabilityInv47",
+        "MathProofs.OrderValueStrongAverage.StabilityInv48",
+        "MathProofs.OrderValueStrongAverage.StabilityInv49",
+        "MathProofs.OrderValueStrongAverage.StabilityInv50",
+        "MathProofs.OrderValueStrongAverage.StabilityInv51",
+        "MathProofs.OrderValueStrongAverage.StabilityInv52",
+        "MathProofs.OrderValueStrongAverage.StabilityInv53",
+        "MathProofs.OrderValueStrongAverage.StabilityInv54",
+        "MathProofs.OrderValueStrongAverage.StabilityInv55",
+        "MathProofs.OrderValueStrongAverage.StabilityInv56",
+        "MathProofs.OrderValueStrongAverage.StabilityInv57",
+        "MathProofs.OrderValueStrongAverage.StabilityInv58",
+        "MathProofs.OrderValueStrongAverage.StabilityInv59",
+        "MathProofs.OrderValueStrongAverage.StabilityInv60",
+        "MathProofs.OrderValueStrongAverage.StabilityInv61",
+        "MathProofs.OrderValueStrongAverage.StabilityInv62",
+        "MathProofs.OrderValueStrongAverage.StabilityInv63",
+        "MathProofs.OrderValueStrongAverage.StabilityInv64",
+        "MathProofs.OrderValueStrongAverage.StabilityInv65",
+        "MathProofs.OrderValueStrongAverage.StabilityInv66",
+        "MathProofs.OrderValueStrongAverage.StabilityInv67",
+        "MathProofs.OrderValueStrongAverage.StabilityInv68",
+        "MathProofs.OrderValueStrongAverage.StabilityInv69",
+        "MathProofs.OrderValueStrongAverage.StabilityInv70",
+        "MathProofs.OrderValueStrongAverage.StabilityInv71",
+        "MathProofs.OrderValueStrongAverage.StabilityInv72",
+        "MathProofs.OrderValueStrongAverage.StabilityInv73",
+        "MathProofs.OrderValueStrongAverage.StabilityInv74",
+        "MathProofs.OrderValueStrongAverage.StabilityInv75",
+        "MathProofs.OrderValueStrongAverage.StabilityInv76",
+        "MathProofs.OrderValueStrongAverage.StabilityInv77",
+        "MathProofs.OrderValueStrongAverage.StabilityInv78",
+        "MathProofs.OrderValueStrongAverage.StabilityInv79",
+        "MathProofs.OrderValueStrongAverage.StabilityInv80",
+        "MathProofs.OrderValueStrongAverage.StabilityInv81",
+        "MathProofs.OrderValueStrongAverage.StabilityInv82",
+        "MathProofs.OrderValueStrongAverage.StabilityInv83",
+        "MathProofs.OrderValueStrongAverage.StabilityInv84",
+        "MathProofs.OrderValueStrongAverage.StabilityInv85",
+        "MathProofs.OrderValueStrongAverage.StabilityInv86",
+        "MathProofs.OrderValueStrongAverage.StabilityInv87"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv00": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv00.lean",
+      "sha256": "a9a21fa8ad595b75fe46e0f22a6c2e23cef53c290451d88cdb091f83fd53d67f",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityColumns": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityColumns.lean",
+      "sha256": "8e5d9deb6d44361e37367b16b54ef8eaf61f3a3b77642e2f0279fd9faba6a98e",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityCol00",
+        "MathProofs.OrderValueStrongAverage.StabilityCol01",
+        "MathProofs.OrderValueStrongAverage.StabilityCol02",
+        "MathProofs.OrderValueStrongAverage.StabilityCol03",
+        "MathProofs.OrderValueStrongAverage.StabilityCol04",
+        "MathProofs.OrderValueStrongAverage.StabilityCol05",
+        "MathProofs.OrderValueStrongAverage.StabilityCol06",
+        "MathProofs.OrderValueStrongAverage.StabilityCol07",
+        "MathProofs.OrderValueStrongAverage.StabilityCol08",
+        "MathProofs.OrderValueStrongAverage.StabilityCol09",
+        "MathProofs.OrderValueStrongAverage.StabilityCol10",
+        "MathProofs.OrderValueStrongAverage.StabilityCol11",
+        "MathProofs.OrderValueStrongAverage.StabilityCol12",
+        "MathProofs.OrderValueStrongAverage.StabilityCol13",
+        "MathProofs.OrderValueStrongAverage.StabilityCol14",
+        "MathProofs.OrderValueStrongAverage.StabilityCol15",
+        "MathProofs.OrderValueStrongAverage.StabilityCol16",
+        "MathProofs.OrderValueStrongAverage.StabilityCol17",
+        "MathProofs.OrderValueStrongAverage.StabilityCol18",
+        "MathProofs.OrderValueStrongAverage.StabilityCol19",
+        "MathProofs.OrderValueStrongAverage.StabilityCol20",
+        "MathProofs.OrderValueStrongAverage.StabilityCol21",
+        "MathProofs.OrderValueStrongAverage.StabilityCol22",
+        "MathProofs.OrderValueStrongAverage.StabilityCol23",
+        "MathProofs.OrderValueStrongAverage.StabilityCol24",
+        "MathProofs.OrderValueStrongAverage.StabilityCol25",
+        "MathProofs.OrderValueStrongAverage.StabilityCol26",
+        "MathProofs.OrderValueStrongAverage.StabilityCol27",
+        "MathProofs.OrderValueStrongAverage.StabilityCol28",
+        "MathProofs.OrderValueStrongAverage.StabilityCol29",
+        "MathProofs.OrderValueStrongAverage.StabilityCol30",
+        "MathProofs.OrderValueStrongAverage.StabilityCol31",
+        "MathProofs.OrderValueStrongAverage.StabilityCol32",
+        "MathProofs.OrderValueStrongAverage.StabilityCol33",
+        "MathProofs.OrderValueStrongAverage.StabilityCol34",
+        "MathProofs.OrderValueStrongAverage.StabilityCol35",
+        "MathProofs.OrderValueStrongAverage.StabilityCol36",
+        "MathProofs.OrderValueStrongAverage.StabilityCol37",
+        "MathProofs.OrderValueStrongAverage.StabilityCol38",
+        "MathProofs.OrderValueStrongAverage.StabilityCol39",
+        "MathProofs.OrderValueStrongAverage.StabilityCol40",
+        "MathProofs.OrderValueStrongAverage.StabilityCol41",
+        "MathProofs.OrderValueStrongAverage.StabilityCol42",
+        "MathProofs.OrderValueStrongAverage.StabilityCol43",
+        "MathProofs.OrderValueStrongAverage.StabilityCol44",
+        "MathProofs.OrderValueStrongAverage.StabilityCol45",
+        "MathProofs.OrderValueStrongAverage.StabilityCol46",
+        "MathProofs.OrderValueStrongAverage.StabilityCol47",
+        "MathProofs.OrderValueStrongAverage.StabilityCol48",
+        "MathProofs.OrderValueStrongAverage.StabilityCol49",
+        "MathProofs.OrderValueStrongAverage.StabilityCol50",
+        "MathProofs.OrderValueStrongAverage.StabilityCol51",
+        "MathProofs.OrderValueStrongAverage.StabilityCol52",
+        "MathProofs.OrderValueStrongAverage.StabilityCol53",
+        "MathProofs.OrderValueStrongAverage.StabilityCol54",
+        "MathProofs.OrderValueStrongAverage.StabilityCol55",
+        "MathProofs.OrderValueStrongAverage.StabilityCol56",
+        "MathProofs.OrderValueStrongAverage.StabilityCol57",
+        "MathProofs.OrderValueStrongAverage.StabilityCol58",
+        "MathProofs.OrderValueStrongAverage.StabilityCol59",
+        "MathProofs.OrderValueStrongAverage.StabilityCol60",
+        "MathProofs.OrderValueStrongAverage.StabilityCol61",
+        "MathProofs.OrderValueStrongAverage.StabilityCol62",
+        "MathProofs.OrderValueStrongAverage.StabilityCol63",
+        "MathProofs.OrderValueStrongAverage.StabilityCol64",
+        "MathProofs.OrderValueStrongAverage.StabilityCol65",
+        "MathProofs.OrderValueStrongAverage.StabilityCol66",
+        "MathProofs.OrderValueStrongAverage.StabilityCol67",
+        "MathProofs.OrderValueStrongAverage.StabilityCol68",
+        "MathProofs.OrderValueStrongAverage.StabilityCol69",
+        "MathProofs.OrderValueStrongAverage.StabilityCol70",
+        "MathProofs.OrderValueStrongAverage.StabilityCol71",
+        "MathProofs.OrderValueStrongAverage.StabilityCol72",
+        "MathProofs.OrderValueStrongAverage.StabilityCol73",
+        "MathProofs.OrderValueStrongAverage.StabilityCol74",
+        "MathProofs.OrderValueStrongAverage.StabilityCol75",
+        "MathProofs.OrderValueStrongAverage.StabilityCol76",
+        "MathProofs.OrderValueStrongAverage.StabilityCol77",
+        "MathProofs.OrderValueStrongAverage.StabilityCol78",
+        "MathProofs.OrderValueStrongAverage.StabilityCol79",
+        "MathProofs.OrderValueStrongAverage.StabilityCol80",
+        "MathProofs.OrderValueStrongAverage.StabilityCol81",
+        "MathProofs.OrderValueStrongAverage.StabilityCol82",
+        "MathProofs.OrderValueStrongAverage.StabilityCol83",
+        "MathProofs.OrderValueStrongAverage.StabilityCol84",
+        "MathProofs.OrderValueStrongAverage.StabilityCol85",
+        "MathProofs.OrderValueStrongAverage.StabilityCol86",
+        "MathProofs.OrderValueStrongAverage.StabilityCol87"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol00": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol00.lean",
+      "sha256": "26c10c4bac43cada2ab9c05a0ce7152b4fda9269f3a2c89cddf907243279adc0",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityMatrix": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityMatrix.lean",
+      "sha256": "046ee5e69d6ac660638b3cad6026ecbbec90800843b9ecddbd25da26d2b614a6",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityBase"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol01": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol01.lean",
+      "sha256": "84bb617f77571c47cffc8fc65c193d77345492c8f5e999979d2adfeb7f4eba1a",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol02": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol02.lean",
+      "sha256": "15b5e0e0d3a36ccc65f4177f048725ca4586b72d8099a2aacdae16d61d4d1e23",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol03": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol03.lean",
+      "sha256": "9913be87392aa5bae672f0497c5acd1a4e2f9eefd86839c5dd1b980d68194b7c",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol04": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol04.lean",
+      "sha256": "3eddbd4f90c8859ec70731e8ce2611c16aee8c7fe42db27af24826bbcecd26ac",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol05": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol05.lean",
+      "sha256": "ea5350203c30734ce550ba7699874c181ebcaca96dec54b6b47e7670fcd286e5",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol06": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol06.lean",
+      "sha256": "84fcfad11fc614b26fa9d1db210ec8bbfdf5f559e8db3b79e3b5e8c2475d8246",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol07": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol07.lean",
+      "sha256": "253e14487a1bcd1bcc1b970fd261703573f2698f7d5042348b1fc5028085a33d",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol08": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol08.lean",
+      "sha256": "e7a80a30467de27badce7fc0953f79530c9c8863f5c89003ba97c6d2b4ef5c19",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol09": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol09.lean",
+      "sha256": "f40d2fa2da431fb8f633b741005c1934793169b6d9034004794ecc5057149587",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol10": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol10.lean",
+      "sha256": "380d299417432c37f4d770ffea725e51d5bd967911fbd7b782bc9d9c53ff1063",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol11": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol11.lean",
+      "sha256": "6c4c626ea8bd8b4b33825fb94355857581ebd247d25998ec47825fb49193d6e3",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol12": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol12.lean",
+      "sha256": "b88dfc396e49ca4a354e0dbe4316e99c45bd456d9a7a25d1d8c758dc8e7fb565",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol13": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol13.lean",
+      "sha256": "84624f0fac3e42ad7f3b6a6df1781a25ad7aad402c0505fd6f5f0c4fd0e4da18",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol14": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol14.lean",
+      "sha256": "cc2537eadefc4605105c7f898e5d60283147d5fbb29d665603aed993f11055c0",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol15": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol15.lean",
+      "sha256": "1f6520e96e2be9b9b2845802b0eba5a564d871a92e1bfedcd5eca1d405b0f289",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol16": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol16.lean",
+      "sha256": "bc1ee2b098bde7ebfcd5ca3ab7010e36deb1e05f387315100821cf44a5f0d338",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol17": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol17.lean",
+      "sha256": "435d1adb45a5a0ef2f97c2276397244c214dbfc7ec8500c67e8b51826800b25e",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol18": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol18.lean",
+      "sha256": "be19378ac52c4be901af8f9456900d562224d8877dc5206e70149055f2fdedf1",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol19": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol19.lean",
+      "sha256": "8c73221385984db10f39960262d06a83bef92512aa1b5bdb8afc19f61098d371",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol20": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol20.lean",
+      "sha256": "8626ed370bc429d49a1c3fd5d79124e8111e0445cef8f712182ae72afe4b0610",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol21": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol21.lean",
+      "sha256": "18b6ee099c00f29ac2150cb998a430194937f3f1753c44ab46900ab3215643e5",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol22": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol22.lean",
+      "sha256": "a16b1707916ff0829dc0c03367629a2de198308e259326c4d5e9fb01252aa1f3",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol23": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol23.lean",
+      "sha256": "4d734ace036eb805fe4f6ff368eb86670aadd98486c0623b5183f8f2e6ab9180",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol24": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol24.lean",
+      "sha256": "5a2951affd4fbefee8460fb13689d099d1687f38837bf9116ebac5de4a490087",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol25": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol25.lean",
+      "sha256": "1b51b80ec054ccce3c3d8c421526a79b2fd2f5aafbfdb2841511a7db3d4870b3",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol26": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol26.lean",
+      "sha256": "f0fe5e244a0eb9ca50fa49afe9286272ef0c3593ed94ca9be0584293197f3f8d",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol27": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol27.lean",
+      "sha256": "f9fc5b896d4cc298bb969067873e645c057cead9366abcca89d11de1ec9f416c",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol28": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol28.lean",
+      "sha256": "7c047caf256f68b3c45b6fff80753b5a7e27f5ca32055a0e0e6ea56e3b7e4ff3",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol29": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol29.lean",
+      "sha256": "a1c103f80d9475eb564bb4c5987453ee2e56b7a0a1f1124900678551912dbdec",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol30": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol30.lean",
+      "sha256": "98eecd37c5fb0a623746756372d561094d7aa89a6b314bcfd69e03b34ab4d356",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol31": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol31.lean",
+      "sha256": "da17ac7cb9c605970f79461102772ce68cc287d833f2c8b7657d4ca930c7074b",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol32": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol32.lean",
+      "sha256": "5aaa4eb6087c96c9be285d6927712c5ba2b39d0f49c45350d1b02019bdd7bd7b",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol33": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol33.lean",
+      "sha256": "146786bd6bc9456acd974a7b2366443253f32fbe6c24b2fa0106e3c0411dd755",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol34": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol34.lean",
+      "sha256": "5dbce4168224cf151ff8d29e4b1b55c05f53c1b98a17de65c21381446c19c10b",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol35": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol35.lean",
+      "sha256": "5a05c318dd55b33f2f5eb809781b4429433147b8c3260fcfd887327622f39fa9",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol36": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol36.lean",
+      "sha256": "b3dcdef34eaf34cf3aff11268403db26de927a48b445a88585eed1b30cc9681d",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol37": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol37.lean",
+      "sha256": "9f38ed2b9adee66a384223a923bccc6c7527dda72889ff65c1801cfd29c90244",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol38": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol38.lean",
+      "sha256": "d0a838570807bbd3e8d6e1d2a8f28470877ec4cb893ab2f2ba68a95f61b55421",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol39": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol39.lean",
+      "sha256": "f539ad503b97f3071f1d3405aab37fec2485ffbeae1a445e290236835e2a44af",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol40": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol40.lean",
+      "sha256": "86cc6c314095810bf41f9e975aee90d5ee0fbee941c733ee16258a5014958cc8",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol41": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol41.lean",
+      "sha256": "90467d7942116a5d9fde92f173300fca79df638aeb05efb01f55c5400ee2b46a",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol42": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol42.lean",
+      "sha256": "511ac2180fa97270cd28d359d182cd7126bf605527846036448be6ee11ddcd1d",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol43": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol43.lean",
+      "sha256": "f581959647a1f8dd18a93eefac051967a3322cc9f3dac03918e6ae6d786dd10d",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol44": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol44.lean",
+      "sha256": "c9e82995b6d970ae291e0d700b0df8f0f6ecdbed6a003f46a7945c7c69e0a9c2",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol45": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol45.lean",
+      "sha256": "022281bce1c4825c2bcbeacf5741fc8356945afc10853d1976404f07f4f53dbe",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol46": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol46.lean",
+      "sha256": "a97eb6d7797b13b523c14b61c970a51ffc061b8cb477cb4a791a552c0df80d7d",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol47": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol47.lean",
+      "sha256": "8dab7ed97c8dad156510ac60a6a2f12fb866fe03885d292858adb4460d3338e5",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol48": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol48.lean",
+      "sha256": "ea5b9507d19a2d9736093874861f41302f2d3cd81059420507c9a88f3a82e510",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol49": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol49.lean",
+      "sha256": "3ec9300ac26aae0d20af307e1a8e251c653d73e945e68bbbe24d6ecd03372a77",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol50": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol50.lean",
+      "sha256": "9896a07c0cddc850ede1d8abdee9be669672e0308ef541377377cac4e87b74ab",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol51": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol51.lean",
+      "sha256": "a5cd18af9f249ebb88e4b5f0681c1cecc42f371dd8892c3604ba0b70cb7f6a26",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol52": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol52.lean",
+      "sha256": "2bb8442ba0dc637446e0be255bd11d9c2c5a344b60fd5b5c41b32cdf0f8c6c76",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol53": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol53.lean",
+      "sha256": "0883b095f02a9f1daac7ef97761648d6e54c068c533369d633dd32c139d17087",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol54": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol54.lean",
+      "sha256": "745b8080c039c06d1809c0a340a0c8b8630efc5af9e5808704bfd6896d07a3c1",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol55": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol55.lean",
+      "sha256": "29b5acac6b6382b6e80388f74e2690129eeef12962e69f7637279dade0890049",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol56": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol56.lean",
+      "sha256": "a2c925234c0443d6a4886b1ff47b057d9f161f2f157488cc6d3ade021bdd82fc",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol57": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol57.lean",
+      "sha256": "2f9eec097f7bcdaed3d2af7372c6a9c15c37492eead093b6df13cae9cf0fae7b",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol58": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol58.lean",
+      "sha256": "44db2b8753705140c4b277692438f91a6d5dee68a82427f814d0d532a3cad331",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol59": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol59.lean",
+      "sha256": "bd5405ca5e4ad763a4dcc7745a3100f166122938338328bdc49e2160e9a4e675",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol60": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol60.lean",
+      "sha256": "ea8cec6dfeb78260efbee3bb2f39cd1061a7784ffebc77f063e2cd09461c1702",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol61": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol61.lean",
+      "sha256": "c17b36213c78c4165c6f1cee92b8c6a1070e805e2747427397de720195fffa32",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol62": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol62.lean",
+      "sha256": "447a12f5f47dc64e670ab2ec9b316ec9a36ebed1e232a6e50702c914da8c1608",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol63": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol63.lean",
+      "sha256": "d4aebb844dc608251eea3cd49b664c31a8a9a215a7ec06cd6683e0ba5fc6c0a7",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol64": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol64.lean",
+      "sha256": "32b7ac1f68d2b98000e13f6854abf90cc0ef1ad922b814f1cbb77c8764364f9e",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol65": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol65.lean",
+      "sha256": "929cf0609d4894dc3fab306e5d033a909f854094f4b821963d86703d9b2af277",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol66": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol66.lean",
+      "sha256": "54730dce408309ff446cdfa0db1d331aa197f426145400fcaa7d1bf4dfbd7328",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol67": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol67.lean",
+      "sha256": "e6a2dded5a34c353d5b3b856a3b24da27d8119dfbc38cdb4019a71f030e59790",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol68": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol68.lean",
+      "sha256": "c4b585b9186b240e5bb7a685bafd8a99a2ab4fc6b657c792cdf388deefa64221",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol69": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol69.lean",
+      "sha256": "1ec01f9cb00c214bbf0aabb267224eb1ae3ce02d0cb05e6c2b988843ce81c100",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol70": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol70.lean",
+      "sha256": "af4f90f2936871a13fb96d87015399c696d010a855d3459d22ff753b9de04d1a",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol71": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol71.lean",
+      "sha256": "192f8938a38ef0de83da5d5e8081ffca68868d04ff9348fc5db7a88dfa4695f9",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol72": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol72.lean",
+      "sha256": "9ebd10593621c7cc555f26225b1d8d764374c38327e302d52a70139663bbf5e6",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol73": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol73.lean",
+      "sha256": "fb841811dfcf0f9b26af0df25abd330f90c0f0ea7795fd15f0327f70316821fe",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol74": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol74.lean",
+      "sha256": "3f72609213fd7e757740afad7244547be4b9427fb17587e725156f212f92918e",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol75": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol75.lean",
+      "sha256": "c53650a892322525b1eb62422d368127e8b9c1261636ce4c838d9c3d39df24ed",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol76": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol76.lean",
+      "sha256": "f18f592988a3c01c434ea90b145470a857678d8e631ec3ceefe33d5836d883b1",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol77": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol77.lean",
+      "sha256": "706d607c11aaa16ca229dc8f062976b8532a8483b2011686b68046478984cd99",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol78": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol78.lean",
+      "sha256": "d4e0bd144f08b2a2ddc8017d7176e2b645ac49403050253c5f997218f098e616",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol79": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol79.lean",
+      "sha256": "e1ef340401fb41c5feaa2dc20ab3d456d7bb24c463e0000da70efd6ac7f50dd3",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol80": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol80.lean",
+      "sha256": "55f58db8c00c70ffc8bb4958aa6bfab967e3d49523866740ee7b482ce233309a",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol81": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol81.lean",
+      "sha256": "c973c4b793d809f4495fff809a0501f50266a27935feec36d250d7b5d5be2b52",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol82": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol82.lean",
+      "sha256": "cc7f8c2ed852c88524610970b19b583b6c7aa7d0e7b90e421ebe943913b3b8a8",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol83": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol83.lean",
+      "sha256": "5a62854e7dd2789cc03099aca66c502449068dbc0bdd497995b986f54decb4b1",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol84": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol84.lean",
+      "sha256": "434a11cb5b1fe73e4d28cba4c480ee896bbfb77957c66a371878d805fbec0942",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol85": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol85.lean",
+      "sha256": "b97a48d304eb95e2e049d08e6c61114389b9ca2d257b4fe6f1a33fc208f830f0",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol86": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol86.lean",
+      "sha256": "d7487a15e210553b1f83257503efee95e32c0ef0cec4b1cfd9151231964e9010",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityCol87": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityCol87.lean",
+      "sha256": "582a07f512429c72056fffe72ce398b494312e8f0ab14c6de32e6eb537936a17",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityMatrix"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv01": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv01.lean",
+      "sha256": "0fc252d30f86d6c642d40f34bb32a940f525bf86c418bd579f8664758973ff1b",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv02": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv02.lean",
+      "sha256": "16962a74b9bc4e9255d32f518dd8924140bb1157c536df9c25c61fb1bff64a26",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv03": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv03.lean",
+      "sha256": "2b7bbdf3d06b481e0983841adbdc68b9aea979c8302289679b2666af1c4bfcfc",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv04": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv04.lean",
+      "sha256": "622fdd6ad875e7ed80aa8247cdcf17db0fae0f9508d0b5014db3bfb7a6213369",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv05": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv05.lean",
+      "sha256": "256c49d88d030c89cd435932195c595e49f8bc083e1ab0100a30b1de7ae440a3",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv06": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv06.lean",
+      "sha256": "77e9d3709c85342ccf3091f8b1f0fb15138e0b48735d19d100d8e066a8dc859e",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv07": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv07.lean",
+      "sha256": "1805d8f509bb13025c2a6f5c58bf3e4f253403c2f779c8f989648df054bef2c3",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv08": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv08.lean",
+      "sha256": "72e78c715a5b75786f3060f9a9065b3f7361cedd2a2ee7872ba18d31980361bb",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv09": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv09.lean",
+      "sha256": "cda8be54c5876b6b3dae925df2863ca4990667e9c8caee1bcae86d443bc050b1",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv10": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv10.lean",
+      "sha256": "531b88f06a50616039924b38825808fd0233666ef94173f034fdb2827a23205e",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv11": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv11.lean",
+      "sha256": "cd8a73f006a2613add3470d5247570ca350798bd973f4fa633e2cbcf275939b5",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv12": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv12.lean",
+      "sha256": "9f828c0ab539f785f51daf18d11ecc543b9eb0cbdb2127ef2df6b2040517f5fa",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv13": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv13.lean",
+      "sha256": "d1ade6f27990f5792c6cd5b97ed6ac5fe8eae75ce43f4ea5e6bd384490f9598f",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv14": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv14.lean",
+      "sha256": "f490617fbbe909ddf0db3b97dc65c8bdf6cd33a31b6d34a49a275a2673abf0e7",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv15": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv15.lean",
+      "sha256": "fdf44e8b1d7d94bc6c45dcbdc5791be370708e347aba4d6bdf37261b9a4e18af",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv16": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv16.lean",
+      "sha256": "e738e19b7624bbc989cdf75284b99665de4221962e9e3b3f123a11ad96f62429",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv17": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv17.lean",
+      "sha256": "fca290459cd3ca6bebcfe7a7536f28092cda4cbd58277412816b348454a23273",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv18": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv18.lean",
+      "sha256": "a6dba52026772ce98ad2817c87640154148977319e471202695ef1ec6c5ab314",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv19": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv19.lean",
+      "sha256": "116cc41a44796e669f4eb497f7ebf1dc433aafd56ab0f28ecccdf4d7d4f7ec70",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv20": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv20.lean",
+      "sha256": "e90fa7cfddb20ea6d85406a4fddc3ec127a984e35e52dc3911c28194cd81343d",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv21": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv21.lean",
+      "sha256": "45a9ab4e6de62d7165a06f60accc969fa432452bb3b646ea343041157b5555ed",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv22": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv22.lean",
+      "sha256": "01c8f3e7639ea9bc4e2f64da562533ba797f3eda3da45f9bf2768ad868f8a656",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv23": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv23.lean",
+      "sha256": "df124348c1afa7175e8974f13887d73ec56b33cd3ccf44a8d68837bbddfae301",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv24": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv24.lean",
+      "sha256": "1eb7ba8eb5dcbabb6cebcdb664283c5a33fd33f42c67ad7046e7d8b0e2676b62",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv25": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv25.lean",
+      "sha256": "a731ba8a39fbcac10c231f07df749f97045e14e33f1d2cc944cf69f2f0df1335",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv26": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv26.lean",
+      "sha256": "b454b03e3e52f821fbaeab507bc7fb9d22b8602d0e08238d307f44aa1d4b1832",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv27": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv27.lean",
+      "sha256": "3f81e566cac57b1fdc297eea1262b0911035cb3e21885ff83865b036645d9dd6",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv28": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv28.lean",
+      "sha256": "e8c9246cf78ef083df4ad39611617514b616d67b4cca30b7f3136ea34d8b7284",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv29": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv29.lean",
+      "sha256": "13a955b44ccbee78d61ca289d2497ca3a8a23da07e38f592e9e420ee46f68d83",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv30": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv30.lean",
+      "sha256": "278f79bb52734b9aad0023ae819c0f5d602ba3f86c71c3d661e8d4d685d8d525",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv31": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv31.lean",
+      "sha256": "820c64c6037c1275ac87cd3dcd9636b9eae14e73151b85c8d55f2630a7e389ae",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv32": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv32.lean",
+      "sha256": "a43485ba79425f994a5b32af23d7d75fb17a92245c006db538aaeb49efea0d67",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv33": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv33.lean",
+      "sha256": "0c6c42870f5dbb809ecdcaa8c3dac3963c97c2837066142e8f4afc6760a9b1cb",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv34": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv34.lean",
+      "sha256": "af9c71f7198e4d02bae654ef5c4027d66be8309b4ca99f59b159eb431962e3c2",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv35": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv35.lean",
+      "sha256": "1f2c4ac927aa2ccc570885a26460d6e30e6ce64b28901ea227c45664f37b73c4",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv36": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv36.lean",
+      "sha256": "d9c87bc642e27ab5b9fd151cf49cabe7a03565255a21b0c299175fbdd01ca946",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv37": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv37.lean",
+      "sha256": "d18bd51df1fb8097d36b27527dc89843026df5f5378e54c3cac23ebccfc4797b",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv38": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv38.lean",
+      "sha256": "cd20ce45f39c34cd0e7c44b1c5a0c5bf88c58eedc4cd6f1e0df02661e804a4cc",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv39": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv39.lean",
+      "sha256": "3402ccf21e176108b33e84e9ea185afd0eece1e2ccc83b887f3507e0d5221d98",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv40": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv40.lean",
+      "sha256": "bbf87b0a9839be62c164ddaf00205943465860788f1dfc50972b0dd1e46a7ac4",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv41": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv41.lean",
+      "sha256": "6e17d536c280241743ba40c91c48a09f24ff44259112246088b05091c3898bad",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv42": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv42.lean",
+      "sha256": "fc4d398ae4fe83a1ae8f90331f3d9c62b4e518b2097451debec27c3da9dc2203",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv43": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv43.lean",
+      "sha256": "fd7c22d6193b565be637912795eee8ee085ab419928a9d26e8247f77d6d313b3",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv44": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv44.lean",
+      "sha256": "1db2cdf45915223e0be35dc3e3d2725d748b282e7301521fdbfb769b484e4e6a",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv45": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv45.lean",
+      "sha256": "f04f7bc9b32765f5eae7f0463abbe3f40e61b6bb55e6894bdf9640f8368da281",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv46": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv46.lean",
+      "sha256": "5ffa0db03a4ddb7bb2e1cf68be1d824a84379dc4bdbadb4d2704aaa3128ab878",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv47": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv47.lean",
+      "sha256": "40bc208fad052c7fa910895ab0a9b82b372306c038e8b9a390c37a231d13b343",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv48": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv48.lean",
+      "sha256": "242a3b27c327e45b677943d72ffd989bbe769d98006bc9880db4c1e70c63709e",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv49": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv49.lean",
+      "sha256": "c1b4f92bf9811c831abe3d53ced4c13565687e314ccd2764944cd0c080b7cdd2",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv50": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv50.lean",
+      "sha256": "1127b98bf3f04e4f4b47c7b8becc0c5577743adad3f5fc5a7e421952dc1caa6d",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv51": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv51.lean",
+      "sha256": "28bcdea56c7f1996baf509c181d8f10d7478405f6615a8ddd5a4d74d96ca180e",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv52": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv52.lean",
+      "sha256": "aa79b23bddfd0aeef4c787579c3d75ebef2d1dc14141e64ec291d5da11911006",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv53": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv53.lean",
+      "sha256": "1de0dff5be44b4426f3df8df2b696029666893b33689ab4f265d492ff3303292",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv54": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv54.lean",
+      "sha256": "27be949c46fd89d03f0d911b1ade60bcb80f1d36e313d55113750a214bb0a539",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv55": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv55.lean",
+      "sha256": "4709f79885ccbf9a2136c641475c33a72ce21e866dec57542a88c34880e92559",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv56": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv56.lean",
+      "sha256": "629ec5b8cf17e06c6b58305d9bab1ae517da9abba0824921508ecf5af758d5d8",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv57": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv57.lean",
+      "sha256": "c562ee4cfb045523f3dd2bed4261f8d90f7d1873608cbc0c8cdc6ff9bd5f9d5f",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv58": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv58.lean",
+      "sha256": "bfd3daf6ba1ce5e26e8d4f31b376b99603a7798f7a622f400eaf34d846f5f3af",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv59": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv59.lean",
+      "sha256": "152eea677022634cc653e4c36863c139b0a0cc9ddf4eb03d38116257665dbc67",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv60": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv60.lean",
+      "sha256": "c7a6fa8fed3842f561f70f84fb37f6468684a26cc9466e7561daa7f4e1afba78",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv61": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv61.lean",
+      "sha256": "8f887fce8ccf3bfc8111e27cd5933952fbfd1fc253f6c63f44eb333a10e1536d",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv62": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv62.lean",
+      "sha256": "64fb69dde8ef098cb25fac430784e887f1b9683ea74bd00c5cb962bfe96a6b88",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv63": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv63.lean",
+      "sha256": "8693c1cfe90cf6446750613b027a55f5fc526be5d26c2fa505b76b0aedf33da1",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv64": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv64.lean",
+      "sha256": "1ae340ad29781767de49e01ab874731a81a95c045d046f916251ed32d3ba18c4",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv65": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv65.lean",
+      "sha256": "f5f599042a6e8874e9a91afcccbb5bec51c53f1af29ff9bee3b5e48f7eb2d67b",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv66": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv66.lean",
+      "sha256": "bc599658fde44b887314fde3662da4e8ff5f8e422b93f1d59aa5461aa02efaf8",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv67": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv67.lean",
+      "sha256": "49f05c7d3e4df2a8e352b90b67c32dd618f347ad6b3b1c53cb4f5017919b1e80",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv68": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv68.lean",
+      "sha256": "8993b5eff2e294cf33505751e9bc8d3d97f5cb0cf129efd6a59c193fa33f8180",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv69": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv69.lean",
+      "sha256": "01deaf602d91f601788ac44b249e7695be6feadff58c9162523db5c3b30e6a03",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv70": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv70.lean",
+      "sha256": "8ce2c1844332e75b4153207c8554549fe44d8da2e6e9f6ab0993ae03a9385a4b",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv71": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv71.lean",
+      "sha256": "16e2fa5994e328e0272ba500b02d8e61946d9042ff4e4420b561325b0dc06faa",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv72": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv72.lean",
+      "sha256": "260113a94859673d88e6ee1f81aa1a00fcc023bc243f472bfc38ca24802ddc9c",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv73": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv73.lean",
+      "sha256": "50b9c21cb1002f225f6a2fab4e7ec69b5e07d1e641e0213d779a45394a68d53b",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv74": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv74.lean",
+      "sha256": "c724a75ae7b3dd16136f6088d017cbb2fc9e5ba424788540a8d113293d5d1eba",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv75": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv75.lean",
+      "sha256": "656fa5bed3832dc67c010d504249f28e1fc1ad4130d93cb12de1e1a36e7ec34b",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv76": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv76.lean",
+      "sha256": "f2cbafb39d09dcdb9152834051108122a3c4c8606224eb9e58126384281b2497",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv77": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv77.lean",
+      "sha256": "84a8569f4deaaed86591210e8a2c9c9063c1c09bf143045824bf7c07771a3d87",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv78": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv78.lean",
+      "sha256": "ed845658cefc4cd55d747bf1b56c965d172b8bfbf15ffb5ec6fd49e9ce1a74cf",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv79": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv79.lean",
+      "sha256": "afbd4b4f98cce8a6dfb4ff752ce75f92b516b9b5c86b6c69d4fb7e49b8c1dde4",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv80": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv80.lean",
+      "sha256": "0e8c999f4b20a99873709cbe5cbb65a471048892ef71c11cbb394220ac074d27",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv81": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv81.lean",
+      "sha256": "d3b3eb15062e4b949302d19985a0a592de555457a771fb1d97669116221fd5c0",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv82": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv82.lean",
+      "sha256": "ecc1a2376feec0696e56435ca86845ec91a3d304875e1dd8dfc5ca0c80a72ad7",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv83": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv83.lean",
+      "sha256": "644560eb17d8f4844b51f2320098ddad51a803e0226c7ab67bafd71e76c05acf",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv84": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv84.lean",
+      "sha256": "17bb43cbe0d8b169bd47d9d7383b9c157809ccc2ef56d3fb1b0182879a79654b",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv85": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv85.lean",
+      "sha256": "94bd1dc707a05d67e1f76cdfb13cad21b91eac565d2abcfa79d8505b76e227df",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv86": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv86.lean",
+      "sha256": "5ed766aa795eab06672ac4265b88f602872ec8fd6802ea1f8ed8df26908261b1",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityInv87": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityInv87.lean",
+      "sha256": "39c8c8eeba7a60272fdf5f011a136caa86c0ec8b163817a0844a63b00baf91b4",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityColumns"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityBounded": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityBounded.lean",
+      "sha256": "1689cd8477a1abffb4be044f09659b8ed236afef6406baec836ee232308bf27d",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityNormalized"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityNormalized": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityNormalized.lean",
+      "sha256": "19734a782382d940b243a1ff114297aedcd80e96b06aa53141d5469d1a5470e3",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityPruned"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityPruned": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityPruned.lean",
+      "sha256": "1f1e7c1e270202ddc3b1b4e2f45e0e1ba6f64571b89592bca59a4df88f514cb8",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityActual",
+        "MathProofs.OrderValueStrongAverage.StabilityTail"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityActual": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityActual.lean",
+      "sha256": "5891827342e09fb814da6855811f15a96cf597a82dd298093fed3488454719bd",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityProfile",
+        "MathProofs.OrderValueStrongAverage.StabilityInterpret",
+        "MathProofs.OrderValueStrongAverage.Strict42"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.Strict42": {
+      "path": "MathProofs/OrderValueStrongAverage/Strict42.lean",
+      "sha256": "8c64622f2545f875ba915a3510d41153da7b5c3fc26be0782da576e6c092963b",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StrictCertificate",
+        "MathProofs.OrderValueStrongAverage.Cert42",
+        "MathProofs.OrderValueHeterogeneousSure.Strict"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StrictCertificate": {
+      "path": "MathProofs/OrderValueStrongAverage/StrictCertificate.lean",
+      "sha256": "18e070c905113819c120bde04ee047aa684f32d3bd8f2f25fbf9437d68dc6376",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.ExtendedCertificate"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.StabilityTail": {
+      "path": "MathProofs/OrderValueStrongAverage/StabilityTail.lean",
+      "sha256": "88f459c868dffea20e26ee64a1c8a2b87b42ff9793d715480a1e63ccb073264a",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.StabilityInterpret"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.Affine42Witness": {
+      "path": "MathProofs/OrderValueStrongAverage/Affine42Witness.lean",
+      "sha256": "b1880c0c7df672962ecb65735c75c3f2df7716b3a7f0b2921cd0e4bddc6f7188",
+      "imports": [
+        "MathProofs.OrderValueStrongAverage.Affine42Actual"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.Affine42Actual": {
+      "path": "MathProofs/OrderValueStrongAverage/Affine42Actual.lean",
+      "sha256": "e8e894f0a88df2413c72c96576f4790241af2c382f1947d1ead359492c6fc920",
+      "imports": [
+        "MathProofs.OrderValueSureSymmetry.GroupedRecurrences",
+        "MathProofs.OrderValueStrongAverage.Affine42Table",
+        "MathProofs.OrderValueStrongAverage.StagePerturbation",
+        "MathProofs.OrderValueHeterogeneousSure.RepeatedActual"
+      ]
+    },
+    "MathProofs.OrderValueSureSymmetry.GroupedRecurrences": {
+      "path": "MathProofs/OrderValueSureSymmetry/GroupedRecurrences.lean",
+      "sha256": "0357fdd3793934f7b593f258793a93a7e2d2490398c8e708b0f6a49640214cd4",
+      "imports": [
+        "MathProofs.OrderValueHeterogeneousSure.Main"
+      ]
+    },
+    "MathProofs.OrderValueStrongAverage.Affine42Table": {
+      "path": "MathProofs/OrderValueStrongAverage/Affine42Table.lean",
+      "sha256": "72ba8dcef5ab0321eb88ef76b73b36d460619e435d1b7e8e5b717650315b37f9",
+      "imports": []
+    },
+    "MathProofs.OrderValueStrongAverage.StagePerturbation": {
+      "path": "MathProofs/OrderValueStrongAverage/StagePerturbation.lean",
+      "sha256": "2469c0e9fd6c60d16488a2bcc8cb7d716b2b13f139312a1693bd0af9b30d70ad",
+      "imports": [
+        "MathProofs.OrderValueHeterogeneousSure.Recurrence"
+      ]
+    },
+    "MathProofs.OrderValueHeterogeneousSure.RepeatedActual": {
+      "path": "MathProofs/OrderValueHeterogeneousSure/RepeatedActual.lean",
+      "sha256": "01a206db2c4d5b108fabfea03fc14d463c1a32db2c6c25837b8988c5b9d9a784",
+      "imports": [
+        "MathProofs.OrderValueHeterogeneousSure.Repeated",
+        "MathProofs.OrderValueHeterogeneousSure.CardinalityWitness",
+        "MathProofs.OrderValueHeterogeneousSure.SpikeActive"
+      ]
+    },
+    "MathProofs.OrderValueHeterogeneousSure.Repeated": {
+      "path": "MathProofs/OrderValueHeterogeneousSure/Repeated.lean",
+      "sha256": "d8a7aa8ac9bd3a5effd59ea2228f27df775d0adab2b6dcbefb753bd49e7bdfe5",
+      "imports": [
+        "MathProofs.OrderValueHeterogeneousSure.Cardinality",
+        "MathProofs.OrderValueSharp"
+      ]
+    },
+    "MathProofs.OrderValueHeterogeneousSure.Cardinality": {
+      "path": "MathProofs/OrderValueHeterogeneousSure/Cardinality.lean",
+      "sha256": "d12e5561b2d4dfef220ddf4f5762ef62251db85e3414df16456e336318958189",
+      "imports": [
+        "MathProofs.OrderValueHeterogeneousSure.Main"
+      ]
+    },
+    "MathProofs.OrderValueHeterogeneousSure.CardinalityWitness": {
+      "path": "MathProofs/OrderValueHeterogeneousSure/CardinalityWitness.lean",
+      "sha256": "72478cd7302e34dd2ab79ce9d1588665a498b393067e4f1350076111c0530856",
+      "imports": [
+        "MathProofs.OrderValueBound"
+      ]
+    },
+    "MathProofs.OrderValueHeterogeneousSure.SpikeActive": {
+      "path": "MathProofs/OrderValueHeterogeneousSure/SpikeActive.lean",
+      "sha256": "b3a2c0dbf10b12afbc81cfa9470d1bd45f7654a2b3e84c185d6ca2f2e9c346cc",
+      "imports": [
+        "MathProofs.OrderValueSharp"
+      ]
+    }
+  }
+}

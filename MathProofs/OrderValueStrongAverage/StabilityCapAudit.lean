@@ -1,0 +1,18 @@
+import MathProofs.OrderValueStrongAverage.StabilityFace
+import MathProofs.OrderValueStrongAverage.StabilityBounded
+import MathProofs.OrderValueStrongAverage.Affine42Witness
+#print axioms OrderValue.HeterogeneousSure.StrongAverage.profile42_face
+#print axioms OrderValue.HeterogeneousSure.StrongAverage.profile42_unique
+#print axioms OrderValue.HeterogeneousSure.StrongAverage.profile42_stable
+#print axioms OrderValue.HeterogeneousSure.StrongAverage.active42_sorted_stability
+#print axioms OrderValue.HeterogeneousSure.StrongAverage.selected_truncation_bound
+#print axioms OrderValue.HeterogeneousSure.StrongAverage.selected_truncation_bound_simple
+#print axioms OrderValue.HeterogeneousSure.StrongAverage.truncated_expectation_eq
+#print axioms OrderValue.HeterogeneousSure.StrongAverage.tail_from_truncation
+#print axioms OrderValue.HeterogeneousSure.StrongAverage.affine42_actual_near
+#print axioms OrderValue.HeterogeneousSure.active42_pruned_stability
+#print axioms OrderValue.HeterogeneousSure.actual_integrable_42_stability
+#print axioms OrderValue.HeterogeneousSure.actual_integrable_42_normalized
+#print axioms OrderValue.HeterogeneousSure.actual_integrable_42_strict
+#print axioms OrderValue.HeterogeneousSure.bounded_mean_tail
+#print axioms OrderValue.HeterogeneousSure.actual_integrable_42_cap_gap
