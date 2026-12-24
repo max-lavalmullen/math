@@ -1,0 +1,32 @@
+import MathProofs.OrderValueActiveSecondOrder.UniversalActual
+import MathProofs.OrderValueActiveSecondOrder.MatchingActual
+#print axioms OrderValue.HeterogeneousSure.threshold_gap_identity
+#print axioms OrderValue.HeterogeneousSure.threshold_gap_amgm
+#print axioms OrderValue.HeterogeneousSure.threshold_second_order_bound
+#print axioms OrderValue.HeterogeneousSure.subsetAvg_mono_rank
+#print axioms OrderValue.HeterogeneousSure.prefix_average_mono
+#print axioms OrderValue.HeterogeneousSure.averaged_V_rank_ratio
+#print axioms OrderValue.HeterogeneousSure.averaged_V_nonneg_rank
+#print axioms OrderValue.HeterogeneousSure.sum_positive_rank
+#print axioms OrderValue.HeterogeneousSure.crossing_rank_sums
+#print axioms OrderValue.HeterogeneousSure.no_crossing_rank_sum
+#print axioms OrderValue.HeterogeneousSure.profile_second_order
+#print axioms OrderValue.HeterogeneousSure.active_second_order_profile
+#print axioms OrderValue.HeterogeneousSure.pruned_second_order_profile
+#print axioms OrderValue.HeterogeneousSure.actual_integrable_second_order
+#print axioms OrderValue.HeterogeneousSure.z_fourth_ratio_limit
+#print axioms OrderValue.HeterogeneousSure.eventual_scaled_profile_bound
+#print axioms OrderValue.HeterogeneousSure.choose_second_order_split
+#print axioms OrderValue.HeterogeneousSure.universal_second_order_accuracy
+#print axioms OrderValue.HeterogeneousSure.universal_actual_second_order
+#print axioms OrderValue.HeterogeneousSure.heterogeneous_group_every
+#print axioms OrderValue.HeterogeneousSure.normalized_witness_deficit_identity
+#print axioms OrderValue.HeterogeneousSure.normalized_witness_deficit_limit
+#print axioms OrderValue.HeterogeneousSure.real_sqrt_grows
+#print axioms OrderValue.HeterogeneousSure.secondZ_ratio_limit
+#print axioms OrderValue.HeterogeneousSure.secondA_ratio_limit
+#print axioms OrderValue.HeterogeneousSure.secondA_inverse_limit
+#print axioms OrderValue.HeterogeneousSure.secondP_limits
+#print axioms OrderValue.HeterogeneousSure.second_parameter_valid
+#print axioms OrderValue.HeterogeneousSure.integer_witness_deficit_limit
+#print axioms OrderValue.HeterogeneousSure.matching_actual_second_order

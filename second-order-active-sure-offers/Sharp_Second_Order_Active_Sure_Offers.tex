@@ -1,0 +1,121 @@
+\documentclass[10pt]{article}
+\usepackage[top=.65in,bottom=.65in,left=.82in,right=.82in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\title{The Sharp Second-Order Price of Hidden Random Order\\with One Random Offer and Arbitrary Sure Offers}
+\author{Maximilien Laval-Mullen (project lead)\\ Research and formalization with an OpenAI assistant}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For one nonnegative integrable random offer and arbitrary deterministic offers arriving in uniformly random order, let $\Lambda_m$ be the worst relative loss of optimal stopping value from not knowing the permutation in advance, with exactly $m$ active lower deterministic labels. We establish the sharp expansion
+\[
+ \Lambda_m=\frac{2}{5m}-\frac{2\sqrt{10}}{25m^{3/2}}+o(m^{-3/2}).
+\]
+The proof bounds the convex rank profile of the revealed continuation surplus at its first crossing of the average hidden deficit. A two-level deterministic panel with a single two-point random offer realizes the matching correction at every sufficiently large integer horizon. In particular this optimization permits arbitrary integrable random laws and arbitrary unequal deterministic amounts, rather than restricting to repeated lower offers. Exact formal verification accompanies the proof.
+\end{abstract}
+\section{Setting and statement}
+There is a finite collection of distinctly labeled offers. One is a nonnegative integrable random variable $X$; the remainder are deterministic. The labels arrive in a uniformly random permutation, independent of $X$. On seeing a label and its value, the decision maker either accepts that value and stops or rejects irrevocably; rejection of all offers pays zero. Let $H$ and $R$ be the optimal expected rewards when the permutation is disclosed only as labels arrive or announced in advance, respectively. Neither decision maker sees the unrevealed value of $X$. We compare optimal online values for the same random permutation, not selection of a favorable permutation or a comparison with the expected maximum. The latter objectives occur in order-selection and prophet-secretary theory \cite{orderselection,cristi}.
+
+Write $F(t)=\E\max(X,t)$ and designate a highest sure offer of value $B$. A lower label of value $c_i$ is active when $F(c_i)\ge B$. For each positive integer $m$, let $\Lambda_m$ denote the supremum of $1-H/R$ over panels with exactly $m$ active lower labels and $R>0$, allowing additional inactive labels. The previous cardinality theorem established $m\Lambda_m\to 2/5$ \cite{card}. Equal lower labels fail to be extremal at infinitely many horizons \cite{infinite}.
+\begin{theorem}
+For every such sequence of actual one-random-offer panels with active cardinality tending to infinity,
+\[
+ \liminf_{m\to\infty}\sqrt m\left(\frac25-m(1-H/R)\right)\ge\frac{2\sqrt{10}}{25}.
+\]
+For every sufficiently large integer $m$ there is an actual finite panel with exactly $m$ active lower labels for which the opposite bound holds asymptotically. Thus
+\[
+ \lim_{m\to\infty}\sqrt m\left(\frac25-m\Lambda_m\right)=\frac{2\sqrt{10}}{25}.
+\]
+\end{theorem}
+The statement is about the worst loss at a fixed active cardinality. It does not characterize the exact optimal panel for every finite $m$, nor address multiple independent random offers.
+\section{Reduction to a convex rank profile}
+If $F(0)\ge B$ the two values coincide. Otherwise removing inactive lower sure labels does not change $R$ and cannot increase $H$ \cite{one,card}. For an upper bound on the loss it is therefore sufficient to work with exactly $m$ active labels, on the set $U$. Put $\mu=F(0)$ and
+\[
+ x_i=B-\max(c_i,\mu),\qquad y_i=F(c_i)-B,\qquad d=\frac1m\sum_{i\in U}x_i,\quad C=\frac{B+F(B)}2.
+\]
+All deficits and surpluses are nonnegative. The stop-loss function is convex, nondecreasing and $1$-Lipschitz. The active-pair estimates in \cite{one,card} give $2x_i+y_i\le B$ and $3x_i+2y_i\le F(B)$, whence $C\ge5d/2$.
+
+For $S\subseteq U$, let $H(S)$ be the hidden value without the highest sure offer and let $R_B(S)$ be the revealed value clipped below at $B$ without that offer. More precisely $R_B(S)$ averages the maximum of $B$ and the fixed-permutation optimal value. Write $H^+(S),R^+(S)$ for the two full-order values including the highest offer. For $r=|S|$, define
+\begin{align*}
+ V(S)&=(r+1)(R_B(S)-B),& G(S)&=(r+1)(R_B(S)-\max(B,H(S))),\\
+ D(S)&=(r+1)(r+2)(R^+(S)-H^+(S)),&
+ E(S)&=(r+1)(r+2)(R^+(S)-C).
+\end{align*}
+Conditioning on the first arrival gives the exact deletion recurrences for nonempty $S$:
+\begin{align*}
+ V(S)&=F(\max_{i\in S}c_i)-B+\frac1r\sum_{i\in S}V(S-i),\\
+ D(S)&=G(S)+\frac1r\sum_{i\in S}D(S-i),\quad
+ E(S)=V(S)+\frac1r\sum_{i\in S}E(S-i).
+\end{align*}
+The quantities $V,D,E$ vanish at the empty set; $S-i$ denotes deletion of the label $i$. To bound $G$, clipping at $B$ gives $G\le V$, and the hidden-value recurrence with $\max(c_i,H(S-i))\ge H(S-i)$ gives $G(S)\le r^{-1}\sum_{i\in S}x_i$ by induction from singletons \cite{infinite}.
+
+For $0\le r\le m$ let $v_r=\E_r V(S)$, $g_r=\E_r G(S)$, where $\E_r$ denotes uniform averaging over all $r$-subsets of $U$. As one-label deletion gives a uniform subset of the preceding size, iterating the equations yields, with $N=(m+1)(m+2)$,
+\begin{equation}
+ N(R-H)=\sum_{r=1}^m g_r,\qquad N(R-C)=\sum_{r=1}^m v_r,\qquad g_r\le \min(d,v_r).\label{sum}
+\end{equation}
+The last bound uses the fact that averaging a sample mean over all $r$-subsets returns the full mean. The increment
+\[
+ v_{r+1}-v_r=\E_{r+1}[F(\max_{i\in S}c_i)-B]
+\]
+is nondecreasing in $r$, since the set function inside the expectation is monotone under inclusion and uniform deletion couples the consecutive subset sizes. Also $v_0=0$ and $v_r\ge0$. Hence $v_r/r$ is nondecreasing for $r\ge1$: the mean of a prefix of a nondecreasing sequence of increments is nondecreasing. This convexity, without further distribution-specific assumptions, controls the second-order term.
+\section{The uniform second-order bound}
+If $d=0$ then \eqref{sum} gives zero loss. If $v_m<d$, convexity gives $v_r\le rd/m$, hence $\sum g_r\le(m+1)d/2$. Since $R\ge C\ge5d/2$, the scaled loss is at most $m/[5(m+2)]\le1/5$. In the remaining case let $t\in\{1,\ldots,m\}$ be the first rank with $v_t\ge d>0$.
+
+For $t\ge2$ and $1\le r<t$, monotonicity of $v_r/r$ gives $v_r\le dr/(t-1)$. For $r\ge t$ we have $g_r\le d$ and $v_r\ge dr/t$. Thus, including the trivial $t=1$ case,
+\begin{align*}
+ \sum_{r=1}^m g_r&\le (m+1-t/2)d,\\
+ \sum_{r=1}^m v_r&\ge \frac d{2t}\left(m(m+1)-(t-1)t\right).
+\end{align*}
+The base bound and \eqref{sum} imply the following finite estimate:
+\begin{equation}
+ m(1-H/R)\le\frac{m(m+1-t/2)}{Q},\qquad
+ Q=\frac52N+\frac{m(m+1)}{2t}-\frac{t-1}{2}.\label{ratio}
+\end{equation}
+Here $Q>0$. Direct algebra gives the exact identity
+\begin{equation}
+ \frac25 Q-m(m+1-t/2)=\frac{m^2}{5t}+\frac{mt}{2}+2m+\frac m{5t}-\frac t5+\frac{11}5.
+ \label{identity}
+\end{equation}
+The sum of the last four terms is nonnegative for $1\le t\le m$. The first two are bounded below by $b m^{3/2}$ with $b=\sqrt{2/5}$, by AM--GM (equivalently, a completed square). This exposes a competition between too early a crossing, which incurs a large announced-value increment, and too late a crossing, which wastes hidden deficit at early ranks.
+
+For any fixed $a\ge1$, if $t\le a$ then $Q\le3N$ and the deficit from $2/5$ in \eqref{ratio} is at least $m^2/(15aN)$. If $t\ge a$, then $Q\le N(5/2+1/(2a))$ and \eqref{identity} bounds that deficit below by $b m^{3/2}/[N(5/2+1/(2a))]$. With the no-crossing and zero-deficit cases included, every actual panel satisfies
+\[
+ \frac25-m(1-H/R)\ge
+ \min\left(\frac15,\frac{m^2}{15aN},\frac{b m^{3/2}}{N(5/2+1/(2a))}\right).
+\]
+After multiplication by $\sqrt m$, the first two lower bounds diverge for fixed $a$ and the third tends to $b/(5/2+1/(2a))$, uniformly in the choice of actual laws and sure values. Taking $a$ arbitrarily large gives the uniform liminf $2b/5=2\sqrt{10}/25$.
+\section{Matching two-level panels at every horizon}
+Write $r=\sqrt m$ and $b=\sqrt{2/5}$. Define integers $z=\lfloor br\rfloor$, $A=\lfloor r^{3/2}\rfloor$ and let $p=r^{-4}$. For sufficiently large $m$ we have $4\le z\le m$, $0\le A<m$, and $0<p\le1/2$. Let $X=1/p$ with probability $p$ and zero otherwise. This has mean one and $F(t)=1+qt$ for $0\le t\le1/p$, where $q=1-p$. Use highest sure value $B=1+q$, $A$ lower labels of value $1+1/z$, and $m-A$ lower labels of value one. All are active.
+
+We recall the exact two-type estimate of \cite{infinite}. For a uniform size-$s$ subset containing $I$ high lower labels, the subset recurrences solve to
+\[
+ V(S)=(s+1)\frac qz\frac{I}{I+1},\qquad
+ G(S)=\min\left(V(S),q-\frac{I}{zs}\right).
+\]
+Summing over rank uses $\E_s I=sA/m$, the marked-deletion inequality $\E_s(1/(I+1))\le (m+1)/((A+1)(s+1))$, and the zero-hit identity $\sum_{s=1}^m\Pr_s(I=0)=(m-A)/(A+1)$. Splitting small and large ranks at $2z$ gives the following exact bounds, which require only $4\le z\le m$, $A<m$, and $0<p\le1/2$:
+\begin{align}
+ N(R-H)&\ge S:=q\left(m-\frac{z-1}2-\frac{2(m+1)}{A+1}-\frac{m-A}{A+1}\right)-\frac A z,\label{lower}\\
+ R&\le\frac52+\frac1{2z}.\label{den}
+\end{align}
+For completeness, at ranks $s\le 2z$ subtract at most $q(s+1)/(z(I+1))+I/(zs)$ from $q\min(1,s/z)$; at ranks $s>2z$, subtract at most $q\mathbf1_{I=0}+I/(zs)$ from $q$. The sum of the capped ranks is $m-(z-1)/2$. The revealed sum is bounded by $\sum_{s=1}^m sq/z\le N/(2z)$ and the base is at most $5/2$. This proves \eqref{lower}--\eqref{den}.
+
+As $m$ ranges over every sufficiently large integer, $z/r\to b$, $r/(A+1)\to0$, $A/r^2\to0$ and $pr\to0$. In particular $S>0$ eventually. It is useful to show the asymptotic comparison without any unproved Taylor remainder: put $u=1/r$, $v=z/r$, $w=r/(A+1)$, $h=A/r^2$, $D_0=(1+u^2)(1+2u^2)$. The exact identity is
+\begin{align*}
+ &r\left(\frac25-\frac{mS}{N(5/2+1/(2z))}\right)\\
+ &=\frac{3u+2u^3+D_0/(5v)+pr+(1-p)(v-u)/2+(1-p)(2(1+u^2)+1-h)w+h/v}
+ {D_0(5/2+u/(2v))}.
+\end{align*}
+As $m\to\infty$, the right side tends to $(1/(5b)+b/2)/(5/2)=b/5+2/(25b)=2\sqrt{10}/25$. By \eqref{lower} and \eqref{den}, once $S>0$, the actual scaled deficit is at most the left side of this identity. The matching upper bound on the deficit follows, with the explicit finite-law construction valid at every integer horizon beyond a threshold. Combined with the universal lower bound, this proves Theorem 1.
+\section{Verification}
+The Lean 4 sources formalize the rank averaging monotonicity, first-crossing sums, rational threshold bound, general actual-integrable upper bound including inactive pruning, and all-horizon finite-law matching construction with the limiting normalization. The final universal and matching statements provide the two quantified asymptotic inequalities of Theorem 1. Their full source dependency closure, pinned build instructions, and standard-axiom audit accompany the paper. This is AI-assisted independent mathematical research, not a claim of external peer review.
+\begin{thebibliography}{9}
+\bibitem{orderselection} Prophet Inequality: Order selection beats random order, EC 2023, \url{https://doi.org/10.1145/3580507.3597687}.
+\bibitem{cristi} A. Cristi and B. Ziliotto, \emph{Prophet inequalities require only a constant number of samples}, Mathematical Programming (2026), \url{https://doi.org/10.1007/s10107-026-02437-y}. Their benchmark is the expected maximum, including their discussed advance-permutation variant.
+\bibitem{one} M. Laval-Mullen, project led independent research, \emph{The Sharp Price of Hidden Random Order with One Random Offer and Arbitrary Sure Offers}, December 2026, \url{https://github.com/max-lavalmullen/math/tree/main/heterogeneous-sure-offers}.
+\bibitem{card} M. Laval-Mullen, \emph{Exact Active-Cardinality Bounds and the All-Horizon Asymptotic Price of Hidden Random Order}, December 2026, \url{https://github.com/max-lavalmullen/math/tree/main/sharp-active-cardinality-counts}.
+\bibitem{infinite} M. Laval-Mullen, \emph{Infinite Symmetry Breaking in the Price of Hidden Random Order}, December 2026, \url{https://github.com/max-lavalmullen/math/tree/main/infinite-sure-offer-symmetry-breaking}.
+\end{thebibliography}
+\end{document}

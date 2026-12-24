@@ -1,0 +1,38 @@
+Lean 4.22.0 / Mathlib pinned manifest. Exact public source dependency closure: 93 kernel-checked modules (12 new canonical sources); 304 named axiom reports, within propext, Classical.choice, Quot.sound. All 30 final statements verified. Independent source replay with receipt-bound reused dependencies.
+
+'OrderValue.HeterogeneousSure.threshold_gap_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.threshold_gap_amgm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.threshold_second_order_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.subsetAvg_mono_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.prefix_average_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.averaged_V_rank_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.averaged_V_nonneg_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.sum_positive_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.crossing_rank_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.no_crossing_rank_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.profile_second_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.active_second_order_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.pruned_second_order_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.actual_integrable_second_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.z_fourth_ratio_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.eventual_scaled_profile_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.choose_second_order_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.universal_second_order_accuracy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OrderValue.HeterogeneousSure.universal_actual_second_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.heterogeneous_group_every' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.normalized_witness_deficit_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OrderValue.HeterogeneousSure.normalized_witness_deficit_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OrderValue.HeterogeneousSure.real_sqrt_grows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.secondZ_ratio_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.secondA_ratio_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.secondA_inverse_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.secondP_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.second_parameter_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.integer_witness_deficit_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.matching_actual_second_order' depends on axioms: [propext, Classical.choice, Quot.sound]

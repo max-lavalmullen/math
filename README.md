@@ -6,6 +6,7 @@ Welcome to my collection of mathematical proofs and research notes. Each problem
 
 ### Optimal stopping and order information
 
+- **[The Sharp Second-Order Price of Hidden Random Order with One Random Offer and Arbitrary Sure Offers](./second-order-active-sure-offers/)** — [PDF](./second-order-active-sure-offers/Sharp_Second_Order_Active_Sure_Offers.pdf) · [LaTeX](./second-order-active-sure-offers/Sharp_Second_Order_Active_Sure_Offers.tex) · [Lean](./second-order-active-sure-offers/Lean/)
 - **[Infinite Symmetry Breaking in the Price of Hidden Random Order](./infinite-sure-offer-symmetry-breaking/)** — [PDF](./infinite-sure-offer-symmetry-breaking/Infinite_Symmetry_Breaking.pdf) · [LaTeX](./infinite-sure-offer-symmetry-breaking/Infinite_Symmetry_Breaking.tex) · [Lean](./infinite-sure-offer-symmetry-breaking/Lean/)
 - **[Symmetry Breaking in the Price of Hidden Random Order](./sure-offer-symmetry-breaking/)** — [PDF](./sure-offer-symmetry-breaking/Sure_Offer_Symmetry_Breaking.pdf) · [LaTeX](./sure-offer-symmetry-breaking/Sure_Offer_Symmetry_Breaking.tex) · [Lean](./sure-offer-symmetry-breaking/Lean/)
 - **[Exact Active-Cardinality Bounds and the All-Horizon Asymptotic Price of Hidden Random Order](./sharp-active-cardinality-counts/)** — [PDF](./sharp-active-cardinality-counts/Sharp_Active_Counts.pdf) · [LaTeX](./sharp-active-cardinality-counts/Sharp_Active_Counts.tex) · [Lean](./sharp-active-cardinality-counts/Lean/)
