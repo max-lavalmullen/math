@@ -1,0 +1,126 @@
+\documentclass[10pt]{article}
+\usepackage[top=.68in,bottom=.68in,left=.82in,right=.82in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\title{The Sharp Asymptotic Price of Hidden Random Order as the Number of Active Sure Offers Grows}
+\author{Maximilien Laval-Mullen (project lead)\\ Research and formalization with an OpenAI assistant}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For one integrable nonnegative random offer and arbitrary nonnegative deterministic offers, we refine the sharp uniform $24/25$ hidden-order retention bound by counting active lower sure labels. If there are $m\ge3$ such labels, the relative loss is at most $2(m-1)/(5(m+1)(m+2))$, uniformly over heterogeneous deterministic payoffs. The leading coefficient $2/5$ is optimal as $m$ grows: actual two-point laws approach it along square horizons. For exactly two active lower labels the sharp relative loss is $2/51$, a strictly stronger guarantee than the uniform $1/25$ loss. We give exact recurrence arguments and explicit finite-law witnesses.
+\end{abstract}
+
+\section{Result and setting}
+The decision-maker sees independent offers in a uniform random permutation and accepts at most one, irrevocably. Rejection of all offers pays zero. There is one nonnegative integrable random offer $X$, of mean $\mu$, and at least one labeled deterministic nonnegative sure offer; repeated sure values are allowed. Write $H$ and $R$ for the optimal expected payoffs when the labels are revealed only on arrival, or when their full permutation is revealed in advance, respectively. Neither decision-maker sees the random realization in advance. This is distinct from choosing the arrival order \cite{hill}, and uses an online stopping comparator as in \cite{online}.
+
+Let $F(t)=\E\max(X,t)$ and designate one highest sure offer $B$. The number of \emph{active} lower labels is
+\[
+ m=\#\{i:\ i\text{ is a sure label other than the designated one},\ F(c_i)\ge B\}.
+\]
+Our previous result \cite{hetero} bounds $1-H/R$ by $1/25$ whenever $R>0$; padding with zero offers does not change it. Active cardinality, rather than total horizon, permits a stronger conclusion.
+
+\begin{theorem}\label{main}
+Whenever $R>0$,
+\[
+ 1-\frac HR\le
+ \begin{cases}
+ 0,&m=0,\\[2pt]
+ 1/25,&m=1,\\[2pt]
+ 2/51,&m=2,\\[2pt]
+ \displaystyle\frac{2(m-1)}{5(m+1)(m+2)},&m\ge3 .
+ \end{cases}
+\]
+The $m=2$ constant is sharp, even with no inactive labels. The leading coefficient $2/5$ of the large-$m$ bound is optimal. More explicitly, for every integer $k\ge1$ and $\varepsilon>0$ an instance with $m=k^2$ active lower sure labels and a two-point law satisfies
+\[
+ m\left(1-\frac HR\right)>\frac25-\frac2k-\varepsilon.
+\]
+Thus the supremum of the scaled relative loss has limsup $2/5$ as $m\to\infty$. We do not assert an exact finite-$m$ constant for $m\ge3$.
+\end{theorem}
+
+\section{Refined recurrence bounds}
+We use the four recurrences and deletion-mean estimates from \cite{hetero}, restated here. For a subset $S$ of the lower sure labels let $r=|S|$, $c(S)=\max(\{0\}\cup\{c_i:i\in S\})$. Write $H(S)$ for the hidden value with $X$ and $S$ only, and $R_B(S)$ for the average over their permutations of the maximum of $B$ and the fixed-order value. Write $H^+(S),R^+(S)$ for the complete hidden and announced values including $B$. Then
+\begin{align*}
+(r+1)H(S)&=F(c(S))+\sum_{i\in S}\max(c_i,H(S\setminus\{i\})),\\
+(r+1)R_B(S)&=\max(B,F(c(S)))+\sum_{i\in S}R_B(S\setminus\{i\}),\\
+(r+2)H^+(S)&=F(B)+\max(B,H(S))+\sum_{i\in S}H^+(S\setminus\{i\}),\\
+(r+2)R^+(S)&=F(B)+R_B(S)+\sum_{i\in S}R^+(S\setminus\{i\}).
+\end{align*}
+If $\mu\ge B$ the two values coincide. Otherwise $R_B(\varnothing)=B$ and $H^+(\varnothing)=R^+(\varnothing)=C_0=(F(B)+B)/2$. Pruning all inactive labels leaves the announced value unchanged and can only decrease the hidden value. It therefore suffices to bound the loss in the remaining active set.
+
+For active labels define $x_i=B-\max(c_i,\mu)$ and $y_i=F(c_i)-B$. Their averages $x=x(S),y=y(S)$ are nonnegative, and the pointwise bounds $2x_i+y_i\le B$, $3x_i+2y_i\le F(B)$ give
+\[
+ C_0\ge(5x+3y)/2.
+\]
+By the deletion-mean identities and the first, third and fourth recurrences,
+\begin{equation}\label{gap}
+ N_r(R^+(S)-H^+(S))\le (r-1)x+\min(x,y),\qquad N_r=(r+1)(r+2).
+\end{equation}
+These inequalities were proved in \cite{hetero} without restrictions on the distribution of $X$ beyond nonnegativity and integrability.
+
+Our first refinement is the stronger lower bound on $R_B$:
+\[
+ (r+1)(R_B(S)-B)\ge r y.
+\]
+For $r=1$ the two sides are equal. Assuming the result for each deletion, its contribution is at least $(r-1)y(S\setminus\{i\})/r$. Summing gives $(r-1)y$, since each label occurs in exactly $r-1$ deletions. The first term $F(c(S))-B$ is at least $y$. This proves the claimed induction. Subtracting $C_0$ in the fourth recurrence yields
+\[
+ (r+2)(R^+(S)-C_0)=R_B(S)-B+\sum_{i\in S}(R^+(S\setminus\{i\})-C_0).
+\]
+The same induction, starting at $r=1$, now gives
+\begin{equation}\label{quadratic}
+ N_r(R^+(S)-C_0)\ge\frac{r(r+1)}2y.
+\end{equation}
+Indeed, multiplying the deletion contributions by $r+1$ gives $r(r-1)y/2$, and the first contribution gives $ry$.
+
+For $r\ge3$, (\ref{gap}) and $\min(x,y)\le y$ imply
+\[
+ 5 N_r(R^+-H^+)\le5(r-1)x+5y
+ \le 2(r-1)C_0\le2(r-1)R^+.
+\]
+The middle inequality uses $3(r-1)\ge5$; the last follows from (\ref{quadratic}). For $r=2$, (\ref{quadratic}) and the lower bound on $C_0$ give $12R^+\ge30x+21y$. Thus
+\[
+ 51\cdot12(R^+-H^+)\le51(x+\min(x,y))
+ \le60x+42y\le24R^+.
+\]
+The middle inequality follows from $51\min(x,y)\le9x+42y$. Canceling the factor 12 proves the $2/51$ bound. Pruning and the high-mean case prove both bounds in the stated arbitrary heterogeneous model. The cases $m=0,1$ follow from the preceding paper's exact empty-set and uniform-bound results.
+
+\section{Actual sharpness witnesses}
+Consider $m$ lower sure labels, all of value 1, one highest sure offer $b=1+t$ and the two-point law $X=1/p$ with probability $p$, zero otherwise. Here $0\le t<1$ and $0<p\le\min(1/2,1-t)$, so $\mu=1$, $F(1)=2-p\ge b$ and all $m$ lower labels are active.
+
+For clarity, the following scalar recurrences give the exact stopping values of this labeled game, not a surrogate model. For $r$ lower sure labels, write
+\[
+ s_0=1,\qquad
+ s_{r+1}=\frac{F(1)+(r+1)\max(1,s_r)}{r+2}.
+\]
+The first recurrence yields $H(S)=s_r$ for $|S|=r$, and the second gives $(r+1)R_B(S)=b+rF(1)$. Applying the last two recurrences by induction and summing yields
+\begin{align*}
+ H &=\frac{F(b)}2+\frac{\sum_{r=0}^{m}(r+1)\max(b,s_r)}{N_m},\\
+ R &=\frac{F(b)}2+\frac{\sum_{r=0}^{m}(b+rF(1))}{N_m}.
+\end{align*}
+As $s_r=(1+rF(1))/(r+1)$ for $r\ge1$, the exact gap is
+\[
+ R-H=\frac{\sum_{r=0}^m\min(t,r(1-t-p))}{N_m}.
+\]
+Both the formula for $R$ and the gap are continuous as $p\downarrow0$, and $R$ stays positive. For $t=j/(j+1)$ with integer $0\le j\le m$, summing the arithmetic progression for $r<j$ and the constant term for $r\ge j$ gives the limiting relative loss from \cite{repeated}:
+\begin{equation}\label{closed}
+ L_{m,j}=\frac{j(2m-j+1)}
+ {(m+1)((5m+10)j+4m+6)}.
+\end{equation}
+In particular $L_{2,1}=2/51$. For $m=k^2,j=k$ with integer $k\ge1$, elementary multiplication of the positive denominator gives
+\[
+ k^2L_{k^2,k}\ge\frac25-\frac2k.
+\]
+For any $\varepsilon>0$, choose $p>0$ small enough that the relative loss differs from $L_{m,j}$ by less than $\varepsilon/(m+1)$, while maintaining the active condition. This proves the lower witness in Theorem~\ref{main}. It also establishes sharpness at $m=2$. The upper bound tends to $2/5$ after multiplying by $m$, proving the claimed optimal leading limsup coefficient.
+
+\section*{Formal verification and contributions}
+Lean 4.22 and pinned Mathlib independently checked 66 exact source modules and 21 final statements (230 total standard-only axiom reports: \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). The formalization covers the actual arbitrary-integrable-law upper bounds and the labeled finite-family constructions, including the recurrence bridge. Maximilien Laval-Mullen directs the research project; the OpenAI assistant contributed derivation, formalization and writing.
+
+\begin{thebibliography}{9}\small
+\bibitem{hill} T. P. Hill. Prophet inequalities and order selection in optimal stopping problems. \emph{Proc. Amer. Math. Soc.} 88 (1983), 131--137. \href{https://doi.org/10.1090/S0002-9939-1983-0691293-4}{DOI}.
+\bibitem{online} P. D\"utting, E. Gergatsouli, R. Rezvan, Y. Teng, and A. Tsigonias-Dimitriadis. Prophet Secretary Against the Online Optimal. \emph{ACM EC}, 2023. \href{https://arxiv.org/abs/2305.11144}{arXiv:2305.11144}.
+\bibitem{hetero} M. Laval-Mullen and OpenAI assistant. The Sharp Price of Hidden Random Order with One Random Offer and Arbitrary Sure Offers. 2026. \href{https://github.com/max-lavalmullen/math/tree/564775750d46b991e2dc18085aed35098101d3fa/heterogeneous-sure-offers}{Research note}.
+\bibitem{repeated} M. Laval-Mullen and OpenAI assistant. The Price of Hidden Order with Repeated Sure Offers. 2026. \href{https://github.com/max-lavalmullen/math/tree/main/price-of-hidden-order-with-repeated-sure-offers}{Research note}.
+\end{thebibliography}
+\end{document}

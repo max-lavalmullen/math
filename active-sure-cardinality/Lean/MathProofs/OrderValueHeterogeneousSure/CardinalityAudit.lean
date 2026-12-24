@@ -1,0 +1,24 @@
+import MathProofs.OrderValueHeterogeneousSure.CardinalityRefined
+import MathProofs.OrderValueHeterogeneousSure.TwoActive
+import MathProofs.OrderValueHeterogeneousSure.RepeatedActual
+#print axioms OrderValue.HeterogeneousSure.actual_integrable_cardinality
+#print axioms OrderValue.HeterogeneousSure.active_cardinality_bound
+#print axioms OrderValue.HeterogeneousSure.cardinality_pruned_bound
+#print axioms OrderValue.HeterogeneousSure.active_cardinality_refined
+#print axioms OrderValue.HeterogeneousSure.cardinality_pruned_refined
+#print axioms OrderValue.HeterogeneousSure.actual_integrable_refined
+#print axioms OrderValue.HeterogeneousSure.active_R_lower_linear
+#print axioms OrderValue.HeterogeneousSure.active_full_R_lower_quadratic
+#print axioms OrderValue.HeterogeneousSure.two_active_exact_bound
+#print axioms OrderValue.HeterogeneousSure.two_active_pruned_bound
+#print axioms OrderValue.HeterogeneousSure.actual_integrable_two_active
+#print axioms OrderValue.HeterogeneousSure.repeated_H
+#print axioms OrderValue.HeterogeneousSure.repeated_R_central
+#print axioms OrderValue.HeterogeneousSure.repeated_HB
+#print axioms OrderValue.HeterogeneousSure.repeated_RB
+#print axioms OrderValue.HeterogeneousSure.square_loss_scaled_lower
+#print axioms OrderValue.HeterogeneousSure.actual_repeated_family
+#print axioms OrderValue.HeterogeneousSure.actual_repeated_near
+#print axioms OrderValue.HeterogeneousSure.square_active_sharpness
+#print axioms OrderValue.HeterogeneousSure.two_active_sharpness
+#print axioms OrderValue.spike_family_near_active

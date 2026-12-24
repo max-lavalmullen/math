@@ -6,6 +6,7 @@ Welcome to my collection of mathematical proofs and research notes. Each problem
 
 ### Optimal stopping and order information
 
+- **[The Sharp Asymptotic Price of Hidden Random Order as the Number of Active Sure Offers Grows](./active-sure-cardinality/)** — [PDF](./active-sure-cardinality/Active_Cardinality_Order_Information.pdf) · [LaTeX](./active-sure-cardinality/Active_Cardinality_Order_Information.tex) · [Lean](./active-sure-cardinality/Lean/)
 - **[The Sharp Price of Hidden Random Order with One Random Offer and Arbitrary Sure Offers](./heterogeneous-sure-offers/)** — [PDF](./heterogeneous-sure-offers/Heterogeneous_Sure_Offers.pdf) · [LaTeX](./heterogeneous-sure-offers/Heterogeneous_Sure_Offers.tex) · [Lean](./heterogeneous-sure-offers/Lean/)
 - **[Sharp Stability along a Moving Extremal Shoulder in Random-Order Stopping](./moving-shoulder-stability/)** — [PDF](./moving-shoulder-stability/Moving_Shoulder_Stability.pdf) · [LaTeX](./moving-shoulder-stability/Moving_Shoulder_Stability.tex) · [Lean](./moving-shoulder-stability/Lean/)
 - **[Sharp Stability in an Arbitrary Bounded Stage-Neighborhood of the Three-Offer Extremizer](./bounded-stage-neighborhood/)** — [PDF](./bounded-stage-neighborhood/Bounded_Stage_Neighborhood.pdf) · [LaTeX](./bounded-stage-neighborhood/Bounded_Stage_Neighborhood.tex) · [Lean](./bounded-stage-neighborhood/Lean/)
