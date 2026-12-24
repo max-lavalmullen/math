@@ -6,6 +6,7 @@ Welcome to my collection of mathematical proofs and research notes. Each problem
 
 ### Optimal stopping and order information
 
+- **[The Sharp Price of Hidden Random Order with One Random Offer and Arbitrary Sure Offers](./heterogeneous-sure-offers/)** — [PDF](./heterogeneous-sure-offers/Heterogeneous_Sure_Offers.pdf) · [LaTeX](./heterogeneous-sure-offers/Heterogeneous_Sure_Offers.tex) · [Lean](./heterogeneous-sure-offers/Lean/)
 - **[Sharp Stability along a Moving Extremal Shoulder in Random-Order Stopping](./moving-shoulder-stability/)** — [PDF](./moving-shoulder-stability/Moving_Shoulder_Stability.pdf) · [LaTeX](./moving-shoulder-stability/Moving_Shoulder_Stability.tex) · [Lean](./moving-shoulder-stability/Lean/)
 - **[Sharp Stability in an Arbitrary Bounded Stage-Neighborhood of the Three-Offer Extremizer](./bounded-stage-neighborhood/)** — [PDF](./bounded-stage-neighborhood/Bounded_Stage_Neighborhood.pdf) · [LaTeX](./bounded-stage-neighborhood/Bounded_Stage_Neighborhood.tex) · [Lean](./bounded-stage-neighborhood/Lean/)
 - **[Uniform Stability against Arbitrary Small-Mean Fourth Offers](./uniform-fourth-offer-stability/)** — [PDF](./uniform-fourth-offer-stability/Uniform_Fourth_Offer_Stability.pdf) · [LaTeX](./uniform-fourth-offer-stability/Uniform_Fourth_Offer_Stability.tex) · [Lean](./uniform-fourth-offer-stability/Lean/)

@@ -1,0 +1,144 @@
+\documentclass[11pt]{article}
+\usepackage[top=.72in,bottom=.72in,left=.82in,right=.82in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\title{The Sharp Price of Hidden Random Order with One Random Offer and Arbitrary Sure Offers}
+\author{Maximilien Laval-Mullen (project lead)\\ Research and formalization with an OpenAI assistant}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+One nonnegative integrable random offer and arbitrarily many deterministic nonnegative offers arrive in a uniformly random permutation. We compare optimal stopping with labels revealed on arrival to optimal stopping with the permutation disclosed in advance. We prove that the hidden-order decision-maker retains at least $24/25$ of the announced-order value, without any restriction on the heterogeneity or cardinality of the sure offers. The constant is sharp at every horizon of at least three offers but unattained whenever the announced value is positive. The proof removes inactive sure levels, controls the loss by the average of two scalar stop-loss deficits over the remaining labeled set, and uses an integer-horizon inequality. It extends the earlier repeated-lower-sure-offer theorem to all deterministic payoff profiles.
+\end{abstract}
+
+\section{Model and result}
+There is one random offer $X\ge0$ with finite mean $\mu=\E X$ and $n-1$ sure offers $c_i\ge0$, with distinct labels even when their values coincide. The arrival permutation is uniform and independent of $X$. An offer may be accepted immediately and irrevocably; at most one acceptance is allowed, and no acceptance pays zero. Let $H$ and $R$ be the optimal expected stopping values when the permutation is respectively hidden until labels arrive and announced at the outset. Both are online in the realized random value. This differs from order selection, in which the observer can choose the permutation \cite{hill}, and from the prophet benchmark based on full realized values. The hidden dynamic program is the online optimal comparator studied in \cite{online}.
+
+\begin{theorem}\label{main}
+For every $n\ge2$ and every such collection,
+\[
+  24 R\le25H.
+\]
+Whenever $R>0$ the inequality is strict. For every $n\ge3$, the infimum of $H/R$ over collections with $R>0$ is exactly $24/25$. It is approached by a two-point random law, two positive sure offers, and $n-3$ zero sure offers.
+\end{theorem}
+The earlier repeated-sure theorem \cite{repeated} allows one high sure level and multiple copies of a common lower level. The present result does not assume this two-level structure. It is not a bound for unrestricted collections with multiple random offers.
+
+\section{Four coupled recursions}
+Write $F(t)=\E\max(X,t)$ and let $B$ be the largest sure value, with one label designated as the distinguished high offer. Let $S$ be any subset of the other sure labels, $r=|S|$, and $c(S)=\max(\{0\}\cup\{c_i:i\in S\})$. Define $H(S)$ as the hidden optimal value with $X$ and $S$ only, and $R_B(S)$ as the average of $\max(B,V_\pi)$ over uniform permutations of $X,S$, where $V_\pi$ is the fixed-order optimal stopping value. The latter is a transformed average, not $\max(B,\E V_\pi)$.
+
+Let $H^+(S)$ and $R^+(S)$ be the two full stopping values with the distinguished $B$ included. Conditioning on the first label and using independence gives the exact recursions
+\begin{align}
+(r+1)H(S)&=F(c(S))+\sum_{i\in S}\max(c_i,H(S\setminus\{i\})),\\
+(r+1)R_B(S)&=\max(B,F(c(S)))+\sum_{i\in S}R_B(S\setminus\{i\}),\\
+(r+2)H^+(S)&=F(B)+\max(B,H(S))+\sum_{i\in S}H^+(S\setminus\{i\}),\\
+(r+2)R^+(S)&=F(B)+R_B(S)+\sum_{i\in S}R^+(S\setminus\{i\}).
+\end{align}
+For the second identity, $\max(B,\max(c_i,t))=\max(B,t)$. For the last two, a lower sure first offer can be skipped because the distinguished highest sure value remains; its rejection leaves a uniformly random relative order. In the announced problem the corresponding fixed suffix value is at least $B$. If $\mu\ge B$, the hidden value of any subset still containing $X$ is at least $\mu$; hence its sure offers never need to be accepted before $X$. The recursions give $H(S)=R_B(S)$ and $H^+(S)=R^+(S)$ by induction.
+
+We can therefore assume $\mu\le B$. Empty sets have $H(\varnothing)=\mu$, $R_B(\varnothing)=B$ and
+\[
+ H^+(\varnothing)=R^+(\varnothing)=C_0:=\tfrac12(F(B)+B).
+\]
+
+\section{Pruning inactive levels}
+Call a lower sure label active if $F(c_i)\ge B$, and let $A(S)$ be the active subset of $S$. Since $F$ is nondecreasing,
+\[
+\max(B,F(c(S)))=\max(B,F(c(A(S)))).
+\]
+Indeed if the left stage exceeds $B$ a maximizing sure label is active; otherwise both maxima equal $B$. If the set is empty the equality is immediate.
+
+In the recursion for $R_B$, erase an inactive label and the active subset remains unchanged. Erasing an active label removes precisely that label from the active subset. Induction on the number of labels thus proves
+\[
+ R_B(S)=R_B(A(S)),\qquad R^+(S)=R^+(A(S)).
+\]
+For completeness, write $P=A(S)$ and compare the two recurrences after induction. The sum over inactive labels contributes $(|S|-|P|)R_B(P)$, or the corresponding $R^+(P)$. The coefficient on the left changes by the same amount, yielding the identities. The hidden recursions give
+\[
+ H(S)\ge H(A(S)),\qquad H^+(S)\ge H^+(A(S)).
+\]
+The same argument now uses monotonicity of the first $F$ term and the fact that a deterministic first offer can always be skipped. This is an exact reduction of the announced benchmark and a lower bound for the hidden value. In particular no exchangeability of deterministic payoff magnitudes is required.
+
+\section{Averaged scalar deficits}
+Assume henceforth all $r$ lower sure labels are active. For each of them set
+\[
+ A_i=\max(c_i,\mu),\quad
+ x_i=B-A_i,\qquad y_i=F(c_i)-B .
+\]
+Both $x_i,y_i$ are nonnegative. Put $d_i=x_i+y_i=F(c_i)-A_i$. Since $F(c_i)\le\mu+c_i\le2A_i$, $d_i\le A_i$. Consequently $2x_i+y_i\le B$. The stop-loss scaling inequality
+\[
+ B(F(c_i)-\mu)\le c_i(F(B)-\mu)
+\]
+holds by taking expectations in $B(c_i-X)_+\le c_i(B-X)_+$. With $C=F(B)$ it implies
+\[
+ A_i(C-F(c_i))\ge (B-c_i)(F(c_i)-\mu)\ge x_i d_i.
+\]
+If $A_i>0$, subtract $A_i(2d_i+x_i)$ from the resulting bound on $A_i C$. The remainder is at least $(A_i-d_i)(A_i-x_i)\ge0$. If $A_i=0$, both deficits vanish. Thus
+\[
+ 2x_i+y_i\le B,\qquad 3x_i+2y_i\le C .
+\]
+Let $x(S)$ and $y(S)$ denote the means of the deficits over a nonempty labeled set, and let $x=x(S),y=y(S)$. Averaging gives
+\begin{equation}\label{basebound}
+ C_0\ge \tfrac52 x+\tfrac32 y .
+\end{equation}
+
+We now prove four useful bounds by subset induction. When $r=1$ the first two follow directly from the recursions; for $r\ge2$, the deletion-mean identity
+\[
+ \sum_{i\in S} x(S\setminus\{i\})=r x(S)
+\]
+and its $y$ analogue hold because each label is included in exactly $r-1$ deletions.
+
+\begin{lemma}\label{lemma}
+For nonempty $S$ of size $r$,
+\begin{align}
+ (r+1)(R_B(S)-H(S))&\le x(S),\\
+ y(S)&\le(r+1)(R_B(S)-B),\\
+ r y(S)&\le(r+1)(r+2)(R^+(S)-C_0),\\
+ (r+1)(r+2)(R^+(S)-H^+(S))&\le(r-1)x(S)+\min(x(S),y(S)).
+\end{align}
+\end{lemma}
+\begin{proof}
+Subtract the first two recursions. The first stage cancels since $F(c(S))\ge B$, and each maximum in the hidden recursion is at least its continuation. Apply induction and sum the deletion means. For a singleton, twice the difference is $x_i$.
+
+For the second, $R_B(T)\ge B$ for all $T$ directly from its definition or recurrence. Thus $(r+1)(R_B(S)-B)\ge F(c(S))-B\ge y(S)$. The third follows by subtracting $C_0$ in the fourth recurrence and using the second:
+\[
+ (r+2)(R^+(S)-C_0)=R_B(S)-B+\sum_{i\in S}(R^+(S\setminus\{i\})-C_0).
+\]
+For $r=1$ this gives $y_i/2$ on the right, and for $r\ge2$ apply the inductive bound to each deletion and sum its mean.
+
+For the fourth bound, at the distinguished sure offer the difference is
+$R_B(S)-\max(B,H(S))$. This is bounded by $x(S)/(r+1)$ using the first inequality. When $r=1$ it is also bounded by $y(S)/2$, exactly from $R_B(\{i\})-B=y_i/2$. Hence the last bound holds for $r=1$. At larger $r$, subtract the full recursions and apply induction; the average of the deletion minima is at most the minimum of the two deletion averages. The result follows after multiplying by $(r+1)(r+2)$.
+\end{proof}
+
+\section{Sharp arithmetic and witness}
+Let $N=(r+1)(r+2)$ for integer $r\ge1$. For any $x,y\ge0$,
+\begin{equation}\label{integer}
+ 25((r-1)x+\min(x,y))
+ \le N(\tfrac52x+\tfrac32y)+r y.
+\end{equation}
+For $y\le x$, subtract the left side from the right and express the difference as
+\[
+ \underbrace{\left(\tfrac52N-25(r-1)\right)}_{\frac52(r-3)(r-4)}(x-y)
+ +\underbrace{(4N-24r)}_{4(r-1)(r-2)}y.
+\]
+Both coefficients are nonnegative because $r$ is a positive integer. For $y\ge x$ the difference is the second coefficient times $x$ plus $(3N/2+r)(y-x)$. This proves \eqref{integer}. From Lemma~\ref{lemma} and \eqref{basebound}, its right-hand side is at most $NR^+(S)$. The last inequality of the lemma then gives $25(R^+(S)-H^+(S))\le R^+(S)$. If no lower labels are active, both reduced values equal $C_0$. Pruning and the high-mean case finish the lower bound.
+
+\paragraph{Nonattainment.}
+If the random mean is positive, then for every positive $c$, the identity $F(c)=\mu+c-\E\min(X,c)$ gives the strict inequality $F(c)<\mu+c$. If $0<\mu<B$ and there are active lower labels, these all have positive value, since $F(0)=\mu<B$. Hence $2x_i+y_i<B$ for every active label, so \eqref{basebound} is strict. The arithmetic comparison then yields $24R^+(S)<25H^+(S)$ in the reduced problem. If $\mu=0<B$, the nonnegative random offer is zero almost surely. All active labels must equal $B$, both deficits vanish, and the same bounds give $H^+\ge R^+$. If $\mu\ge B$ or no lower labels are active, the reduced benchmark is also equaled by the hidden rule. Pruning preserves the announced value and can only increase the hidden value, so in these cases $R>0$ again gives strict $24R<25H$.
+
+For sharpness take sure values $3/2,1$ and let $X=1/p$ with probability $p$, zero otherwise, where $0<p\le1/2$. Then $\mu=1$, $F(1)=2-p$ and $F(3/2)=5/2-3p/2$. The lower sure label is active and the empty-set and singleton recursions give
+\[
+ H^+=2-3p/4,\qquad R^+=(25-11p)/12 .
+\]
+Their ratio tends to $24/25$ as $p\downarrow0$. Add any number of zero sure labels: the pruning identities preserve $R^+$, and the same induction is an equality for $H$ and $H^+$ because the empty payoff cannot dominate a nonnegative continuation and the maximum sure value is unaffected. Thus both values are exactly preserved, proving sharpness at every stated horizon.
+
+\section*{Formal verification and contributions}
+Lean 4.22 and pinned Mathlib replay 61 exact source modules and 37 final statements (233 axiom reports, standard axioms only: \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). Checked claims include arbitrary integrable laws, strict nonattainment and genuine finite witnesses. Maximilien Laval-Mullen directs the project; the OpenAI assistant contributed derivation, formalization and writing.
+
+\begin{thebibliography}{9}\small
+\bibitem{hill} T. P. Hill. Prophet inequalities and order selection in optimal stopping problems. \emph{Proc. Amer. Math. Soc.} 88 (1983), 131--137. \href{https://doi.org/10.1090/S0002-9939-1983-0691293-4}{DOI}.
+\bibitem{online} P. D\"utting, E. Gergatsouli, R. Rezvan, Y. Teng, and A. Tsigonias-Dimitriadis. Prophet Secretary Against the Online Optimal. \emph{ACM EC}, 2023. \href{https://arxiv.org/abs/2305.11144}{arXiv:2305.11144}.
+\bibitem{repeated} M. Laval-Mullen and OpenAI assistant. The Price of Hidden Order with Repeated Sure Offers. 2026. \href{https://github.com/max-lavalmullen/math/tree/main/price-of-hidden-order-with-repeated-sure-offers}{Research note}.
+\end{thebibliography}
+\end{document}
