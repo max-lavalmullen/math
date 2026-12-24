@@ -1,0 +1,160 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cstar}{\frac{4}{5\sqrt b}}
+\title{The Exact Third-Order Price of Hidden Random Order}
+\author{Maximilien Laval-Mullen (project lead)\\Research and formalization with an OpenAI assistant}
+\date{December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We study the relative value of announcing a uniform random arrival permutation before optimal stopping, when exactly one offer is random and all others are sure. The random offer may have any nonnegative integrable law. Let $m$ be the number of active lower sure labels and $b=\sqrt{2/5}$. We identify the sharp third-order correction to the optimal retention ratio as $4/(5\sqrt b)\,m^{-7/4}$, following the first- and second-order terms. The lower bound uses the joint hidden and revealed rank slacks, the price cost of nonuniform surplus, and a finite-population product estimate at the mesoscopic rank scale $m^{1/4}$. It matches a genuine two-point construction at every sufficiently large integer active horizon.
+\end{abstract}
+\section{The coefficient}
+Let $H$ and $R$ be the optimal expected stopping payoffs with the arrival permutation hidden and announced, respectively. There is one nonnegative integrable random offer $X$, and all other offers are deterministic. Write $F(s)=\E\max(X,s)$ and let $B$ be the value of a highest sure label. Other sure labels $i$ with value $c_i$ are active when $F(c_i)\ge B$. Their number is $m$, and any number of inactive labels is permitted. With $R>0$, set
+\[
+ b=\sqrt{2/5},\quad z=\sqrt m,\quad w=\sqrt z,\quad
+ L=m(1-H/R),\quad \Delta=z(2/5-L),\quad C_3=w(\Delta-2b/5).
+\]
+\begin{theorem}[Exact third-order coefficient]
+For every sequence of actual panels with $m\to\infty$ and $R>0$, with arbitrary nonnegative integrable laws and arbitrary inactive labels,
+\[
+ \liminf C_3\ge \cstar\approx1.0059467437 .
+\]
+Equivalently, on any fixed measurable space, for every $c<\cstar$ there is a uniform active-count threshold beyond which every actual panel with positive revealed value has $C_3\ge c$.
+For every $\epsilon>0$, at each sufficiently large integer $m$ there is an actual panel with exactly $m+1$ sure labels and a two-point random law, all $m$ lower labels active, for which $C_3\le \cstar+\epsilon$.
+\end{theorem}
+Consequently, if $\rho_m$ is the infimum of $H/R$ over the stated class at active count $m$, then
+\[
+ \rho_m=1-\frac2{5m}+\frac{2b}{5m^{3/2}}+\frac{4}{5\sqrt b\,m^{7/4}}+o(m^{-7/4}).
+\]
+Indeed, choose panels approximating the infimum to $o(m^{-7/4})$; the family lower bound and matching upper construction give the two directions.
+The benchmark is the optimal stopping value under the same permutation announced in advance, not the hindsight maximum of prophet secretary \cite{prophet,special}, the algorithmic approximation of the hidden-order online optimum \cite{online}, or free ordering \cite{ordering}. The previous third-order scale and coefficient bounds \cite{scale,coefficient} did not determine this coefficient.
+\section{Reduction to a bounded correction}
+It is enough to consider a subsequence on which $C_3\to\ell\in\mathbb R$. Indeed, if the lower bound fails, the previous scale theorem gives $C_3>1/1000$ eventually, so a subsequence with a bounded correction below the proposed constant has a convergent subsequence. On this subsequence $\Delta\to2b/5$. Fix $K>2b/5$, so $\Delta\le K<z/5$ eventually. We may prune inactive lower labels: this preserves the revealed value and cannot increase the hidden value, hence the lower bound for $C_3$ follows from the same crossing certificate with $\Delta$ for the original panel.
+Let $\mu=F(0)$,
+\[
+ d=\frac1m\sum_i(B-\max(c_i,\mu)),\quad C=\frac{B+F(B)}2,
+ \quad e=C-\tfrac52 d,\quad q=e/d.
+\]
+The crossing rigidity result \cite{slack,scale} ensures $d>0$ in this regime. For a uniform $j$-element subset of active labels put
+\[
+ p_j=\frac1d\E_{|S|=j}[F(\max_{i\in S}c_i)-B],\qquad
+ v_r=d\sum_{j=1}^r p_j .
+\]
+Let $t$ be the first rank with $v_t\ge d$. The existing averaged deletion recurrences give a hidden gap sequence $g_r\le\min(d,v_r)$. Define its two slacks
+\[
+ A=m+1-\frac t2-\frac1d\sum_{r=1}^m g_r,\qquad
+ D=\frac1d\sum_{r=1}^m v_r-\frac{m(m+1)}{2t}+\frac{t-1}{2}.
+\]
+They are nonnegative. Put
+\[
+ S_0=\Delta\left[\frac{5(m+1)(m+2)}{2m^2}+\frac{90K}{z}\right]-b,
+ \qquad \lambda=\frac25-\frac Kz.
+\]
+The sharpened crossing calculation yields
+\begin{equation}\label{eq:budget}
+ \frac Az+\lambda zq+\lambda\frac D{z^3}
+ +\frac{(t/z-b)^2}{2(t/z)}\le S_0 .
+\end{equation}
+For completeness, write $N=(m+1)(m+2)$, $T=m+1-t/2$, and $Q=5N/2+m(m+1)/(2t)-(t-1)/2$; the original loss certificate is $(2/5-\Delta/z)(Q+Nq+D)\le m(T-A)$. Its crossing gap is $m^2/(5t)+mt/2$ plus a nonnegative remainder. Retain the multiplier $\lambda\le 2/5-\Delta/z$ on the additional denominator instead of replacing it by $1/5$. Multiplying by $z/m^2$ and using $N\ge m^2$, $1/t\le90K/z$, and $1/(5u)+u/2-b=(u-b)^2/(2u)$ gives \eqref{eq:budget}.
+Because $m=w^4$,
+\[
+ w S_0=\tfrac52 C_3+\Delta\bigl[\tfrac52(3/w^3+2/w^7)+90K/w\bigr]\to\tfrac52\ell .
+\]
+Coercivity of the square term gives $t/z\to b$. The three nonnegative slacks obey $A=O(w)$, $D=O(w^5)$, $q=O(w^{-3})$.
+\section{The population and the high-surplus cost}
+Write $M(c)=\mu+c-F(c)=\E\min(X,c)$, and
+\[
+ y_i=F(c_i)-B,\quad h_i=(\mu-c_i)_+,\quad u_i=(c_i-\mu)_+.
+\]
+For every active label, $c_i\ge d$; price rigidity gives $B\le2d+2e$, hence $B\le3d$ eventually. The monotone put relation $c M(B)\le B M(c)$ follows pointwise from the definition of $M$ for $0<c\le B$. Thus $M(B)\le3M(c_i)$. The exact identity
+\[
+ C-\tfrac52(B-\max(c_i,\mu))
+ =\tfrac32(y_i+h_i+M(c_i))+u_i-\tfrac12M(B)
+\]
+implies a lower bound $\tfrac32(y_i+h_i)+u_i$.
+Define the baseline and high surplus by
+\[
+ b_0=(F(\mu)-B)_+/d,\quad Y_i=(y_i/d-b_0)_+,\quad Y=m^{-1}\sum_iY_i .
+\]
+The stage $F$ is monotone and 1-Lipschitz. Consequently $Y_i\le y_i/d$, $Y_i\le u_i/d$ and $b_0\le(y_i+h_i)/d$. Averaging proves
+\begin{equation}\label{eq:price}
+ q\ge\tfrac52 Y,\qquad q\ge\tfrac32 b_0.
+\end{equation}
+In particular $w^3Y$ is bounded, so pass to a subsequence with $w^3Y\to\gamma\ge0$.
+\section{Controlling the early rank transient}
+The expected subset maximum $p_j$ is nondecreasing and discretely concave: deleting two elements from a finite set gives
+\[
+ f(T)+f(T\setminus\{i,j\})\le f(T\setminus\{i\})+f(T\setminus\{j\}),
+ \quad f(T)=F(\max_{i\in T}c_i)-B.
+\]
+Averaging over the ordered pair of distinct deletions and over uniform $(j+2)$-element subsets gives $p_{j+2}+p_j\le2p_{j+1}$. In the following only positive ranks are used.
+Since $v_t\ge d$, $p_t\ge1/t$; for any $r\ge t$ the late revealed sum yields
+\[
+ D\ge\frac{(m-r)(m-r+1)}2(p_r-1/t).
+\]
+Set $r=\lfloor m/2\rfloor$. Eventually $t<r<m$ and $(m-r)/(r-t)\le 4$. By discrete concavity,
+\[
+ (r-t)(p_m-p_r)\le(m-r)(p_r-p_t),
+ \quad 0\le p_m-1/t\le40D/m^2 .
+\]
+Thus $p_m=1/t+O(w^{-3})$ and $p_m-p_t=O(w^{-3})$. Let $M_*:=\max_iY_i=(p_m-b_0)_+$. Then eventually $M_*>0$ and $w^2M_*\to1/b$.
+\subsection{Finite-population maximum bound}
+Fix $h>0$ and set $k=\lfloor hw\rfloor$. Eventually $1\le k<t-1$. For a subset $S$ of size $j\le k$, the product bound
+\[
+ \max_{i\in S}Y_i\le M_*\left(1-\prod_{i\in S}(1-Y_i/M_*)\right)
+\]
+holds since every factor belongs to $[0,1]$. Put
+\[
+ s=1-Y/M_*-\frac{k}{m-k}.
+\]
+Eventually $s\in[0,1]$. Conditional on any ordered sample of $r<k$ distinct labels, the average remaining factor is at least $s$: its sum is at least $m(1-Y/M_*)-r$, and dividing by $m-r$ gives the claim. Iterating conditional expectations of nonnegative products, equivalently using exact weighted subset deletion incidence, gives an expected product at least $s^j$. Consequently,
+\[
+ p_j\le b_0+M_*(1-s^j).
+\]
+Let $P_k=\sum_{j=1}^k(p_t-p_j)\ge0$. The finite estimate reads
+\[
+ wP_k\ge wk(p_t-b_0-M_*)+w^2 M_*\frac1w\sum_{j=1}^k s^j .
+\]
+The first term vanishes. Moreover $w(1-s)\to b\gamma$, so the geometric sum tends to
+\[
+ I_h=\begin{cases}(1-e^{-b\gamma h})/(b\gamma),&\gamma>0,\\h,&\gamma=0.\end{cases}
+\]
+For $\gamma>0$ this follows from the geometric identity and the power limit $s^k\to e^{-b\gamma h}$; when $\gamma=0$, squeeze the sum between $k s^k$ and $k$. Hence $\liminf wP_k\ge I_h/b$.
+\subsection{Simultaneous hidden and revealed slack}
+At rank $t$, the missing early increment implies $P_k\le t(p_t-1/t)$. The preceding revealed slope bound at $r=t$ gives
+\[
+ D\ge \frac{(m-t)(m-t+1)}{2t}P_k .
+\]
+For the hidden slack, convexity of $v_r$ gives a chord above the cumulative profile between ranks $k$ and $t-1$. Since $v_{t-1}<d$, summing the gap from the linear cap $\min(1,r/(t-1))$ to this chord yields
+\[
+ A\ge \frac{t-k}{2}\left(\frac{k}{t-1}-\frac{v_k}{d}\right)
+ =\frac{t-k}{2}\left[P_k+k\left(\frac1{t-1}-p_t\right)\right].
+\]
+The omitted ranks have nonnegative gaps and the total of the cap is exactly $m+1-t/2$. This chord inequality, the revealed slope inequality, and \eqref{eq:price} can be substituted simultaneously into \eqref{eq:budget}; the correction $wk(1/(t-1)-p_t)$ tends to zero by the already established full-rank slope estimate. The coefficients of $wP_k$ in $wS_0$ tend to $b/2$ and $1/(5b)$ respectively. Since $b^2=2/5$, their sum is $b$. The base term is at least $(5\lambda/2)w^3Y\to\gamma$. It follows that
+\[
+ \tfrac52\ell\ge I_h+\gamma\qquad(h>0).
+\]
+\section{Optimization and sharpness}
+If $\gamma=0$, the right side is $h$, contradicting finite $\ell$ as $h\to\infty$. Otherwise let $h\to\infty$. Then
+\[
+ \tfrac52\ell\ge\frac1{b\gamma}+\gamma\ge\frac2{\sqrt b}.
+\]
+The last inequality is the square $(\sqrt b\,\gamma-1)^2\ge0$ after multiplication by a positive denominator. This proves the claimed universal lower bound. The uniform formulation follows by contradiction: otherwise one could select a violating actual panel at each successive threshold, obtaining a sequence with unbounded active count and correction bounded below the coefficient. The earlier finite-law construction \cite{coefficient} uses $t=\lfloor b z\rfloor$, $A=\lfloor\sqrt b\,w^3\rfloor$ high labels of price $1+1/t$, and $m-A$ low labels of price 1. Its sure maximum is $2-w^{-8}$; the random offer is $w^8$ with probability $w^{-8}$ and zero otherwise. The two reciprocal incidence estimates from that work show $\limsup C_3\le (2/5)(1/\sqrt b+\sqrt b/b)=4/(5\sqrt b)$. This is an actual law at every sufficiently large integer $m$; no compactification or ideal escaped moment is needed.
+\section{Verification}
+The exact-source formalization uses Lean 4.22 and pinned Mathlib. The complete dependency closure comprises 137 source modules, with 42 final named theorem statements audited against the standard Lean axioms only. This includes the unconditional actual integrable family lower bound, the fixed-space uniform threshold, and the matching actual two-point construction. Independent exact rational tests cover 152 directly enumerated finite panels, 135 larger grouped panels, 2540 targeted joint transient bounds and 2431 coupled scaled certificates. These are supplementary checks, not a substitute for the proof. No outside review is claimed.
+\begin{thebibliography}{9}
+\bibitem{prophet} H. Esfandiari et al., \emph{Prophet Secretary}, SIAM J. Discrete Math. 31 (2017), \href{https://doi.org/10.1137/15M1029394}{DOI}.
+\bibitem{special} S. Li, Z. Liang and J. Ye, \emph{Prophet Secretary with One Special Item} (2026), \href{https://arxiv.org/abs/2612.24472}{arXiv:2612.24472}.
+\bibitem{online} P. D\"utting et al., \emph{Prophet Secretary Against the Online Optimal}, EC 2023, \href{https://doi.org/10.1145/3580507.3597736}{DOI}.
+\bibitem{ordering} S. Agrawal, J. Sethuraman and X. Zhang, \emph{On Optimal Ordering in the Optimal Stopping Problem}, EC 2020, \href{https://doi.org/10.1145/3391403.3399484}{DOI}.
+\bibitem{slack} M. Laval-Mullen (project lead), \emph{Second-Order Slack Rigidity and the Limiting Rank Profile of Hidden Random Order}, December 2026, \href{https://github.com/max-lavalmullen/math/tree/03b763ae94fe778aecaaa86ec12c25f598c20e74/second-order-slack-rigidity}{GitHub}.
+\bibitem{scale} M. Laval-Mullen (project lead), \emph{The Sharp Third-Order Scale of the Price of Hidden Random Order}, December 2026, \href{https://github.com/max-lavalmullen/math/tree/11671c11c718f050acb06de8e05e561d72777136/third-order-price-scale}{GitHub}.
+\bibitem{coefficient} M. Laval-Mullen (project lead), \emph{Explicit Bounds on the Third-Order Price of Hidden Random Order}, December 2026, \href{https://github.com/max-lavalmullen/math/tree/b4cfc3daf7f8483d7be098f9eba0b4fdbe37db86/third-order-coefficient-bounds}{GitHub}.
+\end{thebibliography}
+\end{document}
