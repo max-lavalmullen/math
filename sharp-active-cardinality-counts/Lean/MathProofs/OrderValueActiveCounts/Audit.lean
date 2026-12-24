@@ -1,0 +1,21 @@
+import MathProofs.OrderValueActiveCounts.ExactActive3
+import MathProofs.OrderValueActiveCounts.ExactActive4
+import MathProofs.OrderValueActiveCounts.AllActiveAsymptotic
+import MathProofs.OrderValueActiveCounts.FiniteActiveWitnesses
+#print axioms OrderValue.HeterogeneousSure.descending_enumeration
+#print axioms OrderValue.HeterogeneousSure.restrictRecurrences
+#print axioms OrderValue.HeterogeneousSure.subsetV_rec
+#print axioms OrderValue.HeterogeneousSure.subsetD_rec
+#print axioms OrderValue.HeterogeneousSure.subsetE_rec
+#print axioms OrderValue.HeterogeneousSure.scaled_loss_mono
+#print axioms OrderValue.HeterogeneousSure.all_active_sharp_asymptotic
+#print axioms OrderValue.HeterogeneousSure.active_3_exact_bound
+#print axioms OrderValue.HeterogeneousSure.active_3_pruned_bound
+#print axioms OrderValue.HeterogeneousSure.actual_integrable_3_active
+#print axioms OrderValue.HeterogeneousSure.exact_active_3_sorted
+#print axioms OrderValue.HeterogeneousSure.active_3_sharpness
+#print axioms OrderValue.HeterogeneousSure.active_4_exact_bound
+#print axioms OrderValue.HeterogeneousSure.active_4_pruned_bound
+#print axioms OrderValue.HeterogeneousSure.actual_integrable_4_active
+#print axioms OrderValue.HeterogeneousSure.exact_active_4_sorted
+#print axioms OrderValue.HeterogeneousSure.active_4_sharpness

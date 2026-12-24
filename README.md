@@ -6,6 +6,7 @@ Welcome to my collection of mathematical proofs and research notes. Each problem
 
 ### Optimal stopping and order information
 
+- **[Exact Active-Cardinality Bounds and the All-Horizon Asymptotic Price of Hidden Random Order](./sharp-active-cardinality-counts/)** — [PDF](./sharp-active-cardinality-counts/Sharp_Active_Counts.pdf) · [LaTeX](./sharp-active-cardinality-counts/Sharp_Active_Counts.tex) · [Lean](./sharp-active-cardinality-counts/Lean/)
 - **[The Sharp Price of Hidden Random Order on the Pure Four-Offer Compactified Boundary](./pure-four-offer-boundary/)** — [PDF](./pure-four-offer-boundary/Pure_Four_Offer_Boundary.pdf) · [LaTeX](./pure-four-offer-boundary/Pure_Four_Offer_Boundary.tex) · [Lean](./pure-four-offer-boundary/Lean/)
 - **[The Sharp Asymptotic Price of Hidden Random Order as the Number of Active Sure Offers Grows](./active-sure-cardinality/)** — [PDF](./active-sure-cardinality/Active_Cardinality_Order_Information.pdf) · [LaTeX](./active-sure-cardinality/Active_Cardinality_Order_Information.tex) · [Lean](./active-sure-cardinality/Lean/)
 - **[The Sharp Price of Hidden Random Order with One Random Offer and Arbitrary Sure Offers](./heterogeneous-sure-offers/)** — [PDF](./heterogeneous-sure-offers/Heterogeneous_Sure_Offers.pdf) · [LaTeX](./heterogeneous-sure-offers/Heterogeneous_Sure_Offers.tex) · [Lean](./heterogeneous-sure-offers/Lean/)

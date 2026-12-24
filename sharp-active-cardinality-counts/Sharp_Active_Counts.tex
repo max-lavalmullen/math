@@ -1,0 +1,127 @@
+\documentclass[10pt]{article}
+\usepackage[top=.60in,bottom=.60in,left=.82in,right=.82in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\title{Exact Active-Cardinality Bounds and the All-Horizon Asymptotic Price of Hidden Random Order}
+\author{Maximilien Laval-Mullen (project lead)\\ Research and formalization with an OpenAI assistant}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In random-order stopping with one integrable nonnegative random offer and arbitrary deterministic offers, we determine the exact hidden-to-announced retention for three and four active lower deterministic labels: $131/136$ and $198/205$, respectively. Both are attained in the infimum by actual two-point laws, not merely relaxed stages. We also strengthen the previously established sharp limsup for the active-cardinality-scaled loss into a genuine limit of $2/5$ over all sufficiently large cardinalities. The finite bounds follow from exact rational dual certificates of subset-deletion recurrences.
+\end{abstract}
+\section{Setting and statements}
+Labels arrive in a uniformly random permutation; on observing a label and its value, the decision-maker must accept or reject immediately, accepting at most one. Rejection of all offers pays zero. Let $H$ and $R$ be the optimal expected rewards when the permutation is disclosed only as it unfolds, or before it starts, respectively. Neither decision-maker sees unrealized random offers. This differs from choosing an order or comparing against a prophet who knows all realizations \cite{agrawal,orderselection}.
+
+There is one nonnegative integrable offer $X$, of mean $\mu$, and at least one labeled deterministic offer. Set $F(t)=\E\max(X,t)$ and designate a highest deterministic value $B$. The active cardinality $m$ counts other sure labels with $F(c_i)\ge B$. Our preceding results \cite{previous} give the sharp retention for $m=0,1,2$ and the general loss bound $2(m-1)/(5(m+1)(m+2))$ for $m\ge3$.
+
+\begin{theorem}
+For arbitrary such offers, if $m=3$ then $131R\le136H$, and if $m=4$ then $198R\le205H$. For each of these cardinalities the bound is sharp as an infimum of $H/R$ among panels with $R>0$.
+\end{theorem}
+\begin{theorem}
+Let $\lambda_m$ be the supremum of $1-H/R$ over panels with exactly $m$ active lower labels and $R>0$. Then
+\[
+ \lim_{m\to\infty}m\lambda_m=\frac25.
+\]
+More explicitly, whenever $k\ge1$, $m\ge k^2$ and $\varepsilon>0$, there is an actual two-point law and a panel with exactly $m$ active lower labels satisfying $m(1-H/R)>2/5-2/k-\varepsilon$.
+\end{theorem}
+
+\section{Subset recurrences}
+For each subset $S$ of the lower labels let $r=|S|$, $c(S)=\max(\{0\}\cup\{c_i:i\in S\})$. Write $H(S),R_B(S)$ for the hidden value and average announced value clipped below at $B$, respectively, without the highest sure label. Write $H^+(S),R^+(S)$ for the two full-order values including $B$. The exact recurrences are
+\begin{align*}
+(r+1)H(S)&=F(c(S))+\sum_{i\in S}\max(c_i,H(S\setminus i)),\\
+(r+1)R_B(S)&=\max(B,F(c(S)))+\sum_{i\in S}R_B(S\setminus i),\\
+(r+2)H^+(S)&=F(B)+\max(B,H(S))+\sum_{i\in S}\max(c_i,H^+(S\setminus i)),\\
+(r+2)R^+(S)&=F(B)+R_B(S)+\sum_{i\in S}R^+(S\setminus i).
+\end{align*}
+Here $S\setminus i$ abbreviates $S\setminus\{i\}$. Since $H^+(S)\ge B$, the third maximum simplifies to $H^+(S\setminus i)$. If $\mu\ge B$ then $H^+=R^+$. Otherwise prune all inactive labels: $R^+$ is unchanged and $H^+$ cannot increase under pruning \cite{previous}. It suffices to study exactly $m$ active labels with $\mu\le B$.
+
+Define $x_i=B-\max(c_i,\mu)$, $y_i=F(c_i)-B$, and $C=(B+F(B))/2$. Relabel so $c_1\ge\dots\ge c_m$; then $x_i$ increases and $y_i$ decreases. The stage $F$ is nondecreasing, convex, and $1$-Lipschitz with $\max(t,\mu)\le F(t)\le t+\mu$. The following consequences, already proved in the earlier recurrence analysis, will be used:
+\[
+ x_i+y_i\le\mu,\quad x_i+\mu\le B,\quad
+ 2x_i+y_i\le B,\quad 3x_i+2y_i\le F(B),\quad B+y_i\le F(B).
+\]
+The fourth follows from the sharp active-pair bound in \cite{previous}; all remain valid with ties.
+
+Write $N_r=(r+1)(r+2)$ and define
+\begin{align*}
+ V(S)&=(r+1)(R_B(S)-B),\\
+ G(S)&=(r+1)(R_B(S)-\max(B,H(S))),\\
+ D(S)&=N_r(R^+(S)-H^+(S)),\\
+ E(S)&=N_r(R^+(S)-C).
+\end{align*}
+At the empty set, $V,D,E$ vanish. For $r>0$, subtracting the preceding recurrences gives
+\begin{align}
+ V(S)&=y_{\min S}+r^{-1}\sum_{i\in S}V(S\setminus i),\label{vrec}\\
+ D(S)&=G(S)+r^{-1}\sum_{i\in S}D(S\setminus i),\label{drec}\\
+ E(S)&=V(S)+r^{-1}\sum_{i\in S}E(S\setminus i).\label{erec}
+\end{align}
+Also $G(S)\le V(S)$ directly, and $G(S)\le r^{-1}\sum_{i\in S} x_i$ by induction from the first two recurrences: on a singleton $(r+1)(R_B-H)=x_i$, and the average of the deletion means equals the full mean. The max with $B$ can only reduce the gap.
+
+\section{Exact rational finite bounds}
+Equations \eqref{vrec}--\eqref{erec} express $V,E$ as linear forms in the $y_i$, and $D$ as a linear form in $G(S)$. In particular, on $[m]$,
+\[
+ D([m])=\sum_{\varnothing\ne S\subseteq[m]}
+ \frac{G(S)}{\binom m{|S|}},\quad
+ R^+([m])=C+\frac{E([m])}{N_m}.
+\]
+Each linear inequality listed in Section~2, together with the ordering inequalities
+$x_i\le x_{i+1}$, $y_{i+1}\le y_i$ and the two bounds on $G(S)$, is a row of a finite rational system. For $m=3$ and $4$, exact nonnegative combinations of these rows imply
+\[
+ \frac{D([3])}{20}\le\frac5{136}R^+([3]),\qquad
+ \frac{D([4])}{30}\le\frac7{205}R^+([4]).
+\]
+The appendix gives every nonzero dual weight. Each row is an actual recurrence consequence rather than a numerical fit. The accompanying Lean files establish the inequalities for the real recurrences, sort arbitrary labels, prune inactive labels, and instantiate the actual integral stopping stages. This proves the first theorem's upper bounds without finite-support restrictions.
+
+\section{Sharpness and all-horizon limit}
+For a two-point offer $X=1/p$ with probability $p$ and zero otherwise, take $m$ lower sure values equal to 1 and $B=1+j/(j+1)$. Choose $0<p\le\min(1/2,1/(j+1))$; all lower labels are active. The exact limiting repeated-sure loss as $p\downarrow0$ is
+\[
+ L_m(j)=\frac{j(2m-j+1)}{(m+1)((5m+10)j+4m+6)},\qquad 0\le j\le m
+\]
+as previously established by the actual finite-law repeated-sure recurrence theorem. At $j=2$ this gives $L_3(2)=5/136$, $L_4(2)=7/205$. The finite-law values approach these bounds arbitrarily closely, proving sharpness.
+
+For fixed $j\ge1$, $mL_m(j)$ is nondecreasing in $m\ge j$. To verify it algebraically write
+\[
+ P(z)=zj(2z-j+1),\qquad Q(z)=(z+1)((5z+10)j+4z+6).
+\]
+For $c\ge b\ge j\ge1$ the sign of
+$P(c)Q(b)-P(b)Q(c)$ is the sign of
+\[
+ j(c-b)[5j^2cb-10j^2+29jcb+20jc+20jb+4j+16cb+12c+12b+6].
+\]
+The bracket is nonnegative because $cb\ge j$ and hence
+$10jcb-10j^2\ge0$, with all remaining terms nonnegative. The earlier square-horizon bound $k^2 L_{k^2}(k)\ge2/5-2/k$ therefore extends to every $m\ge k^2$. The actual rare-spike witness approaches $L_m(k)$, proving the explicit finite-law statement. The existing uniform upper bound implies $m\lambda_m\le 2m(m-1)/(5(m+1)(m+2))$ for $m\ge3$, which converges to $2/5$. Taking $k$ arbitrary in the lower bound proves the limit.
+
+\section{Scope and reproducibility}
+The exact finite-cardinality upper bound is proved here for $m=3,4$, not for every $m$. The all-horizon limit concerns a single random offer with arbitrary deterministic labels; it is not the unrestricted problem with several random offers. The accompanying Lean project contains the exact final statements, source dependencies and standard-axiom audit. It was independently replayed in the published namespace without unproved project axioms. The rational certificate data and independent arithmetic checker are included. This is AI-assisted independent project research, not a claim of external peer review.
+
+\appendix
+\section{Rational certificate specification}
+Index rows from zero. First list the five structural inequalities from Section~2 for each label in descending order of $c_i$, followed, except at the last label, by the two ordering inequalities. Then enumerate nonempty subsets in integer bit-mask order (least significant bit for label 1); for each subset list $G(S)-|S|^{-1}\sum x_i\le0$ and $G(S)-V(S)\le0$. Use \eqref{vrec} to expand $V(S)$ exactly. The following table lists nonzero weights; all other rows have weight zero.
+\begin{center}\small\begin{tabular}{rr|rr|rr}\toprule
+\multicolumn{2}{c|}{$m=3$}&\multicolumn{4}{c}{$m=4$}\\
+Row&Weight&Row&Weight&Row&Weight\\\midrule
+3 & 41/4080 & 0 & 2383/369000 & 36 & 1/180\\
+9 & 61/16320 & 3 & 869/184500 & 38 & 1/120\\
+10 & 1/120 & 7 & 383/73800 & 41 & 1/120\\
+13 & 23/5440 & 10 & 947/184500 & 43 & 1/180\\
+16 & 239/16320 & 14 & 1001/184500 & 45 & 1/180\\
+20 & 1/60 & 15 & 7/410 & 46 & 1/120\\
+22 & 1/60 & 17 & 73/92250 & 48 & 163/30750\\
+23 & 1/60 & 24 & 33/5125 & 49 & 47/184500\\
+26 & 1/60 & 27 & 1/120 & 50 & 1/120\\
+27 & 7/680 & 29 & 1/120 & 52 & 1/120\\
+28 & 13/2040 & 30 & 211/92250 & 54 & 1/30\\
+29 & 61/4080 & 31 & 67/20500 &  & \\
+30 & 7/4080 & 33 & 1/120 &  & \\
+31 & 1/20 & 34 & 1/180 &  & \\
+\bottomrule\end{tabular}\end{center}
+After expansion, these combinations are exactly $D/N_m-L_m(2)(C+E/N_m)\le0$. The certificate files also expose the row coefficients so that the identity is directly reproducible with rational arithmetic.
+\begin{thebibliography}{9}
+\bibitem{agrawal} S. Agrawal, J. Sethuraman, and X. Zhang, \emph{On Optimal Ordering in the Optimal Stopping Problem}, EC 2020, \url{https://doi.org/10.1145/3391403.3399484}.
+\bibitem{orderselection} \emph{Prophet Inequality: Order selection beats random order}, EC 2023, \url{https://doi.org/10.1145/3580507.3597687}.
+\bibitem{previous} M. Laval-Mullen, project led independent research, \emph{The Sharp Price of Hidden Random Order with One Random Offer and Arbitrary Sure Offers} and \emph{The Sharp Asymptotic Price of Hidden Random Order as the Number of Active Sure Offers Grows}, December 2026. \url{https://github.com/max-lavalmullen/math}.
+\end{thebibliography}
+\end{document}
