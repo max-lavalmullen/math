@@ -1,0 +1,165 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\title{Sharp Stability in an Arbitrary Bounded Stage-Neighborhood of the Three-Offer Extremizer}
+\author{Maximilien Laval-Mullen (project lead)\\ Research and formalization with an OpenAI assistant}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We remove the fixed-family assumption from local stability of a compactified three-offer random-order stopping extremizer. Let the fourth offer have mean $\epsilon\downarrow0$, and let the first three nonnegative integrable laws vary arbitrarily with $\epsilon$, with their stage functions within $O(\epsilon)$ of the extremal triple on $[0,5]$. The sharp lower slope of the hidden-to-revealed order-information value ratio remains $(27-2\sqrt{102})/(321R_0)$, where $R_0$ is the base revealed value. Exact matching at moving continuation thresholds, triangular localization of probability mass, and finite-dimensional direction compactness convert arbitrary sequences into fixed directional families up to $o(\epsilon)$ in the stopping values. No uniform support bound, first-moment uniform integrability, or convergence of the normalized fourth law is required. This is a local theorem with a bounded stage-neighborhood hypothesis, not a resolution of the global four-offer problem.
+\end{abstract}
+
+\section{Setting and statement}
+An observer sees independent nonnegative integrable random offers in a uniform random permutation, independent of the offers, and may accept at most one without recall. Let $H(S)$ be the optimal expected value when only arrived labels are known and $R(S)$ the corresponding value when the full permutation is revealed in advance. With $F_i(t)=\E\max(X_i,t)$ and $S$ a set of labels,
+\[
+ H(\varnothing)=0,\qquad H(S)=\frac1{|S|}\sum_{i\in S} F_i(H(S\setminus\{i\})),
+ \qquad R(S)=\frac1{|S|!}\sum_{\pi} F_{\pi_1}\circ\cdots\circ F_{\pi_{|S|}}(0).
+\]
+The revealed-order observer is still online in values; this is not the expected-maximum comparator of a prophet inequality. Compare \cite{gms,hill,agrawal}.
+
+Put $s=\sqrt{102}$ and
+\[
+ a=\frac{24-2s}{7},\quad c=1+\frac a2,\quad q=\frac{23-2s}{11},
+ \quad \rho=\frac{267+4s}{321},\quad
+ \gamma=\frac{27-2s}{321}.
+\]
+Our base stages on the nonnegative half-line are
+\[
+ A(t)=a+t,\qquad B(t)=(1-q)\max(a,t)+q\max(c,t),\qquad C(t)=\max(1,t).
+\]
+The first stage is compactified: its regular atom is zero and its escaped mean is $a$. It is a limit of ordinary laws but is not itself the stage of an integrable probability law. Append the zero offer $D(t)=t$. The base revealed value is
+\[
+ R_0=391/77-57s/154,\qquad H_0=\rho R_0,
+\]
+as in the three-offer result \cite{three} and fixed-family uniform stability theorem \cite{uniform}.
+
+\begin{theorem}[Arbitrary stage-neighborhood margin]\label{main}
+Let $\epsilon_n>0$ tend to zero. At each $n$ take any four independent nonnegative integrable offers, with stage functions $F_{1,n},\ldots,F_{4,n}$, and suppose $\E X_{4,n}=\epsilon_n$. For a fixed finite $M\ge0$, suppose eventually
+\[
+ \sup_{0\le t\le5}|F_{1,n}(t)-A(t)|\le M\epsilon_n,\quad
+ \sup_{0\le t\le5}|F_{2,n}(t)-B(t)|\le M\epsilon_n,
+\]
+\[
+ \sup_{0\le t\le5}|F_{3,n}(t)-C(t)|\le M\epsilon_n.
+\]
+Writing $H_n,R_n$ for the four-offer values, eventually $R_n>0$, and
+\[
+ \liminf_{n\to\infty}\frac{H_n/R_n-\rho}{\epsilon_n}\ge\frac{\gamma}{R_0}.
+\]
+The slope is optimal over bounded stage-neighborhoods (in fact already for $M=6$).
+\end{theorem}
+The numerical slope is approximately $0.01581354374$. In particular, the ratio is strictly above $\rho$ in every sufficiently small fixed bounded neighborhood of this form. There is no restriction on the fourth law beyond its mean and nonnegativity. The bound also allows the first three supports, mixing rates and rescaled shift distributions to vary with $n$. An equivalent uniform statement is: for each $M$ and $\eta>0$, there exists $\epsilon_0>0$ such that the ratio slope is at least $\gamma/R_0-\eta$ at every admissible instance with $0<\epsilon<\epsilon_0$. Otherwise a sequence with $\epsilon_n<1/n$ contradicts the theorem.
+
+\section{Exact moving-knot reduction}
+Each stage is nondecreasing, one-Lipschitz, and satisfies $t\le F(t)\le t+F(0)$ for $t\ge0$. Since the first three base means are at most $1$, every mean in the perturbed four-offer panel is eventually at most $3/2$. Consequently all continuations involving at most three offers lie in $[0,5]$. Also $|F_4(t)-D(t)|\le\epsilon$.
+
+For a fixed label, the other three stages $U,V,W$ yield 19 labelled continuation strikes: their three means; all six ordered pairs $U(V(0))$; the three hidden pair means; all six ordered triple values; and the hidden three-offer value. Every call to the stage of the fixed label in both backward recursions uses one of these strikes or zero. Iterating the triangle inequality and one-Lipschitz property shows that every moving strike deviates from its base counterpart by at most
+\[
+ d=3(M+1)\epsilon.
+\]
+We add eight guard labels, allowing repeats. The guards for the low stage are $0,5,0,r,0,0,0,0$; for the middle stage they are $0,5,a,a-r,a+r,c,c-r,c+r$; for the high stage they are $0,5,1,1-r,1+r,0,0,0$, with $r=1/10$.
+
+\begin{lemma}[Exact labelled compactification]\label{knot}
+For any nonnegative integrable law and any labelled grid in $[0,K]$ containing $0$ and $K$, write $z=F(K)-K$. There are nonnegative weights $w_j$ summing to one on the given labelled knots $x_j$ such that at every grid strike $t$,
+\[
+ F(t)=z+\sum_j w_j\max(x_j,t).
+\]
+\end{lemma}
+\begin{proof}
+Cap the original law at $K$. Its stage differs from the original by the constant $z=\E(X-K)_+$ on $[0,K]$. Sort the distinct grid knots. Within each consecutive interval, for every grid strike the payoff function $x\mapsto\max(x,t)$ is affine. Replace each value in the interval by a mixture of its two endpoints with the same conditional mean; endpoints and repeated labels may be assigned consistently. Integrating preserves the mass and every grid-stage value.
+\end{proof}
+Apply Lemma~\ref{knot} independently to the three moving 27-label grids with $K=5$. The fourth stage is not replaced. The new stages have exactly the original four-offer stopping values: at each recursive call the original continuation is matched, so induction gives equality in both recursions. This is stronger than approximate matching at a fixed grid.
+
+\section{Localizing mass by second differences}
+Label a moving knot by the base atom with which its corresponding base knot coincides, or by \emph{off} if there is no such atom. The low, middle, high base regular atoms are $0$, $a,c$, and $1$, respectively. Exact comparison of the 19 base strikes against these four atom locations shows that each is either equal to the respective atom or at distance at least $2r=1/5$. (The same assertion with $r$ holds for the fixed guards.) The calculation uses $s^2=102$ and the rational interval
+\[
+ 10099504938/10^9\le s\le10099504939/10^9.
+\]
+Thus every knot in a cluster is within $d$ of its atom, while every off-cluster knot is at distance at least $r$ from that atom once $d\le r$. The cluster partition is fixed by the labels, regardless of crossings or repeated knots.
+
+For a base atom $b$, consider the tent $T_b(x)=(r-|x-b|)_+$. The identity
+\[
+ T_b(x)=\max(x,b-r)-2\max(x,b)+\max(x,b+r)
+\]
+holds pointwise, and so the constant escaped mean cancels from its expectation. The guard values therefore determine the tent expectation exactly for the compressed law. At $b=0$, the negative strike $-r$ has the same stage as zero because the laws are nonnegative, and the same is true of the base compactified stage.
+
+If the base mass of the cluster is $p_b$, the base tent expectation is $rp_b$. From the stage assumptions, the compressed tent expectation differs from $rp_b$ by at most $4M\epsilon$. Let $m_b$ be its cluster mass. Every clustered point contributes between $r-d$ and $r$, while off-cluster points contribute zero. Hence
+\[
+ |m_b-p_b|\le \frac{d+4M\epsilon}{r}\le100(M+1)\epsilon.
+\]
+In particular, off-cluster mass is $O(\epsilon)$, the four regular masses stay bounded away from zero, and ghost means differ from their base ghost means by at most $M\epsilon$ (the knot $K$ determines them). This localization step is essential: closeness of stage functions does not itself imply bounded changes in individual atoms.
+
+\section{Finite-dimensional tangent compactness}
+For each of the four regular clusters, use normalized weights and rescaled displacements $\xi_j=(x_j-b)/\epsilon$; these coordinates are bounded, and the normalized weights sum to one. For each of the three off-cluster groups use rates $u_j=w_j/\epsilon$ and original locations $x_j\in[0,5]$. Write $\lambda_i=\sum_j u_{ij}$. Write the middle conditional upper-cluster probability as $q+\epsilon d_q$ and the ghost means as $a+\epsilon d_a$, $\epsilon z_B$, $\epsilon z_C$. All these scalar coordinates are bounded: in particular the middle regular mass is eventually at least $1/2$, and the nonnegative off rates, $z_B,z_C$ and the deviations $d_a,d_q$ have uniform finite bounds. Unused coordinates can be filled with zero.
+
+For normalized regular weight arrays define
+\[
+ S_b(\epsilon,t)=\sum_j v_j\max(b+\epsilon\xi_j,t),
+ \qquad O_i(t)=\sum_j u_{ij}\max(x_{ij},t).
+\]
+Use separate arrays for the four $S_b$ (even if some grid labels coincide). The three compressed stages are exactly
+\begin{align*}
+ A_\epsilon(t)&=a+\epsilon d_a+(1-\epsilon\lambda_A)S_0(\epsilon,t)+\epsilon O_A(t),\\
+ B_\epsilon(t)&=(1-\epsilon\lambda_B)\big[(1-q-\epsilon d_q)S_a(\epsilon,t)\\
+ &\hspace{35mm} +(q+\epsilon d_q)S_c(\epsilon,t)\big]+\epsilon O_B(t)+\epsilon z_B,\\
+ C_\epsilon(t)&=(1-\epsilon\lambda_C)S_1(\epsilon,t)+\epsilon O_C(t)+\epsilon z_C .
+\end{align*}
+The arrays have exactly 27 slots each, including zero weights, so this is a fixed finite-dimensional bounded parameter vector.
+
+Suppose the asserted slope fails on an infinite subsequence. By Bolzano--Weierstrass its bounded direction vectors have a further coordinatewise convergent subsequence. Limits preserve the probability sums, signs, location bounds, and the nonnegativity of low shifts. Substituting these constant limits for the varying vectors changes each stage by $o(\epsilon)$ uniformly on $[0,5]$. To see why normalization of regular weights matters, subtract $\max(b,t)$ in the regular-stage sum before comparing weights. Each remaining term has magnitude at most $\epsilon|\xi_j|$, and changing a shift contributes at most $\epsilon|\xi_j-\xi_j'|$. Off-stage terms and scalar rates vary continuously in the bounded coordinates and carry an explicit factor $\epsilon$. This proves the claimed scaled uniform approximation even at strikes varying across a kink.
+
+\section{Transfer to the uniform fixed-direction inequality}
+The fixed limiting direction is now in the abstract stage class of the previously verified uniform inequality \cite{uniform}. For clarity, an off group of rate $\lambda$ and ghost rate $z\ge0$ has excess profile
+\[
+ U(t)=z+\sum_j u_j(x_j-t)_+.
+\]
+It is nonnegative, convex, nonincreasing and $\lambda$-Lipschitz. Thus its stage contribution is $\lambda t+U(t)$, exactly the required abstract profile. Each finite regular cluster gives a normalized integrable signed-shift profile $P(t)=\sum_jv_j\max(\xi_j,t)$ with the appropriate tail limits; the low shifts are nonnegative.
+
+The middle and high stages above equal the abstract directional stages exactly. For the low stage, use a rare atom of probability $p=\epsilon^2$ and size $(a+\epsilon(d_a+\lambda_A a))/p$, plus its regular shifted cluster, with off contamination at rate $\epsilon\lambda_A$. At bounded strikes, $A_\epsilon$ minus the abstract stage is the signed second-order term
+\[
+ \epsilon^2\left[\lambda_A(d_a+\lambda_A a)
+ +(1-\epsilon\lambda_A)S_0(\epsilon,t)\right].
+\]
+This is $O(\epsilon^2)$ uniformly; the rare payoff exceeds every bounded strike eventually. The ghost contribution of the other two stages is allowed in the abstract theorem, regardless of whether it is attained by an ordinary law.
+
+For each fourth law its profile
+\[
+ g_n(t)=\frac{\E(X_{4,n}-t)_+}{\epsilon_n}
+\]
+is continuous, convex, nonincreasing, nonnegative on $t\ge0$, and normalized by $g_n(0)=1$. No convergence of $g_n$ is assumed. The previously established uniform bound over this entire class gives, for the fixed abstract first-three direction, the claimed ratio lower slope and convergence of its revealed value to $R_0$. Its uniformity in $g$ is precisely what permits the fourth profile to remain arbitrary along the extracted subsequence.
+
+The original and abstract stages are $o(\epsilon)$ apart at the needed strikes. Nonexpansive recursion gives $o(\epsilon)$ errors separately for $H$ and $R$, by adding the four stage errors. Since $R_0>0$, their ratios differ by $o(\epsilon)$. This contradicts the violating subsequence. It proves Theorem~\ref{main}.
+
+\section{Sharpness and scope}
+Use the following ordinary finite laws for sufficiently small $\epsilon>0$:
+\[
+\begin{array}{c|l}
+\text{label}&\text{law}\\\hline
+1 & (a-\epsilon a/2)/\epsilon^2\ \text{with probability }\epsilon^2;\ \ 0\ \text{otherwise}\\
+2 & a+\epsilon(1-a)/2\ \text{with probability }1-q;\ \ c-\epsilon a/4\ \text{with probability }q\\
+3 & 1\ \text{surely}\\
+4 & a/2\ \text{with probability }2\epsilon/a;\ \ 0\ \text{otherwise}.
+\end{array}
+\]
+The first stage differs from its base on $[0,5]$ by $-\epsilon a/2-\epsilon^2t$, the second by at most $\epsilon$, and the third is identical. In particular $M=6$ suffices for all sufficiently small $\epsilon$. The exact sharp ratio slope of this same family was established in \cite{uniform}; thus no larger universal constant applies to the present neighborhood class.
+
+This excludes every sequence of bounded stage-scaled perturbations, including sequences with changing support and escaped first moments. It does not exclude perturbations at scale larger than $\epsilon$ (for example stage differences of order $\sqrt\epsilon$), and it does not prove that this triple with a zero fourth offer describes the global four-offer infimum.
+
+\section{Formal verification}
+The central statement is
+\begin{center}\small\texttt{arbitrary\_bounded\_neighborhood\_margin}\\
+\texttt{OrderValueNeighbourhoodResult.lean}\end{center} Its hypothesis is pointwise nonnegativity, measurability and integrability of each marginal on a probability measure, and eventual stage bounds. It states the eventual inequalities for every positive tolerance, equivalently the liminf formulation. Backward recursion depends only on the marginals because the offers are independent in the stopping problem. Companion statements verify exact moving-grid matching, the tent mass bound, base-strike separation, coordinate compactness, scaled stage transfer, and the bounded-neighborhood sharp witness. The accompanying source manifest pins Lean 4.22 and Mathlib; the independent exact replay of 128 modules and 47 final named statements uses only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+
+\begin{thebibliography}{9}
+\bibitem{three} M. Laval-Mullen and OpenAI assistant, \emph{The Sharp Price of Hidden Random Order for Three Independent Offers}, December 2026. \href{https://github.com/max-lavalmullen/math/tree/8704cccfed3c0a77ab89f4c320d924a86862e0ac/sharp-three-independent-offers}{Repository research note}.
+\bibitem{uniform} M. Laval-Mullen and OpenAI assistant, \emph{Uniform Stability against Arbitrary Small-Mean Fourth Offers}, December 2026. \href{https://github.com/max-lavalmullen/math/tree/1539e6978e5bb9f931cd5c1013467b7f743409f5/uniform-fourth-offer-stability}{Repository research note}.
+\bibitem{gms} G. Giambartolomei, F. Mallmann-Trenn and R. Saona, \emph{Prophet Inequalities: Separating Random Order from Order Selection}, arXiv:2304.04024 (2023).
+\bibitem{hill} T. P. Hill, \emph{Prophet inequalities and order selection in optimal stopping problems}, Proc. Amer. Math. Soc. 88 (1983), 131--137.
+\bibitem{agrawal} S. Agrawal, J. Sethuraman and X. Zhang, \emph{On Optimal Ordering in the Optimal Stopping Problem}, EC 2020, DOI:10.1145/3391403.3399484.
+\end{thebibliography}
+\end{document}
