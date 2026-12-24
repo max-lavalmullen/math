@@ -6,6 +6,7 @@ Welcome to my collection of mathematical proofs and research notes. Each problem
 
 ### Optimal stopping and order information
 
+- **[The Sharp Third-Order Scale of the Price of Hidden Random Order](./third-order-price-scale/)** — [PDF](./third-order-price-scale/Third_Order_Price_Scale.pdf) · [LaTeX](./third-order-price-scale/Third_Order_Price_Scale.tex) · [Lean](./third-order-price-scale/Lean/)
 - **[Second-Order Slack Rigidity and the Limiting Rank Profile of Hidden Random Order](./second-order-slack-rigidity/)** — [PDF](./second-order-slack-rigidity/Second_Order_Slack_Rigidity.pdf) · [LaTeX](./second-order-slack-rigidity/Second_Order_Slack_Rigidity.tex) · [Lean](./second-order-slack-rigidity/Lean/)
 - **[Asymptotic Rigidity of Extremal Panels for Hidden Random Order](./asymptotic-rigidity-hidden-order/)** — [PDF](./asymptotic-rigidity-hidden-order/Asymptotic_Rigidity_Hidden_Order.pdf) · [LaTeX](./asymptotic-rigidity-hidden-order/Asymptotic_Rigidity_Hidden_Order.tex) · [Lean](./asymptotic-rigidity-hidden-order/Lean/)
 - **[Reentrant Symmetry in the Sharp Price of Hidden Random Order](./reentrant-symmetry-hidden-order/)** — [PDF](./reentrant-symmetry-hidden-order/Reentrant_Symmetry_Hidden_Order.pdf) · [LaTeX](./reentrant-symmetry-hidden-order/Reentrant_Symmetry_Hidden_Order.tex) · [Lean](./reentrant-symmetry-hidden-order/Lean/)

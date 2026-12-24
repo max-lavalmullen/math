@@ -1,0 +1,92 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\title{The Sharp Third-Order Scale of the Price of Hidden Random Order}
+\author{Maximilien Laval-Mullen (project lead)\\Research and formalization with an OpenAI assistant}
+\date{December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+For online stopping with one arbitrary nonnegative integrable random offer and arbitrary deterministic sure offers, the optimal hidden-order payoff divided by the optimal payoff with the permutation announced has a sharp two-term loss expansion. We prove that the next correction has a strictly positive, matching-order scale: for the loss multiplied by the number $m$ of active lower sure offers, its difference from $2/5-2\sqrt{10}/(25\sqrt m)$ is negative and of order $m^{-3/4}$. The upper extremal bound follows from a new competition between the base-price excess and averaged continuation slope; an actual two-point random law realizes the matching power-law scale. We obtain explicit constants, not the exact third-order coefficient.
+\end{abstract}
+\section{Setting and statement}
+Let $H$ and $R$ be optimal stopping rewards under uniform random arrival order, with the permutation respectively hidden and announced in advance. There is one nonnegative integrable random offer $X$, whose realization is observed only on arrival. This benchmark differs from the offline maximum in prophet secretary \cite{prophet,special}, or the computational approximation of its online optimum \cite{online}. Distinguish a highest sure offer $B$; other labels $c_i$ with $F(c_i)\ge B$ are active, where $F(s)=\E\max(X,s)$ and $\mu=F(0)$. Let $m\ge1$ be their number, require $R>0$, set $z=\sqrt m$, $w=\sqrt z$, $b=\sqrt{2/5}$, $L=m(1-H/R)$ and $\Delta=z(2/5-L)$.
+Our earlier result \cite{second} proves that the infimum of $\Delta$ tends to $2b/5$. We now identify the scale of its next term.
+\begin{theorem}[Uniform and matching third-order scale]
+For every actual panel with $w\ge50000$,
+\[
+ \Delta>\frac{2b}{5}+\frac1{1000w}.
+\]
+For every sufficiently large integer $m$ there is an actual panel containing one two-point random offer and $m+1$ sure labels, exactly $m$ of which are active lower labels, with
+\[
+ \Delta\le\frac{2b}{5}+\frac{10}{w}.
+\]
+Consequently, if $L_m$ is the supremum of $L$ at exactly $m$ active lower labels (allowing inactive labels), then as $m\to\infty$
+\[
+ L_m=\frac25-\frac{2\sqrt{10}}{25\sqrt m}-\Theta(m^{-3/4}).
+\]
+The unscaled loss $1-H/R$ therefore has a correction of order $m^{-7/4}$ after its first two terms. The exact coefficient remains open.
+\end{theorem}
+\section{Overslope forced by small mean surplus}
+We use the averaged deletion recurrences and second-order slack rigidity of \cite{second,slack}. Define $d=m^{-1}\sum_i(B-\max(c_i,\mu))$, $y_*=m^{-1}\sum_i(F(c_i)-B)$, $C=(B+F(B))/2$, $e=C-5d/2\ge3y_*/2$, and $N=(m+1)(m+2)$. Positive loss implies $\mu<B$. Removing inactive labels preserves $R$ and cannot increase $H$; all bounds on the pruned loss therefore apply to the full panel.
+For uniform $r$-subsets $S$ of the active set, write $v_r=\E_r (r+1)(R_B(S)-B)$, with $R_B$ the clipped revealed continuation value as in \cite{second}. Let $g_r$ be the clipped-gap average. Define
+\[
+ a_r=\E_r\big[F(\max_{i\in S}c_i)-B\big],\qquad v_r=\sum_{j=1}^r a_j.
+\]
+These increments are nonnegative and nondecreasing. As each surplus is nonnegative, the expected maximum is at most the expected sum: $a_j\le j y_*$. Under $0<\Delta\le K<z/5$ the first crossing $t$ with $v_t\ge d>0$ exists, and the previous rigidity proof gives $1/(90K)\le t/z\le36K$. Define
+\[
+ D=d^{-1}\sum_{r=1}^m v_r-\frac{m(m+1)}{2t}+\frac{t-1}2\ge0,
+ \qquad q=e/d,\quad y=y_*/d\le2q/3.
+\]
+With $S_0=\Delta[(5/2)N/m^2+90K/z]-b$, the joint slack bound of \cite{slack} implies
+\begin{equation}\label{budget}
+ \frac{zq}5+\frac{D}{5z^3}\le S_0,\qquad (t/z-b)^2\le72K S_0.
+\end{equation}
+
+Normalize $a=a_t/d$. Since $a_j\le a_t$ for $j\le t$ and $v_t\ge d$, we have $a\ge1/t$. For every integer $1\le k\le t$, comparing the early $k$ terms against $j y_*$ and the rest against $a_t$ yields
+\begin{equation}\label{cross}
+ \frac{k}{t}-\frac{y k(k+1)}2\le t(a-1/t).
+\end{equation}
+All increments after $t$ are at least $a_t$. Thus $v_r\ge d+(r-t)a_t$ for $r\ge t$, and summing gives
+\begin{equation}\label{tail}
+ \frac{(m-t)(m-t+1)}2(a-1/t)\le D.
+\end{equation}
+These inequalities improve the earlier convex-profile relaxation: the initial increment cannot instantly reach its asymptotically optimal slope without paying for the lower sure-offer population.
+
+Suppose $t\le m/2$. If $q\ge3/(4kt)$ then \eqref{budget} directly gives $S_0\ge3z/(20kt)$. Otherwise $y\le1/(2kt)$, so $y k(k+1)/2\le y k^2\le k/(2t)$; \eqref{cross} gives $a-1/t\ge k/(2t^2)$. The factor before the overslope in \eqref{tail} is at least $m^2/8$, and $m=z^2$. Therefore
+\begin{equation}\label{tradeoff}
+ S_0\ge\min\left(\frac{3z}{20kt},\frac{kz}{80t^2}\right).
+\end{equation}
+This inequality needs no finite-support assumption for the actual random offer.
+\section{The uniform lower correction}
+Suppose on the contrary that $\Delta\le 2b/5+1/(1000w)$ with $w\ge50000$. Then $\Delta\le1<z/5$; the argument for \eqref{budget} applies with $K=1$. Indeed the positive lower bound on $\Delta$ follows from the preceding second-order crossing certificate. Since $N/m^2-1=3/m+2/m^2\le5/m$,
+\[
+ S_0=\tfrac52(\Delta-2b/5)+\Delta\left[\tfrac52(N/m^2-1)+90/z\right]
+ \le\frac1{400w}+\frac{103}{z}\le\frac1{200w}.
+\]
+The squared-displacement bound of \eqref{budget}, together with $b<3/4$, gives $t\le z$ (if $t/z>1$ then the square exceeds $1/16$, whereas $72S_0<1/16$). Also $t\ge z/90\ge w$. Take $k=\lfloor w\rfloor$, so $w/2\le k\le w\le t$ and $t\le z\le m/2$. The first term in \eqref{tradeoff} is at least $3/(20w)$ and the second at least $1/(160w)$. Hence $S_0\ge1/(160w)>1/(200w)$, contradiction. This proves the universal bound.
+\section{Actual matching construction}
+Use the two-level panel of \cite{second}, with $t=\lfloor bz\rfloor$, $A=\lfloor z\sqrt z\rfloor$, $p=z^{-4}$. Let $X=1/p$ with probability $p$ and zero otherwise. The highest sure price is $2-p$, $A$ lower labels have price $1+1/t$, and the remaining $m-A$ have price one. All are active for sufficiently large $m$. The earlier exact grouped recurrence gives $N(R-H)\ge T_0$, $R\le C_0$, where
+\begin{align*}
+ T_0&=(1-p)\left(m-\frac{t-1}{2}-\frac{2(m+1)}{A+1}-\frac{m-A}{A+1}\right)-\frac A t,\\
+ C_0&=5/2+1/(2t).
+\end{align*}
+The probability $p$ is strictly positive, so this is a genuine finite law, not an unattained two-point limit. To bound the correction put $u=1/z$, $v=t/z$, $j=z/(A+1)$, $h=A/z^2$, $q_0=1/\sqrt z$, and $D_0=(1+u^2)(1+2u^2)$. The exact identity from \cite{second} is
+\[
+ z\left(\frac25-\frac{mT_0}{NC_0}\right)=
+ \frac{3u+2u^3+D_0/(5v)+pz+(1-p)(v-u)/2+(1-p)(2(1+u^2)+1-h)j+h/v}{D_0(5/2+u/(2v))}.
+\]
+For $z\ge4$, $v\ge1/4$, $0\le b-v\le u$, and $u,j,h,pz\le q_0$. The denominator is at least $5/2$. The leading term $1/(5v)+v/2=b+(v-b)^2/(2v)\le b+2q_0$. Also $D_0-1\le5u^2$ so $(D_0-1)/(5v)\le4q_0$; $3u+2u^3\le5q_0$; $(1-p)(v-u)/2\le v/2$; $(1-p)(2(1+u^2)+1-h)j\le5q_0$; $h/v\le4q_0$. Together with $pz\le q_0$, the numerator is at most $b+21q_0$. Thus the displayed scaled deficit is at most $2b/5+10q_0$. For sufficiently large $z$ this is strictly less than $(2/5)z$, which forces $T_0>0$ and legitimizes division by the revealed upper bound. The actual panel's loss is at least $mT_0/(NC_0)$, so it achieves the stated matching correction scale. Combining the actual construction and the uniform lower correction proves the theorem.
+\section{Verification}
+The new actual-integrable lower bound, increment and overslope inequalities, scalar tradeoff, parameter selection, and actual finite matching upper bound are formally verified in Lean 4.22.0 with pinned Mathlib. The exact source dependency closure contains 107 kernel-checked modules, and all 14 named final statements use only the standard axioms (propositional extensionality, classical choice, and quotient soundness). No external review is claimed. Supplementary independent rational checks include finite panels and constructive bounds on integer fourth-power horizons, not substitutes for the proof.
+\begin{thebibliography}{9}
+\bibitem{prophet} H. Esfandiari et al., \emph{Prophet Secretary}, SIAM J. Discrete Math. 31 (2017), \href{https://doi.org/10.1137/15M1029394}{DOI}.
+\bibitem{special} S. Li, Z. Liang and J. Ye, \emph{Prophet Secretary with One Special Item}, December 2026, \href{https://arxiv.org/abs/2612.24472}{arXiv:2612.24472}.
+\bibitem{online} P. D\"utting et al., \emph{Prophet Secretary Against the Online Optimal}, EC 2023, \href{https://doi.org/10.1145/3580507.3597736}{DOI}.
+\bibitem{second} M. Laval-Mullen (project lead), \emph{The Sharp Second-Order Price of Hidden Random Order with One Random Offer and Arbitrary Sure Offers}, December 2026, \href{https://github.com/max-lavalmullen/math/tree/5e62f138fc9e6b03e82a3c8891a720a138e37f1b/second-order-active-sure-offers}{GitHub source}.
+\bibitem{slack} M. Laval-Mullen (project lead), \emph{Second-Order Slack Rigidity and the Limiting Rank Profile of Hidden Random Order}, December 2026, \href{https://github.com/max-lavalmullen/math/tree/03b763ae94fe778aecaaa86ec12c25f598c20e74/second-order-slack-rigidity}{GitHub source}.
+\end{thebibliography}
+\end{document}
