@@ -1,0 +1,164 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.82in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\title{Symmetry Breaking in the Price of Hidden Random Order\\\large An exact finite counterexample to repeated-sure extremality}
+\author{Maximilien Laval-Mullen (project lead)\\ Research and formalization with an OpenAI assistant}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A known repeated-sure subclass gives sharp examples of the loss from learning
+a uniform random arrival order only as offers arrive. We show that its
+extremizers do not remain extremal when the lower deterministic offers are
+allowed to differ. With one two-point random offer, one higher deterministic
+offer, and 42 active lower deterministic offers taking just two distinct
+values, the exact retention is smaller than the best possible retention in
+the entire finite-law repeated-sure subclass at the same cardinality.
+An exchangeability reduction verifies the stopping values using 384 rational
+states instead of enumerating permutations; a second formula using
+hypergeometric counts provides an independent exact check.
+\end{abstract}
+
+\section{Model and theorem}
+Independent nonnegative offers arrive in a uniformly random permutation of
+their labels. A decision maker observes the current label and value, and
+must accept or reject immediately, accepting at most one offer. Write $H$
+for the optimal expected value when the order is disclosed only as it
+unfolds, and $R$ when the permutation is disclosed beforehand, but the
+values of random offers remain unknown. The loss is $1-H/R$ whenever $R>0$.
+This comparison is distinct from the usual prophet benchmark (which has
+advance knowledge of realizations) and from the power to choose the order
+\cite{agrawal,orderselection}.
+
+Let there be one random offer $X$, one distinguished highest sure value $B$,
+and $m$ lower sure values $c_i\le B$. Put $F(t)=\E\max(X,t)$ and call a
+lower sure label active when $F(c_i)\ge B$. In the repeated-sure subclass
+$c_1=\cdots=c_m=a$, the sharp finite-law loss is
+\begin{equation}
+ L_m^*=\max_{0\le j\le m}
+ \frac{j(2m-j+1)}{(m+1)((5m+10)j+4m+6)}.\label{eq:repeat}
+\end{equation}
+We use the existing repeated-sure theorem \cite{repeated}, formalized in the accompanying Lean library. It applies to every finite law for $X$ and every $0\le a\le B$, not merely to a selected Bernoulli law.
+
+\begin{theorem}
+For $m=42$ there is a panel with all 42 lower sure labels active for which
+\[
+ \frac H R=\frac{542741395021733729}{546792327166403948}
+ <\frac{36578}{36851}=1-L_{42}^*.
+\]
+In particular, identical lower sure values need not be extremal.
+\end{theorem}
+The panel is
+\[
+\begin{array}{c|c|c}
+\text{offer}&\text{value or law}&\text{multiplicity}\\\hline
+X&\Pr(X=10000)=1/10000,\quad\Pr(X=0)=9999/10000&1\\
+B&17/9&1\\
+a&127/125&11\\
+d&1&31
+\end{array}
+\]
+All offers are independent, and $F(t)=1+9999t/10000$ on the range
+$0\le t\le B$. Since $F(d)>B$, both lower sure values are active.
+Notice that the gap is strictly positive even though it is small:
+the difference in losses is the exact rational
+\[\frac{153375507301455}{468601024381608183436}\approx3.27305\times10^{-7}.\]
+No numerical tolerance, limiting distribution, or infinite payoff is needed.
+
+\section{Exchangeability reduction}
+For $i$ copies of $a$ and $j$ copies of $d$, put $r=i+j$ and
+$t_{ij}=a$ if $i>0$, $d$ if $i=0<j$, and $0$ otherwise.
+Let $h_{ij}$ be the hidden-order value without the distinguished offer,
+and $v_{ij}$ the average over announced orders of the maximum of $B$ and
+the corresponding value without that offer. Let $u_{ij},w_{ij}$ be the
+full hidden and announced values respectively, now including $B$.
+For any nonnegative $i,j$, uniform first-label conditioning gives
+\begin{align*}
+(r+1)h_{ij}&=F(t_{ij})+i\max(a,h_{i-1,j})+j\max(d,h_{i,j-1}),\\
+(r+1)v_{ij}&=\max(B,F(t_{ij}))+iv_{i-1,j}+jv_{i,j-1},\\
+(r+2)u_{ij}&=F(B)+\max(B,h_{ij})+i\max(a,u_{i-1,j})+j\max(d,u_{i,j-1}),\\
+(r+2)w_{ij}&=F(B)+v_{ij}+iw_{i-1,j}+jw_{i,j-1}.
+\end{align*}
+A term with zero coefficient is omitted. For the announced order, a known
+sure first label may be discarded in the $v,w$ recurrences because the
+corresponding continuation benchmark is at least $B$. The recurrence
+for the random first label uses only the largest subsequent deterministic
+value. Induction on the number of labels proves that the four scalar
+recurrences give the exact labelled stopping quantities. In particular,
+\[
+ H=u_{11,31}=\frac{542741395021733729}{223313110020000000},\qquad
+ R=w_{11,31}=\frac{15756390769}{6435000000}.
+\]
+This requires $(11+1)(31+1)=384$ states. Equation \eqref{eq:repeat} is
+maximized at $j=7$ when $m=42$, giving $L_{42}^*=273/36851$.
+The difference $(1-L_{42}^*)R-H$ equals the positive rational
+\[\frac{3408344606699}{4252874117492000000}>0,\]
+establishing the theorem.
+
+\section{Independent hypergeometric calculation}
+The recurrences also have a useful reduction in this particular panel.
+For a nonempty lower-label subset with $i$ high lower values, $j$ low values,
+and size $r=i+j$, write
+\[
+ V(i,j)=(r+1)(v_{ij}-B),\qquad
+ G(i,j)=(r+1)(v_{ij}-\max(B,h_{ij})).
+\]
+Every nonempty hidden continuation has value at least $(F(d)+d)/2>a$:
+the singleton case follows directly from the first recurrence, and the
+general case by induction, since $F(d)\ge (F(d)+d)/2$.
+Consequently only an empty continuation can make the sure-value maximum
+bind in the hidden recurrence. With $y=F(d)-B$ and
+$\Delta=F(a)-F(d)$, the next two identities follow by substitution and
+induction:
+\[
+ V(i,j)=r y+(r+1)\frac{i}{i+1}\Delta,\qquad
+ (r+1)(v_{ij}-h_{ij})=\frac{i(B-a)+j(B-d)}r.
+\]
+Thus $G(i,j)$ is the smaller of these two expressions. If $I_r$ denotes
+the number of high lower labels in a uniformly sampled $r$-subset of
+the 42 labels, its law is
+\[
+ \Pr(I_r=i)=\frac{\binom{11}{i}\binom{31}{r-i}}{\binom{42}r}.
+\]
+Writing $N=(m+1)(m+2)$, summing the full recurrences over subset sizes
+gives
+\begin{align*}
+ R&=\frac{F(B)+B}{2}+\frac1N\sum_{r=1}^m\E[V(I_r,r-I_r)],\\
+ R-H&=\frac1N\sum_{r=1}^m\E[G(I_r,r-I_r)].
+\end{align*}
+To see this summation, multiply the full revealed increment above the
+two-offer baseline, or the full gap, by $(r+1)(r+2)$. The resulting
+quantity at a subset of size $r$ is its respective $V$ or $G$ plus
+the average of the corresponding increment over its $r$ deletions.
+Averaging over uniform subsets makes the deletion uniform at size $r-1$.
+Iteration gives the displayed sums. Exact fraction evaluation of these
+sums reproduces both fractions above independently of the four-state
+backward-induction table.
+
+\section{Scope and reproducibility}
+This is a separation result, not a sharp bound for the full heterogeneous
+class at $m=42$, nor a claim that 42 is the smallest cardinality at which
+symmetry breaks. It does not settle the unrestricted hidden-order
+problem with several random offers. The accompanying Lean project contains
+the exact labelled-to-grouped recurrence theorem, the rational arithmetic
+certificate, and the comparison with the repeated-sure upper bound.
+An exact independent Python fraction calculation is included; it also
+checks the distinct hypergeometric formula. The mathematical claims use
+the actual finite law and deterministic labels rather than an asymptotic
+relaxation. All formal statements are checked using the pinned Lean and
+mathlib versions; the repository records the transitive axiom audit.
+This is project research, not a claim of external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{agrawal} S. Agrawal, J. Sethuraman, and X. Zhang,
+\emph{On Optimal Ordering in the Optimal Stopping Problem},
+EC 2020, \url{https://doi.org/10.1145/3391403.3399484}.
+\bibitem{orderselection} \emph{Prophet Inequality: Order selection beats random order},
+EC 2023, \url{https://doi.org/10.1145/3580507.3597687}.
+\bibitem{repeated} M. Laval-Mullen, project led independent research, \emph{The Price of Hidden Random Order with Repeated Sure Offers}, December 2026. \url{https://github.com/max-lavalmullen/math/tree/main/price-of-hidden-order-with-repeated-sure-offers}.
+\end{thebibliography}
+\end{document}
