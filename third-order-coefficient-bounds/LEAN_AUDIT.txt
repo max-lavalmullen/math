@@ -1,0 +1,43 @@
+Lean 4.22.0 / Mathlib pinned manifest. Exact public source dependency closure: 118 kernel-checked modules (16 new canonical sources); 353 named axiom reports, within propext, Classical.choice, Quot.sound. All 27 final statements verified. Independent source replay with receipt-bound reused dependencies.
+
+'OrderValue.HeterogeneousSure.third_order_uncoupled_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.mesoscopic_profile_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.active_mesoscopic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.actual_integrable_mesoscopic_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OrderValue.HeterogeneousSure.mesoscopic_lower_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.mesoscopic_family_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.actual_integrable_family_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.inverse_count_second_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.inverse_count_second_average_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OrderValue.HeterogeneousSure.group_min_refined_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.inverse_count_square_average_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OrderValue.HeterogeneousSure.groupGap_avg_refined_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.groupGap_avg_refined_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.groupGap_sum_refined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.group_actual_refined_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.group_actual_refined_estimates_at' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OrderValue.HeterogeneousSure.heterogeneous_group_refined_every' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OrderValue.HeterogeneousSure.refined_witness_deficit_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OrderValue.HeterogeneousSure.refined_witness_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.tailHarmonic_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.tailHarmonic_le_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.tailHarmonic_le_panel_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.panel_log_ratio_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.refined_parameter_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.refined_correction_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.refined_parameter_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.matching_actual_refined_third_order' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

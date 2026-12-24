@@ -1,0 +1,141 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\title{Explicit Bounds on the Third-Order Price of Hidden Random Order}
+\author{Maximilien Laval-Mullen (project lead)\\Research and formalization with an OpenAI assistant}
+\date{December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Consider optimal stopping with one arbitrary nonnegative integrable random offer and arbitrary deterministic sure offers, under hidden versus announced uniform random permutations. Our earlier work established the third-order correction scale $m^{-3/4}$ for the normalized loss, where $m$ counts active lower sure offers. We now sharpen the constants on both sides. A mesoscopic rank argument gives a universal asymptotic lower bound $\sqrt{6b}/(25b^2)$, where $b=\sqrt{2/5}$. A two-reciprocal hypergeometric estimate yields an actual two-point construction attaining an asymptotic upper bound $4/(5\sqrt b)$. The exact coefficient remains open.
+\end{abstract}
+\section{Setting and conclusions}
+Let $H$ and $R$ be optimal expected stopping payoffs with the permutation respectively hidden and announced before arrival. There is one nonnegative integrable random offer $X$, and all other offers are deterministic. Write $F(s)=\E\max(X,s)$ and let $B$ be the highest sure offer. A lower sure label $i$ with value $c_i$ is active when $F(c_i)\ge B$. Let $m$ be the number of such labels, $R>0$, $z=\sqrt m$, $w=\sqrt z$, and put
+\[
+ b=\sqrt{2/5},\quad L=m(1-H/R),\quad \Delta=z(2/5-L),
+ \quad C_3=w(\Delta-2b/5).
+\]
+We allow any number of inactive labels. The benchmark differs from the offline maximum in prophet secretary \cite{prophet,special}, and from algorithmic approximation of the hidden-order online optimum \cite{online}.
+Our previous scale theorem \cite{scale} gave a uniform lower bound $C_3>1/1000$ once $w$ is large and an actual construction with $C_3\le10$ at every sufficiently large integer active horizon.
+\begin{theorem}[Universal lower correction]
+For every sequence of actual panels with $w\to\infty$ and $\Delta\to2b/5$, and every
+$c<\sqrt{6b}/(25b^2)$, eventually $C_3\ge c$. Thus
+\[
+ \liminf C_3\ge \frac{\sqrt{6b}}{25b^2}\approx 0.1948.
+\]
+The sequence may contain arbitrary nonnegative integrable laws and arbitrary inactive labels.
+\end{theorem}
+\begin{theorem}[Actual refined construction]
+For every $c>4/(5\sqrt b)$, there is $W$ such that at every integer active horizon $m=w^4$ with $w\ge W$ there exists an actual finite panel having a two-point random offer, exactly $m+1$ sure labels, $R>0$, and $C_3\le c$. In particular the attainable asymptotic upper bound is
+\[
+ \frac{4}{5\sqrt b}\approx1.00595.
+\]
+\end{theorem}
+Together the results restrict any candidate sharp third-order coefficient to this interval. In taking an extremal sequence one may approximate the supremum of $L$ as closely as desired at each horizon; the scale theorem forces the second-order normalization to converge to $2b/5$. Neither a universal third-order limit nor its exact value is asserted.
+\section{Mesoscopic lower bound}
+Use the averaged deletion recurrences and second-order slack certificate from \cite{slack,scale}. Let $d=m^{-1}\sum_i(B-\max(c_i,\mu))$ with $\mu=F(0)$; let $y_*=m^{-1}\sum_i(F(c_i)-B)$, $C=(B+F(B))/2$, $e=C-5d/2$. In the second-order sharp regime $d>0$, $e\ge0$, and $0\le y_*/d\le2e/(3d)$. Put $q=e/d$, $y=y_*/d$.
+The averaged revealed continuation increment at rank $j$ is
+\[
+ a_j=\E_{|S|=j}\left[F\left(\max_{i\in S}c_i\right)-B\right],
+ \qquad v_r=\sum_{j=1}^r a_j .
+\]
+These increments are nonnegative, nondecreasing, and at most $j y_*$ by the expected-sum bound.
+Let $t$ be the first rank crossing $v_t\ge d$. The prior rigidity theorem gives $t/z\to b$ for second-order sharp families. Write
+\[
+ D=d^{-1}\sum_{r=1}^m v_r-\frac{m(m+1)}{2t}+\frac{t-1}{2},\quad
+ S_0=\Delta\left[\frac{5(m+1)(m+2)}{2m^2}+\frac{90K}{z}\right]-b ,
+\]
+where $K>2b/5$ is fixed; eventually $\Delta\le K<z/5$. By \cite{scale},
+\[
+ \frac{zq}5+\frac{D}{5z^3}\le S_0,\qquad
+ \frac{k}{t}-\frac{y k(k+1)}2\le t(a_t/d-1/t),\qquad
+ F_t(a_t/d-1/t)\le D ,
+\]
+for $1\le k\le t$, where $F_t=(m-t)(m-t+1)/2$. The final two inequalities express the compensation required by the small early increments and the excess the resulting crossing slope forces at later ranks. Combining them while retaining both terms of the first budget yields
+\[
+ S_0\ge \frac{F_t k}{5z^3 t^2}
+       +q\left[\frac z5-\frac{F_t k(k+1)}{15z^3t}\right].
+\]
+Choose $k=\lfloor\alpha w\rfloor$ with $0<\alpha<\sqrt{6b}$. Since $t/z\to b$ and $w^2=z$, eventually $k\le t$ and
+\[
+ \frac{F_t k(k+1)}{z^4t}\longrightarrow\frac{\alpha^2}{2b}<3.
+\]
+Consequently the coefficient of $q$ is nonnegative. Multiplication by $w$ now gives
+\[
+ \liminf w S_0\ge\frac{\alpha}{10b^2}.
+\]
+The identity $m=w^4$ gives
+\[
+ w S_0=\frac52 C_3+\Delta\left[\frac52(3/w^3+2/w^7)+90K/w\right].
+\]
+The bracket vanishes; taking $\alpha\uparrow\sqrt{6b}$ proves the lower theorem. The previously established active-label pruning leaves the revealed value unchanged and cannot increase the hidden value, so the estimate applies to the actual unpruned panel.
+\section{Sharper two-tier construction}
+Take $t=\lfloor b z\rfloor$ and $A=\lfloor\alpha w^3\rfloor$ for $\alpha>0$. Let $e=w^{-8}$ and take $X=1/e$ with probability $e$, zero otherwise. The highest sure price is $2-e$, $A$ lower labels have price $1+1/t$, and the remaining $m-A$ have price one. All lower labels are active for sufficiently large $w$, and the construction is an actual finite law.
+Put $q=1-e$. For a uniform random $r$-subset of lower labels, let $I$ count high labels. The exact grouped recurrences give a clipped gap
+\[
+ G_r(I)=\min\left(\frac{(r+1)qI}{t(I+1)},q-\frac{I}{tr}\right),
+\]
+and $(m+1)(m+2)(R-H)=\sum_{r=1}^m\E G_r(I)$, with $R\le5/2+1/(2t)$.
+\subsection{Second reciprocal incidence}
+For $M_r=\sum_{|S|=r}(I(S)+1)^{-1}$ the deletion-incidence argument gives $(A+1)M_r\le\binom{m+1}{r+1}$. A second weighted incidence identity gives
+\[
+ (A+2)\sum_{|S|=r}\frac1{(I(S)+1)(I(S)+2)}
+ =M_r+\sum_{|T|=r+1,I(T)>0}\frac1{I(T)+1}\le M_r+M_{r+1}.
+\]
+Indeed, expand $A+2=(I+2)+(A-I)$ and count all one-high-label insertions in the second term. Multiplying by $A+1$ and applying Pascal's identity, then dividing by $\binom mr$, yields
+\[
+ \E\frac1{(I+1)(I+2)}\le\frac{(m+1)(m+2)}{(A+1)(A+2)(r+1)(r+2)}.
+\]
+Since $(I+2)/(I+1)\le2$, twice this bound controls $\E(I+1)^{-2}$.
+For $r\le t$ the first reciprocal bound gives
+\[
+ \E G_r\ge q\frac rt-q\frac{m+1}{t(A+1)}-\frac A{tm}.
+\]
+For $r>t$ use the elementary square-completion inequality $(a-h)_+\le a^2/(4h)$ at $a=(r+1)/(t(I+1))$, $h=(r+1-t)/t>0$. The second reciprocal estimate and $\E I=rA/m$ imply
+\[
+ \E G_r\ge q-q\frac{(m+1)(m+2)}{2t(r+1-t)(A+1)(A+2)}-\frac A{tm}.
+\]
+Summing the two ranges and writing $N=(m+1)(m+2)$ and $J=\sum_{j=2}^{m-t+1}1/j\le\log(m-t+1)$ gives
+\[
+ N(R-H)\ge S=q\left(m-\frac{t-1}{2}-\frac{m+1}{A+1}
+        -\frac{N J}{2t(A+1)(A+2)}\right)-\frac A t.
+\]
+\subsection{Taking the limit}
+Let $u=1/z$, $v=t/z$, $j=z/(A+1)$, $j_2=z/(A+2)$, $a=A/z^2$, and $D_0=(1+u^2)(1+2u^2)$. Direct algebra gives
+\[
+ \begin{split}
+ z\left(\frac25-\frac{mS}{N(5/2+1/(2t))}\right)
+ &=\frac{M}{D_0(5/2+u/(2v))},\\
+ M&=3u+2u^3+\frac{D_0}{5v}+ez+q(v-u)/2\\
+ &\phantom{=}+q\left((1+u^2)j+\frac{D_0 j j_2J}{2v}\right)+a/v.
+ \end{split}
+\]
+Here $M\ge0$ eventually and the denominator is at least $5/2$. Also
+$1/(5v)+v/2-b=(v-b)^2/(2v)$ and $0\le b-v\le u$ by the floor.
+Combining these identities and $q\le1$, we obtain
+\[
+ \begin{split}
+ C_3&\le\frac25\left[w(3u+2u^3)+\frac{w(3u^2+2u^4)}{5v}
+        +\frac{wu^2}{2v}+wez\right.\\
+ &\hspace{30mm}\left.+(1+u^2)wj+\frac{D_0(wj)(wj_2)(J/w)}{2v}
+                      +\frac{wa}{v}\right].
+ \end{split}
+\]
+For large $w$, $S>0$ (the displayed bounded correction on $z(2/5-mS/(NC))$ implies it), so the division by the revealed-payoff upper bound is valid. The four terms on the first line vanish, as do the reciprocal-square terms because $J/w\le\log(2w^4)/w\to0$. Meanwhile $v\to b$, $wj,wj_2\to1/\alpha$, and $wa\to\alpha$. Thus
+\[
+ \limsup C_3\le\tfrac25(1/\alpha+\alpha/b).
+\]
+The minimum is at $\alpha=\sqrt b$ and equals $4/(5\sqrt b)$. The floor choices work at every sufficiently large integer $m$ rather than only a subsequence of perfect fourth powers. This proves the refined upper theorem.
+\section{Verification}
+The complete proof, including both actual arbitrary-integrable-law and finite-law correction statements, was independently replayed using Lean 4.22 and pinned Mathlib. All 118 exact dependency modules and 27 final named statements passed; 353 named axiom reports use only standard Lean axioms. Independent rational tests verify the reciprocal moments, pointwise and finite-panel estimates, and constructive bound in 536 group panels. They supplement, rather than replace, the formal argument. No outside review is claimed.
+\begin{thebibliography}{9}
+\bibitem{prophet} H. Esfandiari et al., \emph{Prophet Secretary}, SIAM J. Discrete Math. 31 (2017), \href{https://doi.org/10.1137/15M1029394}{DOI}.
+\bibitem{special} S. Li, Z. Liang and J. Ye, \emph{Prophet Secretary with One Special Item} (2026), \href{https://arxiv.org/abs/2612.24472}{arXiv:2612.24472}.
+\bibitem{online} P. D\"utting et al., \emph{Prophet Secretary Against the Online Optimal}, EC 2023, \href{https://doi.org/10.1145/3580507.3597736}{DOI}.
+\bibitem{slack} M. Laval-Mullen (project lead), \emph{Second-Order Slack Rigidity and the Limiting Rank Profile of Hidden Random Order}, December 2026, \href{https://github.com/max-lavalmullen/math/tree/03b763ae94fe778aecaaa86ec12c25f598c20e74/second-order-slack-rigidity}{GitHub source}.
+\bibitem{scale} M. Laval-Mullen (project lead), \emph{The Sharp Third-Order Scale of the Price of Hidden Random Order}, December 2026, \href{https://github.com/max-lavalmullen/math/tree/11671c11c718f050acb06de8e05e561d72777136/third-order-price-scale}{GitHub source}.
+\end{thebibliography}
+\end{document}

@@ -6,6 +6,7 @@ Welcome to my collection of mathematical proofs and research notes. Each problem
 
 ### Optimal stopping and order information
 
+- **[Explicit Bounds on the Third-Order Price of Hidden Random Order](./third-order-coefficient-bounds/)** — [PDF](./third-order-coefficient-bounds/Third_Order_Price_Coefficient_Bounds.pdf) · [LaTeX](./third-order-coefficient-bounds/Third_Order_Price_Coefficient_Bounds.tex) · [Lean](./third-order-coefficient-bounds/Lean/)
 - **[The Sharp Third-Order Scale of the Price of Hidden Random Order](./third-order-price-scale/)** — [PDF](./third-order-price-scale/Third_Order_Price_Scale.pdf) · [LaTeX](./third-order-price-scale/Third_Order_Price_Scale.tex) · [Lean](./third-order-price-scale/Lean/)
 - **[Second-Order Slack Rigidity and the Limiting Rank Profile of Hidden Random Order](./second-order-slack-rigidity/)** — [PDF](./second-order-slack-rigidity/Second_Order_Slack_Rigidity.pdf) · [LaTeX](./second-order-slack-rigidity/Second_Order_Slack_Rigidity.tex) · [Lean](./second-order-slack-rigidity/Lean/)
 - **[Asymptotic Rigidity of Extremal Panels for Hidden Random Order](./asymptotic-rigidity-hidden-order/)** — [PDF](./asymptotic-rigidity-hidden-order/Asymptotic_Rigidity_Hidden_Order.pdf) · [LaTeX](./asymptotic-rigidity-hidden-order/Asymptotic_Rigidity_Hidden_Order.tex) · [Lean](./asymptotic-rigidity-hidden-order/Lean/)
