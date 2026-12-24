@@ -6,6 +6,7 @@ Welcome to my collection of mathematical proofs and research notes. Each problem
 
 ### Optimal stopping and order information
 
+- **[Second-Order Slack Rigidity and the Limiting Rank Profile of Hidden Random Order](./second-order-slack-rigidity/)** — [PDF](./second-order-slack-rigidity/Second_Order_Slack_Rigidity.pdf) · [LaTeX](./second-order-slack-rigidity/Second_Order_Slack_Rigidity.tex) · [Lean](./second-order-slack-rigidity/Lean/)
 - **[Asymptotic Rigidity of Extremal Panels for Hidden Random Order](./asymptotic-rigidity-hidden-order/)** — [PDF](./asymptotic-rigidity-hidden-order/Asymptotic_Rigidity_Hidden_Order.pdf) · [LaTeX](./asymptotic-rigidity-hidden-order/Asymptotic_Rigidity_Hidden_Order.tex) · [Lean](./asymptotic-rigidity-hidden-order/Lean/)
 - **[Reentrant Symmetry in the Sharp Price of Hidden Random Order](./reentrant-symmetry-hidden-order/)** — [PDF](./reentrant-symmetry-hidden-order/Reentrant_Symmetry_Hidden_Order.pdf) · [LaTeX](./reentrant-symmetry-hidden-order/Reentrant_Symmetry_Hidden_Order.tex) · [Lean](./reentrant-symmetry-hidden-order/Lean/)
 - **[Quantitative Rigidity at the First Symmetry-Breaking Cardinality in Hidden Random Order](./rigidity-first-symmetry-breaking-retention/)** — [PDF](./rigidity-first-symmetry-breaking-retention/Rigidity_First_Breaking_Retention.pdf) · [LaTeX](./rigidity-first-symmetry-breaking-retention/Rigidity_First_Breaking_Retention.tex) · [Lean](./rigidity-first-symmetry-breaking-retention/Lean/)

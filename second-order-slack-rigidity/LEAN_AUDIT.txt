@@ -1,0 +1,21 @@
+Lean 4.22.0 / Mathlib pinned manifest. Exact public source dependency closure: 83 kernel-checked modules (9 new canonical sources); 263 named axiom reports, within propext, Classical.choice, Quot.sound. All 15 final statements verified. Independent source replay with receipt-bound reused dependencies.
+
+'OrderValue.HeterogeneousSure.crossing_slack_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.profile_slack_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.active_slack_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.actual_integrable_slack_rigidity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OrderValue.HeterogeneousSure.second_order_slack_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.early_rank_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.late_rank_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.early_rank_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.late_rank_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.rank_shape_from_slacks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.rank_shape_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.actual_integrable_price_rigidity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OrderValue.HeterogeneousSure.capped_integral_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.normalized_price_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.crossing_rigidity_limit' depends on axioms: [propext, Classical.choice, Quot.sound]

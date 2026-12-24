@@ -1,0 +1,89 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\title{Second-Order Slack Rigidity and the Limiting Rank Profile of Hidden Random Order}
+\author{Maximilien Laval-Mullen (project lead)\\Research and formalization with an OpenAI assistant}
+\date{December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+For online stopping with one arbitrary nonnegative integrable random offer and deterministic sure offers, the advantage of knowing the random arrival permutation has a sharp second-order asymptotic loss. We strengthen the necessary conditions for second-order extremality: three normalized nonnegative certificate slacks must vanish jointly. This improves the sure-price and escaping-moment estimates from convergence to a rate strictly faster than the inverse square root of the active count. Moreover the mean revealed continuation increments, observed on the crossing scale, have a unique limiting linear profile. The results allow inactive sure labels.
+\end{abstract}
+\section{Setting and notation}
+Let $H,R$ denote optimal expected stopping rewards with hidden and announced uniform random permutation, respectively. Neither decision maker sees the random payoff before its arrival. For one integrable $X\ge0$, let $F(a)=\E\max(X,a)$ and $\mu=F(0)$. Distinguish a highest sure offer $B$; other sure labels $c_i$ with $F(c_i)\ge B$ are called active. Let $m$ count these labels, $d=m^{-1}\sum_i(B-\max(c_i,\mu))$, $C=(B+F(B))/2$, $e=C-5d/2$, and $N=(m+1)(m+2)$. We work with $m\ge1$ and $R>0$.
+The comparator is not the offline maximum in prophet secretary \cite{prophet,special}, nor approximating the optimal hidden-order policy \cite{online}. Our earlier analysis \cite{second,rigidity} proves sharp asymptotic retention and first-crossing rigidity for this comparator. In particular with $z=\sqrt m$, $b=\sqrt{2/5}$ and $\Delta=z[2/5-m(1-H/R)]$, optimal sequences satisfy $\Delta\to2b/5$ and first crossing rank $t/z\to b$.
+
+For an active subset $S$ of size $j$, let $H(S)$ be the hidden stopping value on $S\cup\{X\}$ and $R_B(S)$ its announced stopping value clipped below at $B$ separately for each permutation. Set
+\[
+ V(S)=(j+1)(R_B(S)-B),\quad G(S)=(j+1)(R_B(S)-\max(B,H(S))).
+\]
+Write $v_j,g_j$ for the uniform size-$j$ subset averages. Removing inactive labels preserves $R$ and can only reduce $H$ to $H_p$. If $\mu\ge B$ the loss is zero. Otherwise the deletion recurrences and structural inequalities \cite{second} give
+\begin{gather*}
+ N(R-H_p)=\sum_{j=1}^m g_j,\qquad N(R-C)=\sum_{j=1}^m v_j,\\
+ e\ge0,\qquad 0\le v_j,\qquad g_j\le\min(d,v_j),\qquad v_j/j\text{ nondecreasing.}
+\end{gather*}
+Assume $0<K$ and $\Delta\le K<z/5$. Then $d>0$, $t=\min\{j\ge1:v_j\ge d\}$ exists, $1/(90K)\le t/z\le36K$ and $\Delta>0$ by \cite{rigidity}. Define the nonnegative slacks
+\begin{align*}
+ T&=m+1-t/2, & V_0&=m(m+1)/(2t)-(t-1)/2,\\
+ A&=T-d^{-1}\sum_j g_j,& D&=d^{-1}\sum_j v_j-V_0,\\
+ Q&=5N/2+V_0,& W&=N e/d+D.
+\end{align*}
+\section{The joint slack budget}
+\begin{theorem}
+Put $u=t/z$ and $S_0=\Delta[(5/2)N/m^2+90K/z]-b$. Then $S_0\ge0$ and
+\[
+ \frac A z+\frac z5\frac e d+\frac{D}{5z^3}+\frac{(u-b)^2}{2u}\le S_0.
+\]
+Consequently every sequence with $m\to\infty$ and $\Delta\to2b/5$ satisfies
+\[
+ A=o(z),\quad D=o(z^3),\quad e/d=o(z^{-1}).
+\]
+\end{theorem}
+\begin{proof}
+The first-crossing bounds of \cite{second} are $\sum g_j\le dT$ and $\sum v_j\ge dV_0$; thus $A,D,W\ge0$. The exact pruned ratio is $m(1-H_p/R)=m(T-A)/(Q+W)$. The full ratio loss is $L=2/5-\Delta/z\le m(T-A)/(Q+W)$; by $K<z/5$, $L>1/5$. Rearrangement yields
+\[
+ m A+LW\le \frac\Delta z Q-\left(\frac25Q-mT\right).
+\]
+The exact algebraic gap is $m^2/(5t)+mt/2+2m+m/(5t)-t/5+11/5$. Its final four terms are nonnegative. Multiply by $z/m^2$, use $L>1/5$, and complete the square $1/(5u)+u/2=b+(u-b)^2/(2u)$. The resulting inequality is
+\[
+ A/z+W/(5z^3)+(u-b)^2/(2u)\le\Delta Q/m^2-b.
+\]
+Since $N\ge m^2=z^4$, $W/(5z^3)\ge(z/5)(e/d)+D/(5z^3)$. Finally $Q/m^2\le(5/2)N/m^2+1/t\le(5/2)N/m^2+90K/z$. Along a sharp sequence choose any fixed $K>2b/5$, eventually satisfying the hypotheses. Then $S_0\to0$. Each nonnegative summand must tend to zero.
+\end{proof}
+The earlier finite price bounds \cite{rigidity} control $|B/\mu-2|$, $|F(B)/\mu-3|$, the average of $|c_i/\mu-1|$, and for every fixed $M\ge1$ the capped moment $\E\min(X/\mu,M)$, by fixed multiples of $e/d$. Hence under second-order optimality all four quantities are $o(m^{-1/2})$. This is a quantitative refinement for arbitrary integrable random laws, not just rare-spike constructions.
+\section{Rigidity of the averaged revealed profile}
+\begin{theorem}[Finite envelopes]
+Under the same assumptions, for positive ranks $r<t$,
+\[
+ \left|\frac{v_r}d-\frac rt\right|\le\frac1{t-1}+\frac{2A}{r+1}.
+\]
+For $t\le r\le m/2$,
+\[
+ \left|\frac{v_r}d-\frac rt\right|\le\frac{4rD}{m^2}.
+\]
+Thus for every second-order optimal sequence and every choice of ranks $r=r_m$ with $r/z\to s>0$, $v_r/d\to s/b$.
+\end{theorem}
+\begin{proof}
+When $r<t$, put $h=t-1$. The monotone slope and first crossing imply $v_j\le jv_r/r$ for $j\le r$, and $g_j\le v_j\le jd/h$ for $r<j\le h$. For later ranks $g_j\le d$. Summing these bounds splits the prefix at $r$ and gives
+\[
+ \frac{r+1}{2}\left(\frac{rd}{h}-v_r\right)\le dT-\sum_jg_j=dA.
+\]
+Since $v_r/d\le r/h$ and $0\le r/h-r/t\le1/h$, the first bound follows. For $r\ge t$, the monotone slope yields $v_j\ge jd/t$ for $t\le j<r$ and $v_j\ge jv_r/r$ for $j\ge r$. Using $v_j\ge0$ for earlier ranks gives
+\[
+ \left(\frac{v_r}{r}-\frac dt\right)\frac{m(m+1)-(r-1)r}{2}\le dD.
+\]
+The slope excess is nonnegative, and if $r\le m/2$ the bracket before division by two is at least $m^2/2$. This gives the second bound. For $r/z\to s>0$, eventually $r\le m/2$ and $r/t\to s/b$. In the early case $1/(t-1)\to0$ and $A/(r+1)\to0$ by $A/z\to0$; in the late case $4rD/m^2=4(r/z)(D/z^3)\to0$. The two error bounds together establish the limit without choosing a subsequence based on the crossing.
+\end{proof}
+The theorem proves averaged rank-profile rigidity at a continuum of crossing-scale ranks, not pointwise uniqueness of the finite panel or a sharp third-order loss constant. The remaining asymptotic expansion may depend on the detailed lower-price population near this profile.
+\section{Formal verification}
+The accompanying self-contained source project was replayed on Lean 4.22.0 with pinned Mathlib: 83 kernel-checked source modules, 15 final named statements and 263 named axiom reports, all within \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The actual-integrable lifting, joint slack estimate, rank envelopes and limit laws are included. Independent supplementary tests covered 152 finite panels, 95 exact joint slack identities and 178 exact rank-shape inequalities. See the accompanying README for checksums and replay instructions. No outside peer review is claimed.
+\begin{thebibliography}{9}
+\bibitem{prophet} H. Esfandiari et al., \emph{Prophet Secretary}, SIAM J. Discrete Math. 31 (2017), \url{https://doi.org/10.1137/15M1029394}.
+\bibitem{special} S. Li, Z. Liang and J. Ye, \emph{Prophet Secretary with One Special Item}, December 2026, \url{https://arxiv.org/abs/2612.24472}.
+\bibitem{online} P. D\"utting et al., \emph{Prophet Secretary Against the Online Optimal}, EC 2023, \url{https://doi.org/10.1145/3580507.3597736}.
+\bibitem{second} M. Laval-Mullen (project lead), \emph{The Sharp Second-Order Price of Hidden Random Order with One Random Offer and Arbitrary Sure Offers}, December 2026, \url{https://github.com/max-lavalmullen/math/tree/5e62f138fc9e6b03e82a3c8891a720a138e37f1b/second-order-active-sure-offers}.
+\bibitem{rigidity} M. Laval-Mullen (project lead), \emph{Asymptotic Rigidity of Extremal Panels for Hidden Random Order}, December 2026, \url{https://github.com/max-lavalmullen/math/tree/adce4dc7179bf64b82449cc57520f58972e6bf51/asymptotic-rigidity-hidden-order}.
+\end{thebibliography}
+\end{document}

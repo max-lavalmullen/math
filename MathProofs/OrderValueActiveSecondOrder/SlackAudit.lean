@@ -1,0 +1,18 @@
+import MathProofs.OrderValueActiveSecondOrder.ActualSlackRigidity
+import MathProofs.OrderValueActiveSecondOrder.RankShapeLimit
+import MathProofs.OrderValueActiveSecondOrder.ActualPriceRigidity
+#print axioms OrderValue.HeterogeneousSure.crossing_slack_budget
+#print axioms OrderValue.HeterogeneousSure.profile_slack_rigidity
+#print axioms OrderValue.HeterogeneousSure.active_slack_rigidity
+#print axioms OrderValue.HeterogeneousSure.actual_integrable_slack_rigidity
+#print axioms OrderValue.HeterogeneousSure.second_order_slack_limits
+#print axioms OrderValue.HeterogeneousSure.early_rank_shape
+#print axioms OrderValue.HeterogeneousSure.late_rank_shape
+#print axioms OrderValue.HeterogeneousSure.early_rank_normalized
+#print axioms OrderValue.HeterogeneousSure.late_rank_normalized
+#print axioms OrderValue.HeterogeneousSure.rank_shape_from_slacks
+#print axioms OrderValue.HeterogeneousSure.rank_shape_limit
+#print axioms OrderValue.HeterogeneousSure.actual_integrable_price_rigidity
+#print axioms OrderValue.HeterogeneousSure.capped_integral_scale
+#print axioms OrderValue.HeterogeneousSure.normalized_price_bounds
+#print axioms OrderValue.HeterogeneousSure.crossing_rigidity_limit
