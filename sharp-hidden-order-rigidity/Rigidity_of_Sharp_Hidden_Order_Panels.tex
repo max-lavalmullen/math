@@ -1,0 +1,169 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.82in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cstar}{\frac{4}{5\sqrt b}}
+\title{Rigidity of Sharp Hidden-Order Stopping Panels}
+\author{Maximilien Laval-Mullen (project lead)\\Research and formalization with an OpenAI assistant}
+\date{December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+For a stopping problem with one arbitrary nonnegative integrable offer and finitely many sure offers in uniform random order, the sharp third-order retention coefficient is known. We characterize several necessary features of every sequence attaining it: the price budget saturates componentwise, the truncated random-offer moment and scaled tail probability vanish, and the mean, highest sure amount, and average positive sure surplus have determined next-order displacements. In addition, an exact finite-population reciprocal estimate removes the logarithmic error in the known two-tier construction and gives a uniform fourth-order upper bound. These results are stated for actual stopping panels and verified in Lean 4. We do not determine the sharp fourth-order coefficient.
+\end{abstract}
+\section{Setting and main results}
+Let $H$ and $R$ be the optimal expected stopping payoffs with the uniform arrival permutation hidden and announced in advance, respectively. There is one random offer $X\ge0$, with $\E X<\infty$, and any finite collection of sure offers. Let $F(s)=\E\max(X,s)$, $\mu=F(0)$ and $B$ be the largest sure amount (choose one label if tied). Among the other sure labels, call $i$ active if $F(c_i)\ge B$. Write $m$ for their number and use bars for uniform averages over them. Define
+\[
+ b=\sqrt{2/5},\quad \alpha=\sqrt b,\quad z=\sqrt m,\quad w=m^{1/4},\quad
+ \Delta=z\{2/5-m(1-H/R)\},\quad C_3=w(\Delta-2b/5).
+\]
+The exact third-order theorem \cite{exact} states that $\liminf C_3\ge4/(5\alpha)$ for every family with $m\to\infty$, and actual two-point laws attain that limit. Here a \emph{sharp family} means $C_3\to4/(5\alpha)$, $m\to\infty$, and $R>0$; in particular $\Delta\to2b/5$.
+
+For $s\ge0$ put $M(s)=\mu+s-F(s)=\E\min(X,s)$. Define the active deficit and surpluses
+\[
+\begin{gathered}
+ d=\overline{B-\max(c_i,\mu)},\qquad C=(B+F(B))/2,\quad e=C-5d/2,\quad q=e/d,\\
+ y_i=F(c_i)-B,\quad a_0=(F(\mu)-B)_+,\quad Y=\overline{(y_i-a_0)_+},\quad
+ J=\overline{(c_i-\mu)_+}.
+\end{gathered}
+\]
+\begin{theorem}[Actual extremal-family rigidity]\label{rigid}
+For every sharp family, possibly with varying underlying probability spaces and arbitrarily many inactive sure labels, eventually $d>0$. The following limits hold:
+\[
+\begin{array}{c|c}
+\text{quantity}&\text{limit}\\\hline
+w^3Y/d &1/\alpha\\
+w^3J/d &1/\alpha\\
+w^3(\mu-d)/d &1/\alpha\\
+w^3(B-2d)/d &2/\alpha\\
+w^3q &5/(2\alpha)\\
+w^3 a_0/d &0\\
+w^3 M(d)/d,\quad w^3 M(B)/d &0\\
+w^3\overline{(\mu-c_i)_+}/d &0
+\end{array}
+\]
+For every fixed $0<\varepsilon\le1$,
+\[
+  w^3\Pr[X\ge\varepsilon d]\longrightarrow0.
+\]
+Furthermore, eventually every active sure label satisfies $c_i\ge d+J$.
+\end{theorem}
+The conclusion is stronger than convergence of the normalized mean and highest sure amount to 1 and 2. It determines their $m^{-3/4}$ displacements. It also shows why bounded-size positive random values cannot exhaust the mean of a sharp family: even after multiplying the chance of such an event by $m^{3/4}$, it vanishes. No weak-limit or finite second-moment assumption is imposed.
+\begin{theorem}[Fourth-order constructive upper rate]\label{rate}
+For every integer $m$ with $w=m^{1/4}\ge1000001$, there is an actual panel with a two-point nonnegative random offer and exactly $m+1$ sure labels, all $m$ lower labels active, for which
+\[
+ C_3\le \frac4{5\alpha}+\frac{10^6}{w}.
+\]
+In particular, writing $\rho_m$ for the infimum of $H/R$ at active count $m$,
+\[
+ \rho_m\le1-\frac2{5m}+\frac{2b}{5m^{3/2}}
+   +\frac4{5\alpha m^{7/4}}+\frac{10^6}{m^2}.
+\]
+The numerical constant and onset are deliberately generous. This is a one-sided rate, not a sharp fourth-order expansion.
+\end{theorem}
+\section{The equality regime of the third-order budget}
+We recall the exact finite crossing budget of \cite{exact}. After pruning inactive labels, let $t$ be the first revealed rank whose cumulative surplus reaches $d$, and let $A,D$ denote the nonnegative hidden and revealed rank slacks defined there. For fixed $K>2b/5$ and $\lambda=2/5-K/z$, put
+\[
+ S_0=\Delta\left[\frac{5(m+1)(m+2)}{2m^2}+\frac{90K}{z}\right]-b.
+\]
+For actual sharp families this reduction is valid eventually, with an inequality for the original retention ratio: pruning preserves the revealed value and cannot increase the hidden value. The exact certificate is
+\[
+ A/z+\lambda zq+\lambda D/z^3+
+ \frac{(t/z-b)^2}{2(t/z)}\le S_0.
+\]
+Its scaled right-hand side $wS_0$ tends to $2/\alpha$. Coercivity gives $t/z\to b$, and each of the four scaled summands is bounded. The coupled finite-population transient bound of \cite{exact} gives, for any subsequential limit $\gamma$ of $w^3Y/d$ and every $h>0$,
+\[
+ 2/\alpha\ge \gamma+I_h,\qquad
+ I_h=\begin{cases}(1-e^{-b\gamma h})/(b\gamma),&\gamma>0,\\h,&\gamma=0.\end{cases}
+\]
+Taking $h\to\infty$ rules out $\gamma=0$ and forces equality in
+$\gamma+1/(b\gamma)\ge2/\alpha$. Thus $\gamma=1/\alpha$ is the only cluster point. The separate hidden and revealed transient bounds give, on every convergent subsequence of scaled slacks,
+\[
+ \lim A/w\ge1/(2\alpha),\qquad
+ \lim D/w^5\ge1/(2b^2\alpha).
+\]
+Indeed for a finite scaled cutoff $h$ the respective bounds are $I_h/2$ and $I_h/(2b^2)$; sending $h\to\infty$ gives the displayed inequalities. The price bound $q\ge5Y/(2d)$ gives $\lim w^3q\ge5/(2\alpha)$. At these lower bounds, the first three scaled terms exhaust $2/\alpha$ exactly:
+\[
+ \frac1{2\alpha}+\frac25\frac5{2\alpha}
+ +\frac25\frac1{2b^2\alpha}=\frac2\alpha.
+\]
+Thus every cluster point of the four scaled budget terms has equality in each lower bound and zero crossing-square term. Compactness gives full convergence, in particular
+\[
+ A/w\to1/(2\alpha),\quad D/w^5\to1/(2b^2\alpha),\quad
+ w^3q\to5/(2\alpha),\quad
+ w\frac{(t/z-b)^2}{2(t/z)}\to0.
+\]
+The last statement is a refined necessary condition on the crossing rank; it is not the determination of its next-order offset.
+\section{Transferring saturation to the offer amounts}
+Write $h_i=(\mu-c_i)_+$ and $u_i=(c_i-\mu)_+$. The stage $F$ is monotone and 1-Lipschitz. Hence $(y_i-a_0)_+\le u_i$ and $y_i+h_i\ge a_0+(y_i-a_0)_+$. Price rigidity \cite{exact} gives $d\le c_i\le B\le2d+2e$, so $B\le5d/2$ eventually. Monotonicity of $M$ and the pointwise truncated-moment ratio bound $c M(B)\le B M(c)$ for $0<c\le B$ give
+\[
+ M(c_i)\ge M(d),\qquad M(B)\le\tfrac52 M(c_i).
+\]
+The exact labelwise price identity is
+\[
+ C-\tfrac52[B-\max(c_i,\mu)]
+ =\tfrac32[y_i+h_i+M(c_i)]+u_i-\tfrac12M(B).
+\]
+Averaging and using the preceding inequalities yields the strengthened joint bound
+\[
+ e\ge\tfrac32Y+J+\tfrac32a_0+\tfrac14M(d)
+ \ge\tfrac52Y+\tfrac32a_0+\tfrac14M(d).
+\]
+All costs beyond the last lower bound are nonnegative. The equality regime of Section 2 now implies $w^3J/d\to1/\alpha$, $w^3a_0/d\to0$, and $w^3M(d)/d\to0$. Since $M(B)\le3M(d)$, its scaled limit vanishes too. The algebraic identities
+\[
+ B=d+\mu+J,\qquad
+ e=\tfrac32(\mu-d)+J-\tfrac12M(B)
+\]
+give the claimed mean and highest-amount limits by subtraction. For each active label, $B\le F(c_i)\le \mu+c_i$ implies $c_i\ge B-\mu=d+J$. Hence $0\le (\mu-c_i)_+\le(\mu-d-J)_+$; squeezing the uniform average gives its asserted zero limit. Finally $\min(X,d)\ge\varepsilon d\,\mathbf1_{\{X\ge\varepsilon d\}}$ for $0<\varepsilon\le1$, so $w^3\Pr[X\ge\varepsilon d]\le w^3 M(d)/(\varepsilon d)\to0$. This proves Theorem \ref{rigid}.
+\section{A summable finite-population transition bound}
+Take an actual two-point law $X=1/e_0$ with probability $e_0=w^{-8}$ and zero otherwise. Use $q_0=1-e_0$, $B=1+q_0$, $a=\lfloor\alpha w^3\rfloor$ high labels equal to $1+1/t$, and $m-a$ lower labels equal to 1, where $t=\lfloor bw^2\rfloor$. For a uniform $r$-subset of the $m$ lower labels, let $I$ be its high count. Exact grouped stopping recurrences (as in \cite{exact}) give
+\[
+ g_r=\E\min\!\left(\frac{(r+1)q_0 I}{t(I+1)},q_0-\frac I{tr}\right),\quad
+ N(R-H)=\sum_{r=1}^m g_r,\qquad N=(m+1)(m+2).
+\]
+Also $R\le5/2+1/(2t)$; all lower labels are active and $R>0$.
+The reciprocal factorial moments satisfy, for $j=1,2,3$,
+\[
+ \E\frac1{(I+1)\cdots(I+j)}\le
+ \frac{(m+1)\cdots(m+j)}{(a+1)\cdots(a+j)(r+1)\cdots(r+j)}.
+\]
+This follows by adjoining $j$ marked high labels to the population and counting subsets with those marked labels: equivalently, hypergeometric coefficients obey
+$\binom a i/[(i+1)\cdots(i+j)]=\binom{a+j}{i+j}/[(a+1)\cdots(a+j)]$. Summing and bounding by the unrestricted Vandermonde sum gives the result. In particular $\E I/r=a/m$ and $\E(I+1)^{-3}$ is at most six times the third reciprocal factorial moment.
+Put $P=q_0(m+1)/(t(a+1))$ and
+\[
+ C_*=\frac{6q_0(m+1)(m+2)(m+3)}{t(a+1)(a+2)(a+3)}.
+\]
+For $r\le t$, the first reciprocal bound gives $g_r\ge q_0 r/t-P-a/(tm)$. For $r>t$ it gives $g_r\ge q_0-P-a/(tm)$, but in addition set $x=(r+1)/(t(I+1))$, $h=(r+1-t)/t>0$. The elementary inequality $x-h\le x^3/h^2$ for $x\ge0$ (trivial when $x<h$, and $x^2\ge h^2$ otherwise) produces the improved bound
+\[
+ g_r\ge q_0-\min\{P,C_* /(r+1-t)^2\}-a/(tm).
+\]
+For any integer $0\le k\le m-t$, summing the transition loss gives
+\[
+ \sum_{j=0}^{m-t-1}\min\{P,C_* /(j+2)^2\}
+ \le kP+C_* /(k+1),
+\]
+since $1/(j+2)^2\le1/(j+1)-1/(j+2)$. In contrast to the earlier harmonic bound, this tail is summable. We obtain the exact finite lower bound
+\[
+ N(R-H)\ge q_0\left(m-\frac{t-1}2-\frac{m+1}{a+1}\right)
+ - kP-\frac{C_*}{k+1}-\frac at.
+\]
+Choose $k=\lfloor w\rfloor$. For $w\ge4$, $w^2/4\le t\le w^2$, $w^3/2\le a+1$, $a+2\le2w^3$, $k\le w\le k+1$. These inequalities imply $kP/q_0\le16$, $C_*/[q_0(k+1)]\le1536$, and $N/[2t(a+1)(a+2)]\ge1/8$. Thus the transition loss is bounded by $20000q_0N/[2t(a+1)(a+2)]$, replacing the harmonic logarithm of \cite{exact} by an absolute constant.
+\section{From the finite bound to retention}
+For clarity, the following scalar calculation preserves explicit constants. Let $u=1/w$, $v=t/w^2$, $j_1=w^3/(a+1)$, $j_2=w^3/(a+2)$, $A_0=a/w^3$, and $D_0=(1+u^4)(1+2u^4)$. Insert the last finite lower bound and $R\le 5/2+1/(2t)$ into $C_3$. The finite gap lower bound used in the ratio is positive when $w\ge1000001$ (equivalently the resulting upper correction is smaller than $w$). Expanding the normalized ratio, dropping nonnegative denominator surplus, and using
+$1/(5v)+v/2-b=(v-b)^2/(2v)$ and $0\le b-v\le u^2$ gives
+\[
+ C_3\le\frac25\left(
+ 3u+3u^5+\frac{3u^3+2u^7}{5v}+\frac{u^3}{2v}+
+ (1+u^4)j_1+\frac{D_0j_1j_2(20000/w)}{2v}+\frac{A_0}{v}
+ \right).
+\]
+This is the same normalized algebra as in \cite{exact}, with the constant transition bound rather than the logarithm. Here $v\ge1/4$, $0\le j_1,j_2\le1/\alpha\le2$, $D_0\le2$ and $A_0\le\alpha$. The first three terms together are at most $12u$, the fourth is at most $1/\alpha+2u$, the fifth at most $320000u$, and the last at most $\alpha/b+8u$. Since $\alpha^2=b$, the leading sum times $2/5$ is $4/(5\alpha)$. The rest is less than $10^6u$. This proves Theorem \ref{rate}. It establishes that any future fourth-order lower-bound result need not contend with an artificial logarithmic remainder from this construction.
+\section{Formal verification and scope}
+The associated Lean 4 project provides two exact actual-panel statements:\par\noindent\texttt{actual\_exact\_sharp\_amount\_rigidity}\par\noindent\texttt{matching\_actual\_clipped\_rate}\par The former is a family theorem over arbitrary varying probability spaces and assumes only measurability, integrability, almost-everywhere nonnegativity, the highest sure label property, and the stated sharp limit. All auxiliary limit, actual stopping, and clipping statements are included in the audited dependency closure. The fourth-order sharp coefficient, two-level distribution rigidity at all thresholds, and possible uniqueness of extremizing laws are not claimed here.
+\begin{thebibliography}{9}
+\bibitem{exact} M. Laval-Mullen (project lead), \emph{The Exact Third-Order Price of Hidden Random Order}, December 2026, \href{https://github.com/max-lavalmullen/math/tree/3b5be81ea92d85f8faae32d2a04261ce8ec2c9de/exact-third-order-price}{GitHub}.
+\end{thebibliography}
+\end{document}

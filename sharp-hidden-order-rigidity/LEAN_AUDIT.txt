@@ -1,0 +1,24 @@
+Lean 4.22.0 / Mathlib pinned manifest. Exact public source dependency closure: 151 kernel-checked modules (26 new canonical sources); 390 named axiom reports, within propext, Classical.choice, Quot.sound. All 12 final statements verified. Independent source replay with receipt-bound reused dependencies.
+
+'OrderValue.HeterogeneousSure.actual_exact_sharp_amount_rigidity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OrderValue.HeterogeneousSure.matching_actual_clipped_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.actual_exact_sharp_price_rigidity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OrderValue.HeterogeneousSure.exact_sharp_saturation_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.stageDefect_eq_truncated_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.stageDefect_probability_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.rare_spike_probability_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.active_untruncated_price_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OrderValue.HeterogeneousSure.untruncated_surplus_ge_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.active_sure_lower_from_untruncated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OrderValue.HeterogeneousSure.joint_untruncated_surplus_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OrderValue.HeterogeneousSure.exact_sharp_intensity_family' depends on axioms: [propext, Classical.choice, Quot.sound]
