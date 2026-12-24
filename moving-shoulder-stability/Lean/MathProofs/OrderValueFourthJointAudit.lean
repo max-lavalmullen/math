@@ -1,0 +1,33 @@
+import MathProofs.OrderValueFourthDirectionAudit
+import MathProofs.OrderValueJointJetActual
+import MathProofs.OrderValueJointJetWitness
+import MathProofs.OrderValueRareJointRatioWitness
+#print axioms OrderValue.fourth_direction_exact
+#print axioms OrderValue.fourth_direction_gap
+#print axioms OrderValue.fourth_excess_stage
+#print axioms OrderValue.fourth_excess_mean
+#print axioms OrderValue.fourth_excess_antitone
+#print axioms OrderValue.fourth_excess_nonneg
+#print axioms OrderValue.fourth_law_gap
+#print axioms OrderValue.fourth_direction_revealed_bound
+#print axioms OrderValue.fourth_law_ratio_quantitative
+#print axioms OrderValue.fourth_joint_epigraph_convex
+#print axioms OrderValue.fourth_joint_epigraph_antitone
+#print axioms OrderValue.fourth_normalized_excess_properties
+#print axioms OrderValue.fourth_joint_right_gap
+#print axioms OrderValue.fourth_joint_right_gap_actual
+#print axioms OrderValue.fourth_joint_eventually_strict
+#print axioms OrderValue.fourth_joint_right_gap_sharp_witness
+#print axioms OrderValue.rightJet_jointARare
+#print axioms OrderValue.joint_fourth_mixture_stage
+#print axioms OrderValue.fourth_joint_rare_right_gap
+#print axioms OrderValue.fourth_joint_rare_right_gap_actual
+#print axioms OrderValue.fourth_joint_rare_eventually_strict
+#print axioms OrderValue.fourth_joint_rare_right_gap_sharp_witness
+#print axioms OrderValue.fourth_joint_eventual_parameters
+#print axioms OrderValue.fourth_joint_rare_valid_stages
+#print axioms OrderValue.fourth_joint_rare_ratio_limit
+#print axioms OrderValue.fourth_joint_ratio_from_gap
+#print axioms OrderValue.fourth_joint_rare_ratio_actual
+#print axioms OrderValue.fourth_joint_witness_is_sure
+#print axioms OrderValue.fourth_joint_rare_ratio_sharp_witness

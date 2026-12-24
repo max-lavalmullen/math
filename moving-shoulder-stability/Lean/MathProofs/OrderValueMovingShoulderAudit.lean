@@ -1,0 +1,39 @@
+import MathProofs.OrderValueBoundedNeighbourhoodAudit
+import MathProofs.OrderValueMovingNeighborhoodResult
+import MathProofs.OrderValueSmallFourthDeletion
+#print axioms OrderValue.moving_weight_bounds
+#print axioms OrderValue.moving_middle_mean
+#print axioms OrderValue.moving_panel_table
+#print axioms OrderValue.moving_base_facts
+#print axioms OrderValue.moving_base_bounds
+#print axioms OrderValue.moving_guard_separated
+#print axioms OrderValue.moving_tent_values
+#print axioms OrderValue.moving_knot_direction_valid
+#print axioms OrderValue.moving_knot_direction_stage_exact
+#print axioms OrderValue.moving_knot_direction_coordinates
+#print axioms OrderValue.moving_neighborhood_panels
+#print axioms OrderValue.moving_actual_grid_bounds
+#print axioms OrderValue.moving_neighborhood_grid_good
+#print axioms OrderValue.moving_grid_match_stopping_values
+#print axioms OrderValue.moving_integral_grid_match
+#print axioms OrderValue.CenteredJet.actual
+#print axioms OrderValue.CenteredJet.max_tie
+#print axioms OrderValue.CenteredJet.mul
+#print axioms OrderValue.centered_shifted_finite
+#print axioms OrderValue.finite_off_tendsto
+#print axioms OrderValue.moving_stageA_jet
+#print axioms OrderValue.moving_stageB_jet
+#print axioms OrderValue.moving_stageC_jet
+#print axioms OrderValue.centered_fourth_positive
+#print axioms OrderValue.centered_fourth_terminal
+#print axioms OrderValue.moving_values_centered_jets
+#print axioms OrderValue.moving_weight_star
+#print axioms OrderValue.moving_base_exact_gap
+#print axioms OrderValue.moving_star_values
+#print axioms OrderValue.compact_stage_shape
+#print axioms OrderValue.fixed_compact_panel_eventual
+#print axioms OrderValue.moving_model_convergent_margin
+#print axioms OrderValue.moving_model_margin
+#print axioms OrderValue.arbitrary_moving_shoulder_margin
+#print axioms OrderValue.fourth_id_values
+#print axioms OrderValue.integral_small_fourth_deletion

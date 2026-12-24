@@ -1,0 +1,193 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.82in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\title{Sharp Stability along a Moving Extremal Shoulder in Random-Order Stopping}
+\author{Maximilien Laval-Mullen (project lead)\\ Research and formalization with an OpenAI assistant}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend the sharp first-order stability theorem for a compactified three-offer random-order stopping extremizer to a moving one-parameter family. The fourth independent offer has mean $\epsilon\downarrow0$, while the first three stage functions are within $O(\epsilon)$ of a shoulder point whose parameter may approach the extremal value at \emph{any} rate. Thus the displacement from the fixed extremizer need not be $O(\epsilon)$, or even $O(\sqrt\epsilon)$. The exact quadratic baseline reserve and a moving-baseline difference-quotient calculus prove that the sharp lower ratio slope remains $(27-2\sqrt{102})/(321R_0)$. The fourth law can vary arbitrarily with $\epsilon$. The result controls all bounded transverse perturbations of the moving shoulder, not the global four-offer infimum.
+\end{abstract}
+
+\section{Setting and statement}
+An observer sees independent nonnegative integrable offers arriving in a uniform random permutation independent of their values. At most one payoff may be accepted, without recall. Let $H(S)$ and $R(S)$ denote the optimal expected rewards, respectively when the observer learns labels only on arrival and when the complete permutation is disclosed in advance. With stage $F_i(t)=\E\max(X_i,t)$,
+\[
+ H(\varnothing)=0,\qquad
+ H(S)=\frac1{|S|}\sum_{i\in S}F_i(H(S\setminus\{i\})),\qquad
+ R(S)=\frac1{|S|!}\sum_{\pi}F_{\pi_1}\circ\cdots\circ F_{\pi_{|S|}}(0).
+\]
+Here the announced-order observer is still online in values; this is distinct from the prophet comparator or choosing the best deterministic order \cite{gms,hill,online}.
+Put
+\[
+ s=\sqrt{102},\quad a_*=(24-2s)/7,\quad
+ \rho=(267+4s)/321,\quad \gamma=(27-2s)/321,\quad
+ R_0=391/77-57s/154 .
+\]
+The three-offer optimal retention ratio is $\rho$ \cite{three}. For any $a$ close to $a_*$ define
+\[
+ c(a)=1+a/2,\qquad b(a)=1-a/2,\qquad
+ q(a)=\frac{b(a)-a}{c(a)-a}=\frac{1-3a/2}{1-a/2},
+\]
+\[
+ A_a(t)=a+\max(0,t),\quad B_a(t)=(1-q(a))\max(a,t)+q(a)\max(c(a),t),
+ \quad C(t)=\max(1,t).
+\]
+The first stage is a compactified escaped mean $a$ plus a unit atom at zero, not itself the stage of an integrable probability law. It is the limit of ordinary sufficiently rare, sufficiently large payoffs. Denote the zero-offer stage by $D(t)=\max(0,t)$.
+
+\newpage
+\begin{theorem}[Moving-shoulder stability]\label{main}
+Let $\epsilon_n>0$ tend to zero and $a_n\to a_*$. For each $n$ take arbitrary four independent nonnegative integrable laws, and suppose the fourth mean is exactly $\epsilon_n$. For a fixed finite $M\ge0$, suppose eventually
+\[
+\begin{split}
+ \sup_{0\le t\le5}|F_{1,n}(t)-A_{a_n}(t)|&\le M\epsilon_n,\\
+ \sup_{0\le t\le5}|F_{2,n}(t)-B_{a_n}(t)|&\le M\epsilon_n,\\
+ \sup_{0\le t\le5}|F_{3,n}(t)-C(t)|&\le M\epsilon_n .
+\end{split}
+\]
+Writing $H_n,R_n$ for the four-offer values, eventually $R_n>0$ and
+\[
+ \liminf_{n\to\infty}\frac{H_n/R_n-\rho}{\epsilon_n}
+ \ \ge\ \frac{\gamma}{R_0}.
+\]
+The constant is sharp within this class, already for $a_n=a_*$.
+\end{theorem}
+The formal statement includes eventual $53/100\le a_n\le56/100$; this follows automatically from convergence to the interior point $a_*$. No relationship between $|a_n-a_*|$ and $\epsilon_n$ is required. The previously established fixed-centre theorem \cite{fixed} corresponds to $a_n=a_*$. The slope is about $0.01581354374$ per unit of fourth mean.
+
+\section{Exact moving baseline}
+The baseline has a positive quadratic reserve away from the sharp parameter:
+\[
+ H_a=\frac{9a^2-2a-24}{12a-24},\qquad
+ R_a=\frac{13a^2-6a-24}{12a-24}.
+\]
+These are the values of $(A_a,B_a,C,D)$; inserting the identity stage $D$ does not change either three-offer value. Exact simplification using $s^2=102$ gives
+\[
+ H_a-\rho R_a=\frac{13\rho-9}{12(2-a)}(a-a_*)^2\ge0
+ \qquad(53/100\le a\le56/100).                 \tag{1}
+\]
+In particular $H_{a_*}=\rho R_0$ and $R_{a_*}=R_0$.
+
+For a fixed label, the other three stages generate 19 continuation strikes: three means, six ordered two-stage values, three hidden two-stage values, six ordered three-stage values, and the hidden three-stage value. Together with zero, their distinct baseline values are as follows; put $d=1+aq(a)/2$.
+\[
+\begin{array}{c|l}
+ \text{label}&\text{distinct baseline strikes}\\\hline
+ A & 0,\ b(a),\ 1,\ (1+d)/2,\ d\\
+ B & 0,\ a,\ 1,\ c(a),\ 1+a\\
+ C & 0,\ a,\ b(a),\ 1,\ c(a)\\
+ D & 0,\ a,\ b(a),\ 1,\ (1+d)/2,\ d,\ c(a),\ H_a,\ 1+a,\ a+d .
+\end{array}
+\]
+On the band $[.53,.56]$, each first-three continuation strike either coincides with a relevant regular atom or is separated from it by at least $1/5$. All of the ties listed at $a_*$ persist throughout the band. In particular a tie of limiting strike and atom cannot split at scale $a_n-a_*$.
+These identities, including the hidden and revealed averages, are exact polynomial/rational calculations. At $a_*$ we have $q(a_*)=(23-2s)/11$. The explicit formula for $H_a-\rho R_a$ shows why a naive first-order expansion around the fixed point, ignoring the quadratic term, is not valid for arbitrary displacement scales.
+
+\section{Exact compression in a moving neighborhood}
+Write $a=a_n$ and $\epsilon=\epsilon_n$ for one instance. Every mean is bounded by $3/2$ eventually. Its first-three continuation strikes are within $3(M+1)\epsilon$ of the corresponding moving shoulder cutoffs, by nonexpansiveness of the stage functions and propagation through the two recursions. The fourth stage differs from the identity by at most $\epsilon$ on the nonnegative half-line, since its mean is $\epsilon$.
+
+Use the 19 moving labelled continuation strikes for each of the first three stages, and add eight guard labels. They include $0,5$ and the regular atom and its $\pm1/10$ neighbors (at zero, use $0$ in place of the negative neighbor). Repeated labels cause no problem. The cap-at-five, ghost-mean, barycentric exact compression lemma \cite{fixed} gives a probability vector on the 27 labelled knots and a constant $z=F(5)-5$ matching all original evaluation strikes. For clarity, after capping the law at five, $\max(x,t)$ is affine in $x$ on each interval between consecutive grid points whenever $t$ is a grid point. Replacing values by barycentric masses on the adjacent endpoints preserves every such expectation. Adding the escaped mean $z$ restores the original values. Induction on the backward recursion proves exact equality of both stopping values. The fourth law itself does not need compression.
+
+On each of the three grids classify a knot according to whether the corresponding baseline knot is a regular atom of that stage, or off the regular atoms. Because of the uniform separation just proved, the cluster points are within $d_\epsilon=3(M+1)\epsilon$ of their respective atom, and the other points stay at distance at least $1/10$ eventually. The triangular test
+\[
+ (r-|x-u|)_+=\max(x,u-r)-2\max(x,u)+\max(x,u+r),\qquad r=1/10,
+\]
+is exactly evaluated at the guard knots. The constant ghost cancels from the second difference. If a regular cluster has mass $m$ and the moving baseline mass is $p$, its tent expectation differs from $rp$ by at most $4M\epsilon$, and differs from $rm$ by at most $d_\epsilon$. Thus
+\[
+ |m-p|\le (d_\epsilon+4M\epsilon)/r\le100(M+1)\epsilon .
+\]
+This holds uniformly in $a$ on the band. The ghost deviations are similarly bounded by $M\epsilon$. The regular weights may be normalized within their clusters, displacement coordinates divided by $\epsilon$, and off-cluster weights divided by $\epsilon$. Each coordinate is bounded.
+
+Explicitly write regular shifted stages $S_u(t)=\sum_j p_j\max(u+\epsilon\xi_j,t)$ with normalized $p_j$, and off-cluster contributions $O_i(t)=\sum_j w_{ij}\max(x_{ij},t)$ with rates $\lambda_i=\sum_j w_{ij}$. The normalized upper-cluster probability in the middle law is $q(a)+\epsilon d_q$; the ghosts are $a+\epsilon d_a,\epsilon z_B,\epsilon z_C$. The compressed stages are exactly
+\begin{align*}
+ \widetilde A(t)&=a+\epsilon d_a+(1-\epsilon\lambda_A)S_0(t)+\epsilon O_A(t),\\
+ \widetilde B(t)&=(1-\epsilon\lambda_B)\big[(1-q(a)-\epsilon d_q)S_a(t)\\
+ &\hspace{35mm}+(q(a)+\epsilon d_q)S_{c(a)}(t)\big]+\epsilon O_B(t)+\epsilon z_B,\\
+ \widetilde C(t)&=(1-\epsilon\lambda_C)S_1(t)+\epsilon O_C(t)+\epsilon z_C .
+\end{align*}
+All rates, shifts, weights and bounded off locations form a fixed-dimensional bounded vector. Zero-weight coordinates can be filled with zero. This argument permits $a$ to move at any rate; all the estimates are relative to the moving atoms and probabilities.
+
+\section{Centred difference quotients}
+For a positive sequence $\epsilon_n\to0$, a moving baseline $u_n$ and perturbed value $f_n$, say the centred expansion has limit $(u,d)$ if
+\[
+ u_n\to u,\qquad (f_n-u_n)/\epsilon_n\to d.
+\]
+No derivative of $u_n$ with respect to $\epsilon_n$ is necessary. In particular $f_n\to u$. Sums and products obey the familiar first-order rules: for two such expansions, the product has limit $(uv,dv+uh)$ since
+\[
+ \frac{f_ng_n-u_nv_n}{\epsilon_n}
+ =\frac{f_n-u_n}{\epsilon_n}g_n+u_n\frac{g_n-v_n}{\epsilon_n}.
+\]
+For maxima, a strict inequality of limiting base values fixes the active branch eventually. If the limiting base values coincide, and the two moving baseline paths coincide eventually, the exact identity
+\[
+ \frac{\max(f_n,g_n)-u_n}{\epsilon_n}
+ =\max\left(\frac{f_n-u_n}{\epsilon_n},
+             \frac{g_n-u_n}{\epsilon_n}\right)
+\]
+holds. Merely having equal limits would not justify this rule. The uniform separation of the 19 base strikes ensures that every relevant limiting tie is an eventual exact tie in this problem.
+
+For a normalized finite shifted cluster around moving atom $u_n$, with convergent weights and signed shifts, a continuation cutoff with centred expansion $(v,d)$ therefore yields the derivative
+\[
+ \sum_j p_j
+ \begin{cases}
+  \xi_j,& v<u,\\
+  d,&v>u,\\
+  \max(\xi_j,d),&v=u.
+ \end{cases}
+\]
+At a tie we use the exact equality of the moving base cutoff with the moving atom. For off-cluster terms ordinary continuity suffices because the whole contribution is already multiplied by $\epsilon$. All rates and mixture weights enter by the product rule.
+
+For the fourth law write the normalized stop-loss excess
+\[
+ g_n(t)=\epsilon_n^{-1}\E(X_{4,n}-t)_+,\qquad F_{4,n}(t)=t+\epsilon_n g_n(t).
+\]
+On $t\ge0$ it satisfies $0\le g_n(t)\le1$, $g_n(0)=1$, convexity and monotonicity. On each $[b,\infty)$ with $b>0$, convexity bounds its Lipschitz constant by $1/b$, independently of $n$. Therefore if a cutoff tends to $v>0$ and $g_n(v)$ converges, its stage's centred derivative is $d+\lim_n g_n(v)$. The only zero strike at the fourth label is the terminal zero, so the derivative there is exactly one.
+
+\section{Transferring the fixed-centre margin}
+Suppose Theorem~\ref{main} fails on an infinite subsequence. In addition to the finitely many direction coordinates from the compression, take the normalized fourth profiles at the 19 fixed limiting strikes for the fourth label. All these coordinates are bounded; extract a further subsequence on which they all converge. No functional convergence of the normalized fourth profiles is needed.
+
+Now compare the compressed model with two baselines: the moving shoulder at $a_n$ and the frozen shoulder at $a_*$. In the frozen model substitute $a_*$ for $a_n$, $c(a_*)$ for $c(a_n)$ and $q(a_*)$ for $q(a_n)$, retaining the very same direction coordinates, fourth mean and fourth law. At every limiting strike, the centred derivative just calculated is the same in both models. Induction through the four-offer stage recursion shows
+\[
+ \frac{H_n-H_{a_n}}{\epsilon_n}\to d_H,\quad
+ \frac{R_n-R_{a_n}}{\epsilon_n}\to d_R,
+ \qquad
+ \frac{H_n^f-H_{a_*}}{\epsilon_n}\to d_H,\quad
+ \frac{R_n^f-R_{a_*}}{\epsilon_n}\to d_R.
+\]
+The proof requires the same centred derivative at all 24 announced-order compositions and all hidden-order recursions; each is included in the finite calculation, not inferred merely from marginal comparisons.
+
+The frozen compactified direction theorem \cite{fixed} gives $d_H-\rho d_R\ge\gamma$. This theorem allows the finite direction coordinates and fourth profile to vary; its constant is uniform in the fourth profile. From (1),
+\[
+ \frac{H_n-\rho R_n}{\epsilon_n}
+ \ge \frac{(H_n-H_{a_n})-\rho(R_n-R_{a_n})}{\epsilon_n}.
+\]
+The right-hand side converges to $d_H-\rho d_R$. Moreover $R_{a_n}\to R_0>0$ and $R_n-R_{a_n}\to0$, so $R_n\to R_0$. Division yields the claimed ratio bound and contradicts the violating subsequence. This proves Theorem~\ref{main}.
+
+\section{Sharpness and remaining scope}
+The following ordinary finite laws work at the constant shoulder $a_n=a_*$:
+\[
+\begin{array}{c|l}
+1 & (a_*-\epsilon a_*/2)/\epsilon^2\text{ with mass }\epsilon^2;\quad 0\text{ otherwise}\\
+2 & a_*+\epsilon(1-a_*)/2\text{ with mass }1-q(a_*);\\
+  & c(a_*)-\epsilon a_*/4\text{ with mass }q(a_*)\\
+3 & 1\text{ surely}\\
+4 & a_*/2\text{ with mass }2\epsilon/a_*;\quad 0\text{ otherwise}.
+\end{array}
+\]
+The first three stage distances are $O(\epsilon)$ on $[0,5]$. The previously verified exact witness \cite{fixed} has slope $\gamma/R_0$, so the present lower bound is sharp.
+
+The moving-shoulder theorem removes the previous restriction on large displacements along the shoulder. It still assumes a bounded transverse stage neighborhood; it does not by itself establish the global four-offer ratio. The prior quantitative three-offer stability theorem \cite{three} singles out precisely the moving shoulder as a natural candidate for further boundary analysis.
+
+\section{Formal verification}
+The principal theorem is
+\begin{center}\small\texttt{arbitrary\_moving\_shoulder\_margin}\\
+\texttt{OrderValueMovingNeighborhoodResult.lean}\end{center} Companion statements verify the exact baseline identities and separation, moving knot reduction, centred first-order operations and ties, direction compactness, and transfer through the entire hidden and announced recursion. The accompanying Lean project contains the exact repository-local dependency closure, pinned Lean 4.22 and Mathlib, and independent source replay instructions. The final exact replay checks 145 source modules and 36 named final statements, with only the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+
+\begin{thebibliography}{9}
+\bibitem{three} M. Laval-Mullen and OpenAI assistant, \emph{The Sharp Price of Hidden Random Order for Three Independent Offers}, December 2026. \href{https://github.com/max-lavalmullen/math/tree/8704cccfed3c0a77ab89f4c320d924a86862e0ac/sharp-three-independent-offers}{Repository research note}.
+\bibitem{fixed} M. Laval-Mullen and OpenAI assistant, \emph{Sharp Stability in an Arbitrary Bounded Stage-Neighborhood of the Three-Offer Extremizer}, December 2026. \href{https://github.com/max-lavalmullen/math/tree/b50cd46095d9c16ab4e711eb3522fc23a16c2f6c/bounded-stage-neighborhood}{Repository research note}.
+\bibitem{gms} G. Giambartolomei, F. Mallmann-Trenn and R. Saona, \emph{Prophet Inequalities: Separating Random Order from Order Selection}, arXiv:2304.04024 (2023).
+\bibitem{hill} T. P. Hill, \emph{Prophet inequalities and order selection in optimal stopping problems}, Proc. Amer. Math. Soc. 88 (1983), 131--137.
+\bibitem{online} P. D\"utting, E. Gergatsouli, R. Rezvan, Y. Teng and A. Tsigonias-Dimitriadis, \emph{Prophet Secretary Against the Online Optimal}, EC 2023, DOI:10.1145/3580507.3597736.
+\end{thebibliography}
+\end{document}

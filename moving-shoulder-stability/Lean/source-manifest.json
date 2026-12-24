@@ -1,0 +1,1142 @@
+{
+  "mathlib_revision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+  "final_module": "MathProofs.OrderValueMovingShoulderAudit",
+  "final_theorems": [
+    "OrderValue.moving_weight_bounds",
+    "OrderValue.moving_middle_mean",
+    "OrderValue.moving_panel_table",
+    "OrderValue.moving_base_facts",
+    "OrderValue.moving_base_bounds",
+    "OrderValue.moving_guard_separated",
+    "OrderValue.moving_tent_values",
+    "OrderValue.moving_knot_direction_valid",
+    "OrderValue.moving_knot_direction_stage_exact",
+    "OrderValue.moving_knot_direction_coordinates",
+    "OrderValue.moving_neighborhood_panels",
+    "OrderValue.moving_actual_grid_bounds",
+    "OrderValue.moving_neighborhood_grid_good",
+    "OrderValue.moving_grid_match_stopping_values",
+    "OrderValue.moving_integral_grid_match",
+    "OrderValue.CenteredJet.actual",
+    "OrderValue.CenteredJet.max_tie",
+    "OrderValue.CenteredJet.mul",
+    "OrderValue.centered_shifted_finite",
+    "OrderValue.finite_off_tendsto",
+    "OrderValue.moving_stageA_jet",
+    "OrderValue.moving_stageB_jet",
+    "OrderValue.moving_stageC_jet",
+    "OrderValue.centered_fourth_positive",
+    "OrderValue.centered_fourth_terminal",
+    "OrderValue.moving_values_centered_jets",
+    "OrderValue.moving_weight_star",
+    "OrderValue.moving_base_exact_gap",
+    "OrderValue.moving_star_values",
+    "OrderValue.compact_stage_shape",
+    "OrderValue.fixed_compact_panel_eventual",
+    "OrderValue.moving_model_convergent_margin",
+    "OrderValue.moving_model_margin",
+    "OrderValue.arbitrary_moving_shoulder_margin",
+    "OrderValue.fourth_id_values",
+    "OrderValue.integral_small_fourth_deletion"
+  ],
+  "modules": {
+    "MathProofs.OrderValueMovingShoulderAudit": {
+      "path": "MathProofs/OrderValueMovingShoulderAudit.lean",
+      "sha256": "1d82747cf39a6e17a7da7630d7481d7bfff60443b8f35d1519816f0aea585a86",
+      "imports": [
+        "MathProofs.OrderValueBoundedNeighbourhoodAudit",
+        "MathProofs.OrderValueMovingNeighborhoodResult",
+        "MathProofs.OrderValueSmallFourthDeletion"
+      ]
+    },
+    "MathProofs.OrderValueBoundedNeighbourhoodAudit": {
+      "path": "MathProofs/OrderValueBoundedNeighbourhoodAudit.lean",
+      "sha256": "745165fbd681b93d3503282453857c93acce896d2cf385922b196e107abc2101",
+      "imports": [
+        "MathProofs.OrderValueUniformFourthAudit",
+        "MathProofs.OrderValueNeighbourhoodResult",
+        "MathProofs.OrderValueNeighbourhoodWitness"
+      ]
+    },
+    "MathProofs.OrderValueUniformFourthAudit": {
+      "path": "MathProofs/OrderValueUniformFourthAudit.lean",
+      "sha256": "4a749e02d30bec836f7bd25fd38d962e340153e23b97f0d49d19bcb299acb6f1",
+      "imports": [
+        "MathProofs.OrderValueLowShiftAudit",
+        "MathProofs.OrderValueUniformActual",
+        "MathProofs.OrderValueUniformSharpWitness"
+      ]
+    },
+    "MathProofs.OrderValueLowShiftAudit": {
+      "path": "MathProofs/OrderValueLowShiftAudit.lean",
+      "sha256": "f616418ef4164e1e16b3162610d94c04072e05d52aedc744045a3931cf39b7f6",
+      "imports": [
+        "MathProofs.OrderValueRateSpreadAudit",
+        "MathProofs.OrderValueLowShiftJetActual"
+      ]
+    },
+    "MathProofs.OrderValueRateSpreadAudit": {
+      "path": "MathProofs/OrderValueRateSpreadAudit.lean",
+      "sha256": "c16de219226b30a3a8495713b772ec427571cbaea3903bf24d23ba33d72bec2d",
+      "imports": [
+        "MathProofs.OrderValueFourthJointAudit",
+        "MathProofs.OrderValueRateSpreadJetActual"
+      ]
+    },
+    "MathProofs.OrderValueFourthJointAudit": {
+      "path": "MathProofs/OrderValueFourthJointAudit.lean",
+      "sha256": "c6e95b23f33fb18201d91a6ebf30d3aef7bfbf1900c980780bb05dfc8d053a40",
+      "imports": [
+        "MathProofs.OrderValueFourthDirectionAudit",
+        "MathProofs.OrderValueJointJetActual",
+        "MathProofs.OrderValueJointJetWitness",
+        "MathProofs.OrderValueRareJointRatioWitness"
+      ]
+    },
+    "MathProofs.OrderValueFourthDirectionAudit": {
+      "path": "MathProofs/OrderValueFourthDirectionAudit.lean",
+      "sha256": "b7488cf67272f7c84c883732b97434df74b1c0242703c0ccae8cffd1f8906e52",
+      "imports": [
+        "MathProofs.OrderValueFourthDirectionRatio"
+      ]
+    },
+    "MathProofs.OrderValueFourthDirectionRatio": {
+      "path": "MathProofs/OrderValueFourthDirectionRatio.lean",
+      "sha256": "93b0830da981fa48184ebeda264d0db2b8b0a164f0dc499ec3e2be7072abbf24",
+      "imports": [
+        "MathProofs.OrderValueFourthDirectionLaw"
+      ]
+    },
+    "MathProofs.OrderValueFourthDirectionLaw": {
+      "path": "MathProofs/OrderValueFourthDirectionLaw.lean",
+      "sha256": "3a0ff97f5b9aa603d0eb90f0ff1cbbc825220a884d0a137dbdb698a798aabdb8",
+      "imports": [
+        "MathProofs.OrderValueFourthDirectionGap"
+      ]
+    },
+    "MathProofs.OrderValueFourthDirectionGap": {
+      "path": "MathProofs/OrderValueFourthDirectionGap.lean",
+      "sha256": "875a1d89857082fd23b339cf6fadd6106e4cd5c538bc6db1dc327939cccd0d0e",
+      "imports": [
+        "MathProofs.OrderValueFourthDirectionExact"
+      ]
+    },
+    "MathProofs.OrderValueFourthDirectionExact": {
+      "path": "MathProofs/OrderValueFourthDirectionExact.lean",
+      "sha256": "d2c713f16a25160dbd40895a7485cdd6a4380a1634029e82288356e687a58520",
+      "imports": [
+        "MathProofs.OrderValueFourthDirectionStage00",
+        "MathProofs.OrderValueFourthDirectionStage01",
+        "MathProofs.OrderValueFourthDirectionStage02",
+        "MathProofs.OrderValueFourthDirectionStage03",
+        "MathProofs.OrderValueFourthDirectionStage04",
+        "MathProofs.OrderValueFourthDirectionStage05",
+        "MathProofs.OrderValueFourthDirectionStage06",
+        "MathProofs.OrderValueFourthDirectionStage07",
+        "MathProofs.OrderValueFourthDirectionStage08",
+        "MathProofs.OrderValueFourthDirectionStage09"
+      ]
+    },
+    "MathProofs.OrderValueFourthDirectionStage00": {
+      "path": "MathProofs/OrderValueFourthDirectionStage00.lean",
+      "sha256": "38ed4d283b601f471c532eaa4ee4ff755e0f5e6c6b5887aa840c66552c6b7040",
+      "imports": [
+        "MathProofs.OrderValueFourthDirectionBase"
+      ]
+    },
+    "MathProofs.OrderValueFourthDirectionBase": {
+      "path": "MathProofs/OrderValueFourthDirectionBase.lean",
+      "sha256": "eda153dd55510f0cd4bef83cfaf223de2fa95d2ccba8e00da52896ac8056809a",
+      "imports": [
+        "MathProofs.OrderValueFourOfferCompression"
+      ]
+    },
+    "MathProofs.OrderValueFourOfferCompression": {
+      "path": "MathProofs/OrderValueFourOfferCompression.lean",
+      "sha256": "9e8a17d0c259567d4f598009eb6fadb152c9cb64e4e427ca280a20aa3e9098c2",
+      "imports": [
+        "MathProofs.OrderValueLinearPanelCompression"
+      ]
+    },
+    "MathProofs.OrderValueLinearPanelCompression": {
+      "path": "MathProofs/OrderValueLinearPanelCompression.lean",
+      "sha256": "afd62c74fb11415a26c94f3d8722e1e3a5943fcf6307cd7f66b979231306a686",
+      "imports": [
+        "MathProofs.OrderValueRareExactPanel"
+      ]
+    },
+    "MathProofs.OrderValueRareExactPanel": {
+      "path": "MathProofs/OrderValueRareExactPanel.lean",
+      "sha256": "c1f31114d2eefebd98d8daf5446a4e3854e27859293629708362f3c47997dbee",
+      "imports": [
+        "MathProofs.OrderValueRarePanelPartition"
+      ]
+    },
+    "MathProofs.OrderValueRarePanelPartition": {
+      "path": "MathProofs/OrderValueRarePanelPartition.lean",
+      "sha256": "43d0d7eed50676254ee7fa2893c8dbcec8bce4ae8f25de1d8ee9a4b2388f043b",
+      "imports": [
+        "MathProofs.OrderValueRareCellMean"
+      ]
+    },
+    "MathProofs.OrderValueRareCellMean": {
+      "path": "MathProofs/OrderValueRareCellMean.lean",
+      "sha256": "561ce79a9266eabde544ad3048841f3df098d1548c95b491efd1b86de7dd25de",
+      "imports": [
+        "MathProofs.OrderValueLimit"
+      ]
+    },
+    "MathProofs.OrderValueLimit": {
+      "path": "MathProofs/OrderValueLimit.lean",
+      "sha256": "9f4908daa81383a9a29bc5e2264dd4806b2f893f1ca3a4a7dbba78b435a2a64b",
+      "imports": [
+        "MathProofs.OrderValueCounterexample",
+        "MathProofs.OrderValueSpread"
+      ]
+    },
+    "MathProofs.OrderValueCounterexample": {
+      "path": "MathProofs/OrderValueCounterexample.lean",
+      "sha256": "a5764b44a172710a34d8a0e4748086ded7df3b7cab44468576a70164bb365844",
+      "imports": [
+        "MathProofs.OrderValueTree"
+      ]
+    },
+    "MathProofs.OrderValueTree": {
+      "path": "MathProofs/OrderValueTree.lean",
+      "sha256": "83ec4e10ddcc405e6bd44b38389eff9486058cb80aa70354b59e92d8aa8ef30f",
+      "imports": [
+        "MathProofs.OrderValueIndex",
+        "MathProofs.OrderValuePositions"
+      ]
+    },
+    "MathProofs.OrderValueIndex": {
+      "path": "MathProofs/OrderValueIndex.lean",
+      "sha256": "da2510233c60bc92fe17125c3ea767a049afda8d66bc9fa7401524cf0d1ccfd3",
+      "imports": [
+        "MathProofs.OrderValueSharp"
+      ]
+    },
+    "MathProofs.OrderValueSharp": {
+      "path": "MathProofs/OrderValueSharp.lean",
+      "sha256": "b2a32d3690c416f3b9f468a467ed1b6f7db04dc2266ad94869d5caf45fcfcb3e",
+      "imports": [
+        "MathProofs.OrderValueBound"
+      ]
+    },
+    "MathProofs.OrderValueBound": {
+      "path": "MathProofs/OrderValueBound.lean",
+      "sha256": "f91f1e2f685c433de5f3417ee4696c750a3c175209e3eca0cfab94da210a84b6",
+      "imports": [
+        "MathProofs.OrderValueShape"
+      ]
+    },
+    "MathProofs.OrderValueShape": {
+      "path": "MathProofs/OrderValueShape.lean",
+      "sha256": "27f870b2dd09a258cb760cf384d97934b65394d7cdd949a1dc464b51b9491b2c",
+      "imports": [
+        "MathProofs.OrderValueFamily"
+      ]
+    },
+    "MathProofs.OrderValueFamily": {
+      "path": "MathProofs/OrderValueFamily.lean",
+      "sha256": "f218ea947773cb2ddc49a72cb834598b5bd5aec14ed17d58d51ef4c5b1bac9c6",
+      "imports": [
+        "MathProofs.OrderValueModel"
+      ]
+    },
+    "MathProofs.OrderValueModel": {
+      "path": "MathProofs/OrderValueModel.lean",
+      "sha256": "33456f1d41a14765c804ef90d97e9e4424cdcdb04176433eff09407f266b6dc7",
+      "imports": [
+        "MathProofs.OrderValueCore"
+      ]
+    },
+    "MathProofs.OrderValueCore": {
+      "path": "MathProofs/OrderValueCore.lean",
+      "sha256": "ed284054efaa0193893c0c41b3a08b44dbdbf2aa314a5e5fc48606bba7382f64",
+      "imports": []
+    },
+    "MathProofs.OrderValuePositions": {
+      "path": "MathProofs/OrderValuePositions.lean",
+      "sha256": "b6c295a75e83cfb7864e18da497074593e093258b94ab2c913d5f38b362661c9",
+      "imports": [
+        "MathProofs.OrderValueFamily"
+      ]
+    },
+    "MathProofs.OrderValueSpread": {
+      "path": "MathProofs/OrderValueSpread.lean",
+      "sha256": "adfc38b7d5f476fd720a764e3b68fd9bf5557ca7a5b0927887f48ef7bcae3eee",
+      "imports": [
+        "MathProofs.OrderValueCounterexample"
+      ]
+    },
+    "MathProofs.OrderValueFourthDirectionStage01": {
+      "path": "MathProofs/OrderValueFourthDirectionStage01.lean",
+      "sha256": "c30b6f017b49871502890fd7d844c89cdfcbf491e96d847bd679c0b5d27a2f0d",
+      "imports": [
+        "MathProofs.OrderValueFourthDirectionBase"
+      ]
+    },
+    "MathProofs.OrderValueFourthDirectionStage02": {
+      "path": "MathProofs/OrderValueFourthDirectionStage02.lean",
+      "sha256": "0f6c6d62271491a098a6c2f9ebae95f9fa29d1d6370d0b940feedba2c2cc032b",
+      "imports": [
+        "MathProofs.OrderValueFourthDirectionBase"
+      ]
+    },
+    "MathProofs.OrderValueFourthDirectionStage03": {
+      "path": "MathProofs/OrderValueFourthDirectionStage03.lean",
+      "sha256": "f0ca5885732d555ce0d12f02d081c64733d7d8f1ec06c0811f66d46ea0af8e92",
+      "imports": [
+        "MathProofs.OrderValueFourthDirectionBase"
+      ]
+    },
+    "MathProofs.OrderValueFourthDirectionStage04": {
+      "path": "MathProofs/OrderValueFourthDirectionStage04.lean",
+      "sha256": "6b1f6947cf3fec01dbea7c9761714a9faba26e27eb23eeda9cffa4d324046d4b",
+      "imports": [
+        "MathProofs.OrderValueFourthDirectionBase"
+      ]
+    },
+    "MathProofs.OrderValueFourthDirectionStage05": {
+      "path": "MathProofs/OrderValueFourthDirectionStage05.lean",
+      "sha256": "dbcd80da5f43d99f687620dc977f5ce5d8a3d69ee583c46d13ea162d3d0d5486",
+      "imports": [
+        "MathProofs.OrderValueFourthDirectionBase"
+      ]
+    },
+    "MathProofs.OrderValueFourthDirectionStage06": {
+      "path": "MathProofs/OrderValueFourthDirectionStage06.lean",
+      "sha256": "3ccf8683f957a5e80d2a7ea9a6d4f98139fc20c54aceec1e083b3709972f5869",
+      "imports": [
+        "MathProofs.OrderValueFourthDirectionBase"
+      ]
+    },
+    "MathProofs.OrderValueFourthDirectionStage07": {
+      "path": "MathProofs/OrderValueFourthDirectionStage07.lean",
+      "sha256": "ee74e001a7fe8c8164053189a0b7cd5471bd23a84a029d50ca6c0ba6f51f19c4",
+      "imports": [
+        "MathProofs.OrderValueFourthDirectionBase"
+      ]
+    },
+    "MathProofs.OrderValueFourthDirectionStage08": {
+      "path": "MathProofs/OrderValueFourthDirectionStage08.lean",
+      "sha256": "f90d2231ddc14636ec69bc1138f8b42b5fdb4c150dcfcc9e29b9c6974d9818ec",
+      "imports": [
+        "MathProofs.OrderValueFourthDirectionBase"
+      ]
+    },
+    "MathProofs.OrderValueFourthDirectionStage09": {
+      "path": "MathProofs/OrderValueFourthDirectionStage09.lean",
+      "sha256": "2dbf8580ad522e6ca8bcc1601f3f7b9f4a76bc784d64b8c79b63791d05a7c80f",
+      "imports": [
+        "MathProofs.OrderValueFourthDirectionBase"
+      ]
+    },
+    "MathProofs.OrderValueJointJetActual": {
+      "path": "MathProofs/OrderValueJointJetActual.lean",
+      "sha256": "26bfc0593a2c77ec0c263f68c3cebc8debb4313c42ab9f8a619a1621113f9ab7",
+      "imports": [
+        "MathProofs.OrderValueJointJetFinal",
+        "MathProofs.OrderValueJointExcess"
+      ]
+    },
+    "MathProofs.OrderValueJointJetFinal": {
+      "path": "MathProofs/OrderValueJointJetFinal.lean",
+      "sha256": "349e3af2ab5c1b4446a90334326bddc791493a368669ef5073937321a3b04840",
+      "imports": [
+        "MathProofs.OrderValueJointHiddenJet",
+        "MathProofs.OrderValueJointRevealedJet",
+        "MathProofs.OrderValueJointEpigraph"
+      ]
+    },
+    "MathProofs.OrderValueJointHiddenJet": {
+      "path": "MathProofs/OrderValueJointHiddenJet.lean",
+      "sha256": "5787d35e14adf3817ace65353c1e6ee6ed9df65a7794687c25aac28e83ad380a",
+      "imports": [
+        "MathProofs.OrderValueJointJetStage",
+        "MathProofs.OrderValueFourOfferCompression"
+      ]
+    },
+    "MathProofs.OrderValueJointJetStage": {
+      "path": "MathProofs/OrderValueJointJetStage.lean",
+      "sha256": "1537fd328107c2d9ba68d4a9ca8d296ace58d3ac1cb1e06affcce8f98e50726a",
+      "imports": [
+        "MathProofs.OrderValueRightJet"
+      ]
+    },
+    "MathProofs.OrderValueRightJet": {
+      "path": "MathProofs/OrderValueRightJet.lean",
+      "sha256": "e4b81fdcd3969f28a9c3b65db016720828ecbdab5a453cc96f98cabec9c233bb",
+      "imports": []
+    },
+    "MathProofs.OrderValueJointRevealedJet": {
+      "path": "MathProofs/OrderValueJointRevealedJet.lean",
+      "sha256": "fb8648fa7aedc9b394120871c5f33d0c834b86e7fb688518dd94f37380b37a58",
+      "imports": [
+        "MathProofs.OrderValueJointRevealedJet0",
+        "MathProofs.OrderValueJointRevealedJet1",
+        "MathProofs.OrderValueJointRevealedJet2",
+        "MathProofs.OrderValueJointRevealedJet3",
+        "MathProofs.OrderValueFourOfferCompression"
+      ]
+    },
+    "MathProofs.OrderValueJointRevealedJet0": {
+      "path": "MathProofs/OrderValueJointRevealedJet0.lean",
+      "sha256": "3196f506b8f2fe30029acf3e59a791907ab91f7332b167741796f3670ff03844",
+      "imports": [
+        "MathProofs.OrderValueJointJetStage"
+      ]
+    },
+    "MathProofs.OrderValueJointRevealedJet1": {
+      "path": "MathProofs/OrderValueJointRevealedJet1.lean",
+      "sha256": "1a2fcc3b28f2a12ac79c04dfe07c50f5078c7bc8cac4fcb99059a6e185234fb3",
+      "imports": [
+        "MathProofs.OrderValueJointJetStage"
+      ]
+    },
+    "MathProofs.OrderValueJointRevealedJet2": {
+      "path": "MathProofs/OrderValueJointRevealedJet2.lean",
+      "sha256": "9bde3805a319e4a27e2abdc58b85b2c21a3029230ad26cef00b20c026706d6b5",
+      "imports": [
+        "MathProofs.OrderValueJointJetStage"
+      ]
+    },
+    "MathProofs.OrderValueJointRevealedJet3": {
+      "path": "MathProofs/OrderValueJointRevealedJet3.lean",
+      "sha256": "4f88722a9262ffc92f35126650aeb7459ee2b5c6b9d53ba3ba26fee60caa6f81",
+      "imports": [
+        "MathProofs.OrderValueJointJetStage"
+      ]
+    },
+    "MathProofs.OrderValueJointEpigraph": {
+      "path": "MathProofs/OrderValueJointEpigraph.lean",
+      "sha256": "e6088ce7f9ab7745fec48977e064f3ccc354c14cc8884b8449d4bf28e38ba8b9",
+      "imports": []
+    },
+    "MathProofs.OrderValueJointExcess": {
+      "path": "MathProofs/OrderValueJointExcess.lean",
+      "sha256": "6798cb44af2d3bd9d354d23db9f5ec8b3f8bc8ad2f8160ab11d6bad566531e60",
+      "imports": [
+        "MathProofs.OrderValueFourthDirectionLaw"
+      ]
+    },
+    "MathProofs.OrderValueJointJetWitness": {
+      "path": "MathProofs/OrderValueJointJetWitness.lean",
+      "sha256": "819425b744e9f9bc11a03d8f903d60a2adeb657b7a5a467e9802ae6189ed5298",
+      "imports": [
+        "MathProofs.OrderValueJointHiddenJet",
+        "MathProofs.OrderValueJointRevealedJet"
+      ]
+    },
+    "MathProofs.OrderValueRareJointRatioWitness": {
+      "path": "MathProofs/OrderValueRareJointRatioWitness.lean",
+      "sha256": "441a5e8eb5a783f3df63e902ea968d354592720174e9dc14ce485a67731ecad4",
+      "imports": [
+        "MathProofs.OrderValueRareJointRatio"
+      ]
+    },
+    "MathProofs.OrderValueRareJointRatio": {
+      "path": "MathProofs/OrderValueRareJointRatio.lean",
+      "sha256": "876df1181763fb1eec2ff6e3a3c37b89a2500f8888d9dc0cf3d0d98d8658eb9d",
+      "imports": [
+        "MathProofs.OrderValueRareJointRatioLimit",
+        "MathProofs.OrderValueRareJointLawValidity",
+        "MathProofs.OrderValueRareJointJetWitness"
+      ]
+    },
+    "MathProofs.OrderValueRareJointRatioLimit": {
+      "path": "MathProofs/OrderValueRareJointRatioLimit.lean",
+      "sha256": "975a2ad420df6f9be6e5754fecacc88c022b683c0163026a5183a1c07a4a9217",
+      "imports": [
+        "MathProofs.OrderValueRareJointHiddenJet",
+        "MathProofs.OrderValueRareJointRevealedJet",
+        "MathProofs.OrderValueJointEpigraph"
+      ]
+    },
+    "MathProofs.OrderValueRareJointHiddenJet": {
+      "path": "MathProofs/OrderValueRareJointHiddenJet.lean",
+      "sha256": "48feb073051eb15baf2fec8a3cf6239f98838f22f1616b80c509d4a67a1bef06",
+      "imports": [
+        "MathProofs.OrderValueJointRareStage",
+        "MathProofs.OrderValueFourOfferCompression"
+      ]
+    },
+    "MathProofs.OrderValueJointRareStage": {
+      "path": "MathProofs/OrderValueJointRareStage.lean",
+      "sha256": "a1eae98b036236b732428023a96a23b18c147f66ac2fb6dda72ebe9a6d1b9108",
+      "imports": [
+        "MathProofs.OrderValueJointJetStage",
+        "MathProofs.OrderValueJointExcess"
+      ]
+    },
+    "MathProofs.OrderValueRareJointRevealedJet": {
+      "path": "MathProofs/OrderValueRareJointRevealedJet.lean",
+      "sha256": "fcc041b9c75e3b429d02e44b74e1e8e0efa84739ff032541ee4bbce6733a7700",
+      "imports": [
+        "MathProofs.OrderValueRareJointRevealedJet0",
+        "MathProofs.OrderValueRareJointRevealedJet1",
+        "MathProofs.OrderValueRareJointRevealedJet2",
+        "MathProofs.OrderValueRareJointRevealedJet3",
+        "MathProofs.OrderValueFourOfferCompression"
+      ]
+    },
+    "MathProofs.OrderValueRareJointRevealedJet0": {
+      "path": "MathProofs/OrderValueRareJointRevealedJet0.lean",
+      "sha256": "2e32e9b79d6d70622b4a3895970decd1b8f4ca1ae8b2fa41d7b11f30dbf86ec6",
+      "imports": [
+        "MathProofs.OrderValueJointRareStage"
+      ]
+    },
+    "MathProofs.OrderValueRareJointRevealedJet1": {
+      "path": "MathProofs/OrderValueRareJointRevealedJet1.lean",
+      "sha256": "7c87a2dc7c4f35d21a53fedb486212819971f98b6aa3758c22528cb996960e86",
+      "imports": [
+        "MathProofs.OrderValueJointRareStage"
+      ]
+    },
+    "MathProofs.OrderValueRareJointRevealedJet2": {
+      "path": "MathProofs/OrderValueRareJointRevealedJet2.lean",
+      "sha256": "02c3760fbecd901b5afb0c9fb057ec7019c79a70262ebfa79565be77cc57aa24",
+      "imports": [
+        "MathProofs.OrderValueJointRareStage"
+      ]
+    },
+    "MathProofs.OrderValueRareJointRevealedJet3": {
+      "path": "MathProofs/OrderValueRareJointRevealedJet3.lean",
+      "sha256": "be92776c14a1c020fba9e65b78f568ee4d556951fd3eccbf0f0d5d2b1f4f8fcf",
+      "imports": [
+        "MathProofs.OrderValueJointRareStage"
+      ]
+    },
+    "MathProofs.OrderValueRareJointLawValidity": {
+      "path": "MathProofs/OrderValueRareJointLawValidity.lean",
+      "sha256": "417282ca75c52d4faf85b7463af878f1a1e117d1b69c1994810358fdbec0ce0f",
+      "imports": [
+        "MathProofs.OrderValueRareJointJetActual",
+        "MathProofs.OrderValueJointRareStage"
+      ]
+    },
+    "MathProofs.OrderValueRareJointJetActual": {
+      "path": "MathProofs/OrderValueRareJointJetActual.lean",
+      "sha256": "8a285fba9e54eb636f824940ea0072cb7c2b51773fa9667866f214132866a447",
+      "imports": [
+        "MathProofs.OrderValueRareJointJetFinal",
+        "MathProofs.OrderValueJointExcess"
+      ]
+    },
+    "MathProofs.OrderValueRareJointJetFinal": {
+      "path": "MathProofs/OrderValueRareJointJetFinal.lean",
+      "sha256": "7229ba6af4a02dd3f6e91443ab7d89fddda50175e7bcbc967f2687ce158e4b08",
+      "imports": [
+        "MathProofs.OrderValueRareJointHiddenJet",
+        "MathProofs.OrderValueRareJointRevealedJet",
+        "MathProofs.OrderValueJointEpigraph"
+      ]
+    },
+    "MathProofs.OrderValueRareJointJetWitness": {
+      "path": "MathProofs/OrderValueRareJointJetWitness.lean",
+      "sha256": "72d44c5194507256f2d507c4a67aeba287c3ebec1e717b7ee77ae37c9e18913a",
+      "imports": [
+        "MathProofs.OrderValueRareJointHiddenJet",
+        "MathProofs.OrderValueRareJointRevealedJet"
+      ]
+    },
+    "MathProofs.OrderValueRateSpreadJetActual": {
+      "path": "MathProofs/OrderValueRateSpreadJetActual.lean",
+      "sha256": "7621d952d67c0267853ef21e7a5a44b51c74ffe9d5f52a9a88c945c10f5f9e91",
+      "imports": [
+        "MathProofs.OrderValueRateSpreadJetFinal"
+      ]
+    },
+    "MathProofs.OrderValueRateSpreadJetFinal": {
+      "path": "MathProofs/OrderValueRateSpreadJetFinal.lean",
+      "sha256": "8728c8f1b31e501d5c129c02b1fb3cbe823f3dceec8c9171a4ddfb8c609e3a76",
+      "imports": [
+        "MathProofs.OrderValueRateSpreadHiddenJet",
+        "MathProofs.OrderValueRateSpreadRevealedJet",
+        "MathProofs.OrderValueRateEpigraph"
+      ]
+    },
+    "MathProofs.OrderValueRateSpreadHiddenJet": {
+      "path": "MathProofs/OrderValueRateSpreadHiddenJet.lean",
+      "sha256": "bf454fa04ec5ebbbcd850c1ade79e5dcfbf5068ca01908a4282e7b3f52d0dfc1",
+      "imports": [
+        "MathProofs.OrderValueRateJetStage",
+        "MathProofs.OrderValueFourOfferCompression"
+      ]
+    },
+    "MathProofs.OrderValueRateJetStage": {
+      "path": "MathProofs/OrderValueRateJetStage.lean",
+      "sha256": "d1ef234cf1baa1c1bae391391573992d0d53df0345e4e4ef47193f32823033b1",
+      "imports": [
+        "MathProofs.OrderValueTailSpreadJet"
+      ]
+    },
+    "MathProofs.OrderValueTailSpreadJet": {
+      "path": "MathProofs/OrderValueTailSpreadJet.lean",
+      "sha256": "2035599728accddf98fa6aa28f397eefca6bad261ede6b0a327074cce5a04f2a",
+      "imports": [
+        "MathProofs.OrderValueSpreadJetStage"
+      ]
+    },
+    "MathProofs.OrderValueSpreadJetStage": {
+      "path": "MathProofs/OrderValueSpreadJetStage.lean",
+      "sha256": "ac9916926a3be84fb0b558e3693bd90568aee822a4d277d7b73a05c8c1826b7e",
+      "imports": [
+        "MathProofs.OrderValueMixtureJetStage"
+      ]
+    },
+    "MathProofs.OrderValueMixtureJetStage": {
+      "path": "MathProofs/OrderValueMixtureJetStage.lean",
+      "sha256": "bab6155029844c8a6685b1c9d54783995a5aa1028353fe95c91c8dbda69ef3b3",
+      "imports": [
+        "MathProofs.OrderValueRareJointRatioWitness"
+      ]
+    },
+    "MathProofs.OrderValueRateSpreadRevealedJet": {
+      "path": "MathProofs/OrderValueRateSpreadRevealedJet.lean",
+      "sha256": "abfd094092a237be8e0a47b62ba9b388f4db3157aaa90b3f8724526fa8bf2947",
+      "imports": [
+        "MathProofs.OrderValueRateSpreadRevealedJet0",
+        "MathProofs.OrderValueRateSpreadRevealedJet1",
+        "MathProofs.OrderValueRateSpreadRevealedJet2",
+        "MathProofs.OrderValueRateSpreadRevealedJet3",
+        "MathProofs.OrderValueFourOfferCompression"
+      ]
+    },
+    "MathProofs.OrderValueRateSpreadRevealedJet0": {
+      "path": "MathProofs/OrderValueRateSpreadRevealedJet0.lean",
+      "sha256": "c2ba3f1db4175033e630e18db1948da0c5ce5b19eabd84027718d8f415df4c06",
+      "imports": [
+        "MathProofs.OrderValueRateJetStage"
+      ]
+    },
+    "MathProofs.OrderValueRateSpreadRevealedJet1": {
+      "path": "MathProofs/OrderValueRateSpreadRevealedJet1.lean",
+      "sha256": "17d41aa85625222d1dd2a021f566b35a76c966e1fc481c4a6b6b6ce646213f2c",
+      "imports": [
+        "MathProofs.OrderValueRateJetStage"
+      ]
+    },
+    "MathProofs.OrderValueRateSpreadRevealedJet2": {
+      "path": "MathProofs/OrderValueRateSpreadRevealedJet2.lean",
+      "sha256": "c497ea0a591dd27d81fc9918222f311d214b8e8d83897e0f5578198f01c892a8",
+      "imports": [
+        "MathProofs.OrderValueRateJetStage"
+      ]
+    },
+    "MathProofs.OrderValueRateSpreadRevealedJet3": {
+      "path": "MathProofs/OrderValueRateSpreadRevealedJet3.lean",
+      "sha256": "e657cb888003d42bf55315669b4d2a84c2da733b4bf2e79ad1a96d9661f6ee7e",
+      "imports": [
+        "MathProofs.OrderValueRateJetStage"
+      ]
+    },
+    "MathProofs.OrderValueRateEpigraph": {
+      "path": "MathProofs/OrderValueRateEpigraph.lean",
+      "sha256": "cba1680f747b6b5219106d382fcb1ad86414141aa010f81000ef0e0fc8d89add",
+      "imports": []
+    },
+    "MathProofs.OrderValueLowShiftJetActual": {
+      "path": "MathProofs/OrderValueLowShiftJetActual.lean",
+      "sha256": "1fdf3a8bd8149e965ef3123873923cfba4a34e1452db186911717ba0b75edaf3",
+      "imports": [
+        "MathProofs.OrderValueLowShiftJetFinal",
+        "MathProofs.OrderValueRateSpreadJetActual"
+      ]
+    },
+    "MathProofs.OrderValueLowShiftJetFinal": {
+      "path": "MathProofs/OrderValueLowShiftJetFinal.lean",
+      "sha256": "a59f88e57bd8399bad9ba988a336c94991c17ab5e9aa7542f6f3549d13a5a6a8",
+      "imports": [
+        "MathProofs.OrderValueLowShiftHiddenJet",
+        "MathProofs.OrderValueLowShiftRevealedJet",
+        "MathProofs.OrderValueLowShiftEpigraph"
+      ]
+    },
+    "MathProofs.OrderValueLowShiftHiddenJet": {
+      "path": "MathProofs/OrderValueLowShiftHiddenJet.lean",
+      "sha256": "950c8fb16b1c1bd9a3a2a53f065e083067f13e8c88ddce611c9799c47233ee05",
+      "imports": [
+        "MathProofs.OrderValueLowShiftStage",
+        "MathProofs.OrderValueFourOfferCompression"
+      ]
+    },
+    "MathProofs.OrderValueLowShiftStage": {
+      "path": "MathProofs/OrderValueLowShiftStage.lean",
+      "sha256": "32435770c73f717a6ebbcad78059201b2ab911ea22d9a10c5961268514c71db6",
+      "imports": [
+        "MathProofs.OrderValueRateJetStage"
+      ]
+    },
+    "MathProofs.OrderValueLowShiftRevealedJet": {
+      "path": "MathProofs/OrderValueLowShiftRevealedJet.lean",
+      "sha256": "129a2900e0af2a819bb6274dab819bff7bfabd0a4ab3ce64f94fbc1fa1775263",
+      "imports": [
+        "MathProofs.OrderValueLowShiftRevealedJet0",
+        "MathProofs.OrderValueLowShiftRevealedJet1",
+        "MathProofs.OrderValueLowShiftRevealedJet2",
+        "MathProofs.OrderValueLowShiftRevealedJet3",
+        "MathProofs.OrderValueFourOfferCompression"
+      ]
+    },
+    "MathProofs.OrderValueLowShiftRevealedJet0": {
+      "path": "MathProofs/OrderValueLowShiftRevealedJet0.lean",
+      "sha256": "87e6ff682fab480bca936182b07a03baa0449f3aa7b27a44a41fa445796b8ffd",
+      "imports": [
+        "MathProofs.OrderValueLowShiftStage"
+      ]
+    },
+    "MathProofs.OrderValueLowShiftRevealedJet1": {
+      "path": "MathProofs/OrderValueLowShiftRevealedJet1.lean",
+      "sha256": "33be690b425413aebe0d6c7583bac6bf2afea590c3678f1f31820142b99219ed",
+      "imports": [
+        "MathProofs.OrderValueLowShiftStage"
+      ]
+    },
+    "MathProofs.OrderValueLowShiftRevealedJet2": {
+      "path": "MathProofs/OrderValueLowShiftRevealedJet2.lean",
+      "sha256": "2f892705cb2b03f664dde7856cc73bbf2e362054a7b220c18dc02f65be18be4d",
+      "imports": [
+        "MathProofs.OrderValueLowShiftStage"
+      ]
+    },
+    "MathProofs.OrderValueLowShiftRevealedJet3": {
+      "path": "MathProofs/OrderValueLowShiftRevealedJet3.lean",
+      "sha256": "260cb2e95f2a65d47e1ce8a7603a09d491fce93048b1a538201b95e43a091945",
+      "imports": [
+        "MathProofs.OrderValueLowShiftStage"
+      ]
+    },
+    "MathProofs.OrderValueLowShiftEpigraph": {
+      "path": "MathProofs/OrderValueLowShiftEpigraph.lean",
+      "sha256": "9bad478dc0f5759dced879f9e3bbba6b2a7ef8f5f324a1650b277c7604dfed44",
+      "imports": []
+    },
+    "MathProofs.OrderValueUniformActual": {
+      "path": "MathProofs/OrderValueUniformActual.lean",
+      "sha256": "b9a2c6973b573c091d6b24c02c0f2fb5554d8efcf5f6b899132d3c7c660bde29",
+      "imports": [
+        "MathProofs.OrderValueUniformFourthRatio",
+        "MathProofs.OrderValueStagePanelLimit"
+      ]
+    },
+    "MathProofs.OrderValueUniformFourthRatio": {
+      "path": "MathProofs/OrderValueUniformFourthRatio.lean",
+      "sha256": "6173f2245b76899df85e1225243157c1bc7d52b17efba907b5494ce555103d36",
+      "imports": [
+        "MathProofs.OrderValueUniformFourthMargin"
+      ]
+    },
+    "MathProofs.OrderValueUniformFourthMargin": {
+      "path": "MathProofs/OrderValueUniformFourthMargin.lean",
+      "sha256": "5c53ff12d5c260d9dcbcdd16cf67db27540802cec61e6db1c1d1e0b8ad301f27",
+      "imports": [
+        "MathProofs.OrderValueUniformFourth",
+        "MathProofs.OrderValueFourthPanelError",
+        "MathProofs.OrderValueJointJetStage"
+      ]
+    },
+    "MathProofs.OrderValueUniformFourth": {
+      "path": "MathProofs/OrderValueUniformFourth.lean",
+      "sha256": "e8d6e322fc9d2c5f30a259d36ea951ba769a1d90e3c3522274f04b56a6b30d59",
+      "imports": [
+        "MathProofs.OrderValueFourOfferCompression"
+      ]
+    },
+    "MathProofs.OrderValueFourthPanelError": {
+      "path": "MathProofs/OrderValueFourthPanelError.lean",
+      "sha256": "b004a19cc35c2bedfc5fd517dce8618d3acbb8ba6348fb0f111bee7d4b184f2d",
+      "imports": [
+        "MathProofs.OrderValueFourOfferCompression"
+      ]
+    },
+    "MathProofs.OrderValueStagePanelLimit": {
+      "path": "MathProofs/OrderValueStagePanelLimit.lean",
+      "sha256": "224e5d270f7d93956fa9baf27588160dc1fbf09239d231a6d2ac5cfdb7c2b8e9",
+      "imports": [
+        "MathProofs.OrderValueUniformStageValidity"
+      ]
+    },
+    "MathProofs.OrderValueUniformStageValidity": {
+      "path": "MathProofs/OrderValueUniformStageValidity.lean",
+      "sha256": "c6802cbe9a9dbca9d44e0d1954af1744984d114c8b70c15bd17ec39ff5522b59",
+      "imports": [
+        "MathProofs.OrderValueLowShiftJetActual",
+        "MathProofs.OrderValueJointExcess"
+      ]
+    },
+    "MathProofs.OrderValueUniformSharpWitness": {
+      "path": "MathProofs/OrderValueUniformSharpWitness.lean",
+      "sha256": "f72539011045278a608e7e689500272375172351a2c90064d9ef64f88f1f2394",
+      "imports": [
+        "MathProofs.OrderValueLowShiftJetActual"
+      ]
+    },
+    "MathProofs.OrderValueNeighbourhoodResult": {
+      "path": "MathProofs/OrderValueNeighbourhoodResult.lean",
+      "sha256": "21077edb3beee51badd2f8cbbac83203dbf530a4f01a6820c8534b26c5bf6d8a",
+      "imports": [
+        "MathProofs.OrderValueNeighbourhoodGood",
+        "MathProofs.OrderValueKnotSequenceMargin",
+        "MathProofs.OrderValueFiniteTangentProfile",
+        "MathProofs.OrderValueFourAllPanelError"
+      ]
+    },
+    "MathProofs.OrderValueNeighbourhoodGood": {
+      "path": "MathProofs/OrderValueNeighbourhoodGood.lean",
+      "sha256": "75aebfa8ffe86560c4929bc732f4de5e0fa17813fe31bc1e7826f6405a24ed44",
+      "imports": [
+        "MathProofs.OrderValueNeighbourhoodGrid"
+      ]
+    },
+    "MathProofs.OrderValueNeighbourhoodGrid": {
+      "path": "MathProofs/OrderValueNeighbourhoodGrid.lean",
+      "sha256": "87f69bb5c2be1e82e42afd91f779c45cedfb755e61f635f1b5f15d43f8101875",
+      "imports": [
+        "MathProofs.OrderValueBaseGuards",
+        "MathProofs.OrderValueGridCluster",
+        "MathProofs.OrderValuePanelCloseBounded",
+        "MathProofs.OrderValueUniformSharpWitness",
+        "MathProofs.OrderValueKnotDirection"
+      ]
+    },
+    "MathProofs.OrderValueBaseGuards": {
+      "path": "MathProofs/OrderValueBaseGuards.lean",
+      "sha256": "5dc402e8a018d4798e2fdb1a59ef9de873c37ea0582caf6a2594dfc93fb7ff29",
+      "imports": [
+        "MathProofs.OrderValueBaseGrid"
+      ]
+    },
+    "MathProofs.OrderValueBaseGrid": {
+      "path": "MathProofs/OrderValueBaseGrid.lean",
+      "sha256": "e441295aff76f6c461973f7693920bc30d4d539fd25cf9ddc7ea7072011228c2",
+      "imports": [
+        "MathProofs.OrderValueUniformActual"
+      ]
+    },
+    "MathProofs.OrderValueGridCluster": {
+      "path": "MathProofs/OrderValueGridCluster.lean",
+      "sha256": "e60178ba0cfab1671106c0d068337ec1f13eb6dce96b5194ee28c48595301d4f",
+      "imports": [
+        "MathProofs.OrderValueClusterMass",
+        "MathProofs.OrderValueLabelledKnot"
+      ]
+    },
+    "MathProofs.OrderValueClusterMass": {
+      "path": "MathProofs/OrderValueClusterMass.lean",
+      "sha256": "fb26e0df9ec53dc56cff4307b121871524890c74ea1ae804589b2d1a2d6e1856",
+      "imports": [
+        "MathProofs.OrderValueCompactKnotTangent"
+      ]
+    },
+    "MathProofs.OrderValueCompactKnotTangent": {
+      "path": "MathProofs/OrderValueCompactKnotTangent.lean",
+      "sha256": "0e7b4b2e17b5dcb974ddfc3bf48d35c9aa10431f779cd266a7384bd35268ddcb",
+      "imports": [
+        "MathProofs.OrderValueKnotMixture",
+        "MathProofs.OrderValueLinearPanelCompression"
+      ]
+    },
+    "MathProofs.OrderValueKnotMixture": {
+      "path": "MathProofs/OrderValueKnotMixture.lean",
+      "sha256": "41605dbccbd5c22da5a2968119d848c5f02459003b55f7f7f8439b720e4c01f6",
+      "imports": [
+        "MathProofs.OrderValueThresholdInterpolation"
+      ]
+    },
+    "MathProofs.OrderValueThresholdInterpolation": {
+      "path": "MathProofs/OrderValueThresholdInterpolation.lean",
+      "sha256": "f9a4777bacfa8ef7d8d67dbb700b316ce665ac4a44cd1fb29057f9321a63d9a3",
+      "imports": [
+        "MathProofs.OrderValueBoundedExactPanel"
+      ]
+    },
+    "MathProofs.OrderValueBoundedExactPanel": {
+      "path": "MathProofs/OrderValueBoundedExactPanel.lean",
+      "sha256": "33f70116d086c947af66aab46f39cce2f078587afac443789a6f3df9614ea1dd",
+      "imports": [
+        "MathProofs.OrderValueRarePanelPartition"
+      ]
+    },
+    "MathProofs.OrderValueLabelledKnot": {
+      "path": "MathProofs/OrderValueLabelledKnot.lean",
+      "sha256": "f186a24859069a9184cad02d388726555d158a049436ed68c156de7640521ed8",
+      "imports": [
+        "MathProofs.OrderValueCompactKnotTangent"
+      ]
+    },
+    "MathProofs.OrderValuePanelCloseBounded": {
+      "path": "MathProofs/OrderValuePanelCloseBounded.lean",
+      "sha256": "76153871c3601e5d16476563605e83076ebfa77230c1567b70b1000a679c5e01",
+      "imports": [
+        "MathProofs.OrderValueFourOfferCompression"
+      ]
+    },
+    "MathProofs.OrderValueKnotDirection": {
+      "path": "MathProofs/OrderValueKnotDirection.lean",
+      "sha256": "985168c62bf36d230b3d90f0536d4653b6f36120ce5485bfbdcf694564c7b944",
+      "imports": [
+        "MathProofs.OrderValueFiniteDirection",
+        "MathProofs.OrderValueClusterDecomposition"
+      ]
+    },
+    "MathProofs.OrderValueFiniteDirection": {
+      "path": "MathProofs/OrderValueFiniteDirection.lean",
+      "sha256": "dc80aa1353cb20b9e365899539c288de0aa05fa3acee113071b1642f5defc870",
+      "imports": [
+        "MathProofs.OrderValueAbstractUniform",
+        "MathProofs.OrderValueFiniteStageTransfer",
+        "MathProofs.OrderValueFiniteCoordinateCompact"
+      ]
+    },
+    "MathProofs.OrderValueAbstractUniform": {
+      "path": "MathProofs/OrderValueAbstractUniform.lean",
+      "sha256": "a5bfe23e99a509bf14cba3ea53713a8aa2d6d38b2d5ef666d237da7314b0f4c4",
+      "imports": [
+        "MathProofs.OrderValueAbstractTangentStage",
+        "MathProofs.OrderValueUniformActual"
+      ]
+    },
+    "MathProofs.OrderValueAbstractTangentStage": {
+      "path": "MathProofs/OrderValueAbstractTangentStage.lean",
+      "sha256": "17b99aee6cc2830d60f43676aa5a3a370d2e98458b81aeb23fdc440483686374",
+      "imports": [
+        "MathProofs.OrderValueUniformStageValidity"
+      ]
+    },
+    "MathProofs.OrderValueFiniteStageTransfer": {
+      "path": "MathProofs/OrderValueFiniteStageTransfer.lean",
+      "sha256": "7bd2a77f21f5f138a9661a6a1ed4b2fad40544a5d2c255cce550aa168358d4b8",
+      "imports": [
+        "MathProofs.OrderValueFiniteShiftError",
+        "MathProofs.OrderValueFiniteTangentProfile",
+        "MathProofs.OrderValueScaledStageTransfer"
+      ]
+    },
+    "MathProofs.OrderValueFiniteShiftError": {
+      "path": "MathProofs/OrderValueFiniteShiftError.lean",
+      "sha256": "f37edda2aeb79f7d1e1e965c5dc5c6c3176a8bbda34f8e95f38e47f87e1e9cab",
+      "imports": [
+        "MathProofs.OrderValueUniformActual"
+      ]
+    },
+    "MathProofs.OrderValueFiniteTangentProfile": {
+      "path": "MathProofs/OrderValueFiniteTangentProfile.lean",
+      "sha256": "985ab2f648e9c835b562524214751d693b0a53d0f897a5a2ec0264f158790e7b",
+      "imports": [
+        "MathProofs.OrderValueUniformActual"
+      ]
+    },
+    "MathProofs.OrderValueScaledStageTransfer": {
+      "path": "MathProofs/OrderValueScaledStageTransfer.lean",
+      "sha256": "91fad68b449b0235b48ba48a32a39afc24e5f09d60f0bafac88a09a56595eb91",
+      "imports": [
+        "MathProofs.OrderValueUniformActual"
+      ]
+    },
+    "MathProofs.OrderValueFiniteCoordinateCompact": {
+      "path": "MathProofs/OrderValueFiniteCoordinateCompact.lean",
+      "sha256": "569147c63fdd2eb4e20839b8f505acea081ce4222838d776d1304ff4067cb3e9",
+      "imports": []
+    },
+    "MathProofs.OrderValueClusterDecomposition": {
+      "path": "MathProofs/OrderValueClusterDecomposition.lean",
+      "sha256": "1ee375629fc1e33b0921aa0d74c8bcd3be2681e87b64d71f6e734315c8dce08e",
+      "imports": [
+        "MathProofs.OrderValueFiniteShiftError",
+        "MathProofs.OrderValueFiniteTangentProfile"
+      ]
+    },
+    "MathProofs.OrderValueKnotSequenceMargin": {
+      "path": "MathProofs/OrderValueKnotSequenceMargin.lean",
+      "sha256": "b980c997120e434954ca810339676a5cb56bc4363697d75d69f3b6412a84f9b8",
+      "imports": [
+        "MathProofs.OrderValueKnotDirectionBound",
+        "MathProofs.OrderValueBoundedDirectionMargin"
+      ]
+    },
+    "MathProofs.OrderValueKnotDirectionBound": {
+      "path": "MathProofs/OrderValueKnotDirectionBound.lean",
+      "sha256": "1e74ba6d8d302f7216a64de8c6ae29b16487ada41b851712c9589d3fd1bfdfb5",
+      "imports": [
+        "MathProofs.OrderValueKnotDirection"
+      ]
+    },
+    "MathProofs.OrderValueBoundedDirectionMargin": {
+      "path": "MathProofs/OrderValueBoundedDirectionMargin.lean",
+      "sha256": "9af68fb612b7de9f9d3b2c7751701e335626acf6d91bb156e24c24714ca76da9",
+      "imports": [
+        "MathProofs.OrderValueDirectionSequenceMargin"
+      ]
+    },
+    "MathProofs.OrderValueDirectionSequenceMargin": {
+      "path": "MathProofs/OrderValueDirectionSequenceMargin.lean",
+      "sha256": "15b5dd6440691fc73b2765f087d1aaa72cbf1131dd23c7ed035cafc66518adcb",
+      "imports": [
+        "MathProofs.OrderValueCompactAbstractTransfer",
+        "MathProofs.OrderValueScaledValueTransfer"
+      ]
+    },
+    "MathProofs.OrderValueCompactAbstractTransfer": {
+      "path": "MathProofs/OrderValueCompactAbstractTransfer.lean",
+      "sha256": "e237eb012d8b33299973006f05626e313a92e396dc473712f77c18c440da7d46",
+      "imports": [
+        "MathProofs.OrderValueDirectionContinuity"
+      ]
+    },
+    "MathProofs.OrderValueDirectionContinuity": {
+      "path": "MathProofs/OrderValueDirectionContinuity.lean",
+      "sha256": "1019cf0626409dd2ade11925d33d9a52e43aeaf19eb368b68666a10745d9fae9",
+      "imports": [
+        "MathProofs.OrderValueFiniteDirection"
+      ]
+    },
+    "MathProofs.OrderValueScaledValueTransfer": {
+      "path": "MathProofs/OrderValueScaledValueTransfer.lean",
+      "sha256": "d3963ea4ad021a0d090591bb6df17b7b7ddff01e1167e36c3f9aaac041758fd9",
+      "imports": [
+        "MathProofs.OrderValueFourAllPanelError",
+        "MathProofs.OrderValueScaledStageTransfer"
+      ]
+    },
+    "MathProofs.OrderValueFourAllPanelError": {
+      "path": "MathProofs/OrderValueFourAllPanelError.lean",
+      "sha256": "e2347a2b22335e1b6b59a090e377c11b5cd250c9be94d707a02017e699341259",
+      "imports": [
+        "MathProofs.OrderValueFourOfferCompression"
+      ]
+    },
+    "MathProofs.OrderValueNeighbourhoodWitness": {
+      "path": "MathProofs/OrderValueNeighbourhoodWitness.lean",
+      "sha256": "13247780d8e1139fd3057c2a00b5d7eb3481275286298a906d706f7badae3000",
+      "imports": [
+        "MathProofs.OrderValueBaseGuards",
+        "MathProofs.OrderValueUniformSharpWitness"
+      ]
+    },
+    "MathProofs.OrderValueMovingNeighborhoodResult": {
+      "path": "MathProofs/OrderValueMovingNeighborhoodResult.lean",
+      "sha256": "25060613e93cc108104858dc026ca283a99a294fa3a1f8e0397551e8924ab2f6",
+      "imports": [
+        "MathProofs.OrderValueMovingMatch",
+        "MathProofs.OrderValueMovingModelMargin"
+      ]
+    },
+    "MathProofs.OrderValueMovingMatch": {
+      "path": "MathProofs/OrderValueMovingMatch.lean",
+      "sha256": "62fbeac515790b2541f06b5f95afb36bc70e7a9c2685061ffc7cb9c5c431ebfd",
+      "imports": [
+        "MathProofs.OrderValueMovingGood",
+        "MathProofs.OrderValueNeighbourhoodResult"
+      ]
+    },
+    "MathProofs.OrderValueMovingGood": {
+      "path": "MathProofs/OrderValueMovingGood.lean",
+      "sha256": "4c4ac84a7ba7d8943d0b35deba9a8842514498a97b2ce46202e1e471894d633d",
+      "imports": [
+        "MathProofs.OrderValueMovingGrid",
+        "MathProofs.OrderValueNeighbourhoodGood"
+      ]
+    },
+    "MathProofs.OrderValueMovingGrid": {
+      "path": "MathProofs/OrderValueMovingGrid.lean",
+      "sha256": "e129420ce824ecf7e8548e22b00aab1ab22178430292ae2a81ec43b304bc0e08",
+      "imports": [
+        "MathProofs.OrderValueMovingGuards",
+        "MathProofs.OrderValueMovingKnotDirection",
+        "MathProofs.OrderValueNeighbourhoodGrid"
+      ]
+    },
+    "MathProofs.OrderValueMovingGuards": {
+      "path": "MathProofs/OrderValueMovingGuards.lean",
+      "sha256": "845a6fdae35e1d12c063cad02790c20dfd3f6735a27cafa855786c5a8c346888",
+      "imports": [
+        "MathProofs.OrderValueMovingBase"
+      ]
+    },
+    "MathProofs.OrderValueMovingBase": {
+      "path": "MathProofs/OrderValueMovingBase.lean",
+      "sha256": "0cf179cb511aa599ad97c2627c7d7f7a15d7232686cf0251ec6e3ff998cfa34d",
+      "imports": [
+        "MathProofs.OrderValueBaseGuards"
+      ]
+    },
+    "MathProofs.OrderValueMovingKnotDirection": {
+      "path": "MathProofs/OrderValueMovingKnotDirection.lean",
+      "sha256": "fceae2936efa031dcaed34f3b88cb7f62a81d3f5a44c5eb5d8641bf163239739",
+      "imports": [
+        "MathProofs.OrderValueMovingBase",
+        "MathProofs.OrderValueKnotDirectionBound"
+      ]
+    },
+    "MathProofs.OrderValueMovingModelMargin": {
+      "path": "MathProofs/OrderValueMovingModelMargin.lean",
+      "sha256": "d5bf4f88d542c37f70d026e82f991808a2bcd01d19e1b02a32de452a9463dd4c",
+      "imports": [
+        "MathProofs.OrderValueMovingJetTable",
+        "MathProofs.OrderValueFixedPanelSequence"
+      ]
+    },
+    "MathProofs.OrderValueMovingJetTable": {
+      "path": "MathProofs/OrderValueMovingJetTable.lean",
+      "sha256": "4aa70af27027d9a18dcda8ad0a496a086ff5169c2c8410fb1af1e64087006ec7",
+      "imports": [
+        "MathProofs.OrderValueMovingStageJet"
+      ]
+    },
+    "MathProofs.OrderValueMovingStageJet": {
+      "path": "MathProofs/OrderValueMovingStageJet.lean",
+      "sha256": "4214c69e8c4bf2bcb77f6f59c0235f3011ce7c2660749dcb4b21cc2dbf89cd8a",
+      "imports": [
+        "MathProofs.OrderValueCenteredShift",
+        "MathProofs.OrderValueMovingKnotDirection"
+      ]
+    },
+    "MathProofs.OrderValueCenteredShift": {
+      "path": "MathProofs/OrderValueCenteredShift.lean",
+      "sha256": "062f0a9f8961455ca0c80a711371d84775273c7788c1730e4c2b120a48d8efc8",
+      "imports": [
+        "MathProofs.OrderValueCenteredJet"
+      ]
+    },
+    "MathProofs.OrderValueCenteredJet": {
+      "path": "MathProofs/OrderValueCenteredJet.lean",
+      "sha256": "6983c366c7c276c16662b778f3fb93d6cbde79eaff9740bd295f2f31d683d83b",
+      "imports": [
+        "MathProofs.OrderValueDirectionSequenceMargin"
+      ]
+    },
+    "MathProofs.OrderValueFixedPanelSequence": {
+      "path": "MathProofs/OrderValueFixedPanelSequence.lean",
+      "sha256": "f1a33c59fd0d05d5ed4714098f3f3549105a4dc9b31109cc8f1d2ca4781f6085",
+      "imports": [
+        "MathProofs.OrderValueCompactPanelBounds",
+        "MathProofs.OrderValueMovingStageJet",
+        "MathProofs.OrderValueMovingStar"
+      ]
+    },
+    "MathProofs.OrderValueCompactPanelBounds": {
+      "path": "MathProofs/OrderValueCompactPanelBounds.lean",
+      "sha256": "3274ae0613d6a1776db80f6eae4089f31e13d18b7f3a7dfc1076b1f0e1e35487",
+      "imports": [
+        "MathProofs.OrderValueNeighbourhoodResult"
+      ]
+    },
+    "MathProofs.OrderValueMovingStar": {
+      "path": "MathProofs/OrderValueMovingStar.lean",
+      "sha256": "269a20eebbdab475982025d43cd2569b063a818d7372432d5f5d889a2bbb90e8",
+      "imports": [
+        "MathProofs.OrderValueMovingBase"
+      ]
+    },
+    "MathProofs.OrderValueSmallFourthDeletion": {
+      "path": "MathProofs/OrderValueSmallFourthDeletion.lean",
+      "sha256": "b7c3d58355d44a59a01f3daaddb8fccac5c64ca28cd46eac0b39ce201306090a",
+      "imports": [
+        "MathProofs.OrderValueNeighbourhoodResult"
+      ]
+    }
+  }
+}
