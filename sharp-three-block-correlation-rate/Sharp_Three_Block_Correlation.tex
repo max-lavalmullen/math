@@ -1,0 +1,219 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\title{The Sharp First-Order Improvement for\\Three-Block Pairwise-Independent Coverage}
+\author{Maximilien Laval-Mullen (project lead)\\Research and formalization with an OpenAI assistant}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the normalized coverage instance on three equal blocks of size $\ell$, with
+membership marginals $1/3$, let $V_\ell$ be the optimum under pairwise
+independence. We prove
+\[
+V_\ell=\frac{19}{27}+\frac{49}{486\ell}+O(\ell^{-2}).
+\]
+The coefficient is sharp. A quadratic majorant of the centered cubic establishes
+an upper bound for every admissible law; an explicit mixture of six
+relabeling orbits realizes the matching first-order gain. Restriction transfers
+the construction from multiples of $21$ to every block size. The unrestricted
+optimum is one, so this gives a precise first-order correction to the
+correlation gap of this particular family, not a bound for all submodular
+functions of a given dimension.
+\end{abstract}
+
+\section{Statement}
+The block-coverage family is due to Ramachandra~\cite{rama}: the ground set is
+$[m]\times[\ell]$, and a feature chooses one element from every block. Normalize
+the feature count so that full coverage has value one. If $U_i$ is the
+fraction of block $i$ selected, the normalized coverage is
+\[
+F(U)=1-\prod_{i=1}^m(1-U_i).
+\]
+For $m=3$ and common marginal $p=1/3$, the independent value is $19/27$,
+and unrestricted dependence can attain one by selecting a uniformly random
+whole block. We study the exact first-order behavior of the restricted
+optimum $V_\ell=\sup_Q \E_Q F$, where $Q$ ranges over all pairwise-independent
+membership laws at this marginal.
+\begin{theorem}
+For every integer $\ell\ge1$, put $L=21(\lfloor\ell/21\rfloor+1)$. Then
+\[
+\frac{19}{27}+\frac{49}{486 L}-\frac{7}{162L^2}
+\ \le V_\ell\ \le \frac{19}{27}+\frac{49}{486\ell}.
+\tag{1}
+\]
+When $\ell$ is a positive multiple of $21$, $L$ in the lower bound may be
+replaced by $\ell$. In particular,
+\[
+\frac{49}{486}-\frac{175}{81\ell}
+\le \ell\left(V_\ell-\frac{19}{27}\right)\le \frac{49}{486},
+\qquad
+\lim_{\ell\to\infty}\ell\left(V_\ell-\frac{19}{27}\right)=\frac{49}{486}.
+\tag{2}
+\]
+\end{theorem}
+The earlier finite uniform block estimate~\cite{previous} bounds the improvement
+above the product value by $2/(9\ell)$ in this case. Here the exact leading
+coefficient is less than half that general upper bound. Ramachandra's
+result concerns both block dimensions tending to infinity; our theorem
+fixes the number of blocks and resolves this first-order correction. The
+symmetry-reduced quadratic dual principle in~\cite{rama} motivates the
+majorant below.
+
+\section{An elementary sharp cubic majorant}
+Write $x_i=U_i-1/3$. Every $x_i$ lies in $[-1/3,2/3]$, and pairwise independence
+gives
+\[
+\E x_i=0,\qquad \E x_i^2=\frac{2}{9\ell},\qquad
+\E x_ix_j=0\quad (i\ne j).
+\]
+Expanding $F$ at $(1/3,1/3,1/3)$ and taking expectations leaves exactly
+\[
+\E F=\frac{19}{27}+\E x_1x_2x_3.\tag{3}
+\]
+\begin{lemma}
+For $x,y,z\in[-1/3,2/3]$,
+\[
+xyz\le A(x^2+y^2+z^2)+B(xy+yz+zx),
+\quad A=\frac{49}{324},\quad B=\frac{23}{324}.
+\tag{4}
+\]
+\end{lemma}
+\begin{proof}
+Let $P$ denote the right side minus $xyz$. The expression is symmetric. If
+all coordinates are less than $-25/108$, they are negative and each
+quadratic term and $-xyz$ is nonnegative. Otherwise relabel so that
+$z\ge-25/108$ and let $t=(x+y)/2$. The exact identity
+\[
+P(x,y,z)-P(t,t,z)=\frac{z+25/108}{4}(x-y)^2
+\]
+reduces the problem to $P(t,t,z)$. For $t\le 50/81$, complete the square:
+\[
+4AP(t,t,z)=(2Az+2Bt-t^2)^2+
+\frac{t^2(3t+1)(50-81t)}{243}\ge0.
+\]
+For $50/81\le t\le2/3$, use
+\[
+P(t,t,z)-P(t,t,2/3)
+=(2/3-z)\{t^2-2Bt-A(z+2/3)\}\ge0.
+\]
+Indeed $t^2-2Bt$ is increasing on this interval, and its value at
+$50/81$ exceeds $4A/3$ by $602/6561$. Finally
+\[
+P(t,t,2/3)=\frac{(2-3t)(285t+98)}{2916}\ge0.
+\]
+This proves (4). Equality holds at the origin and at $(2/3,2/3,2/3)$.\\
+It also holds at permutations of $(11/21,-1/3,-1/3)$.
+\end{proof}
+Taking expectations in (4), then using (3), gives
+$\E F\le19/27+3A\,2/(9\ell)=19/27+49/(486\ell)$.
+
+\section{Exact finite witness}
+Let $L=21n$ for a positive integer $n$. An orbit specifies counts in the three
+blocks, followed by independent uniformly random relabelings within each block.
+For constants
+\[
+\begin{aligned}
+w&=\frac{49}{54L}, & b&=\frac{7(5L+3)}{108L(2L+3)},\\
+c&=\frac{7L}{54(2L+3)}, & d&=\frac{101L-105}{108L},
+\end{aligned}
+\]
+choose the following orbit mixture. The first row means that each location
+of the nonzero count has probability $w/3$.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Block counts & Total weight & Occupancy pattern\\
+\midrule
+Permutations of $(18n,0,0)$ & $w$ & $(6/7,0,0)$\\
+$(21n,21n,21n)$ & $b$ & $(1,1,1)$\\
+$(7n-1,7n-1,7n-1)$ & $c$ & $(r,r,r)$\\
+$(7n,7n,7n)$ & $d$ & $(1/3,1/3,1/3)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $r=1/3-1/L$. All weights are nonnegative and sum to one. Direct algebra
+gives the exact identities
+\[
+\begin{aligned}
+(w/3)(6/7)+b+cr+d/3&=1/3,\\
+(w/3)(6/7)^2+b+cr^2+d/9&=1/9+2/(9L),\\
+b+cr^2+d/9&=1/9.
+\end{aligned}
+\tag{5}
+\]
+These are respectively the first, diagonal second and cross second moments of
+the occupancy fractions.
+
+We explain why these three moments certify pairwise independence of
+\emph{actual membership bits}. Conditional on an orbit with fixed counts, the
+marginal of a bit in block $i$ is $U_i$. Two distinct bits within the same
+block have joint success probability
+$(L U_i^2-U_i)/(L-1)$: the pair is sampled without replacement from that
+block. Bits in distinct blocks have joint success probability $U_iU_j$ because
+the within-block relabelings are independent. Using (5) gives a first
+moment of $1/3$ and a joint success probability of $1/9$ for every distinct
+pair. For binary bits these moments characterize pairwise independence.
+
+The value of the mixture is, exactly,
+\[
+ w(6/7)+b+c\{1-(1-r)^3\}+d(19/27)
+ =\frac{19}{27}+\frac{49}{486L}-\frac{7}{162L^2}.
+\tag{6}
+\]
+Thus (6) supplies an explicit admissible law at every positive multiple of
+$21$. The rare one-active and full-coverage orbits occupy the two nonzero
+equality configurations of (4), up to relabeling, and the balanced bulk
+uses an adjacent integer occupancy to meet the moments exactly.
+
+\section{All block sizes and the sharp limit}
+For an arbitrary positive $\ell$, choose the next strictly larger multiple
+$L=21(\lfloor\ell/21\rfloor+1)$. Restrict the witness to any fixed
+$\ell$ elements of each block. Pairwise independence and marginals are
+preserved on restriction.
+
+Within each full-size block the witness is invariant under relabeling, so
+every feature choosing one element from each block has the same expected
+hit indicator, namely the original normalized coverage expectation. The
+restricted objective averages a subset of those same features. Hence the
+expected coverage is unchanged even though individual occupancy fractions
+need not be unchanged. This supplies the lower bound in (1). Combining it
+with the upper bound and $\ell\le L\le\ell+21$ gives
+\[
+\begin{aligned}
+0&\le\frac{49}{486}-\ell(V_\ell-19/27)\\
+ &\le\frac{49}{486}\frac{L-\ell}{L}
+       +\frac{7}{162}\frac{\ell}{L^2}
+ \le\frac{175}{81\ell}.
+\end{aligned}
+\]
+Both the sharp limit and the stated expansion follow. Since the unrestricted
+optimum is one, the corresponding correlation gap is $1/V_\ell$.
+The reciprocal correction satisfies
+\[\lim_{\ell\to\infty}\ell(27/19-1/V_\ell)=147/722,\]
+by the identity $\ell(27/19-1/V_\ell)=\ell(V_\ell-19/27)/((19/27)V_\ell)$ and (2).
+The exact finite optimum and the sharp second-order coefficient are not
+claimed.
+
+\section*{Formal verification and scope}
+The associated Lean 4 source checks the actual pairwise-independent finite
+membership laws, the orbit construction via permutations, the exact weights
+and moment identities, the cubic pointwise inequality, the upper bound,
+restriction, the two-sided bounds and the sharp scaled limit. The supplemental
+rational-arithmetic checker is independent of the Lean proof. This is
+AI-assisted independent mathematical research directed by Maximilien
+Laval-Mullen, not an externally peer-reviewed publication.
+\begin{thebibliography}{9}
+\bibitem{rama} A. Ramachandra, \emph{Dimension Dependent Correlation Gap
+Bounds under Restricted Independence}, arXiv:2609.02659, 2026.
+\url{https://arxiv.org/abs/2609.02659}.
+\bibitem{previous} M. Laval-Mullen (project lead), with an OpenAI assistant,
+\emph{A Nonasymptotic and Uniform Pairwise-Independent Correlation Bound for
+Block Coverage}, 2026.
+\url{https://github.com/max-lavalmullen/math/tree/03a1f95bc8a6cd8bee2be5b8effae4619609e967/finite-block-correlation-rate}.
+\end{thebibliography}
+\end{document}

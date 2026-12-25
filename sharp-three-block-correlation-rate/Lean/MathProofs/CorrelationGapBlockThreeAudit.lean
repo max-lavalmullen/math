@@ -1,0 +1,41 @@
+import MathProofs.CorrelationGapBlockThreeSharp
+import MathProofs.CorrelationGapBlockThreeUpper
+import MathProofs.CorrelationGapBlockOrbit
+import MathProofs.CorrelationGapBlockOrbitPairs
+import MathProofs.CorrelationGapBlockMixture
+import MathProofs.CorrelationGapBlockThreeWeights
+import MathProofs.CorrelationGapBlockThreeWitness
+import MathProofs.CorrelationGapBlockOrbitRestriction
+import MathProofs.CorrelationGapBlockThreeLimit
+import MathProofs.CorrelationGapBlockThreeRatio
+#print axioms MathProofs.CorrelationGapBlockThreeSharp.cubic_majorant
+#print axioms MathProofs.CorrelationGapBlock.coverage_third_expect
+#print axioms MathProofs.CorrelationGapBlock.three_block_sharp_upper
+#print axioms MathProofs.CorrelationGapBlock.orbit_invariant_expect
+#print axioms MathProofs.CorrelationGapBlock.orbit_marginal
+#print axioms MathProofs.CorrelationGapBlock.orbit_coverage
+#print axioms MathProofs.CorrelationGapBlock.orbit_pair_cross
+#print axioms MathProofs.CorrelationGapBlock.orbit_pair_within
+#print axioms MathProofs.CorrelationGapBlock.mixture_PI
+#print axioms MathProofs.CorrelationGapBlock.occupancy_countSeed
+#print axioms MathProofs.CorrelationGapBlockThreeSharp.weight_mass
+#print axioms MathProofs.CorrelationGapBlockThreeSharp.weight_first
+#print axioms MathProofs.CorrelationGapBlockThreeSharp.weight_second
+#print axioms MathProofs.CorrelationGapBlockThreeSharp.weight_cross
+#print axioms MathProofs.CorrelationGapBlockThreeSharp.weight_coverage
+#print axioms MathProofs.CorrelationGapBlock.threeWitness_PI
+#print axioms MathProofs.CorrelationGapBlock.threeWitness_coverage
+#print axioms MathProofs.CorrelationGapBlock.orbit_feature
+#print axioms MathProofs.CorrelationGapBlock.mixture_restriction_coverage
+#print axioms MathProofs.CorrelationGapBlock.threeWitness_restricted
+#print axioms MathProofs.CorrelationGapBlock.threeOpt_bounds
+#print axioms MathProofs.CorrelationGapBlock.threeOpt_multiples_bounds
+#print axioms MathProofs.CorrelationGapBlock.threeOpt_scaled_bounds
+#print axioms MathProofs.CorrelationGapBlock.threeOpt_sharp_limit
+#print axioms MathProofs.CorrelationGapBlock.threeOpt_tendsto
+#print axioms MathProofs.CorrelationGapBlock.threeCorrelationRatio_limit
+#print axioms MathProofs.CorrelationGapBlock.block_coverage_admissible
+#print axioms MathProofs.CorrelationGapBlock.blockLaw_marginals
+#print axioms MathProofs.CorrelationGapBlock.blockLaw_coverage_one
+#print axioms MathProofs.CorrelationGapBlock.coverage_le_one
+#print axioms MathProofs.CorrelationGapBlock.product_block_coverage
