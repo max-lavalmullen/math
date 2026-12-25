@@ -6,6 +6,7 @@ Welcome to my collection of mathematical proofs and research notes. Each problem
 
 ### Optimal stopping and order information
 
+- **[Two-Level Sure-Offer Rigidity at the Sharp Fourth Order in Hidden Random Order](./two-level-sure-offer-rigidity/)** — [PDF](./two-level-sure-offer-rigidity/Two_Level_Sure_Offer_Rigidity.pdf) · [LaTeX](./two-level-sure-offer-rigidity/Two_Level_Sure_Offer_Rigidity.tex) · [Lean](./two-level-sure-offer-rigidity/Lean/)
 - **[Binary Population Rigidity at the Sharp Fourth Order in Hidden Random Order](./binary-population-rigidity/)** — [PDF](./binary-population-rigidity/Binary_Population_Rigidity.pdf) · [LaTeX](./binary-population-rigidity/Binary_Population_Rigidity.tex) · [Lean](./binary-population-rigidity/Lean/)
 - **[The Exponential Rank Profile and Crossing Shift of Fourth-Order-Sharp Hidden-Order Stopping Panels](./exponential-rank-profile-crossing-shift/)** — [PDF](./exponential-rank-profile-crossing-shift/Exponential_Rank_Profile_and_Crossing_Shift.pdf) · [LaTeX](./exponential-rank-profile-crossing-shift/Exponential_Rank_Profile_and_Crossing_Shift.tex) · [Lean](./exponential-rank-profile-crossing-shift/Lean/)
 - **[Multiblock Certificates for the Sharp Price of Hidden Random Order](./multiblock-sharp-active-cardinalities/)** — [PDF](./multiblock-sharp-active-cardinalities/Multiblock_Hidden_Order.pdf) · [LaTeX](./multiblock-sharp-active-cardinalities/Multiblock_Hidden_Order.tex) · [Lean](./multiblock-sharp-active-cardinalities/Lean/)

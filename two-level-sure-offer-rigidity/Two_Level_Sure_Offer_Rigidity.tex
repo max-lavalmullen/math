@@ -1,0 +1,92 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.78in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\1}{\mathbf 1}
+\title{Two-Level Sure-Offer Rigidity at the Sharp Fourth Order in Hidden Random Order}
+\author{Maximilien Laval-Mullen (project lead)\\Research and formalization with an OpenAI assistant}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We transfer the sharp fourth-order binary stage-surplus structure to the actual heterogeneous sure offers. The physical low level, upper-level displacement, mesoscopic number of high labels, and normalized absolute mass of the binary approximation are all determined along every sharp sequence. An exact finite perturbation estimate and the vanishing truncated-mean defect make the stage-surplus transformation uniformly invertible at the required asymptotic scale. This is a necessary structure theorem for arbitrary nonnegative integrable one-random-offer panels, not a restriction to two-level inputs.
+\end{abstract}
+
+\section{Result}
+Use the one-random-offer model of \cite{fourth,binary}. A uniformly random labelled order of one integrable nonnegative random offer $X$ and finitely many nonnegative deterministic offers arrives sequentially. The optimal stopping values are $H$ and $R$ with respectively hidden and pre-announced permutation, without knowing realized random values in either regime. Write $F(c)=\E\max(X,c)$, $\mu=F(0)$ and let $B$ be the distinguished largest sure offer. The active population $A$ consists of the other sure labels with $F(c_i)\ge B$. Set
+\[
+ m=|A|,\quad u=m^{-1/4},\quad b=\sqrt{2/5},\quad \alpha=\sqrt b,
+ \quad d=m^{-1}\sum_{i\in A}(B-\max(c_i,\mu)).
+\]
+Suppose $m\to\infty$, eventually $R>0$, and the fourth coefficient
+\[
+ C_4=\frac{2/5-m(1-H/R)-(2b/5)u^2-(4/(5\alpha))u^3}{u^4}
+ \longrightarrow-12/25.
+\]
+Define physical lower level $L=B-\mu$, upper displacement $K=\max_{i\in A}c_i-L$, and $w_i=(c_i-L)/K$ when $K>0$.
+\begin{theorem}[Physical two-level rigidity]
+Under these assumptions, eventually $d,K>0$ and $0\le w_i\le1$ for every active label. Moreover
+\begin{align*}
+ \frac{\mu/d-1}{u^3}&\to1/\alpha,&
+ \frac{B/d-2}{u^3}&\to2/\alpha,&
+ \frac{L/d-1}{u^3}&\to1/\alpha,&\quad
+ \frac{K}{d u^2}&\to1/b.
+\end{align*}
+For each fixed $0<\theta<1$,
+\[
+ \frac{m^{-1}\sum_i w_i}{u}\to\alpha,
+ \qquad \frac{|\{i:c_i>L+\theta K\}|}{mu}\to\alpha,
+ \qquad
+ \frac1{mu}\sum_i|w_i-\1_{\{c_i>L+\theta K\}}|\to0.
+\]
+Hence the physical sure amounts are asymptotically concentrated at the two moving levels $L$ and $L+K$, with $\alpha m^{3/4}+o(m^{3/4})$ high labels in the stated normalized mass sense. This does not claim that every individual label has negligible deviation, that the random law is unique, or that these conditions suffice for sharpness.
+\end{theorem}
+\section{The uniform physical perturbation}
+Let $s_i=F(c_i)-B$ and $M=\max_i s_i$, $z_i=s_i/M$. Define $D(x)=\mu+x-F(x)=\E\min(X,x)$ for $x\ge0$. Compare the physical offsets $a_i=c_i-L$ to the stage surpluses:
+\[
+ a_i=s_i+D(c_i),\qquad K=M+D(\max_i c_i).
+\]
+The identities use monotonicity of $F$. Thus $a_i\ge s_i\ge0$, $K\ge M>0$ eventually. The fourth-order physical slack theorem \cite{slacks} gives $mD(d)/d\to0$. Its base bound, together with the prior scalar surplus limits, gives $B\le3d$ eventually, and $d\le B$ is immediate from the definition. Since $0\le c_i\le B$, monotonicity of $D$ and $\min(X,B)\le3\min(X,d)$ imply
+\[
+ 0\le D(c_i)\le D(B)\le3D(d)=:E.
+\]
+The same bound holds at the maximum active label. The finite estimate
+\[
+ \left|\frac{a_i}{K}-\frac{s_i}{M}\right|
+ =\left|\frac{a_i-s_i}{K}-\frac{s_i}{M}\frac{K-M}{K}\right|
+ \le \frac E K\le \frac E M
+\]
+follows because both terms being subtracted lie in $[0,E/K]$. The earlier scalar limit $M/(d u^2)\to1/b$ yields
+\[
+ \frac{E}{Mu}=\frac{(mE/d)u}{M/(d u^2)}\to0,\qquad K/M\to1.
+\]
+This proves the upper displacement limit and uniform $|w_i-z_i|=o(u)$. The sharp third-order sure-amount identities, applicable since fourth-order sharpness implies third-order sharpness, give the two individual expansions of $B$ and $\mu$. Subtraction gives the low level expansion stated in the theorem.
+\section{Transferring the population theorem}
+By \cite{binary}, the stage population satisfies
+\[
+ \frac{m^{-1}\sum_i z_i}{u}\to\alpha,\qquad
+ \frac{|\{i:z_i>\theta\}|}{mu}\to\alpha
+ \quad(0<\theta<1).
+\]
+The first limit transfers by the uniform absolute error bound $o(u)$. For any $\delta>0$ with $0<\theta-\delta<\theta+\delta<1$, eventually
+\[
+ \{z_i>\theta+\delta\}\subseteq\{w_i>\theta\}\subseteq\{z_i>\theta-\delta\}.
+\]
+The upper and lower counts have the same normalized limit, so the physical level count does too. As before, for $\theta<\eta<1$ and $w\in[0,1]$,
+\[
+ |w-\1_{\{w>\theta\}}|\le w+\1_{\{w>\theta\}}-2\eta\1_{\{w>\eta\}}.
+\]
+Averaging and dividing by $u$, the upper bound converges to $2\alpha(1-\eta)$. Taking $\eta\uparrow1$ proves the final absolute-mass statement. The theorem follows.
+\hfill$\square$
+
+\section*{Formal verification and scope}
+The associated Lean 4 project verifies finite normalized perturbation, its actual stage-defect specialization, robustness of all normalized level counts and mean absolute mass, sharp physical scales and the sharp low-level location. The actual statements are the two theorems below:\par\smallskip\noindent\texttt{actual\_fourth\_sharp\_sure\_amount\_rigidity}\par\noindent\texttt{actual\_fourth\_sharp\_sure\_level\_location}\par\smallskip This is AI-assisted independent mathematical research commissioned and directed by Maximilien Laval-Mullen, not an externally peer-reviewed publication.
+\begin{thebibliography}{9}
+\bibitem{fourth} M. Laval-Mullen (project lead), Research with an OpenAI assistant, \emph{The Sharp Fourth-Order Price of Hidden Random Order}, 2026. \url{https://github.com/max-lavalmullen/math/tree/main/sharp-fourth-order-hidden-order}.
+\bibitem{slacks} M. Laval-Mullen (project lead), Research with an OpenAI assistant, \emph{Fourth-Order Rigidity and Inactive-Offer Neutrality in Hidden Random Order}, 2026. \url{https://github.com/max-lavalmullen/math/tree/main/fourth-order-rigidity-inactive-offers}.
+\bibitem{binary} M. Laval-Mullen (project lead), Research with an OpenAI assistant, \emph{Binary Population Rigidity at the Sharp Fourth Order in Hidden Random Order}, 2026. \url{https://github.com/max-lavalmullen/math/tree/main/binary-population-rigidity}.
+\end{thebibliography}
+\end{document}
