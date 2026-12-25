@@ -1,0 +1,148 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.82in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pp}[1]{(#1)_+}
+\title{The Sharp Fourth-Order Price of Hidden Random Order}
+\author{Maximilien Laval-Mullen (project lead)\\Research and formalization with an OpenAI assistant}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We establish the sharp fourth-order asymptotic price of not knowing the arrival permutation in a stopping problem with one arbitrary nonnegative integrable random offer and heterogeneous sure offers. If $m$ counts active sure labels below a distinguished largest sure amount, the supremum of $m(1-H/R)$ is $2/5-(2b/5)m^{-1/2}-(4/(5\alpha))m^{-3/4}+(12/25)m^{-1}+o(m^{-1})$, where $b=\sqrt{2/5}$ and $\alpha=\sqrt b$. The lower bound on the fourth-order cost holds for arbitrary changing laws and sure-offer populations, without a rate assumption on their approach to the leading optimal scales. A two-level family attains the coefficient. The new ingredient is a late-rank-normalized finite-population layer comparison and a discrete triangular deficit estimate that retains the constant-order transient. The result is kernel-verified in Lean 4.
+\end{abstract}
+
+\section{Model and result}
+An independent uniform permutation of a finite collection of labelled offers is sampled. Exactly one offer is a nonnegative integrable random variable $X$; the others are nonnegative constants. A decision maker observes the offers sequentially, including their labels, and may irrevocably accept one, with zero payoff if none is accepted. Let $H$ and $R$ be the optimal expected stopping payoffs with the permutation hidden and revealed before observation, respectively. The realization of $X$ is not revealed in advance in either model. This is a comparison of order information, distinct from prophet-secretary competitiveness against an omniscient prophet \cite{secretary}.
+
+Write $B$ for a distinguished largest sure amount, $F(c)=\E\max(X,c)$, and call another sure label active if its amount $c$ satisfies $F(c)\ge B$. Let $m$ be the number of such labels, counting repeated amounts with multiplicity. There may be any number of inactive labels. Assume $R>0$ and set
+\[
+ u=m^{-1/4},\quad b=\sqrt{2/5},\quad \alpha=\sqrt b,\qquad
+ \mathcal C_4=\frac{2/5-m(1-H/R)-(2b/5)u^2-(4/(5\alpha))u^3}{u^4}.
+\]
+\begin{theorem}[Universal fourth-order coefficient]\label{main}
+Along every sequence of such panels with $m\to\infty$,
+\[
+ \liminf \mathcal C_4\ge -12/25.
+\]
+There is a sequence of panels with every sufficiently large integer active count $m$ for which $\mathcal C_4\to-12/25$. Consequently, if $L_m$ is the supremum of $m(1-H/R)$ over all the panels just described with active count $m$, then
+\[
+ L_m=\frac25-\frac{2b}{5\sqrt m}-\frac{4}{5\alpha m^{3/4}}+\frac{12}{25m}+o(m^{-1}).
+\]
+\end{theorem}
+The matching family uses one two-point law and two levels of active sure offers; the universal bound does not assume these restrictions. In particular, Theorem \ref{main} does not concern panels with multiple nonconstant offers. The exact third-order price and rigidity are established in \cite{third,rigidity}; the explicit shifted matching family is given in \cite{witness}.
+
+\section{The finite-population comparison}
+For a set of $m$ nonnegative numbers $z_i$, let $Y=m^{-1}\sum_i z_i$ and $P=\E\max_{i\in S_t}z_i$, where $S_r$ is a uniform subset of size $r$. We use the convention that a maximum of an empty subset is zero.
+\begin{lemma}[Late-rank-normalized layer bound]\label{layer}
+For $P>0$, $j<m$, and integers $1\le n$, $2n\le t\le m$,
+\[
+ \E\max_{i\in S_j}z_i\le P\left[1-(1-Y/P)^j+
+ \frac{j(j-1)}{2n^2}+\frac{j^2}{m-j}\right].
+\]
+\end{lemma}
+\begin{proof}
+Write the population by its positive layers of heights $d_\ell$ and marked fractions $q_\ell$. If $f_r(q)$ is the hypergeometric probability of hitting a marked element in $r$ draws, the rank maximum is $\sum d_\ell f_r(q_\ell)$ and the mean is $\sum d_\ell q_\ell$. Put $h_r(q)=1-(1-q)^r$.
+The product expression for hypergeometric misses gives
+\[
+ h_r(q)\le f_r(q)\le h_r(q)+qr^2/(m-r)\quad(r<m).
+\]
+For $f=f_t(q)$ we have $q\le f\le1$ and $f\ge h_{2n}(q)$. Set $x=q/f$. Since $h_{2n}(q)\ge nq(1-q)^n$, we have $x^2(1-f)\le 1/n^2$. The geometric sum identity for $h_j$ and the Lipschitz bound for powers on $[0,1]$ give
+\[
+ h_j(q)/f-h_j(x)\le x(x-q)j(j-1)/2
+ \le j(j-1)/(2n^2).
+\]
+Thus $f_j(q)/f_t(q)\le h_j(q/f_t(q))+j(j-1)/(2n^2)+j^2/(m-j)$.
+Multiply by the layer weights $d_\ell f_t(q_\ell)/P$, which sum to one. The weighted mean of $q_\ell/f_t(q_\ell)$ equals $Y/P$. Concavity of $h_j$ and Jensen's inequality give the assertion. This proof includes arbitrarily small marked fractions and requires no bound on the largest layer height relative to $P$.
+\end{proof}
+
+\section{Reduction of actual panels}
+We first consider a sequence which is sharp to third order. Put $w=1/u$, $\delta=w^2[2/5-m(1-H/R)]$. The hypothesis is
+\[
+ \delta\to2b/5,\qquad w(\delta-2b/5)\to4/(5\alpha).
+\]
+The exact third-order certificate and linked rank recurrences of \cite{third,rigidity} may be applied to the active labels: deletion of inactive labels leaves the revealed value unchanged and cannot increase the hidden value. The original price is therefore no larger than the pruned price.
+
+Here are the normalized quantities from that certificate. Write $d>0$ for the average continuation deficit $\E_i[B-\max(c_i,F(0))]$ over the active set, $y_i=(F(c_i)-B)/d$, $b_0=\pp{F(F(0))-B}/d$, $z_i=\pp{y_i-b_0}$, $Y=\E_i z_i$. Let $a_j=\E\max_{i\in S_{j+1}}y_i$ ($0\le j<m$), $V_r=\sum_{j<r}a_j$, and let $g_r$ be the normalized rank gap increment. The linked certificate supplies an integer crossing $1\le t\le m$ with $V_t\ge1$, slope $p=a_{t-1}>0$, and full rank cap $M=\max_i y_i$. For all sufficiently large $m$,
+\begin{align}
+ &g_r\le\min(1,V_r),\notag\\
+ &R/d\ge 5/2+(5/2)Y+\frac{\sum_{r=1}^m V_r}{(m+1)(m+2)},\label{base}\\
+ &m(1-H/R)\le \frac{m\sum_{r=1}^m g_r}{(m+1)(m+2)(R/d)},\notag\\
+ &tu^2\to b,\quad p/u^2\to1/b,\quad M/u^2\to1/b,\quad Y/u^3\to1/\alpha,\quad b_0/u^3\to0,\quad pt-1\to0.\label{rigid}
+\end{align}
+The $R$ in these inequalities is unchanged by pruning. The base inequality retains the joint surplus and baseline budget of the exact third-order certificate; discarding the nonnegative stage defect and baseline contribution gives \eqref{base}. The first upper bound on $g_r$ follows by bounding the rank gap both by the average continuation deficit and by the revealed increment. The second follows by telescoping the deletion recurrence. The limits in \eqref{rigid} are the exact third-order saturation bounds, including the full-rank slope and baseline rate derived from the joint budget. All these links, with $F$ defined by the integral of $\max(X,c)$ rather than a finite-support assumption, are formalized in \texttt{FourthOrderActualData}, \texttt{FourthOrderActualProfile}, and \texttt{FourthOrderCertificateLimits}. In particular the $p$, $Y$, and $b_0$ in the saturation bounds are those of this very population, not independent existential parameters.
+
+\section{Controlling the early ranks}
+Let $P=\E\max_{i\in S_t}z_i$, $\rho=Y/P$. Then $p-b_0\le P\le p$ so $P/u^2\to1/b$, and $\rho/u\to\alpha$. Centering loses at most $b_0$ times the probability of missing all positive $z_i$ at rank $t$. Since the positive fraction is at least $Y/M$, the miss probability is at most $(1+tY/M)^{-1}$. Applying Lemma \ref{layer} to the centered population gives, with $n=\lfloor t/2\rfloor$,
+\[
+ p-a_{j-1}\ge P(1-\rho)^j-\frac{b_0}{1+tY/M}
+ -P\left[\frac{j(j-1)}{2n^2}+\frac{j^2}{m-j}\right]
+ \quad(1\le j<m).
+\]
+The late-rank normalization in this estimate is essential: replacing $P$ by the full maximum before applying Jensen need not preserve the desired precision.
+
+Choose $k=\lfloor u^{-5/4}\rfloor$ and let
+\[
+ E=k\left[\frac{b_0}{1+tY/M}+P\left(\frac{k^2}{2n^2}+\frac{k^2}{m-k}\right)\right],
+ \qquad f_i=P(1-\rho)^{i+1},\quad L=\sum_{i<k} f_i.
+\]
+Eventually $1\le k<t\le m$. Summing the inequality yields $V_r\le pr-\sum_{i<r}f_i+E$ for $r\le k$. The limits in \eqref{rigid} give $E/p\to0$: the first contribution is $o(u^{11/4})$, and each quadratic-window contribution is $O(u^{9/4})$, whereas $p$ has order $u^2$. Also $(1-\rho)^k=o(u)$ since $k\rho$ has order $u^{-1/4}$ (alternatively the geometric tail can be bounded using finitely many inverse-linear blocks). The geometric identities therefore yield
+\begin{align}
+ L&=P(1-\rho)(1-(1-\rho)^k)/\rho,\notag\\
+ s_0&=\big[L-E-(p^2/Y-p)\big]/p\longrightarrow0,\label{S}\\
+ Q&=P(1-\rho)^2/\rho^2\longrightarrow1/(b\alpha^2).\notag
+\end{align}
+For \eqref{S}, subtract $p^2/Y-p$ from $P^2/Y-P$, use $P-p=o(u^3)$, and then subtract the vanishing tail divided by $p$. This retains the constant-order transient; a bound $L=O(u)$ alone would not suffice.
+
+\section{Sharp triangle and denominator}
+Let $A=1+L-E$, which tends to one and is eventually positive. Since $a_j\le p$ before $t$ and $V_t\ge1$, $A\le pt$. For $r\le k$ the deficit $1-g_r$ is bounded below by the positive-part line $(A-pr)_+$ minus the weighted tail correction $L-\sum_{i<r}f_i$. For $k<r\le t$ it is bounded below by the line alone; afterwards the line vanishes and $1-g_r\ge0$. The exact trapezoid inequality
+\[
+ \sum_{r=1}^m\pp{A-pr}\ge A^2/(2p)-A/2
+\]
+follows by convexity on each unit interval (the integral is $A^2/(2p)$ and the initial endpoint has half weight). The sum of the early tail corrections is at most $\sum_{i\ge0} i f_i=Q$. Thus
+\[
+ \sum_{r=1}^m g_r\le m-\frac{A^2}{2p}+\frac A2+Q.
+\]
+For the denominator, monotonicity of $a_j$ and $V_t\ge1$ imply $V_r\ge pr-(pt-1)$ for every rank. Consequently
+\[
+ \sum_{r=1}^m V_r\ge p\,m(m+1)/2-m(pt-1).
+\]
+This estimate, unlike a late-triangle bound alone, retains the full linear intercept.
+
+\section{Exact cancellation and optimality}
+Define $v=u^2/p$, $h=Y/(pu)$, $\tau=pt-1$. We have $v\to b$, $h\to\alpha$, $\tau\to0$. By \eqref{S}, $A=1+u/(vh)+u^2(s_0-1)/v$. The two preceding rank estimates and \eqref{base} give a price upper bound $G/D$, where the following are exact identities:
+\begin{align}
+ G&=1-vu^2/2-u^3/h+g_4u^4,\\
+ D&=5/2+u^2/(2v)+(5/2)(h/v)u^3+d_4u^4,\\
+ g_4&=3/2-s_0-1/(2vh^2)-u(s_0-1)/(vh)\notag\\
+ &\qquad-u^2(s_0-1)^2/(2v)+u/(2vh)+u^2(s_0-1)/(2v)+Q,\\
+ d_4&=15/2+(15/2)hu^3/v+2u^4(5/2+(5/2)hu^3/v)+u^2/(2v)-\tau.
+\end{align}
+Indeed $G$ is $u^4$ times the triangle upper bound, and $D$ is the denominator lower bound after multiplying \eqref{base} by $(m+1)(m+2)/m^2$. Thus $g_4\to3/2+1/(2b\alpha^2)$ and $d_4\to15/2$.
+
+Put $x=(v-b)/u$ and $T=(2b/5)u^2+(4/(5\alpha))u^3$. Since $D>0$ eventually, exact algebra gives
+\begin{align}
+ D\mathcal C_4 \ge{}&\frac{(x-h/b)^2}{2v}+\frac{(h-\alpha)^2}{bhu}
+ -\frac{h^2}{2vb^2}+\frac25 d_4-g_4-\frac b{5v} \\[-2pt]
+ &-\frac{2u}{5\alpha v}-T d_4
+ -\left(\frac{2b}5u+\frac4{5\alpha}u^2\right)\frac{5h}{2v}.\notag
+\end{align}
+The last term comes from retaining the mean-surplus price in the denominator rather than subtracting it in the gap numerator. Discarding the nonnegative squares leaves a remainder whose limit divided by $D\to5/2$ is $-12/25$ (use $b^2=2/5$, $\alpha^2=b$). No bound on the rescaled slope shift $x$ is required.
+
+To remove the third-order-sharp hypothesis, suppose the claimed lower bound fails. There is a subsequence with $\mathcal C_4\le-12/25-\epsilon$ for some $\epsilon>0$. On that subsequence $w(\delta-2b/5)$ is eventually at most $4/(5\alpha)$, since $w>0$. The universal sharp third-order lower bound in \cite{third} gives the reverse limiting inequality, so this quantity converges to $4/(5\alpha)$ and $\delta\to2b/5$. The preceding argument applies and contradicts the violating subsequence.
+
+The matching sequence in \cite{witness} takes $X=u^{-8}$ with probability $u^8$, zero otherwise, $B=2-u^8$, $a=\lfloor\alpha w^3\rfloor$ sure labels at $1+1/t$, and $m-a$ at $1$, with $t=\lfloor bw^2+(\alpha/b)w\rfloor$. All $m$ labels are active and its fourth-order cost converges to $-12/25$. Finally, the universal sequence inequality implies the uniform asymptotic supremum bound: otherwise one could select a violating panel at each member of an unbounded sequence of active counts. The matching family proves the opposite inequality. This proves Theorem \ref{main}.
+
+\section*{Formal verification and scope}
+The associated Lean 4 project checks the exact finite layer and rank inequalities, actual integrable panel extraction, normalized limit calculations, and the final statements \texttt{actual\_integrable\_fourth\_unconditional\_lower} and \texttt{actual\_fourth\_order\_matching}. The former quantifies over arbitrary changing probability spaces, integrable random variables, sure-offer lists, and distinguished largest labels. The latter constructs an actual two-point finite law for every sufficiently large integer active count. The supremum formulation is their elementary sequential consequence as explained above. This is AI-assisted independent mathematical research commissioned and directed by Maximilien Laval-Mullen, not an externally peer-reviewed publication.
+\begin{thebibliography}{9}
+\bibitem{third} M. Laval-Mullen (project lead), Research with an OpenAI assistant, \emph{The Exact Third-Order Price of Hidden Random Order}, 2026. \url{https://github.com/max-lavalmullen/math/tree/main/exact-third-order-price}.
+\bibitem{rigidity} M. Laval-Mullen (project lead), Research with an OpenAI assistant, \emph{Rigidity of Sharp Hidden-Order Stopping Panels}, 2026. \url{https://github.com/max-lavalmullen/math/tree/main/sharp-hidden-order-rigidity}.
+\bibitem{witness} M. Laval-Mullen (project lead), Research with an OpenAI assistant, \emph{The Fourth-Order Cost of Two-Level Hidden-Order Stopping Panels}, 2026. \url{https://github.com/max-lavalmullen/math/tree/main/fourth-order-two-level-stopping-panels}.
+\bibitem{secretary} H. Esfandiari, M. Hajiaghayi, V. Liaghat and M. Monemizadeh, \emph{Prophet Secretary}, SIAM J. Discrete Math. 31 (2017), 1685--1701. \href{https://doi.org/10.1137/15M1029394}{doi:10.1137/15M1029394}.
+\end{thebibliography}
+\end{document}

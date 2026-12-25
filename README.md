@@ -6,6 +6,7 @@ Welcome to my collection of mathematical proofs and research notes. Each problem
 
 ### Optimal stopping and order information
 
+- **[The Sharp Fourth-Order Price of Hidden Random Order](./sharp-fourth-order-hidden-order/)** — [PDF](./sharp-fourth-order-hidden-order/Sharp_Fourth_Order_Hidden_Order.pdf) · [LaTeX](./sharp-fourth-order-hidden-order/Sharp_Fourth_Order_Hidden_Order.tex) · [Lean](./sharp-fourth-order-hidden-order/Lean/)
 - **[The Fourth-Order Cost of Two-Level Hidden-Order Stopping Panels](./fourth-order-two-level-stopping-panels/)** — [PDF](./fourth-order-two-level-stopping-panels/Fourth_Order_Two_Level_Stopping_Panels.pdf) · [LaTeX](./fourth-order-two-level-stopping-panels/Fourth_Order_Two_Level_Stopping_Panels.tex) · [Lean](./fourth-order-two-level-stopping-panels/Lean/)
 - **[Rigidity of Sharp Hidden-Order Stopping Panels](./sharp-hidden-order-rigidity/)** — [PDF](./sharp-hidden-order-rigidity/Rigidity_of_Sharp_Hidden_Order_Panels.pdf) · [LaTeX](./sharp-hidden-order-rigidity/Rigidity_of_Sharp_Hidden_Order_Panels.tex) · [Lean](./sharp-hidden-order-rigidity/Lean/)
 - **[The Exact Third-Order Price of Hidden Random Order](./exact-third-order-price/)** — [PDF](./exact-third-order-price/Exact_Third_Order_Price_of_Hidden_Random_Order.pdf) · [LaTeX](./exact-third-order-price/Exact_Third_Order_Price_of_Hidden_Random_Order.tex) · [Lean](./exact-third-order-price/Lean/)
