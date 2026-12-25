@@ -1,0 +1,39 @@
+Lean 4.22.0 / Mathlib pinned manifest. Exact public source dependency closure: 12 kernel-checked modules (10 new canonical sources); 63 named axiom reports, within propext, Classical.choice, Quot.sound. All 29 final statements verified. Independent fresh source replay.
+
+'MathProofs.CorrelationGapBlock.product_variance_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlock.block_coverage_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlock.blockLaw_marginals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlock.blockLaw_coverage_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlock.centered_bit_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlock.occupancy_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlock.occupancy_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlock.meanOccupancy_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlock.spread_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlock.expected_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlock.pairwise_block_coverage_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlock.product_block_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlock.finite_block_correlation_instance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlock.finite_product_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlock.finite_block_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlock.block_bounds_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlock.power_taylor_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlock.coverage_ge_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlock.meanOccupancy_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlock.pairwise_block_coverage_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlock.pairwise_block_uniform_bound_general' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlock.pairwise_block_uniform_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlock.product_retention_ge_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlock.uniform_block_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlock.uniform_block_coverage_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlock.expect_pullLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlock.expect_pushLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlock.padded_block_instance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlock.square_padded_block_rate' depends on axioms: [propext, Classical.choice, Quot.sound]

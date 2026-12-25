@@ -1,0 +1,112 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.78in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\title{A Nonasymptotic and Uniform Pairwise-Independent Correlation Bound for Block Coverage}
+\author{Maximilien Laval-Mullen (project lead)\\Research and formalization with an OpenAI assistant}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We derive a finite two-sided estimate for the normalized block-coverage construction used by Ramachandra to establish the worst asymptotic pairwise-independent correlation gap. For $m$ blocks of size $\ell$ and common marginal $p$, every pairwise-independent law has expected coverage within $(m-1)p(1-p)/(2\ell)$ of the product-law value. No maximizing-law assumption is needed. The estimate follows from a dimension-free product-variance inequality and two exact moment identities. At $p=1/m$ the unrestricted maximum is one and the estimate supplies an explicit $O(n^{-1/2})$ approach to the classical worst correlation gap on ground sets of size $n$, including zero-marginal padding. It also gives uniform convergence for every sequence of pairwise-independent laws when both block dimensions diverge.
+\end{abstract}
+
+\section{The construction and finite estimate}
+The construction of \cite{rn} chooses a ground set $N=[m]\times[\ell]$, with features that select one element from every block; each feature has the same nonnegative weight. Normalize total coverage to one. For a selected set $S\subseteq N$, define the occupancy fractions and objective by
+\[
+ u_i(S)=\frac{|\{j:(i,j)\in S\}|}{\ell},\qquad
+ f(S)=1-\prod_{i=1}^{m}(1-u_i(S)).
+\]
+The objective is a nonnegative monotone submodular function: it is the average, over all $\ell^m$ features, of the indicator that the feature is hit. Write $G_m(p)=1-(1-p)^m$. Under independent membership bits of common marginal $p$, the expected value is exactly $G_m(p)$.
+
+\begin{theorem}[Uniform finite block estimate]\label{main}
+Let $m,\ell\ge1$ be integers and $p\in[0,1]$. Every pairwise-independent membership law $Q$ with common marginal $p$ satisfies
+\begin{equation}\label{two}
+ \left|\E_Q f(S)-G_m(p)\right|
+ \le \frac{(m-1)p(1-p)}{2\ell}.
+\end{equation}
+At $p=1/m$ there exists an unrestricted law of value one. Therefore the restricted optimum $V_{m,\ell}$ obeys
+\[
+ G_m(1/m)\le V_{m,\ell}\le
+ G_m(1/m)+\frac{(m-1)^2}{2m^2\ell}.
+\]
+In particular, for any sequence $m,\ell\to\infty$, every pairwise-independent law at these marginals has value converging to $1-1/e$. The lower bound on $V_{m,\ell}$ is attained by the independent law as a feasible value, not asserted to be the optimum at finite $m,\ell$.
+\end{theorem}
+
+\begin{theorem}[Explicit dimension rate]\label{rate}
+For $m\ge2$ and $\ell\ge1$,
+\[
+ V_{m,\ell}\le 1-e^{-1}
+ +e^{-1}\left(\frac1{2m}+\frac1{m(m-1)}\right)+\frac1{2\ell}.
+\]
+For every $n\ge4$, write $k=\lfloor\sqrt n\rfloor$. There is an $n$-element monotone submodular coverage instance, with unrestricted optimum one, whose pairwise-independent optimum is at most
+\begin{equation}\label{pad}
+ 1-e^{-1}+e^{-1}\left(\frac1{2k}+\frac1{k(k-1)}\right)+\frac1{2k}.
+\end{equation}
+Reciprocating this bound gives a finite lower bound on the worst pairwise-independent correlation gap in dimension $n$. The existing sharp classical bound $e/(e-1)$ is asymptotically approached at rate $O(n^{-1/2})$. The same witness upper bounds the restricted value for any stronger independence requirement that includes pairwise independence.
+\end{theorem}
+
+The asymptotic extremal construction and exact limiting correlation gap are known from \cite{rn}; the contribution here is the explicit finite quantitative estimate and its uniformity over all admissible restricted laws, rather than only the maximizing law.
+
+\section{A product-variance inequality}
+\begin{lemma}\label{smooth}
+If $u_i\in[0,1]$ have mean $c$, then
+\[
+ (1-c)^m-\frac12\sum_i(u_i-c)^2
+ \le\prod_i(1-u_i)\le(1-c)^m .
+\]
+The coefficient $1/2$ on the left cannot be reduced uniformly in dimension, since equality holds in dimension two.
+\end{lemma}
+\begin{proof}
+The upper bound is AM--GM. For the lower bound, equalize two coordinates $a<c<b$ to $c$ and $a+b-c$, leaving all others fixed. Both new coordinates lie in $[0,1]$. The product gain equals $(c-a)(b-c)$ times the product of the other miss probabilities, hence is at most $(c-a)(b-c)$. The squared spread decreases by $2(c-a)(b-c)$. Now remove the equalized coordinate $c$; the remaining coordinates retain mean $c$. The inductive product error is multiplied by $1-c\le1$, and the current gain is bounded by half the reduction of spread. Induction on the number of coordinates proves the claimed lower bound, starting with vectors already equal to their mean. In dimension two the unaltered product of other factors is one and the remaining coordinate equals the mean, so the inequality is exact.
+\end{proof}
+
+A second elementary inequality, used for the opposite direction, is the following upper Taylor envelope for powers. For $t,a\in[0,1]$ and integer $m\ge1$,
+\begin{equation}\label{taylor}
+ t^m\le a^m+m a^{m-1}(t-a)+\frac{m(m-1)}2(t-a)^2.
+\end{equation}
+Indeed, writing $R_m=t^m-a^m-ma^{m-1}(t-a)$, the recurrence
+$R_{m+1}=t R_m+m a^{m-1}(t-a)^2$ gives the bound from $R_1=0$.
+
+\section{Exact moments and the two-sided estimate}
+Write $C=m^{-1}\sum_i u_i$ for the random mean occupancy and $V=\sum_i(u_i-C)^2$. Pairwise independence gives
+\[
+ \E u_i=p,\qquad
+ \operatorname{Cov}(u_i,u_j)=
+ \begin{cases}p(1-p)/\ell&i=j,\\0&i\ne j.\end{cases}
+\]
+These identities follow by summing the centered products of the individual membership bits: distinct-coordinate terms vanish and each repeated bit contributes $p(1-p)$. Consequently
+\[
+ \E C=p,\qquad
+ \E(C-p)^2=\frac{p(1-p)}{m\ell},\qquad
+ \E V=\frac{(m-1)p(1-p)}{\ell}.
+\]
+The last equation follows from $V=\sum_i(u_i-p)^2-m(C-p)^2$.
+
+By Lemma \ref{smooth},
+\[
+ 1-(1-C)^m\le f(S)\le 1-(1-C)^m+V/2.
+\]
+Convexity of $t\mapsto t^m$ on the nonnegative half-line gives
+$\E(1-C)^m\ge(1-p)^m$. Thus the upper bound in \eqref{two} follows from the exact dispersion moment. In the other direction, apply \eqref{taylor} at $a=1-p$, $t=1-C$. The linear term averages to zero and the quadratic remainder is bounded by $m(m-1)\E(C-p)^2/2$. This gives the matching lower error in \eqref{two}.
+
+At $p=1/m$, choose a block uniformly and select every element of that block. Every element has the desired marginal and every feature is hit. The value is one, the pointwise upper bound for the objective, so the unrestricted maximum equals one. The independent law is feasible for every stronger standard independence requirement and in particular for pairwise independence. Finally, the error in \eqref{two} tends to zero as $\ell\to\infty$ at $p=1/m$ (uniformly in $m$), and $G_m(1/m)\to1-e^{-1}$ as $m\to\infty$. This proves Theorem \ref{main}.
+
+\section{Finite rate and padding}
+For $x=1/m$, $m\ge2$, the logarithmic Taylor remainder gives
+$\log(1-x)\ge-x-x^2/2-x^3/(1-x)$. Hence
+\[
+ m\log(1-1/m)\ge-1-\frac1{2m}-\frac1{m(m-1)}.
+\]
+Using $e^{-t}\ge1-t$ for $t\ge0$ proves the finite product estimate in Theorem \ref{rate}. The dispersion error is at most $1/(2\ell)$. For general dimension $n$, take $k$ blocks each of size $k$ and pad by $n-k^2$ additional elements with zero marginals. The padded objective ignores these extra elements, remains monotone submodular, and any pairwise-independent law restricts to a pairwise-independent law on the $k^2$ original coordinates. The block-valued unrestricted witness extends by making all padded coordinates absent. Substituting $m=\ell=k$ proves \eqref{pad}. More generally any rectangle with $m\ell\le n$ can be padded, permitting a choice of block aspect ratio adapted to the finite error terms.
+
+\section*{Formal verification and scope}
+The associated Lean 4 project checks the finite product-variance inequality, coverage semantics and admissibility, exact occupancy covariance and spread, both expectation bounds, the independent and arbitrary-dependence witnesses, the explicit logarithmic rate, and the zero-padding construction. This is AI-assisted independent mathematical research commissioned and directed by Maximilien Laval-Mullen, not an externally peer-reviewed publication.
+\begin{thebibliography}{9}
+\bibitem{rn} A. Ramachandra, \emph{Dimension Dependent Correlation Gap Bounds under Restricted Independence}, arXiv:2609.02659, 2026. \url{https://arxiv.org/abs/2609.02659}.
+\end{thebibliography}
+\end{document}

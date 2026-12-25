@@ -63,6 +63,7 @@ Welcome to my collection of mathematical proofs and research notes. Each problem
 
 ### Correlation gaps and limited independence
 
+- **[A Nonasymptotic and Uniform Pairwise-Independent Correlation Bound for Block Coverage](./finite-block-correlation-rate/)** — [PDF](./finite-block-correlation-rate/Finite_Block_Correlation_Rate.pdf) · [LaTeX](./finite-block-correlation-rate/Finite_Block_Correlation_Rate.tex) · [Lean](./finite-block-correlation-rate/Lean/)
 - **[The Five-Event Phase Diagram under Four-Wise Independence](./five-event-union-phase-diagram/)** — [PDF](./five-event-union-phase-diagram/Five_Event_Union_Phase_Diagram.pdf) · [LaTeX](./five-event-union-phase-diagram/Five_Event_Union_Phase_Diagram.tex) · [Lean](./five-event-union-phase-diagram/Lean/)
 - **[An Exact Union Profile in Odd Dimension under Almost-Full Independence](./exact-odd-dimension-tv-union-profile/)** — [PDF](./exact-odd-dimension-tv-union-profile/Exact_Odd_Dimension_TV_Union_Profile.pdf) · [LaTeX](./exact-odd-dimension-tv-union-profile/Exact_Odd_Dimension_TV_Union_Profile.tex) · [Lean](./exact-odd-dimension-tv-union-profile/Lean/)
 - **[Exact Total-Variation Profiles for a Union under Almost-Full Independence in Even Dimension](./even-dimension-exact-tv-profile/)** — [PDF](./even-dimension-exact-tv-profile/Even_Dimension_Exact_TV_Profile.pdf) · [LaTeX](./even-dimension-exact-tv-profile/Even_Dimension_Exact_TV_Profile.tex) · [Lean](./even-dimension-exact-tv-profile/Lean/)
