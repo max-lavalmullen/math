@@ -1,0 +1,113 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\TV}{\operatorname{TV}}
+\title{Nonconcavity and the Complete Stability Profile\protect\\for Three Blocks of Two Pairwise-Independent Bits}
+\author{Maximilien Laval-Mullen (project lead)\\Research and formalization with an OpenAI assistant}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine exactly the maximum total variation distance from the
+optimal sorted-count law at a fixed coverage deficit in the three-block,
+two-bit pairwise-independent model. The resulting profile has five
+affine pieces and is not concave. All upper bounds and matching
+witnesses are finite rational certificates.
+\end{abstract}
+
+\section{Complete profile}
+Consider three blocks of two bits each, with each bit of marginal $1/3$
+and every two distinct bits independent. For selected counts $N_i$, put
+$F=1-\prod_{i=1}^{3}(1-N_i/2)$ and let $V_2$ denote its optimal
+expectation. For the law $p$ of the sorted count triple, the optimal
+sorted-count law $p_*$ is unique; its support and masses, in order, are
+\[
+ c=((0,0,2),(0,0,1),(1,1,1),(2,2,2)),\qquad
+ w=(2/9,4/9,8/27,1/27).
+\]
+The prior moment and stability results establish this optimum.
+Set $G=72(V_2-\mathbb E F)$, and define $H(G)$ to be the maximum
+$\TV(p,p_*)$ among feasible laws with this scaled gap.
+
+\begin{theorem}
+The feasible scaled gap interval is $[0,16/3]$, and the exact profile is
+\[
+\begin{array}{c|c}
+\text{gap interval}&H(G)\\\hline
+\relax [0,8/15]&19G/18\\
+\relax [8/15,4/3]&7G/24+11/27\\
+\relax [4/3,8/3]&5G/72+19/27\\
+\relax [8/3,4]&G/12+2/3\\
+\relax [4,16/3]&1
+\end{array}
+\]
+Every value in this interval is attained by an actual pairwise-independent
+membership law. The profile is not concave:
+\[
+ H(8/3)=\frac89=\frac{192}{216}
+ <\frac{H(2)+H(10/3)}2=\frac{193}{216}.
+\]
+\end{theorem}
+
+\section{Exact rational proof}
+For a sorted triple $x=(i,j,k)$, set
+$f(x)=(1,i+j+k,i^2+j^2+k^2,ij+jk+ki)$.
+Feasibility of a sorted-count distribution is equivalent to
+nonnegativity and $\sum_xp_x f(x)=(1,2,8/3,4/3)$.
+The converse is by sampling a count triple, permuting the counts among
+blocks, and choosing a uniform subset of each resulting size.
+With $P(x)=6-9(i+j+k)+3(i^2+j^2+k^2)+7(ij+jk+ki)-9ijk$,
+the scaled gap is $G=\sum_xp_xP(x)$.
+This residual is nonnegative on the ten sorted types. Its expectation
+is at most $16/3$, by the four moment equations and $ijk\ge0$.
+
+Write $\alpha_x=f(x)A^{-1}$ for the coordinate vector in the contact
+basis $A=(f(c_j))_j$. For any $\sigma\in\{-1,1\}^4$ let
+\[
+ R_\sigma(x)=\begin{cases}
+ 0& x\in\{c_j\},\\
+ (1+\sum_j\sigma_j\alpha_{xj})/2&\text{otherwise.}
+ \end{cases}
+\]
+The moment equation shows $\TV(p,p_*)=\max_\sigma\sum_xp_xR_\sigma(x)$.
+Namely, off-contact differences are nonnegative and the signed values
+at the four contacts maximize their absolute differences.
+
+For each of the five proposed intervals $[a,b]$ and each of the
+sixteen masks, we supply a rational dual vector $y$ and a rational
+slope $\lambda$ satisfying, on all ten sorted types,
+\[
+  R_\sigma(x)\le y\cdot f(x)+\lambda P(x).
+\]
+Writing the proposed expression as $mG+z$, the two checks
+$y\cdot(1,2,8/3,4/3)+\lambda a\le ma+z$ and the analogous
+inequality at $b$ imply it throughout $[a,b]$. Summing the pointwise
+bound using the moment equations proves the upper bound. The
+certificate table gives all eighty dual vectors; the formal proof
+checks their exact integer cross-multiplied inequalities with common
+denominator 1080.
+
+For each interval, two explicit rational distributions $p_a,p_b$
+on the ten types have the prescribed moments, respective residual
+expectations $a,b$, and attain the proposed line in one common
+sign mask. A convex interpolation of these two distributions at any
+$G\in[a,b]$ achieves the line by that mask. The same moment equations
+realize the interpolation as a membership law. This proves sharpness
+throughout all intervals and feasibility of every gap.
+
+The positive slope jump at $G=8/3$ explains the strict midpoint
+inequality: the maximizing sign sector changes. Each individual
+signed linear optimization profile is concave, but their maximum
+need not be. No claim is made for sizes beyond this exact instance.
+
+\section{Reproducibility}
+The exact source dependency closure was independently replayed in Lean 4.22.0: 744 source modules and all 23 final theorem statements, using only the standard axioms of Mathlib. The rational certificate table includes both endpoint witnesses and every dual vector. No independent peer review is implied.
+\begin{thebibliography}{9}
+\bibitem{sharp} M. Laval-Mullen, \emph{Sharp Total-Variation Stability in Three-Block Coverage},
+\href{https://github.com/max-lavalmullen/math/tree/main/sharp-three-block-total-variation-stability}{paper and Lean source}.
+\bibitem{rigid} M. Laval-Mullen, \emph{Rigidity of the Sharp Three-Block Pairwise-Independent Coverage Stability Bound},
+\href{https://github.com/max-lavalmullen/math/tree/main/rigidity-three-block-stability}{paper and Lean source}.
+\end{thebibliography}
+\end{document}
