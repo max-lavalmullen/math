@@ -1,0 +1,152 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.69in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pp}[1]{(#1)_+}
+\title{Fourth-Order Rigidity and Inactive-Offer Neutrality in Hidden Random Order}
+\author{Maximilien Laval-Mullen (project lead)\\Research and formalization with an OpenAI assistant}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We derive necessary structural conditions for every asymptotically extremal sequence at the sharp fourth-order price of hidden random order with one arbitrary nonnegative integrable random offer and heterogeneous sure amounts. The normalized crossing slope must have a specific first correction, and the normalized high-layer intensity must converge faster than the square root of the small parameter. Moreover, three distinct nonnegative losses in the fourth-order estimate vanish on their respective exact scales. In particular the cost of deleting all inactive offers, even if their number grows arbitrarily, is negligible at the order $m^{-2}$ in the stopping-value ratio. The random offer has truncated mean $o(d/m)$ at the continuation-deficit scale $d$, strengthening the third-order rare-spike condition. The results are verified in Lean 4.
+\end{abstract}
+
+\section{Setting and theorem}
+Consider an independent uniform permutation of labelled offers: one nonnegative integrable random variable $X$ and any finite collection of nonnegative sure amounts. Let $H$ and $R$ be the optimal expected stopping payoffs with the permutation hidden and revealed before observation, respectively. Neither decision maker sees the realization of $X$ before its arrival. Write $B$ for a distinguished largest sure amount and $F(s)=\E\max(X,s)$, $\mu=F(0)$. A sure label other than the distinguished one is active when $F(c_i)\ge B$. Let $m$ count the active labels including multiplicities. Write $H_a$ for the hidden-order value after deleting all inactive labels; the corresponding revealed value equals $R$.
+
+Let $u=m^{-1/4}$, $b=\sqrt{2/5}$, $\alpha=\sqrt b$ and
+\[
+ C=\frac{2/5-m(1-H/R)-(2b/5)u^2-(4/(5\alpha))u^3}{u^4}.
+\]
+The universal fourth-order lower coefficient is $-12/25$, attained in the limit by a two-level family \cite{fourth,witness}. This paper concerns equality in that asymptotic bound, not general panels with multiple nonconstant offers. Random-order prophet inequalities compare to a different benchmark \cite{secretary}.
+
+Define the physical deficit and surplus statistics on the active set:
+\[
+ d=\frac1m\sum_i[B-\max(c_i,\mu)],\quad
+ a_0=\pp{F(\mu)-B},\quad
+ y=\frac1m\sum_i\pp{F(c_i)-B-a_0},\quad
+ B_*=\frac{B+F(B)}2.
+\]
+The third-order rigidity analysis already implies $d>0$ eventually along a sharp sequence and $a_0/d=o(u^3)$ \cite{third,rigidity}.
+For a uniform $r$-subset of active labels write $S_r$ and define
+\[
+ a_j=\frac{\E[F(\max_{i\in S_{j+1}}c_i)-B]}d,\qquad
+ Y=y/d.
+\]
+\begin{theorem}[Fourth-order rigidity]\label{main}
+Along any sequence of the specified panels with $m\to\infty$, $R>0$ eventually and $C\to-12/25$, there is an eventually defined crossing rank $t\in\{1,\ldots,m\}$, with $p=a_{t-1}>0$. Put $v=u^2/p$, $h=Y/(p u)$. Then
+\begin{align}
+ \frac{v-b}{u}&\longrightarrow\frac\alpha b,&
+ \frac{h-\alpha}{\sqrt{u}}&\longrightarrow0.\label{rigid}
+\end{align}
+The following physical residuals converge to zero:
+\begin{align}
+ m\left(\frac{B_*}{d}-\frac52-\frac52\frac yd\right)&\longrightarrow0,&
+ m\frac{a_0}{d}&\longrightarrow0,\label{physical}\\
+ m\frac{\E\min(X,d)}d&\longrightarrow0,&
+ m^2\frac{H-H_a}{d}&\longrightarrow0.\label{physical2}
+\end{align}
+In particular, for every fixed $0<\varepsilon\le1$,
+\[
+  m\Pr(X\ge\varepsilon d)\longrightarrow0.
+\]
+These conclusions hold even for changing probability spaces, arbitrary nonnegative integrable random laws, and any number of inactive labels. The hypotheses do not require a fixed number of distinct sure amounts, a tail-support assumption, or assumed rates for $v$ and $h$.
+\end{theorem}
+
+\section{Exact rank residuals}
+We use the linked rank certificate of \cite{fourth} and make its physical identities explicit. Let $V_r=\sum_{j<r}a_j$ and let $g_r$ be the normalized rank gap increment for the pruned dynamic program. Write $N=(m+1)(m+2)$, $W=R/d$, $P=\E\max_{i\in S_t}\pp{(F(c_i)-B-a_0)/d}$, and $M=\max_i(F(c_i)-B)/d$. There are exact equations
+\begin{equation}\label{exact}
+ \sum_{r=1}^m V_r=N(R-B_*)/d,\qquad
+ \sum_{r=1}^m g_r=N(R-H_a)/d.
+\end{equation}
+The joint base inequality, rather than its weaker $B_*/d\ge5/2+5Y/2$ consequence, is
+\begin{equation}\label{joint}
+ \frac{B_*}{d}-\frac52-\frac52Y
+ \ge \frac32\frac{a_0}{d}+\frac{F(0)+d-F(d)}{4d}.
+\end{equation}
+Here $F(0)+d-F(d)=\E\min(X,d)\ge0$ follows from the pointwise minimum-maximum identity.
+
+Because $C$ is convergent, the third-order normalized cost converges to $4/(5\alpha)$ and the second-order coefficient to $2b/5$. Hence the prior exact certificate gives
+\[
+ tu^2\to b,\quad p/u^2\to1/b,\quad M/u^2\to1/b,\quad
+ Y/u^3\to1/\alpha,\quad a_0/(du^3)\to0,\quad pt-1\to0 .
+\]
+In particular $v\to b$ and $h\to\alpha$. This also ensures $P>0$ eventually. Use $k=\lfloor u^{-5/4}\rfloor$, $n=\lfloor t/2\rfloor$, $\rho=Y/P$, and define
+\[
+ E=k\left[\frac{a_0/d}{1+tY/M}+P\left(\frac{k^2}{2n^2}+\frac{k^2}{m-k}\right)\right],\quad
+ L=P(1-\rho)\frac{1-(1-\rho)^k}{\rho},\quad
+ A=1+L-E,\quad Q=P(1-\rho)^2/\rho^2 .
+\]
+The rank inequalities of \cite{fourth} give
+\begin{align}
+ G_*&=m-A^2/(2p)+A/2+Q \ \ge\sum_{r=1}^m g_r,\
+ D_*&=N(5/2+5Y/2)+m(m+1)p/2-m(pt-1) \ \le NW .
+\end{align}
+Set $z=m(1-H/R)$, and define three nonnegative losses
+\begin{equation}\label{slacks}
+ s_g=G_*-\sum g_r,\qquad s_r=(NW-D_*)/m,\qquad
+ s_p=\sum g_r-zNW/m .
+\end{equation}
+The signs follow from the finite rank upper and lower bounds, and from $H\ge H_a$ and \eqref{exact}. Unlike an asymptotic comparison, these are exact finite residuals.
+\begin{lemma}[Simultaneous saturation]\label{saturation}
+Under the assumptions of Theorem \ref{main}, $s_g,s_r,s_p\to0$.
+\end{lemma}
+\begin{proof}
+Normalize $G=G_*/m$ and $D=D_*/m^2$. The prior fourth-order argument establishes exact forms
+\[
+ G=1-vu^2/2-u^3/h+g_4u^4,\qquad
+ D=5/2+u^2/(2v)+(5/2)(h/v)u^3+d_4u^4 ,
+\]
+where $g_4\to3/2+1/(2b\alpha^2)$ and $d_4\to15/2$. In particular $D\to5/2>0$. The finite estimate is $z\le G/D$. Let $C_*$ be the cost $C$ with $z$ replaced by $G/D$. The universal scalar lower estimate in \cite{fourth} gives $\liminf C_*\ge-12/25$, including for unbounded rescaled slope shifts. Since $C_*\le C\to-12/25$, necessarily $C_*\to-12/25$ and
+\[
+ \frac{G-zD}{u^4}=D(C-C_*)\longrightarrow0.
+\]
+The identity $u^4=1/m$ and \eqref{slacks} give an exact decomposition:
+\[
+ \frac{G-zD}{u^4}=s_g+s_p+z s_r .
+\]
+As $z\to2/5>0$, all three nonnegative losses converge to zero individually.
+\end{proof}
+
+\section{Proof of rigidity and physical conclusions}
+The cancellation identity from the fourth-order proof, with the two squares retained, is
+\begin{align*}
+ DC_*={}&\frac{((v-b)/u-h/b)^2}{2v}+\frac{(h-\alpha)^2}{b h u}+K,\\
+ K={}&-\frac{h^2}{2vb^2}+\frac25d_4-g_4-\frac b{5v}-\frac{2u}{5\alpha v}
+ -\left(\frac{2b}{5}u^2+\frac4{5\alpha}u^3\right)d_4\\
+ &-\left(\frac{2b}{5}u+\frac4{5\alpha}u^2\right)\frac{5h}{2v}.
+\end{align*}
+The parameter limits imply $K\to(5/2)(-12/25)$. Lemma \ref{saturation}'s proof gives $DC_*\to(5/2)(-12/25)$. Thus both nonnegative squares vanish. Since $v\to b>0$ and $h\to\alpha>0$, this yields \eqref{rigid} by taking square roots; no assumption on the rates was used.
+
+Write $q=B_*/d-5/2-5Y/2$. From \eqref{joint}, $q\ge0$. Monotonicity of the rank increments and the crossing condition $V_t\ge1$ imply
+\[
+ \sum V_r\ge m(m+1)p/2-m(pt-1).
+\]
+Substitution into the exact revealed-value identity \eqref{exact} shows
+\[
+ s_r=\frac{N}{m}q+
+ \frac{\sum V_r-[m(m+1)p/2-m(pt-1)]}{m}
+ \ge m q ,
+\]
+since $N\ge m^2$. Therefore $m q\to0$. The two nonnegative terms on the right of \eqref{joint} are bounded by $q$, so $m a_0/d\to0$ and $m\E\min(X,d)/d\to0$. Also the exact hidden identity gives
+\[
+ s_p=N(H-H_a)/d\ge m^2(H-H_a)/d\ge0,
+\]
+which proves the inactive-label conclusion. For fixed $0<\varepsilon\le1$, we have $\varepsilon d\,\mathbf1_{\{X\ge\varepsilon d\}}\le\min(X,d)$; multiplying its integrated bound by $m/d$ proves the probability conclusion. Since $R\ge B\ge d$, the last limit also entails $m^2(H-H_a)/R\to0$. Thus deleting all inactive labels changes the retention ratio by $o(m^{-2})$, precisely below the fourth-order correction to $1-H/R$.
+\hfill$\square$
+
+\section*{Formal verification and scope}
+The associated Lean 4 project checks the exact scalar identity, its two squared-limit consequences, all three residual limits, and the physical finite comparison inequalities. The final statement \texttt{actual\_fourth\_sharp\_slacks} quantifies over arbitrary varying probability spaces and integrable nonnegative laws. It supplies a tail of actual profiles with linked crossing slope and surplus, plus the unconditional sequence limits in Theorem \ref{main}. The earlier verified matching family ensures the hypothesis is nonvacuous. The ratio consequence is also checked using the elementary inequalities $R\ge B\ge d$. This is AI-assisted independent mathematical research commissioned and directed by Maximilien Laval-Mullen, not an externally peer-reviewed publication.
+\begin{thebibliography}{9}
+\bibitem{third} M. Laval-Mullen (project lead), Research with an OpenAI assistant, \emph{The Exact Third-Order Price of Hidden Random Order}, 2026. \url{https://github.com/max-lavalmullen/math/tree/main/exact-third-order-price}.
+\bibitem{rigidity} M. Laval-Mullen (project lead), Research with an OpenAI assistant, \emph{Rigidity of Sharp Hidden-Order Stopping Panels}, 2026. \url{https://github.com/max-lavalmullen/math/tree/main/sharp-hidden-order-rigidity}.
+\bibitem{fourth} M. Laval-Mullen (project lead), Research with an OpenAI assistant, \emph{The Sharp Fourth-Order Price of Hidden Random Order}, 2026. \url{https://github.com/max-lavalmullen/math/tree/main/sharp-fourth-order-hidden-order}.
+\bibitem{witness} M. Laval-Mullen (project lead), Research with an OpenAI assistant, \emph{The Fourth-Order Cost of Two-Level Hidden-Order Stopping Panels}, 2026. \url{https://github.com/max-lavalmullen/math/tree/main/fourth-order-two-level-stopping-panels}.
+\bibitem{secretary} H. Esfandiari, M. Hajiaghayi, V. Liaghat and M. Monemizadeh, \emph{Prophet Secretary}, SIAM J. Discrete Math. 31 (2017), 1685--1701. \href{https://doi.org/10.1137/15M1029394}{doi:10.1137/15M1029394}.
+\end{thebibliography}
+\end{document}

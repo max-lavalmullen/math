@@ -1,0 +1,21 @@
+Lean 4.22.0 / Mathlib pinned manifest. Exact public source dependency closure: 197 kernel-checked modules (11 new canonical sources); 519 named axiom reports, within propext, Classical.choice, Quot.sound. All 15 final statements verified. Independent source replay with receipt-bound reused dependencies.
+
+'OrderValue.HeterogeneousSure.actual_fourth_sharp_slacks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.actual_exact_fourth_family_slacks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OrderValue.HeterogeneousSure.actual_integrable_fourth_slacks_data' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OrderValue.HeterogeneousSure.active_fourth_linked_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.fourth_physical_slack_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.fourth_profile_family_slacks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.fourth_scalar_price_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.fourth_profile_family_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.fourth_global_scalar_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.fourth_global_scalar_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.fourthPanel_actual_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.actual_fourth_order_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.stageDefect_eq_truncated_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.stageDefect_probability_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.rare_spike_probability_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
