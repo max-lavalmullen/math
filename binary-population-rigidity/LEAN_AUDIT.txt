@@ -1,0 +1,35 @@
+Lean 4.22.0 / Mathlib pinned manifest. Exact public source dependency closure: 216 kernel-checked modules (15 new canonical sources); 557 named axiom reports, within propext, Classical.choice, Quot.sound. All 23 final statements verified. Independent source replay with receipt-bound reused dependencies.
+
+'OrderValue.HeterogeneousSure.actual_fourth_sharp_binary_population' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OrderValue.HeterogeneousSure.actual_fourth_sharp_population_rigidity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OrderValue.HeterogeneousSure.population_binary_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.population_binary_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.fourth_population_from_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.actual_fourth_sharp_rank_population_data' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OrderValue.HeterogeneousSure.actual_exact_fourth_family_rank_population_data' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OrderValue.HeterogeneousSure.fourth_mesoscopic_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.fourth_mesoscopic_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.population_threshold_from_ranks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OrderValue.HeterogeneousSure.split_threshold_bad_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.layer_threshold_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.top_split_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.layer_weights_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.top_layer_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.top_layer_mixture_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.layer_bad_mass_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.weighted_noHit_replacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.layer_noHit_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.weighted_noHit_variance_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.weighted_layer_L1_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.fourthPanel_actual_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderValue.HeterogeneousSure.actual_fourth_order_matching' depends on axioms: [propext, Classical.choice, Quot.sound]

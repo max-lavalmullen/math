@@ -1,0 +1,115 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.78in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\1}{\mathbf 1}
+\title{Binary Population Rigidity at the Sharp Fourth Order in Hidden Random Order}
+\author{Maximilien Laval-Mullen (project lead)\\Research and formalization with an OpenAI assistant}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We identify the microscopic stage-surplus population of every fourth-order-sharp sequence with one nonnegative integrable random offer and arbitrary heterogeneous sure offers. After normalization by its largest stage surplus, the upper-level count at every fixed interior height is asymptotic to the same constant times $m^{3/4}$, where $m$ is the active population size. Replacing the population by the binary indicator of any such level loses only $o(m^{3/4})$ total normalized absolute mass. The key identification argument uses just two expected subset maxima, at mesoscopic rank and twice that rank: the finite-population layer mixture has asymptotically zero variance in its no-hit probability. The resulting rigidity concerns the actual population, not merely its averaged rank curve.
+\end{abstract}
+
+\section{Result}
+Consider the one-random-offer stopping problem of \cite{fourth,rank}. A uniformly random labelled permutation of one nonnegative integrable random offer $X$ and finitely many nonnegative deterministic offers arrives sequentially. Write $H$ and $R$ for the optimal values when the permutation is respectively hidden or announced before play, with realized random values still unknown in both regimes. This is different from the prophet-secretary benchmark against the realized maximum \cite{secretary}. Set
+\[
+ F(c)=\E\max(X,c).
+\]
+Distinguish a largest sure offer $B$ and let $A$ be the population of remaining labels with $F(c_i)\ge B$. Write $m=|A|$, $u=m^{-1/4}$, $b=\sqrt{2/5}$, $\alpha=\sqrt b$. The normalized fourth coefficient is
+\[
+ C_4=\frac{2/5-m(1-H/R)-(2b/5)u^2-(4/(5\alpha))u^3}{u^4}.
+\]
+The sharp universal lower coefficient is $-12/25$ for this class, with matching two-level witness sequences \cite{fourth}. We impose the equality hypothesis $C_4\to-12/25$ and $m\to\infty$.
+
+For $i\in A$, put $s_i=F(c_i)-B\ge0$, and $M=\max_{i\in A}s_i$. Along a sharp sequence $M>0$ eventually. Normalize $z_i=s_i/M\in[0,1]$ and let
+\[
+ q(\theta)=\frac1m|\{i\in A:z_i>\theta\}|,\qquad
+ \overline z=\frac1m\sum_{i\in A}z_i.
+\]
+\begin{theorem}[Binary population rigidity]\label{main}
+Along every fourth-order-sharp sequence of actual panels with eventually $R>0$ and $m\to\infty$,
+\[
+ \frac{\overline z}{u}\longrightarrow\alpha,\qquad
+ \frac{q(\theta)}u\longrightarrow\alpha
+ \quad(0<\theta<1).
+\]
+Moreover for every fixed $0<\theta<1$,
+\begin{equation}\label{l1}
+ \frac{1}{mu}\sum_{i\in A}
+ \left|z_i-\1_{\{z_i>\theta\}}\right|\longrightarrow0.
+\end{equation}
+Thus the number of labels above each interior level is $\alpha m^{3/4}+o(m^{3/4})$, and the normalized surplus population is binary up to $o(m^{3/4})$ absolute mass. No assertion is made that the sure amounts themselves are binary, that the random law is unique, or that these necessary conditions alone suffice for sharpness.
+\end{theorem}
+
+\section{The prior rank limits}
+Write $d=m^{-1}\sum_{i\in A}(B-\max(c_i,F(0)))$ and $p$ for the actual normalized crossing slope as in \cite{rank}. Sharpness implies $d>0$ eventually. Let $a_j=d^{-1}\E\max_{i\in S_{\min(j+1,m)}}s_i$ for uniformly sampled subsets $S_r$ of size $r$. The sharp-rank and scalar limits established in \cite{fourth,rank,slacks} are
+\[
+ \sup_{j\ge0}|a_j/p-(1-e^{-\alpha u(j+1)})|\to0,
+ \qquad \frac p{u^2}\to\frac1b,\qquad
+ \frac{M}{du^2}\to\frac1b .
+\]
+For the centered surplus mean $Y=d^{-1}m^{-1}\sum_i(s_i-b_0)_+$ with $b_0=(F(F(0))-B)_+$, the same certificate yields
+\[
+ Y/u^3\to1/\alpha,\qquad b_0/(du^3)\to0 .
+\]
+Because $Y\le m^{-1}\sum_i s_i/d\le Y+b_0/d$, dividing by $(M/d)u$ proves the first assertion of Theorem \ref{main}. In particular $\overline z/u\to b/\alpha=\alpha$.
+
+Let $r=\lfloor m^{1/4}\rfloor$, so $ru\to1$ and $2r<m$ eventually. With $T_j=\E\max_{i\in S_j}z_i$, the uniform rank limit and $p/(M/d)\to1$ give
+\begin{equation}\label{two}
+ T_r\longrightarrow1-e^{-\alpha},\qquad
+ T_{2r}\longrightarrow1-e^{-2\alpha}.
+\end{equation}
+We will use only these two observations of the expected maximum curve.
+
+\section{Inverting two mesoscopic rank values}
+We give the finite-population identification argument, applicable to changing arbitrary vectors in $[0,1]^m$ of maximum one. For each height $h\in[0,1]$, let $l(h)=|\{i:z_i\le h\}|$, $q(h)=1-l(h)/m$. The exact layer representation is
+\[
+ 1-T_j=\int_0^1 \frac{\binom{l(h)}j}{\binom mj}\,dh .
+\]
+This is a finite sum: order the distinct positive heights and partition $[0,1]$ into the corresponding intervals. Each interval has length equal to its layer weight. Splitting at any fixed $\theta\in(0,1)$ yields lower layers of total height $\theta$ and upper layers of total height $1-\theta$. The lower layers have $q(h)\ge q(\theta)$, and the upper ones have $q(h)\le q(\theta)$. Equivalently, one can peel the positive heights of the clipped population $\min(z_i,\theta)$ and the residual population $(z_i-\theta)_+$ separately. Their maxima add on each subset. This is the finite formulation used by the formal proof.
+
+For $0\le l\le m$ and $j<m$, the exact no-hit probability has the replacement estimate
+\[
+ 0\le(l/m)^j-\frac{\binom lj}{\binom mj}
+ \le (1-l/m)\frac{j^2}{m-j}\le\frac{j^2}{m-j}.
+\]
+The upper bound follows by induction from the falling-factorial recurrence: the difference at step $j+1$ is the previous difference multiplied by $l/m$, plus the previous no-hit probability multiplied by $(1-l/m)j/(m-j)$. Summing this bound gives the displayed looser quadratic error. For $j=r,2r$ it is $o(1)$ as $m\to\infty$.
+
+Under uniform height measure write $D(h)=(1-q(h))^r$. By \eqref{two} and the replacement estimate,
+\[
+ \int_0^1 D(h)\,dh\to e^{-\alpha},\qquad
+ \int_0^1 D(h)^2\,dh\to e^{-2\alpha}.
+\]
+Hence $\int_0^1(D(h)-e^{-\alpha})^2dh\to0$. For fixed $0<\varepsilon<\alpha$,
+\[
+ (1-(\alpha-\varepsilon)u)^r\to e^{-(\alpha-\varepsilon)},\qquad
+ (1-(\alpha+\varepsilon)u)^r\to e^{-(\alpha+\varepsilon)}.
+\]
+Both reference values are a positive distance from $e^{-\alpha}$. Monotonicity of the powers implies that the height measure of $\{|q(h)/u-\alpha|\ge\varepsilon\}$ tends to zero: on that set $|D(h)-e^{-\alpha}|$ is eventually at least half the smaller limiting separation. If $q(\theta)/u\ge\alpha+\varepsilon$, the entire lower block of height $\theta$ belongs to that set; if $q(\theta)/u\le\alpha-\varepsilon$, the entire upper block of height $1-\theta$ belongs to it. Both heights are positive, so eventually neither event occurs. Since $\varepsilon$ is arbitrary, $q(\theta)/u\to\alpha$. This proves the second assertion without an a priori bound on the rescaled density of individual layers.
+
+\section{Absolute mass of the binary approximation}
+For $0<\theta<\eta<1$ and $0\le z\le1$,
+\[
+ |z-\1_{\{z>\theta\}}|
+ =z+\1_{\{z>\theta\}}-2z\1_{\{z>\theta\}}
+ \le z+\1_{\{z>\theta\}}-2\eta\1_{\{z>\eta\}}.
+\]
+Average over labels and divide by $u$. The right side converges to $2\alpha(1-\eta)$, while the left side is nonnegative. Given any positive tolerance choose $\eta$ sufficiently close to one, still above $\theta$, and then take the sequence limit. This proves \eqref{l1} and completes the theorem.
+\hfill$\square$
+
+\section*{Formal verification and scope}
+The associated Lean 4 project proves the bounded layer peeling induction, exact splitting of maxima and layer weights, the finite replacement estimate and two-moment variance argument, the threshold identification and the normalized absolute-mass bound. The final statement \texttt{actual\_fourth\_sharp\_binary\_population} uses actual arbitrary changing probability spaces, integrable nonnegative laws, and all heterogeneous sure populations. It is not a theorem about two or more random offers. This is AI-assisted independent mathematical research commissioned and directed by Maximilien Laval-Mullen, not an externally peer-reviewed publication.
+
+\begin{thebibliography}{9}
+\bibitem{fourth} M. Laval-Mullen (project lead), Research with an OpenAI assistant, \emph{The Sharp Fourth-Order Price of Hidden Random Order}, 2026. \url{https://github.com/max-lavalmullen/math/tree/main/sharp-fourth-order-hidden-order}.
+\bibitem{slacks} M. Laval-Mullen (project lead), Research with an OpenAI assistant, \emph{Fourth-Order Rigidity and Inactive-Offer Neutrality in Hidden Random Order}, 2026. \url{https://github.com/max-lavalmullen/math/tree/main/fourth-order-rigidity-inactive-offers}.
+\bibitem{rank} M. Laval-Mullen (project lead), Research with an OpenAI assistant, \emph{The Exponential Rank Profile and Crossing Shift of Fourth-Order-Sharp Hidden-Order Stopping Panels}, 2026. \url{https://github.com/max-lavalmullen/math/tree/main/exponential-rank-profile-crossing-shift}.
+\bibitem{secretary} H. Esfandiari, M. Hajiaghayi, V. Liaghat and M. Monemizadeh, \emph{Prophet Secretary}, SIAM J. Discrete Math. 31 (2017), 1685--1701. \href{https://doi.org/10.1137/15M1029394}{doi:10.1137/15M1029394}.
+\end{thebibliography}
+\end{document}
