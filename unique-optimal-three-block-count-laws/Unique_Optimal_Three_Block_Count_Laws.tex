@@ -1,0 +1,311 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\title{Unique Optimal Count Laws for Three-Block\\Pairwise-Independent Coverage, Except at Size Twelve}
+\author{Maximilien Laval-Mullen (project lead)\\Research and formalization with an OpenAI assistant}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We classify the optimal distribution of the sorted selected counts
+for three equal blocks of size $L$ under pairwise independence and
+marginals $1/3$. It is unique for every positive integer $L$ except
+$L=12$, where the complete set of optimal sorted-count distributions
+is a nondegenerate line segment with five possible count patterns.
+The characterization concerns actual laws of the membership bits,
+without an exchangeability assumption. A strict cubic-grid reduction
+identifies every zero of an optimal dual polynomial, rather than only
+a zero of maximal dispersion. Exact certificates cover all sizes,
+and the two exceptional endpoint laws are explicitly realized.
+\end{abstract}
+
+\section{Statement}
+For three blocks of $L$ elements, let $N_i$ denote the selected count
+in block $i$. The normalized union coverage is
+\[
+ F=1-\prod_{i=1}^{3}(1-N_i/L).
+\]
+We optimize $\E F$ over all laws of the $3L$ membership bits with
+common marginal $1/3$ and pairwise independence. We write
+$V_L$ for this optimum. Ramachandra~\cite{rama} used block coverage
+in a growing-block correlation-gap construction. Here the number
+of blocks is fixed at three, and we study the equality cases of
+the exact all-size optimum in~\cite{all}.
+Let $T=(N_{(1)},N_{(2)},N_{(3)})$ be the sorted counts.
+
+For $L=3m+r$ with $r\in\{0,1,2\}$, let $J$ be the nearest integer to
+$6L/7+\eta_r$, where
+$(\eta_0,\eta_1,\eta_2)=(-3/4,3/196,-18/49)$; increase $J$ by one
+at $L\in\{8,29,50,71\}$.
+Except at $L=1,2,3,5,6,12$, the four possible sorted count patterns
+at optimum are contained in
+\[
+ (0,0,J),\quad(L,L,L),\quad C_r,\quad D_r,
+\]
+where
+\[
+\begin{array}{c|cc}
+r&C_r&D_r\\\hline
+0&(m-1,m,m)&(m,m,m)\\
+1&(m,m,m)&(m,m,m+1)\\
+2&(m,m,m+1)&(m,m+1,m+1).
+\end{array}
+\]
+For $L=2,3,5,6$, use respectively the four patterns
+\[
+\begin{array}{c|cccc}
+L&v_1&v_2&v_3&v_4\\\hline
+2&(0,0,1)&(0,0,2)&(1,1,1)&(2,2,2)\\
+3&(0,0,2)&(0,0,3)&(1,1,1)&(3,3,3)\\
+5&(0,0,4)&(1,1,2)&(2,2,2)&(5,5,5)\\
+6&(0,0,4)&(0,0,5)&(2,2,2)&(6,6,6).
+\end{array}
+\]
+For a pattern $v=(i,j,k)$, put
+$S(v)=i+j+k$, $D(v)=i^2+j^2+k^2$,
+$C(v)=ij+jk+ki$, $H(v)=ijk$.
+Let $M$ have rows $(1,S(v_i),D(v_i),C(v_i))$.
+
+\begin{theorem}\label{main}
+For every $L\ge2$ other than $12$, the distribution of $T$ in
+any optimal membership law is the same. It assigns masses
+$w_i$ to the four displayed patterns, with
+\[
+ M^T w=(1,L,(L^2+2L)/3,L^2/3)^T.
+\tag{1}
+\]
+The matrix is nonsingular and the masses are nonnegative.
+All other sorted count triples have probability zero.
+At $L=1$, the unique sorted-count distribution is
+$(0,0,0),(0,0,1),(1,1,1)$ with probabilities
+$2/9,2/3,1/9$.
+\end{theorem}
+\begin{theorem}\label{exception}
+For $L=12$, the possible optimal sorted-count distributions
+are precisely the following line segment. In the order
+\[
+ (0,0,9),\ (0,0,10),\ (4,4,4),\ (3,4,4),\ (12,12,12),
+\]
+their probabilities are
+\[
+\boxed{\left(\frac{16}{9}-136t,\ 108t-\frac43,\
+\frac{29}{9}-189t,\ 216t-\frac83,\ t\right),\quad
+\frac1{81}\le t\le\frac2{153}.}
+\tag{2}
+\]
+Each point of this segment is attained by a pairwise-independent
+law on the actual membership bits. No other sorted count pattern
+has positive probability in an optimum.
+\end{theorem}
+The uniqueness is of the sorted-count distribution, not of the
+full law on bits. In particular no block or within-block
+exchangeability hypothesis is imposed on the laws being classified.
+
+\section{Dual zeros and the need for a strict reduction}
+By pairwise independence the raw moments and objective satisfy
+\[
+ \E S=L,\quad\E D=(L^2+2L)/3,\quad
+ \E C=L^2/3,\qquad \E F=2/3+\E H/L^3.
+\]
+The all-size optimum in~\cite{all} is certified by a polynomial
+\[
+ P(i,j,k)=a+bS(i,j,k)+cD(i,j,k)+dC(i,j,k)-eijk
+ \tag{3}
+\]
+with $e>0$, $P\ge0$ on the integer cube, and
+$V_L=2/3+(a+bL+c(L^2+2L)/3+dL^2/3)/(eL^3)$.
+For every optimal law $\E P=0$. Since the underlying set of
+membership configurations is finite and their probabilities
+are nonnegative, every configuration of positive probability
+has a count triple at which $P=0$. This fact applies to arbitrary
+optimal laws, not only the cyclically symmetrized witness.
+Conversely a feasible law supported on dual zeros is optimal.
+
+The previous grid reduction showed that a minimum is attained
+among the following sorted triples, with all coordinates in
+$[0,L]$:
+\[
+\begin{array}{ll}
+\text{edges:}&(0,0,q),(0,q,L),(q,L,L),\\
+\text{full face:}&(q,q,L),(q,q+1,L),\\
+\text{balanced:}&(q,q,q),(q,q,q+1),(q,q+1,q+1).
+\end{array}
+\tag{4}
+\]
+That result chose a minimum of maximal square dispersion,
+and by itself did not exclude additional zeros outside (4).
+We need the following stronger statement.
+
+\begin{lemma}\label{strict}
+Suppose $P\ge0$ on the integer cube, $2c-d<0$, and
+$2c-d+eL>0$. Suppose every coordinate $x$ of every reduced
+zero in (4) satisfies $2c-d+ex\ne0$.
+Then every zero, after sorting its coordinates, is in (4).
+\end{lemma}
+\begin{proof}
+For interior coordinates $i\le j$, holding the third coordinate
+$k$ fixed, spreading by one changes $P$ by
+$(2c-d+ek)(j-i+1)$. At a zero this change is nonnegative.
+If the coefficient $A_k=2c-d+ek$ is positive, an interior
+pair with $j-i\ge2$ could be averaged by one to strictly
+decrease $P$, which is impossible. The remaining possibility
+is $A_k=0$. In that case spreading by
+$q=\min(i,L-j)$ leaves $P$ unchanged, because the exact
+change is $A_k q(j-i+q)$. The resulting zero has a boundary
+coordinate and still has $k$ as one coordinate.
+
+Every boundary zero is in (4) after sorting. Indeed if it has
+a zero coordinate and two interior coordinates, single-step
+spreading of the latter pair decreases $P$ because $2c-d<0$.
+Otherwise a zero coordinate forces another boundary
+coordinate. If it has an $L$ coordinate and two interior
+coordinates, $A_L>0$ enforces adjacency of that pair.
+These observations exhaust the boundary cases. Thus the
+boundary zero produced by a neutral pair has coordinate $k$,
+contradicting the hypothesis on reduced zeros. Neutral pairs
+are impossible. Any zero with no boundary coordinate then has
+all interior pairs adjacent, so is balanced as in (4).
+\end{proof}
+
+\section{Exact classification of the reduced zeros}
+We use the same integer coefficients as the all-size optimum.
+For $L\ge72$ write $L=L_0+21n$ for $n\ge0$ and the
+unique $L_0\in\{72,\ldots,92\}$ congruent to $L$ modulo 21.
+The coefficients of (3) are polynomials in $n$.
+The earlier sign certificate proves nonnegativity on the
+reduced grid. Its strict version is established by checking
+the constant term is positive in the sign-oriented
+polynomials, whenever the polynomial is not identically zero.
+This yields strict active-edge adjacent values, strictly
+positive mixed-edge initial value, and strictly negative full
+edge derivative at $L$. Consequently the only active-edge zero
+is $J$, there are no mixed-edge zeros, and the full edge
+vanishes only at $L$. The two near-diagonals on the full face
+are concave quadratics. Their endpoint values are positive,
+except the full count endpoint, so have no additional zeros.
+
+For the balanced triples let $f_v(q)$ denote the residual
+with $v$ of the counts $q+1$ and the other $3-v$ counts $q$.
+It is a cubic with leading coefficient $-e$.
+Its discrete difference $\Delta_v(q)=f_v(q+1)-f_v(q)$
+is a concave quadratic. The strict certificate gives
+$\Delta_v(m-2)<0$, $\Delta'_v(m-2)\ge0$,
+$\Delta_v(m+1)\ge0$, and $f_v(m+1)>0$.
+The low region is strictly decreasing toward $m-1$.
+In the high region starting at $m+1$, once a difference
+is negative all subsequent differences are strictly negative.
+Indeed the secant slope from $m+1$ to the negative difference
+is negative and concavity forces every subsequent secant
+slope to be no larger. Hence every high-region value before
+the endpoint is strictly positive: either the preceding
+differences are all nonnegative, or the subsequent differences
+are strictly negative and the endpoint is nonnegative.
+The only possible zeros are $m-1,m$ and the endpoint.
+The exact polynomial evaluations give
+\[
+\begin{array}{c|l}
+r&\text{balanced zero locations }(v,q)\\\hline
+0&(0,m),(2,m-1),(0,L)\\
+1&(0,m),(1,m),(0,L)\\
+2&(1,m),(2,m),(0,L).
+\end{array}
+\]
+Each zero here is an identically zero polynomial on its
+progression; all other checked locations are strictly
+positive. Hence the reduced zeros at large sizes are exactly
+the four patterns in Theorem~\ref{main}.
+The additional strict polynomial certificate
+\[
+             2c-d+e(m-1)>0
+\]
+holds on every one of the 21 progressions. Since $d-2c>0$,
+$e>0$, and every coordinate of those four zero patterns
+is either zero or at least $m-1$, all the hypotheses of
+Lemma~\ref{strict} hold. Therefore there are no other zeros.
+
+For $2\le L\le71$, exact integer evaluations of (3) on the
+linear-size reduced grid identify the zero triples explicitly.
+For each such size, $2c-d+eL>0$ and none of the coordinates
+of those reduced zeros is neutral. The accompanying code
+also independently checks the entire sorted integer cube.
+The only extra zero beyond the four patterns of the previous
+optimum formula is $(0,0,9)$ at $L=12$.
+There are therefore exactly five zero types at that size
+and the four specified types elsewhere in this range.
+
+\section{From zero support to unique distributions}
+A sorted-count law has total mass one and the three moment
+identities at the start of Section 2. Thus once its support
+is among the four known patterns, its masses obey (1).
+The matrices in (1) are nonsingular: for the large sizes
+their determinants are the positive denominator polynomials
+from the 21 residue certificates; at all 70 small sizes
+they are nonzero by exact finite calculation.
+It follows that the sorted-count law is uniquely determined
+for every $L\ge2$, $L\ne12$. Existence of an actual
+pairwise-independent optimizer attaining these masses was
+established in~\cite{all}. Sorting does not change $S,D,C$,
+and the moment regrouping sums over all configurations
+with a given sorted count triple. Therefore this argument
+does not impose exchangeability on the arbitrary optimal
+law being classified.
+
+At $L=12$ the five zero patterns give four linear moment
+equations in five probabilities. Writing $t$ for the mass
+on $(12,12,12)$, solution of these equations gives (2).
+Nonnegativity of the first and second probabilities requires
+$t\le2/153$ and $t\ge1/81$. Over exactly that interval all
+five probabilities are nonnegative. At the lower endpoint
+the three occupied types are $(0,0,9),(4,4,4),(12,12,12)$
+with weights $8/81,72/81,1/81$.
+At the upper endpoint the masses are $0,12/153,115/153,
+24/153,2/153$, in the order of Theorem~\ref{exception}.
+Both endpoint laws are realized by choosing a count type,
+uniformly cyclically permuting the counts among blocks,
+and choosing independent uniform subsets conditional on those
+counts. The raw moment equations give marginal $1/3$ and
+joint probability $1/9$ for every two distinct bits,
+including pairs in the same block. Both endpoint laws
+are optimal by their zero support. Mixtures of the two
+laws retain these moment equations and their optimal expected
+value; their full-count mass ranges over the entire interval.
+Thus all and only the asserted points occur.
+
+For $L=1$ the dual polynomial can be taken as
+$P=C-3H$ on binary counts. Its sorted zeros are
+$(0,0,0),(0,0,1),(1,1,1)$. Their first and cross moments,
+together with total mass one, yield probabilities
+$2/9,2/3,1/9$. An attaining actual bit law places mass
+$2/9$ on the empty set and on each singleton, and $1/9$ on
+the full set. This finishes the classification for every
+positive integer size.
+
+\section*{Exact computation and formal verification}
+The supplemental checker uses exact integer and rational
+arithmetic. It checks all signs of the 21 polynomial families,
+the full finite grids below 72 and the exceptional segment.
+The Lean 4 source project formalizes the strict reduction,
+all zero classifications, the finite law regrouping,
+matrix-based uniqueness, the binary case, and the explicit
+exceptional endpoint and mixture construction. The all-size
+uniqueness theorem states equality of sorted count probabilities
+for any two optimal laws at any $L>0$ except $12$;
+the exceptional theorem states both necessity and attainability.
+This is AI-assisted independent mathematical research directed
+by Maximilien Laval-Mullen; it has not received external peer
+review.
+
+\begin{thebibliography}{9}
+\bibitem{rama} A. Ramachandra, \emph{Dimension Dependent Correlation Gap
+Bounds under Restricted Independence}, arXiv:2609.02659, 2026.
+\url{https://arxiv.org/abs/2609.02659}.
+\bibitem{all} M. Laval-Mullen (project lead), with an OpenAI assistant,
+\emph{The Exact Three-Block Pairwise-Independent Coverage Optimum
+at Every Finite Size}, 2026.
+\href{https://github.com/max-lavalmullen/math/tree/870f24ce784e5cbefeb30f9a7971ddef9146c0d6/exact-all-sizes-three-block-coverage}{Paper and formal proof}.
+\end{thebibliography}
+\end{document}

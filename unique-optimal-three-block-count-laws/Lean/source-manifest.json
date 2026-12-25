@@ -1,0 +1,2125 @@
+{
+  "mathlib_revision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+  "final_module": "MathProofs.CorrelationGapBlockCountAudit",
+  "final_theorems": [
+    "MathProofs.CorrelationGapBlockGridReduction.unique_sorted_count_distribution",
+    "MathProofs.CorrelationGapBlockGridReduction.nonunique_sorted_count_distribution_at_twelve",
+    "MathProofs.CorrelationGapBlockGridReduction.Small12.exceptional_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small12.every_exception_mass_attained",
+    "MathProofs.CorrelationGapBlockGridReduction.sortedCounts_zero",
+    "MathProofs.CorrelationGapBlockGridReduction.sorted_raw_moments",
+    "MathProofs.CorrelationGapBlockGridReduction.countTypeMass_moments",
+    "MathProofs.CorrelationGapBlockGridReduction.small_optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Case00.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Case01.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Case02.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Case03.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Case04.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Case05.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Case06.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Case07.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Case08.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Case09.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Case10.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Case11.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Case12.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Case13.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Case14.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Case15.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Case16.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Case17.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Case18.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Case19.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Case20.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.large_optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small2.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small3.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small4.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small5.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small6.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small7.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small8.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small9.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small10.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small11.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small13.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small14.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small15.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small16.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small17.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small18.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small19.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small20.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small21.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small22.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small23.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small24.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small25.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small26.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small27.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small28.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small29.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small30.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small31.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small32.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small33.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small34.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small35.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small36.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small37.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small38.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small39.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small40.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small41.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small42.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small43.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small44.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small45.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small46.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small47.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small48.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small49.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small50.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small51.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small52.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small53.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small54.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small55.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small56.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small57.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small58.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small59.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small60.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small61.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small62.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small63.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small64.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small65.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small66.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small67.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small68.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small69.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small70.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.Small71.optimal_count_law",
+    "MathProofs.CorrelationGapBlockGridReduction.optimal_count_law_one",
+    "MathProofs.CorrelationGapBlockGridReduction.one_count_law_attained",
+    "MathProofs.CorrelationGapBlockGridReduction.unique_count_type_masses",
+    "MathProofs.CorrelationGapBlockGridReduction.other_count_type_mass_zero",
+    "MathProofs.CorrelationGapBlockGridReduction.count_law_from_support",
+    "MathProofs.CorrelationGapBlockGridReduction.countOrbit_typeMass",
+    "MathProofs.CorrelationGapBlockGridReduction.countOrbit_attains",
+    "MathProofs.CorrelationGapBlockGridReduction.mix_PI",
+    "MathProofs.CorrelationGapBlockGridReduction.mix_typeMass",
+    "MathProofs.CorrelationGapBlockGridReduction.all_zero_contact",
+    "MathProofs.CorrelationGapBlockGridReduction.Case00.zero_contact",
+    "MathProofs.CorrelationGapBlockGridReduction.Case01.zero_contact",
+    "MathProofs.CorrelationGapBlockGridReduction.Case02.zero_contact",
+    "MathProofs.CorrelationGapBlockGridReduction.Case03.zero_contact",
+    "MathProofs.CorrelationGapBlockGridReduction.Case04.zero_contact",
+    "MathProofs.CorrelationGapBlockGridReduction.Case05.zero_contact",
+    "MathProofs.CorrelationGapBlockGridReduction.Case06.zero_contact",
+    "MathProofs.CorrelationGapBlockGridReduction.Case07.zero_contact",
+    "MathProofs.CorrelationGapBlockGridReduction.Case08.zero_contact",
+    "MathProofs.CorrelationGapBlockGridReduction.Case09.zero_contact",
+    "MathProofs.CorrelationGapBlockGridReduction.Case10.zero_contact",
+    "MathProofs.CorrelationGapBlockGridReduction.Case11.zero_contact",
+    "MathProofs.CorrelationGapBlockGridReduction.Case12.zero_contact",
+    "MathProofs.CorrelationGapBlockGridReduction.Case13.zero_contact",
+    "MathProofs.CorrelationGapBlockGridReduction.Case14.zero_contact",
+    "MathProofs.CorrelationGapBlockGridReduction.Case15.zero_contact",
+    "MathProofs.CorrelationGapBlockGridReduction.Case16.zero_contact",
+    "MathProofs.CorrelationGapBlockGridReduction.Case17.zero_contact",
+    "MathProofs.CorrelationGapBlockGridReduction.Case18.zero_contact",
+    "MathProofs.CorrelationGapBlockGridReduction.Case19.zero_contact",
+    "MathProofs.CorrelationGapBlockGridReduction.Case20.zero_contact",
+    "MathProofs.CorrelationGapBlockGridReduction.finite_zero_list",
+    "MathProofs.CorrelationGapBlockGridReduction.all_zero_sorted_reduced",
+    "MathProofs.CorrelationGapBlockGridReduction.Small2.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small3.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small4.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small5.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small6.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small7.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small8.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small9.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small10.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small11.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small12.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small13.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small14.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small15.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small16.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small17.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small18.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small19.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small20.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small21.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small22.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small23.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small24.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small25.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small26.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small27.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small28.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small29.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small30.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small31.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small32.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small33.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small34.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small35.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small36.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small37.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small38.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small39.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small40.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small41.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small42.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small43.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small44.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small45.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small46.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small47.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small48.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small49.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small50.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small51.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small52.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small53.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small54.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small55.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small56.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small57.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small58.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small59.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small60.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small61.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small62.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small63.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small64.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small65.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small66.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small67.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small68.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small69.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small70.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.Small71.zero_classified",
+    "MathProofs.CorrelationGapBlockGridReduction.optimum_supported_on_dual_zeros",
+    "MathProofs.CorrelationGapBlockGridReduction.quadratic_neighbors_strict",
+    "MathProofs.CorrelationGapBlockGridReduction.concave_quadratic_strict",
+    "MathProofs.CorrelationGapBlockGridReduction.cubic_grid_strict_away",
+    "MathProofs.CorrelationGapBlockGridReduction.exact_from_grid_mass",
+    "MathProofs.CorrelationGapBlockGridReduction.normalized_mass_PI"
+  ],
+  "modules": {
+    "MathProofs.CorrelationGapBlockCountAudit": {
+      "path": "MathProofs/CorrelationGapBlockCountAudit.lean",
+      "sha256": "c0d3ff15577025963f182add2e3369799b3ef2a9855cb662c74926640de418e6",
+      "imports": [
+        "MathProofs.CorrelationGapBlockCountClassification",
+        "MathProofs.CorrelationGapBlockCountExceptional",
+        "MathProofs.CorrelationGapBlockCountLaw",
+        "MathProofs.CorrelationGapBlockCountLawAll",
+        "MathProofs.CorrelationGapBlockCountLawData00",
+        "MathProofs.CorrelationGapBlockCountLawData01",
+        "MathProofs.CorrelationGapBlockCountLawData02",
+        "MathProofs.CorrelationGapBlockCountLawData03",
+        "MathProofs.CorrelationGapBlockCountLawData04",
+        "MathProofs.CorrelationGapBlockCountLawData05",
+        "MathProofs.CorrelationGapBlockCountLawData06",
+        "MathProofs.CorrelationGapBlockCountLawData07",
+        "MathProofs.CorrelationGapBlockCountLawData08",
+        "MathProofs.CorrelationGapBlockCountLawData09",
+        "MathProofs.CorrelationGapBlockCountLawData10",
+        "MathProofs.CorrelationGapBlockCountLawData11",
+        "MathProofs.CorrelationGapBlockCountLawData12",
+        "MathProofs.CorrelationGapBlockCountLawData13",
+        "MathProofs.CorrelationGapBlockCountLawData14",
+        "MathProofs.CorrelationGapBlockCountLawData15",
+        "MathProofs.CorrelationGapBlockCountLawData16",
+        "MathProofs.CorrelationGapBlockCountLawData17",
+        "MathProofs.CorrelationGapBlockCountLawData18",
+        "MathProofs.CorrelationGapBlockCountLawData19",
+        "MathProofs.CorrelationGapBlockCountLawData20",
+        "MathProofs.CorrelationGapBlockCountLawLarge",
+        "MathProofs.CorrelationGapBlockCountLawSmall02",
+        "MathProofs.CorrelationGapBlockCountLawSmall07",
+        "MathProofs.CorrelationGapBlockCountLawSmall12",
+        "MathProofs.CorrelationGapBlockCountLawSmall17",
+        "MathProofs.CorrelationGapBlockCountLawSmall22",
+        "MathProofs.CorrelationGapBlockCountLawSmall27",
+        "MathProofs.CorrelationGapBlockCountLawSmall32",
+        "MathProofs.CorrelationGapBlockCountLawSmall37",
+        "MathProofs.CorrelationGapBlockCountLawSmall42",
+        "MathProofs.CorrelationGapBlockCountLawSmall47",
+        "MathProofs.CorrelationGapBlockCountLawSmall52",
+        "MathProofs.CorrelationGapBlockCountLawSmall57",
+        "MathProofs.CorrelationGapBlockCountLawSmall62",
+        "MathProofs.CorrelationGapBlockCountLawSmall67",
+        "MathProofs.CorrelationGapBlockCountOne",
+        "MathProofs.CorrelationGapBlockCountUniqueness",
+        "MathProofs.CorrelationGapBlockCountWitness",
+        "MathProofs.CorrelationGapBlockZeroCertificate",
+        "MathProofs.CorrelationGapBlockZeroData00",
+        "MathProofs.CorrelationGapBlockZeroData01",
+        "MathProofs.CorrelationGapBlockZeroData02",
+        "MathProofs.CorrelationGapBlockZeroData03",
+        "MathProofs.CorrelationGapBlockZeroData04",
+        "MathProofs.CorrelationGapBlockZeroData05",
+        "MathProofs.CorrelationGapBlockZeroData06",
+        "MathProofs.CorrelationGapBlockZeroData07",
+        "MathProofs.CorrelationGapBlockZeroData08",
+        "MathProofs.CorrelationGapBlockZeroData09",
+        "MathProofs.CorrelationGapBlockZeroData10",
+        "MathProofs.CorrelationGapBlockZeroData11",
+        "MathProofs.CorrelationGapBlockZeroData12",
+        "MathProofs.CorrelationGapBlockZeroData13",
+        "MathProofs.CorrelationGapBlockZeroData14",
+        "MathProofs.CorrelationGapBlockZeroData15",
+        "MathProofs.CorrelationGapBlockZeroData16",
+        "MathProofs.CorrelationGapBlockZeroData17",
+        "MathProofs.CorrelationGapBlockZeroData18",
+        "MathProofs.CorrelationGapBlockZeroData19",
+        "MathProofs.CorrelationGapBlockZeroData20",
+        "MathProofs.CorrelationGapBlockZeroFinite",
+        "MathProofs.CorrelationGapBlockZeroReduction",
+        "MathProofs.CorrelationGapBlockZeroSmall02",
+        "MathProofs.CorrelationGapBlockZeroSmall07",
+        "MathProofs.CorrelationGapBlockZeroSmall12",
+        "MathProofs.CorrelationGapBlockZeroSmall17",
+        "MathProofs.CorrelationGapBlockZeroSmall22",
+        "MathProofs.CorrelationGapBlockZeroSmall27",
+        "MathProofs.CorrelationGapBlockZeroSmall32",
+        "MathProofs.CorrelationGapBlockZeroSmall37",
+        "MathProofs.CorrelationGapBlockZeroSmall42",
+        "MathProofs.CorrelationGapBlockZeroSmall47",
+        "MathProofs.CorrelationGapBlockZeroSmall52",
+        "MathProofs.CorrelationGapBlockZeroSmall57",
+        "MathProofs.CorrelationGapBlockZeroSmall62",
+        "MathProofs.CorrelationGapBlockZeroSmall67",
+        "MathProofs.CorrelationGapBlockZeroSupport",
+        "MathProofs.CorrelationGapBlockZeroUnivariate"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockCountClassification": {
+      "path": "MathProofs/CorrelationGapBlockCountClassification.lean",
+      "sha256": "81db6602f7a63d3ad8a464c14cd97bef509172986037a4e089f97c535cfae7c9",
+      "imports": [
+        "MathProofs.CorrelationGapBlockCountLawAll",
+        "MathProofs.CorrelationGapBlockCountExceptional",
+        "MathProofs.CorrelationGapBlockCountOne"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockCountLawAll": {
+      "path": "MathProofs/CorrelationGapBlockCountLawAll.lean",
+      "sha256": "acdd5654e60beb0230435f5b7a3e547475891cb475da769a77a418ab2d53691c",
+      "imports": [
+        "MathProofs.CorrelationGapBlockCountLawSmall02",
+        "MathProofs.CorrelationGapBlockCountLawSmall07",
+        "MathProofs.CorrelationGapBlockCountLawSmall12",
+        "MathProofs.CorrelationGapBlockCountLawSmall17",
+        "MathProofs.CorrelationGapBlockCountLawSmall22",
+        "MathProofs.CorrelationGapBlockCountLawSmall27",
+        "MathProofs.CorrelationGapBlockCountLawSmall32",
+        "MathProofs.CorrelationGapBlockCountLawSmall37",
+        "MathProofs.CorrelationGapBlockCountLawSmall42",
+        "MathProofs.CorrelationGapBlockCountLawSmall47",
+        "MathProofs.CorrelationGapBlockCountLawSmall52",
+        "MathProofs.CorrelationGapBlockCountLawSmall57",
+        "MathProofs.CorrelationGapBlockCountLawSmall62",
+        "MathProofs.CorrelationGapBlockCountLawSmall67",
+        "MathProofs.CorrelationGapBlockCountLawLarge"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockCountLawSmall02": {
+      "path": "MathProofs/CorrelationGapBlockCountLawSmall02.lean",
+      "sha256": "58856364169103240c66958177e291a621fe6338cb133618f7ab2c654972f848",
+      "imports": [
+        "MathProofs.CorrelationGapBlockZeroSmall02",
+        "MathProofs.CorrelationGapBlockGridMatrixSmall02",
+        "MathProofs.CorrelationGapBlockCountUniqueness"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockZeroSmall02": {
+      "path": "MathProofs/CorrelationGapBlockZeroSmall02.lean",
+      "sha256": "7ae3ea43b8df7d980ec8e6e132a6c870321d962e2e37a0d2ade83fabafcc9321",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridSmall02",
+        "MathProofs.CorrelationGapBlockZeroFinite"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridSmall02": {
+      "path": "MathProofs/CorrelationGapBlockGridSmall02.lean",
+      "sha256": "fd2e57668b50967a354e16217f381fd69b123e945d5e94656736e30f0e276d8b",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridFiniteCheck"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridFiniteCheck": {
+      "path": "MathProofs/CorrelationGapBlockGridFiniteCheck.lean",
+      "sha256": "3f2309a82c8ee98f4272ea1c416f4fedeb398f9af51c47d53a7964a219481c6b",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridActual"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridActual": {
+      "path": "MathProofs/CorrelationGapBlockGridActual.lean",
+      "sha256": "58729ce6c357f2fc78f349070ab20a079d3382ec22e6a34db48e3dd031e6ffbd",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridCertificate": {
+      "path": "MathProofs/CorrelationGapBlockGridCertificate.lean",
+      "sha256": "6483f9e118af917fc0f00d756492afe6319118245c74a0fec0033e4360ce658f",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridUnivariate"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridUnivariate": {
+      "path": "MathProofs/CorrelationGapBlockGridUnivariate.lean",
+      "sha256": "ef4df2cbcac745fa70ec987685f9a772f27dad0d70c97d4964b73c835b318d5a",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridReduction"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridReduction": {
+      "path": "MathProofs/CorrelationGapBlockGridReduction.lean",
+      "sha256": "d23345d7b8a867ec1e46b1e5da5b09ae2e9d1b58ff47ab0bb66a9d87d9bdbf71",
+      "imports": [
+        "MathProofs.CorrelationGapBlockThreeExactOptimum"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockThreeExactOptimum": {
+      "path": "MathProofs/CorrelationGapBlockThreeExactOptimum.lean",
+      "sha256": "c6b3a925469298eff40c15495e4702e153ce389c3d9e47928158adb5641bf74c",
+      "imports": [
+        "MathProofs.CorrelationGapBlockThreeExactGlobal",
+        "MathProofs.CorrelationGapBlockThreeExactWitness"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockThreeExactGlobal": {
+      "path": "MathProofs/CorrelationGapBlockThreeExactGlobal.lean",
+      "sha256": "49de72842fa06290d506b759d644606ea47718e1928f5f883d6c62ec9ed5d909",
+      "imports": [
+        "MathProofs.CorrelationGapBlockThreeExactBounded",
+        "MathProofs.CorrelationGapBlockThreeExactEdge"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockThreeExactBounded": {
+      "path": "MathProofs/CorrelationGapBlockThreeExactBounded.lean",
+      "sha256": "a6c85eac862c1229f88357d7f0807cf180b0a44e41368bbb3964bb44739afba7",
+      "imports": [
+        "MathProofs.CorrelationGapBlockThreeExactLocal",
+        "MathProofs.CorrelationGapBlockThreeExactLattice"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockThreeExactLocal": {
+      "path": "MathProofs/CorrelationGapBlockThreeExactLocal.lean",
+      "sha256": "38c654bc1782bc890e1827b4cdf22d4abc426d69216e9521f955648916e93774",
+      "imports": [
+        "MathProofs.CorrelationGapBlockThreeExactContinuity"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockThreeExactContinuity": {
+      "path": "MathProofs/CorrelationGapBlockThreeExactContinuity.lean",
+      "sha256": "5ca2ca61d2d77e820c9602418c5c74a8d6eedf874ec04c9796383f1775251d3e",
+      "imports": [
+        "MathProofs.CorrelationGapBlockThreeExactDual"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockThreeExactDual": {
+      "path": "MathProofs/CorrelationGapBlockThreeExactDual.lean",
+      "sha256": "6644eb9afcb15f4e112d5e661b2b91d95ef3cd52c49d48c9b8721a4020bed88d",
+      "imports": [
+        "MathProofs.CorrelationGapBlockThreeSecondLoss"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockThreeSecondLoss": {
+      "path": "MathProofs/CorrelationGapBlockThreeSecondLoss.lean",
+      "sha256": "a6a1e9e7ab7083ec5b7296eb68fc0a49612e33e4b3fe0e77525701e1894999c8",
+      "imports": [
+        "MathProofs.CorrelationGapBlockThreeSecondMoments",
+        "MathProofs.CorrelationGapBlockThreeSecondUpper"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockThreeSecondMoments": {
+      "path": "MathProofs/CorrelationGapBlockThreeSecondMoments.lean",
+      "sha256": "0be1fc489e21f561e4751c2c7b0e346c0fe1b9950ae05ba56d31ff4a5112ea6b",
+      "imports": [
+        "MathProofs.CorrelationGapBlockThreeSecondGrid"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockThreeSecondGrid": {
+      "path": "MathProofs/CorrelationGapBlockThreeSecondGrid.lean",
+      "sha256": "522d375dd86bc893639285bb983c1cc051486df33054b4f739a3e209a1e13ff9",
+      "imports": [
+        "MathProofs.CorrelationGapBlockThreeSecondContinuity",
+        "MathProofs.CorrelationGapBlockMixture",
+        "MathProofs.CorrelationGapBlockThreeUpper"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockThreeSecondContinuity": {
+      "path": "MathProofs/CorrelationGapBlockThreeSecondContinuity.lean",
+      "sha256": "4d57e1f1e33d6a31056f8e55ac096a0ea80e51cc389496978925702025cf5eab",
+      "imports": [
+        "MathProofs.CorrelationGapBlockThreeSecondWeights"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockThreeSecondWeights": {
+      "path": "MathProofs/CorrelationGapBlockThreeSecondWeights.lean",
+      "sha256": "18a069e6a4be8a6c1cb90e120b8eacdcae0b918efb949deaf0a42a3afe878813",
+      "imports": []
+    },
+    "MathProofs.CorrelationGapBlockMixture": {
+      "path": "MathProofs/CorrelationGapBlockMixture.lean",
+      "sha256": "ad462f5041616b959c23ad8f7384ed3676099451d966aba51746e4a93c35cc03",
+      "imports": [
+        "MathProofs.CorrelationGapBlockOrbitPairs"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockOrbitPairs": {
+      "path": "MathProofs/CorrelationGapBlockOrbitPairs.lean",
+      "sha256": "9c9cf1fcc7a6c4b825d2ea88b6c3f3df3af8d42dd5188dbdfa099e49ba8987fc",
+      "imports": [
+        "MathProofs.CorrelationGapBlockOrbit"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockOrbit": {
+      "path": "MathProofs/CorrelationGapBlockOrbit.lean",
+      "sha256": "d35e4143e291c469af1f0562d58ed583a9ba4a68a5ea2fe3269c7f0e5e1ef454",
+      "imports": [
+        "MathProofs.CorrelationGapBlockMoments"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockMoments": {
+      "path": "MathProofs/CorrelationGapBlockMoments.lean",
+      "sha256": "a5da321137a21e96f19946c822e297508b46a87347fab5166a21b3f6aa0ada87",
+      "imports": [
+        "MathProofs.CorrelationGapBlockCoverage"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockCoverage": {
+      "path": "MathProofs/CorrelationGapBlockCoverage.lean",
+      "sha256": "89e258ee49609858dc84bb6ab7b98cc49448263ba214e1233f68498d45bd9363",
+      "imports": [
+        "MathProofs.CorrelationGapFiniteLowMassCore"
+      ]
+    },
+    "MathProofs.CorrelationGapFiniteLowMassCore": {
+      "path": "MathProofs/CorrelationGapFiniteLowMassCore.lean",
+      "sha256": "de1afa92204104047647de3618fd65d368c3054a200863d4ecbf01347a607183",
+      "imports": []
+    },
+    "MathProofs.CorrelationGapBlockThreeUpper": {
+      "path": "MathProofs/CorrelationGapBlockThreeUpper.lean",
+      "sha256": "c6b5f9cd04c4bab11c116be566a28a6f52cdb3c7035132bd7fefae4c750386af",
+      "imports": [
+        "MathProofs.CorrelationGapBlockThreeSharp",
+        "MathProofs.CorrelationGapBlockMoments"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockThreeSharp": {
+      "path": "MathProofs/CorrelationGapBlockThreeSharp.lean",
+      "sha256": "5f4391e94d4f71760aa6aa7a03e0c07809bfa297a26a179eacc050494cdbe30e",
+      "imports": []
+    },
+    "MathProofs.CorrelationGapBlockThreeSecondUpper": {
+      "path": "MathProofs/CorrelationGapBlockThreeSecondUpper.lean",
+      "sha256": "7d769453e4312d5139b7087a3b481cd6514eea9fb0a91b22668850f8d15501b0",
+      "imports": [
+        "MathProofs.CorrelationGapBlockThreeSecondActual",
+        "MathProofs.CorrelationGapBlockThreePerturbGlobal",
+        "MathProofs.CorrelationGapBlockThreeLimit"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockThreeSecondActual": {
+      "path": "MathProofs/CorrelationGapBlockThreeSecondActual.lean",
+      "sha256": "cfceff70052e8cbcef1c624171a09cbec448164616cf67aa6f9629f0efc04a04",
+      "imports": [
+        "MathProofs.CorrelationGapBlockThreePerturbLocal",
+        "MathProofs.CorrelationGapBlockThreeUpper"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockThreePerturbLocal": {
+      "path": "MathProofs/CorrelationGapBlockThreePerturbLocal.lean",
+      "sha256": "9962e488ec38355958f778d3beb357aee2fe0f4975863a81246ee1c0b1f821f9",
+      "imports": [
+        "MathProofs.CorrelationGapBlockThreeLipschitz",
+        "MathProofs.CorrelationGapBlockThreeCoercivity"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockThreeLipschitz": {
+      "path": "MathProofs/CorrelationGapBlockThreeLipschitz.lean",
+      "sha256": "45a8932cfdcdaa492ba0a9d83c680ccae91d582110518b0c1b1ebc6fcc900273",
+      "imports": [
+        "MathProofs.CorrelationGapBlockThreeLattice"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockThreeLattice": {
+      "path": "MathProofs/CorrelationGapBlockThreeLattice.lean",
+      "sha256": "f1bc277cbc02fb49ff3fcf6749934c64230ab8a7a7eece2774e5643b49c03635",
+      "imports": []
+    },
+    "MathProofs.CorrelationGapBlockThreeCoercivity": {
+      "path": "MathProofs/CorrelationGapBlockThreeCoercivity.lean",
+      "sha256": "8bb4d59fd0f2540ed7c68fcd012655b792ce79e5c075ed1e673b6a327f60ac0f",
+      "imports": [
+        "MathProofs.CorrelationGapBlockThreeSharp"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockThreePerturbGlobal": {
+      "path": "MathProofs/CorrelationGapBlockThreePerturbGlobal.lean",
+      "sha256": "a7e2a208e29a0c0dd61e6cf041f6b1f7e81aa8eb10d2d06f19129f1dcf677f3f",
+      "imports": [
+        "MathProofs.CorrelationGapBlockThreePerturbLocal",
+        "MathProofs.CorrelationGapBlockThreeCompact"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockThreeCompact": {
+      "path": "MathProofs/CorrelationGapBlockThreeCompact.lean",
+      "sha256": "1c639bfc22c85528659871249abe2edcd97e3268ceb4d2a249433f0c2f41ecf3",
+      "imports": [
+        "MathProofs.CorrelationGapBlockThreeContacts"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockThreeContacts": {
+      "path": "MathProofs/CorrelationGapBlockThreeContacts.lean",
+      "sha256": "ab4f5cc90dda5a52f5c64eae57f4e33f55a429a70081d9f0cc971b7adf8c1ff1",
+      "imports": [
+        "MathProofs.CorrelationGapBlockThreeSharp"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockThreeLimit": {
+      "path": "MathProofs/CorrelationGapBlockThreeLimit.lean",
+      "sha256": "07aec1b5baa2581331f708682fa1c2d7cb4877ad8fedcb272421067ad784d453",
+      "imports": [
+        "MathProofs.CorrelationGapBlockThreeWitness",
+        "MathProofs.CorrelationGapBlockOrbitRestriction",
+        "MathProofs.CorrelationGapBlockThreeUpper"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockThreeWitness": {
+      "path": "MathProofs/CorrelationGapBlockThreeWitness.lean",
+      "sha256": "ebda2451399f3d5c2f5a10fab089a39bdaf2aaf0a13af700886d9a752ed34a05",
+      "imports": [
+        "MathProofs.CorrelationGapBlockMixture",
+        "MathProofs.CorrelationGapBlockThreeWeights"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockThreeWeights": {
+      "path": "MathProofs/CorrelationGapBlockThreeWeights.lean",
+      "sha256": "3fbd0bedff5b36b9f52e8a5d1ece99458045fdba976b3f5ef9b74a42d38630bf",
+      "imports": []
+    },
+    "MathProofs.CorrelationGapBlockOrbitRestriction": {
+      "path": "MathProofs/CorrelationGapBlockOrbitRestriction.lean",
+      "sha256": "43ec47ee06edce9b68ff50b9a613b71c6d01bd1e991e7343c7fc35b5c98e5dc1",
+      "imports": [
+        "MathProofs.CorrelationGapBlockMixture",
+        "MathProofs.CorrelationGapBlockPadding"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockPadding": {
+      "path": "MathProofs/CorrelationGapBlockPadding.lean",
+      "sha256": "c2a7baff915c152855350b58c57d323639b6c61cf22d0ab3e7115183480d47ca",
+      "imports": [
+        "MathProofs.CorrelationGapBlockInstance",
+        "MathProofs.CorrelationGapBlockRate"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockInstance": {
+      "path": "MathProofs/CorrelationGapBlockInstance.lean",
+      "sha256": "7e803caaea6973428e264afe0e2ff7bcd123d1028a122b83563fae7b1cdc5006",
+      "imports": [
+        "MathProofs.CorrelationGapBlockAverage",
+        "MathProofs.CorrelationGapFiniteLowMassProduct"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockAverage": {
+      "path": "MathProofs/CorrelationGapBlockAverage.lean",
+      "sha256": "3328aeaca8b1162d5fdd4e12b418bf5614954b3e807bcb1da6f40387b8f65c15",
+      "imports": [
+        "MathProofs.CorrelationGapBlockMoments",
+        "MathProofs.CorrelationGapBlockVariance"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockVariance": {
+      "path": "MathProofs/CorrelationGapBlockVariance.lean",
+      "sha256": "ddcaf2c2c6a56104b8fc2549360aa266d1af83d785adca0c5b8fee17a5d42135",
+      "imports": []
+    },
+    "MathProofs.CorrelationGapFiniteLowMassProduct": {
+      "path": "MathProofs/CorrelationGapFiniteLowMassProduct.lean",
+      "sha256": "37204626f610ba0ab7d8c492184454242cc0a649d3db802f9f861bbe71dcd528",
+      "imports": [
+        "MathProofs.CorrelationGapFiniteLowMassCore"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockRate": {
+      "path": "MathProofs/CorrelationGapBlockRate.lean",
+      "sha256": "31e57b1a72144837da541d18fdfde68d06da040dc4aa9e5222c8602e61e9bd07",
+      "imports": []
+    },
+    "MathProofs.CorrelationGapBlockThreeExactLattice": {
+      "path": "MathProofs/CorrelationGapBlockThreeExactLattice.lean",
+      "sha256": "8baa32cc1c775f779745dbcf0d43c955892ab2dd4fc4490061c641652cccd507",
+      "imports": [
+        "MathProofs.CorrelationGapBlockThreeSecondLoss"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockThreeExactEdge": {
+      "path": "MathProofs/CorrelationGapBlockThreeExactEdge.lean",
+      "sha256": "679365c95a7813e22d57187119a37c10d6295aa0ca37cadda8cabee99b35758f",
+      "imports": [
+        "MathProofs.CorrelationGapBlockThreeExactContinuity"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockThreeExactWitness": {
+      "path": "MathProofs/CorrelationGapBlockThreeExactWitness.lean",
+      "sha256": "a895b2416fc9bc4fd923f461dded413faef2f04b8c63ea45140dd53af6939fe7",
+      "imports": [
+        "MathProofs.CorrelationGapBlockThreeExactPeriod"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockThreeExactPeriod": {
+      "path": "MathProofs/CorrelationGapBlockThreeExactPeriod.lean",
+      "sha256": "6af48f07f8944ed46eaaa2abbdd8caa3c1983ed3c20b8015d46d5bb9810e349e",
+      "imports": [
+        "MathProofs.CorrelationGapBlockThreeExactDual"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockZeroFinite": {
+      "path": "MathProofs/CorrelationGapBlockZeroFinite.lean",
+      "sha256": "ef47e1524205bdd1e2ee0a78f52a25d5f8e583267e296ca2f194926de731b804",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridFiniteCheck",
+        "MathProofs.CorrelationGapBlockZeroReduction"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockZeroReduction": {
+      "path": "MathProofs/CorrelationGapBlockZeroReduction.lean",
+      "sha256": "48ec389bcf709fb337e7a05504bb482223c8edc865195adaabc7b56600e3ba68",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridReduction"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridMatrixSmall02": {
+      "path": "MathProofs/CorrelationGapBlockGridMatrixSmall02.lean",
+      "sha256": "a138f5d250220676bc231ce0d16d4f4bf6c0b6b189080729871e7f31cec5c5b0",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridSmall02",
+        "MathProofs.CorrelationGapBlockGridMatrix"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridMatrix": {
+      "path": "MathProofs/CorrelationGapBlockGridMatrix.lean",
+      "sha256": "cfc054fff0d3258d876ae2e130c290c24ad77918e530e3cf4a7073fc8c661abc",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridActual"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockCountUniqueness": {
+      "path": "MathProofs/CorrelationGapBlockCountUniqueness.lean",
+      "sha256": "15dae8133a9e48c5ec5355da4d8388e51794490bf9d95924bf36d0d32f98217f",
+      "imports": [
+        "MathProofs.CorrelationGapBlockCountLaw"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockCountLaw": {
+      "path": "MathProofs/CorrelationGapBlockCountLaw.lean",
+      "sha256": "770e989e44e7ed33e263ba5445697205f4ef3606a03b2f9341e226c821252c85",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridMatrix",
+        "MathProofs.CorrelationGapBlockZeroReduction",
+        "MathProofs.CorrelationGapBlockZeroSupport"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockZeroSupport": {
+      "path": "MathProofs/CorrelationGapBlockZeroSupport.lean",
+      "sha256": "9c39104bbb80b29350fe461caf92b7445691d01ca045fdca1115e0b2865023fb",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridActual"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockCountLawSmall07": {
+      "path": "MathProofs/CorrelationGapBlockCountLawSmall07.lean",
+      "sha256": "c32298ae7e75b99178776c739cc1794771616234d91598a20551fcb383ad8f3e",
+      "imports": [
+        "MathProofs.CorrelationGapBlockZeroSmall07",
+        "MathProofs.CorrelationGapBlockGridMatrixSmall07",
+        "MathProofs.CorrelationGapBlockCountUniqueness"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockZeroSmall07": {
+      "path": "MathProofs/CorrelationGapBlockZeroSmall07.lean",
+      "sha256": "d18581b1be3b21dfbfe0940e7f3c8ccd22041bc069397de319629ee0e5ee2410",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridSmall07",
+        "MathProofs.CorrelationGapBlockZeroFinite"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridSmall07": {
+      "path": "MathProofs/CorrelationGapBlockGridSmall07.lean",
+      "sha256": "3a3e1160e7b92df06150b1a660831e25088dcf8b322b9cc4fadaa9fa034069da",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridFiniteCheck"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridMatrixSmall07": {
+      "path": "MathProofs/CorrelationGapBlockGridMatrixSmall07.lean",
+      "sha256": "2150aed67aaee4f7f9168919f0e479a6666d3bb4893c1e25b1fba4d35bda7f78",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridSmall07",
+        "MathProofs.CorrelationGapBlockGridMatrix"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockCountLawSmall12": {
+      "path": "MathProofs/CorrelationGapBlockCountLawSmall12.lean",
+      "sha256": "dd1068b6949f1d7bcb01159b1086664a91c079fa8b217bd4db0f525e73ac0f0c",
+      "imports": [
+        "MathProofs.CorrelationGapBlockZeroSmall12",
+        "MathProofs.CorrelationGapBlockGridMatrixSmall12",
+        "MathProofs.CorrelationGapBlockCountUniqueness"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockZeroSmall12": {
+      "path": "MathProofs/CorrelationGapBlockZeroSmall12.lean",
+      "sha256": "80c643bbabd973d229aa87d355badf11df575022b906c40de784ea5698bdde29",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridSmall12",
+        "MathProofs.CorrelationGapBlockZeroFinite"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridSmall12": {
+      "path": "MathProofs/CorrelationGapBlockGridSmall12.lean",
+      "sha256": "afdadd755a4af7d9a44bdd7ad00a97a47cc227b05f080297da656e47f4ff02d0",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridFiniteCheck"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridMatrixSmall12": {
+      "path": "MathProofs/CorrelationGapBlockGridMatrixSmall12.lean",
+      "sha256": "f25d0d839f667cb97c308dc4123502fc523886b72093c5c6d4d66f9ee8a2e26b",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridSmall12",
+        "MathProofs.CorrelationGapBlockGridMatrix"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockCountLawSmall17": {
+      "path": "MathProofs/CorrelationGapBlockCountLawSmall17.lean",
+      "sha256": "edf7959c954cbf3b149a5499df6a1f5d11cd84a6b77eb93ea56ffa3310dd3501",
+      "imports": [
+        "MathProofs.CorrelationGapBlockZeroSmall17",
+        "MathProofs.CorrelationGapBlockGridMatrixSmall17",
+        "MathProofs.CorrelationGapBlockCountUniqueness"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockZeroSmall17": {
+      "path": "MathProofs/CorrelationGapBlockZeroSmall17.lean",
+      "sha256": "ecaf71654cb71c02249b6d7016bc4d4a8c3b7793e4c1b2b4092d9a7022da3ac7",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridSmall17",
+        "MathProofs.CorrelationGapBlockZeroFinite"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridSmall17": {
+      "path": "MathProofs/CorrelationGapBlockGridSmall17.lean",
+      "sha256": "99401bb3983890a75e43c405bc998d5b54b2782b3537e7a20648962fce4c4f3f",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridFiniteCheck"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridMatrixSmall17": {
+      "path": "MathProofs/CorrelationGapBlockGridMatrixSmall17.lean",
+      "sha256": "c69a2e70bd7a67131b06ccd08a10732f20829e46c9e84e073a53dd118e2bb6a0",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridSmall17",
+        "MathProofs.CorrelationGapBlockGridMatrix"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockCountLawSmall22": {
+      "path": "MathProofs/CorrelationGapBlockCountLawSmall22.lean",
+      "sha256": "90cf0dfed9e64076dbff763a65adffdebf401a753e287ce6f9ba8af8f08a9966",
+      "imports": [
+        "MathProofs.CorrelationGapBlockZeroSmall22",
+        "MathProofs.CorrelationGapBlockGridMatrixSmall22",
+        "MathProofs.CorrelationGapBlockCountUniqueness"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockZeroSmall22": {
+      "path": "MathProofs/CorrelationGapBlockZeroSmall22.lean",
+      "sha256": "3b30e8df572a8d2913c375caa7c8a92997925340c9003738ef7ef6e547e9df38",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridSmall22",
+        "MathProofs.CorrelationGapBlockZeroFinite"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridSmall22": {
+      "path": "MathProofs/CorrelationGapBlockGridSmall22.lean",
+      "sha256": "5e9f5d41474fc442beab5e769dc0494780222f0bb5fec2a0deb43c0ce0374660",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridFiniteCheck"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridMatrixSmall22": {
+      "path": "MathProofs/CorrelationGapBlockGridMatrixSmall22.lean",
+      "sha256": "12695e7ae5121494e0229196839852ef051f939e8b8229fa9fefa2995cff26e5",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridSmall22",
+        "MathProofs.CorrelationGapBlockGridMatrix"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockCountLawSmall27": {
+      "path": "MathProofs/CorrelationGapBlockCountLawSmall27.lean",
+      "sha256": "df871882f29d54a8eeb67e737dfa5aa6ca5fc6e189dde8ecc3fd598c87257085",
+      "imports": [
+        "MathProofs.CorrelationGapBlockZeroSmall27",
+        "MathProofs.CorrelationGapBlockGridMatrixSmall27",
+        "MathProofs.CorrelationGapBlockCountUniqueness"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockZeroSmall27": {
+      "path": "MathProofs/CorrelationGapBlockZeroSmall27.lean",
+      "sha256": "26cec799321362728252de5ed3dea004ccef0f41ba6a370d24551e1f13ba111c",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridSmall27",
+        "MathProofs.CorrelationGapBlockZeroFinite"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridSmall27": {
+      "path": "MathProofs/CorrelationGapBlockGridSmall27.lean",
+      "sha256": "d16c4503b2cf05d28206fb979efe156a4e1228f128b1bc7036701f3af060f130",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridFiniteCheck"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridMatrixSmall27": {
+      "path": "MathProofs/CorrelationGapBlockGridMatrixSmall27.lean",
+      "sha256": "d73acb532ce28ba417b4227a5b07bf06f696a5760061bffed67a2bab46462072",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridSmall27",
+        "MathProofs.CorrelationGapBlockGridMatrix"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockCountLawSmall32": {
+      "path": "MathProofs/CorrelationGapBlockCountLawSmall32.lean",
+      "sha256": "00e469a0cde2bd9a2f52fcd87ae40d8a570911197a1629f2ecf7d2b2abe3a865",
+      "imports": [
+        "MathProofs.CorrelationGapBlockZeroSmall32",
+        "MathProofs.CorrelationGapBlockGridMatrixSmall32",
+        "MathProofs.CorrelationGapBlockCountUniqueness"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockZeroSmall32": {
+      "path": "MathProofs/CorrelationGapBlockZeroSmall32.lean",
+      "sha256": "af288bcdae7ea75aae88c975e05fec94cae6ac9b785f9d4d6cb2097103de0760",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridSmall32",
+        "MathProofs.CorrelationGapBlockZeroFinite"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridSmall32": {
+      "path": "MathProofs/CorrelationGapBlockGridSmall32.lean",
+      "sha256": "7ac8c0991c91dcfe8ca86f1b2c383b0b47e97688f1afcdfadd0d68a7d1d69fed",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridFiniteCheck"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridMatrixSmall32": {
+      "path": "MathProofs/CorrelationGapBlockGridMatrixSmall32.lean",
+      "sha256": "b577c460bc09cae31dcec8d8743a256defde5f0878a034c84af9d9d8f5d64982",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridSmall32",
+        "MathProofs.CorrelationGapBlockGridMatrix"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockCountLawSmall37": {
+      "path": "MathProofs/CorrelationGapBlockCountLawSmall37.lean",
+      "sha256": "1625b02866bd071c6052528265b268efaf13399e903d9cbcabb9913ebcd9a704",
+      "imports": [
+        "MathProofs.CorrelationGapBlockZeroSmall37",
+        "MathProofs.CorrelationGapBlockGridMatrixSmall37",
+        "MathProofs.CorrelationGapBlockCountUniqueness"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockZeroSmall37": {
+      "path": "MathProofs/CorrelationGapBlockZeroSmall37.lean",
+      "sha256": "f92e09548a54b04dd05d28956ef82ccd988e1f633fdd4b445630d5fc7f123cff",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridSmall37",
+        "MathProofs.CorrelationGapBlockZeroFinite"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridSmall37": {
+      "path": "MathProofs/CorrelationGapBlockGridSmall37.lean",
+      "sha256": "de3ea32dcb64ab458a3dcb5702ee3a1703214f6079eda04c7bf00be15bf97283",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridFiniteCheck"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridMatrixSmall37": {
+      "path": "MathProofs/CorrelationGapBlockGridMatrixSmall37.lean",
+      "sha256": "b1212602da80a9199620cb6c480aaa7376e169fef8a01f4751ea8b6528e6b32a",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridSmall37",
+        "MathProofs.CorrelationGapBlockGridMatrix"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockCountLawSmall42": {
+      "path": "MathProofs/CorrelationGapBlockCountLawSmall42.lean",
+      "sha256": "04865998f735a20ef641e1b2abb5987e23a1615def4b15a67bf5974eb4a7e39e",
+      "imports": [
+        "MathProofs.CorrelationGapBlockZeroSmall42",
+        "MathProofs.CorrelationGapBlockGridMatrixSmall42",
+        "MathProofs.CorrelationGapBlockCountUniqueness"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockZeroSmall42": {
+      "path": "MathProofs/CorrelationGapBlockZeroSmall42.lean",
+      "sha256": "111d294a046d8dfc852cd1374c9ac34bcbab341ed55b9a0b47e59eb41ef9a086",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridSmall42",
+        "MathProofs.CorrelationGapBlockZeroFinite"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridSmall42": {
+      "path": "MathProofs/CorrelationGapBlockGridSmall42.lean",
+      "sha256": "f67873510e808839398adca090834574f790181dcc271b3188005795fc3ab350",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridFiniteCheck"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridMatrixSmall42": {
+      "path": "MathProofs/CorrelationGapBlockGridMatrixSmall42.lean",
+      "sha256": "d72027eba4531817d2f1110e3135bc37122b17d3c61322112114e24d5cadce96",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridSmall42",
+        "MathProofs.CorrelationGapBlockGridMatrix"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockCountLawSmall47": {
+      "path": "MathProofs/CorrelationGapBlockCountLawSmall47.lean",
+      "sha256": "4431f183eb3a8df51a6ed965f0bee8fc6c297b1b48fb54d48208937b3bf66c96",
+      "imports": [
+        "MathProofs.CorrelationGapBlockZeroSmall47",
+        "MathProofs.CorrelationGapBlockGridMatrixSmall47",
+        "MathProofs.CorrelationGapBlockCountUniqueness"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockZeroSmall47": {
+      "path": "MathProofs/CorrelationGapBlockZeroSmall47.lean",
+      "sha256": "c8b7abb231398d130c422f7cfa62868f5d5a889ba683c75f001126f7fd757801",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridSmall47",
+        "MathProofs.CorrelationGapBlockZeroFinite"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridSmall47": {
+      "path": "MathProofs/CorrelationGapBlockGridSmall47.lean",
+      "sha256": "e486ac96921f87e049dbccf41c625223fe0f1bb1e22a9b3c84f1c0f7e39c1a37",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridFiniteCheck"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridMatrixSmall47": {
+      "path": "MathProofs/CorrelationGapBlockGridMatrixSmall47.lean",
+      "sha256": "77d259094a17a301bade164f4b99b83ed060d3c3e8065e31cec3d118a8e7bab3",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridSmall47",
+        "MathProofs.CorrelationGapBlockGridMatrix"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockCountLawSmall52": {
+      "path": "MathProofs/CorrelationGapBlockCountLawSmall52.lean",
+      "sha256": "a799d0519712c1049ab7eda150ef8aa10e5dad6905b80ae1f32a636f0848b18a",
+      "imports": [
+        "MathProofs.CorrelationGapBlockZeroSmall52",
+        "MathProofs.CorrelationGapBlockGridMatrixSmall52",
+        "MathProofs.CorrelationGapBlockCountUniqueness"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockZeroSmall52": {
+      "path": "MathProofs/CorrelationGapBlockZeroSmall52.lean",
+      "sha256": "537bc0c6a3db414456e47567adb8e322bf8677caa4497aba7e9a4e96e825e49d",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridSmall52",
+        "MathProofs.CorrelationGapBlockZeroFinite"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridSmall52": {
+      "path": "MathProofs/CorrelationGapBlockGridSmall52.lean",
+      "sha256": "85834c25a4408751aed7e199c1e7d6751812f66d0e955dafa60514581a259490",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridFiniteCheck"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridMatrixSmall52": {
+      "path": "MathProofs/CorrelationGapBlockGridMatrixSmall52.lean",
+      "sha256": "319db9838dd4e0d01b31d0d45e96777e083c39a4fa52dc8118d32cb4dca52b02",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridSmall52",
+        "MathProofs.CorrelationGapBlockGridMatrix"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockCountLawSmall57": {
+      "path": "MathProofs/CorrelationGapBlockCountLawSmall57.lean",
+      "sha256": "aee9bc3dfc0f29acbe218380dd048d83a31863c77cf642a8a37b117739c015d0",
+      "imports": [
+        "MathProofs.CorrelationGapBlockZeroSmall57",
+        "MathProofs.CorrelationGapBlockGridMatrixSmall57",
+        "MathProofs.CorrelationGapBlockCountUniqueness"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockZeroSmall57": {
+      "path": "MathProofs/CorrelationGapBlockZeroSmall57.lean",
+      "sha256": "7fd56045078bb6f304a241c9a21bf0ab7875ca2336773ac8101005761d8e0558",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridSmall57",
+        "MathProofs.CorrelationGapBlockZeroFinite"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridSmall57": {
+      "path": "MathProofs/CorrelationGapBlockGridSmall57.lean",
+      "sha256": "bec3126b0fa7a375ee54cf7aaef9a7ed670b68aab3f21ac0f66c43c77390cf78",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridFiniteCheck"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridMatrixSmall57": {
+      "path": "MathProofs/CorrelationGapBlockGridMatrixSmall57.lean",
+      "sha256": "048a1071a43a7198202673e6fb06390dcb0057dd39567ceaffa6ce8314328ada",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridSmall57",
+        "MathProofs.CorrelationGapBlockGridMatrix"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockCountLawSmall62": {
+      "path": "MathProofs/CorrelationGapBlockCountLawSmall62.lean",
+      "sha256": "e5f4ca03680c2e3b51dbe6b119811b67e6d18f9cfb09a1dea9a6eb9ca21a5a37",
+      "imports": [
+        "MathProofs.CorrelationGapBlockZeroSmall62",
+        "MathProofs.CorrelationGapBlockGridMatrixSmall62",
+        "MathProofs.CorrelationGapBlockCountUniqueness"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockZeroSmall62": {
+      "path": "MathProofs/CorrelationGapBlockZeroSmall62.lean",
+      "sha256": "8fe6ea254d57abff357d441a067ce1d867826675e72fe60020813d3a2737b85a",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridSmall62",
+        "MathProofs.CorrelationGapBlockZeroFinite"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridSmall62": {
+      "path": "MathProofs/CorrelationGapBlockGridSmall62.lean",
+      "sha256": "02ad3bf57356d080056cb4b3261b0f11b43fd2d9fcf9f64310b5ea53087acd9b",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridFiniteCheck"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridMatrixSmall62": {
+      "path": "MathProofs/CorrelationGapBlockGridMatrixSmall62.lean",
+      "sha256": "03e3287a2d87821ec899e9633b4762103c93449d009f188f56c658396b3081f0",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridSmall62",
+        "MathProofs.CorrelationGapBlockGridMatrix"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockCountLawSmall67": {
+      "path": "MathProofs/CorrelationGapBlockCountLawSmall67.lean",
+      "sha256": "30c39d83f351be0ada957e81749008c119c28a0437385bef4e92b5ab1f33bf04",
+      "imports": [
+        "MathProofs.CorrelationGapBlockZeroSmall67",
+        "MathProofs.CorrelationGapBlockGridMatrixSmall67",
+        "MathProofs.CorrelationGapBlockCountUniqueness"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockZeroSmall67": {
+      "path": "MathProofs/CorrelationGapBlockZeroSmall67.lean",
+      "sha256": "1ce82c11747183d76dc92e6c16151af92d07c734bae29122abc4f42aabf9509a",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridSmall67",
+        "MathProofs.CorrelationGapBlockZeroFinite"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridSmall67": {
+      "path": "MathProofs/CorrelationGapBlockGridSmall67.lean",
+      "sha256": "cf52557d2ef9c72d576997d7d5c089601dc71dbec16f3f19bd56ab75385f9b3d",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridFiniteCheck"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridMatrixSmall67": {
+      "path": "MathProofs/CorrelationGapBlockGridMatrixSmall67.lean",
+      "sha256": "c9c0a81fab621add0668448c541eaeb7b7ee54c809d91bf59751a6236a21d02f",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridSmall67",
+        "MathProofs.CorrelationGapBlockGridMatrix"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockCountLawLarge": {
+      "path": "MathProofs/CorrelationGapBlockCountLawLarge.lean",
+      "sha256": "90140db398bf1c7c2b063b2159ce6c4f9f84499e7e1532da4715277702c19cee",
+      "imports": [
+        "MathProofs.CorrelationGapBlockCountLawData00",
+        "MathProofs.CorrelationGapBlockCountLawData01",
+        "MathProofs.CorrelationGapBlockCountLawData02",
+        "MathProofs.CorrelationGapBlockCountLawData03",
+        "MathProofs.CorrelationGapBlockCountLawData04",
+        "MathProofs.CorrelationGapBlockCountLawData05",
+        "MathProofs.CorrelationGapBlockCountLawData06",
+        "MathProofs.CorrelationGapBlockCountLawData07",
+        "MathProofs.CorrelationGapBlockCountLawData08",
+        "MathProofs.CorrelationGapBlockCountLawData09",
+        "MathProofs.CorrelationGapBlockCountLawData10",
+        "MathProofs.CorrelationGapBlockCountLawData11",
+        "MathProofs.CorrelationGapBlockCountLawData12",
+        "MathProofs.CorrelationGapBlockCountLawData13",
+        "MathProofs.CorrelationGapBlockCountLawData14",
+        "MathProofs.CorrelationGapBlockCountLawData15",
+        "MathProofs.CorrelationGapBlockCountLawData16",
+        "MathProofs.CorrelationGapBlockCountLawData17",
+        "MathProofs.CorrelationGapBlockCountLawData18",
+        "MathProofs.CorrelationGapBlockCountLawData19",
+        "MathProofs.CorrelationGapBlockCountLawData20",
+        "MathProofs.CorrelationGapBlockGridLarge"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockCountLawData00": {
+      "path": "MathProofs/CorrelationGapBlockCountLawData00.lean",
+      "sha256": "b2cfe5524c2d62eef8bd3f3a2f141e71fe90c217fa4b2ebf9f3e05b0ac6345c4",
+      "imports": [
+        "MathProofs.CorrelationGapBlockZeroData00",
+        "MathProofs.CorrelationGapBlockGridOpt00",
+        "MathProofs.CorrelationGapBlockGridMatrix00",
+        "MathProofs.CorrelationGapBlockCountUniqueness"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockZeroData00": {
+      "path": "MathProofs/CorrelationGapBlockZeroData00.lean",
+      "sha256": "b7f32cd4d084a1a537e15fab172653f11ede20055ecc6140a5625997acebe231",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData00",
+        "MathProofs.CorrelationGapBlockZeroCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridData00": {
+      "path": "MathProofs/CorrelationGapBlockGridData00.lean",
+      "sha256": "dd419070c95390357a55c84e29f006812407c56b7dd67d0abfc28be0ff340cfc",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockZeroCertificate": {
+      "path": "MathProofs/CorrelationGapBlockZeroCertificate.lean",
+      "sha256": "0a99583c5f5973273f4242ab21b30ddda532b8c311333203700d5b0ec136a86a",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridCertificate",
+        "MathProofs.CorrelationGapBlockZeroReduction",
+        "MathProofs.CorrelationGapBlockZeroUnivariate"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockZeroUnivariate": {
+      "path": "MathProofs/CorrelationGapBlockZeroUnivariate.lean",
+      "sha256": "b3086910b98a5c12a388bd8e64e3629b3a1f8151f2e7981694b76ef697a1f488",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridUnivariate"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridOpt00": {
+      "path": "MathProofs/CorrelationGapBlockGridOpt00.lean",
+      "sha256": "3b183a79e2fb28a81f960e8f86271e17783b7d079bc3d33ee5cc4be8f7f83c80",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData00",
+        "MathProofs.CorrelationGapBlockGridActual"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridMatrix00": {
+      "path": "MathProofs/CorrelationGapBlockGridMatrix00.lean",
+      "sha256": "f62bae55e8974850c78da3177c9b086513e6665be0378283b32d0e855548a53d",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData00",
+        "MathProofs.CorrelationGapBlockGridMatrix"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockCountLawData01": {
+      "path": "MathProofs/CorrelationGapBlockCountLawData01.lean",
+      "sha256": "2f668aa241e84025f785b18467df5793ce0e4919dec231e56cacb3939e31b423",
+      "imports": [
+        "MathProofs.CorrelationGapBlockZeroData01",
+        "MathProofs.CorrelationGapBlockGridOpt01",
+        "MathProofs.CorrelationGapBlockGridMatrix01",
+        "MathProofs.CorrelationGapBlockCountUniqueness"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockZeroData01": {
+      "path": "MathProofs/CorrelationGapBlockZeroData01.lean",
+      "sha256": "290b331e88c1f0f3087518fa93193ed7fe9358a1d084a2412f2f2b5fb911337d",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData01",
+        "MathProofs.CorrelationGapBlockZeroCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridData01": {
+      "path": "MathProofs/CorrelationGapBlockGridData01.lean",
+      "sha256": "071fe39c89ba2fdc3dbc305cb84ec5ad961b42e88bc5b608d23071028ab6c97a",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridOpt01": {
+      "path": "MathProofs/CorrelationGapBlockGridOpt01.lean",
+      "sha256": "b6246d3c00b82d4432a8d8b43f282c816b66c6c381784376d272f5089b963023",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData01",
+        "MathProofs.CorrelationGapBlockGridActual"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridMatrix01": {
+      "path": "MathProofs/CorrelationGapBlockGridMatrix01.lean",
+      "sha256": "6e6242e2ee15b9984e3be110dd7e16c7a6624821916f1f8ba440e244487d0237",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData01",
+        "MathProofs.CorrelationGapBlockGridMatrix"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockCountLawData02": {
+      "path": "MathProofs/CorrelationGapBlockCountLawData02.lean",
+      "sha256": "ac3fe1d216fdcad6f07c045a954d2561c9105778886148383e66c87365e38db1",
+      "imports": [
+        "MathProofs.CorrelationGapBlockZeroData02",
+        "MathProofs.CorrelationGapBlockGridOpt02",
+        "MathProofs.CorrelationGapBlockGridMatrix02",
+        "MathProofs.CorrelationGapBlockCountUniqueness"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockZeroData02": {
+      "path": "MathProofs/CorrelationGapBlockZeroData02.lean",
+      "sha256": "f7eef23cbb590dc47b4a95de1d8583179756896552f49fbed3c5649a447cfefe",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData02",
+        "MathProofs.CorrelationGapBlockZeroCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridData02": {
+      "path": "MathProofs/CorrelationGapBlockGridData02.lean",
+      "sha256": "2cede4f2fdaf9c2ac884debdc22d719c56eccac4328de5cb41212a1ea62bb3d9",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridOpt02": {
+      "path": "MathProofs/CorrelationGapBlockGridOpt02.lean",
+      "sha256": "6835b0b9f411f0889a0cadb1489af9815beac09c865eb7774b1f7af41ab0cbdf",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData02",
+        "MathProofs.CorrelationGapBlockGridActual"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridMatrix02": {
+      "path": "MathProofs/CorrelationGapBlockGridMatrix02.lean",
+      "sha256": "1df81bd0e9762c286e84b52923d52ce83f62bb107c1b42468bfe792c5dc6d810",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData02",
+        "MathProofs.CorrelationGapBlockGridMatrix"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockCountLawData03": {
+      "path": "MathProofs/CorrelationGapBlockCountLawData03.lean",
+      "sha256": "68428b5337e25cfc565303ed8a523443530b579e936dd9e0b3aa25d9c344832c",
+      "imports": [
+        "MathProofs.CorrelationGapBlockZeroData03",
+        "MathProofs.CorrelationGapBlockGridOpt03",
+        "MathProofs.CorrelationGapBlockGridMatrix03",
+        "MathProofs.CorrelationGapBlockCountUniqueness"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockZeroData03": {
+      "path": "MathProofs/CorrelationGapBlockZeroData03.lean",
+      "sha256": "9973c1a68725479884e4c46c579f495c85e59c6abb2436672706d1bb7ac75a01",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData03",
+        "MathProofs.CorrelationGapBlockZeroCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridData03": {
+      "path": "MathProofs/CorrelationGapBlockGridData03.lean",
+      "sha256": "cb2ce21beaa525df650fee99534dd8414d8b38c423bbffaf6a7292365ed0dbe5",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridOpt03": {
+      "path": "MathProofs/CorrelationGapBlockGridOpt03.lean",
+      "sha256": "e69a973805dbd676947807ca4a38ab6cf1046873a469032310c5da20544133f2",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData03",
+        "MathProofs.CorrelationGapBlockGridActual"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridMatrix03": {
+      "path": "MathProofs/CorrelationGapBlockGridMatrix03.lean",
+      "sha256": "81d7aed4a88c059c9a7fde1edac4a7ca277999a6a0cd935434a0b88cd5e046d4",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData03",
+        "MathProofs.CorrelationGapBlockGridMatrix"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockCountLawData04": {
+      "path": "MathProofs/CorrelationGapBlockCountLawData04.lean",
+      "sha256": "1663b8bfc9b1c6bd79d13a5da13738006613a452e0664ae7a26c67ac383a37d4",
+      "imports": [
+        "MathProofs.CorrelationGapBlockZeroData04",
+        "MathProofs.CorrelationGapBlockGridOpt04",
+        "MathProofs.CorrelationGapBlockGridMatrix04",
+        "MathProofs.CorrelationGapBlockCountUniqueness"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockZeroData04": {
+      "path": "MathProofs/CorrelationGapBlockZeroData04.lean",
+      "sha256": "67cd57d3f4d077125879890c9345f7f245a23043d6b265b893730a2cb0f1956e",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData04",
+        "MathProofs.CorrelationGapBlockZeroCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridData04": {
+      "path": "MathProofs/CorrelationGapBlockGridData04.lean",
+      "sha256": "41e177338dad9d768535306207adb9b5c974ac7f5610fe171faa1a271c8c8ce7",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridOpt04": {
+      "path": "MathProofs/CorrelationGapBlockGridOpt04.lean",
+      "sha256": "22c97fe6b73e50e77298cb4f0d057daeb59493918207e2d51c0ac91fd97dbdc8",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData04",
+        "MathProofs.CorrelationGapBlockGridActual"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridMatrix04": {
+      "path": "MathProofs/CorrelationGapBlockGridMatrix04.lean",
+      "sha256": "9b428b1bde7c9769b3662f475c784c5b4c302cee23186e2d58f8aed7b27680e6",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData04",
+        "MathProofs.CorrelationGapBlockGridMatrix"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockCountLawData05": {
+      "path": "MathProofs/CorrelationGapBlockCountLawData05.lean",
+      "sha256": "a9e1fdf3ae17ff5190dbbf0139acbab95dc86bc7acbd53c010e026e715b319b4",
+      "imports": [
+        "MathProofs.CorrelationGapBlockZeroData05",
+        "MathProofs.CorrelationGapBlockGridOpt05",
+        "MathProofs.CorrelationGapBlockGridMatrix05",
+        "MathProofs.CorrelationGapBlockCountUniqueness"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockZeroData05": {
+      "path": "MathProofs/CorrelationGapBlockZeroData05.lean",
+      "sha256": "ba69ab1916e15267f41746080a14d159f6f5c1880602fc7ca79b062114d41d45",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData05",
+        "MathProofs.CorrelationGapBlockZeroCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridData05": {
+      "path": "MathProofs/CorrelationGapBlockGridData05.lean",
+      "sha256": "2f4878e477ac27554f99fa5988d5eafbb63948743756664d97b460d5c6984196",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridOpt05": {
+      "path": "MathProofs/CorrelationGapBlockGridOpt05.lean",
+      "sha256": "fecbd514eea6aa3ead0466837387ed57958f13cba0712afea7b49091384cdb6f",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData05",
+        "MathProofs.CorrelationGapBlockGridActual"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridMatrix05": {
+      "path": "MathProofs/CorrelationGapBlockGridMatrix05.lean",
+      "sha256": "cee0efc5712cec84a82d60b162bbba180776de6f33f4a9de2de2e428c703cf62",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData05",
+        "MathProofs.CorrelationGapBlockGridMatrix"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockCountLawData06": {
+      "path": "MathProofs/CorrelationGapBlockCountLawData06.lean",
+      "sha256": "82e8cf6b9010fac4ed4aa14c037ab0490e62cf71952579edf5da7a566443f090",
+      "imports": [
+        "MathProofs.CorrelationGapBlockZeroData06",
+        "MathProofs.CorrelationGapBlockGridOpt06",
+        "MathProofs.CorrelationGapBlockGridMatrix06",
+        "MathProofs.CorrelationGapBlockCountUniqueness"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockZeroData06": {
+      "path": "MathProofs/CorrelationGapBlockZeroData06.lean",
+      "sha256": "acaab3d86c3a9bce416b214074325f0b03ee886913848e86c471997d842d1759",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData06",
+        "MathProofs.CorrelationGapBlockZeroCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridData06": {
+      "path": "MathProofs/CorrelationGapBlockGridData06.lean",
+      "sha256": "5f5e8f8f17109ca82271a8418b823c0a61ea080f3a7117621bfb2623eb85a2b2",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridOpt06": {
+      "path": "MathProofs/CorrelationGapBlockGridOpt06.lean",
+      "sha256": "19c22d4a87db08377ad4d482edf09673e0af4c2373db6b794affc8cb69d60597",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData06",
+        "MathProofs.CorrelationGapBlockGridActual"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridMatrix06": {
+      "path": "MathProofs/CorrelationGapBlockGridMatrix06.lean",
+      "sha256": "6efc6077a1075f3ab43a66c505193a57519503db83cd7c0e9ce8c6bcba4d5a55",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData06",
+        "MathProofs.CorrelationGapBlockGridMatrix"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockCountLawData07": {
+      "path": "MathProofs/CorrelationGapBlockCountLawData07.lean",
+      "sha256": "e8b6a7fd9b26d7294267d896e129e1ead74709807e0c05557ec4114c127bbbef",
+      "imports": [
+        "MathProofs.CorrelationGapBlockZeroData07",
+        "MathProofs.CorrelationGapBlockGridOpt07",
+        "MathProofs.CorrelationGapBlockGridMatrix07",
+        "MathProofs.CorrelationGapBlockCountUniqueness"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockZeroData07": {
+      "path": "MathProofs/CorrelationGapBlockZeroData07.lean",
+      "sha256": "5668a55eab4fc71bcaf2e1272895cdf404a113bd41c322ca97858b2932d906a0",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData07",
+        "MathProofs.CorrelationGapBlockZeroCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridData07": {
+      "path": "MathProofs/CorrelationGapBlockGridData07.lean",
+      "sha256": "6fcf97e006b954325288c2f89cb8274e136cd1639da8eeb29410e6e2791420bc",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridOpt07": {
+      "path": "MathProofs/CorrelationGapBlockGridOpt07.lean",
+      "sha256": "e1a5f5d76eda642240fa8f07b5d01ab8da18a01185d6a2e44ddd6c5e2d4a00e5",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData07",
+        "MathProofs.CorrelationGapBlockGridActual"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridMatrix07": {
+      "path": "MathProofs/CorrelationGapBlockGridMatrix07.lean",
+      "sha256": "bd13b79869d282a3530fe4cc3e25dcf8aa1075dec7a049700727d2f3883897bc",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData07",
+        "MathProofs.CorrelationGapBlockGridMatrix"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockCountLawData08": {
+      "path": "MathProofs/CorrelationGapBlockCountLawData08.lean",
+      "sha256": "a4ef5a84965421aaa2bb63aa3c94d54a9b56da73f82f16c08f5d8acfc72cc6d5",
+      "imports": [
+        "MathProofs.CorrelationGapBlockZeroData08",
+        "MathProofs.CorrelationGapBlockGridOpt08",
+        "MathProofs.CorrelationGapBlockGridMatrix08",
+        "MathProofs.CorrelationGapBlockCountUniqueness"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockZeroData08": {
+      "path": "MathProofs/CorrelationGapBlockZeroData08.lean",
+      "sha256": "42594ae23f6235c96ab1082b134f81bb0e0be94e0a265fba6525f58593087676",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData08",
+        "MathProofs.CorrelationGapBlockZeroCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridData08": {
+      "path": "MathProofs/CorrelationGapBlockGridData08.lean",
+      "sha256": "164f765bd98cb0542f5f7be8641b7643dec278a2e2b81d7fe54a250545ed0b3c",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridOpt08": {
+      "path": "MathProofs/CorrelationGapBlockGridOpt08.lean",
+      "sha256": "4c8287a07811fe0f641ae38813377b558acc58cad29ae9926c15e2fa0815f271",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData08",
+        "MathProofs.CorrelationGapBlockGridActual"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridMatrix08": {
+      "path": "MathProofs/CorrelationGapBlockGridMatrix08.lean",
+      "sha256": "6bbf055ba1e7699e34a48a97d06bd94d062210693412d3686fd03634ff6ba4d0",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData08",
+        "MathProofs.CorrelationGapBlockGridMatrix"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockCountLawData09": {
+      "path": "MathProofs/CorrelationGapBlockCountLawData09.lean",
+      "sha256": "396e95c8be47a2ab9c13ef69437f1e3555757bcf9306bb5a5c02f6dfeebde63b",
+      "imports": [
+        "MathProofs.CorrelationGapBlockZeroData09",
+        "MathProofs.CorrelationGapBlockGridOpt09",
+        "MathProofs.CorrelationGapBlockGridMatrix09",
+        "MathProofs.CorrelationGapBlockCountUniqueness"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockZeroData09": {
+      "path": "MathProofs/CorrelationGapBlockZeroData09.lean",
+      "sha256": "cfa6fc4320b522d2d0c64dadc38488bf47c23fa784a40fec6f80aa8a2fcebb46",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData09",
+        "MathProofs.CorrelationGapBlockZeroCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridData09": {
+      "path": "MathProofs/CorrelationGapBlockGridData09.lean",
+      "sha256": "0cdb56845ca545d7e7380ad7b9bc7d16a33b5869effe441196adf28c73c8e81c",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridOpt09": {
+      "path": "MathProofs/CorrelationGapBlockGridOpt09.lean",
+      "sha256": "8a531a34dd58c60a13a7d07bb51aec3ce0b731db15000a43e0ccf11ce6694e22",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData09",
+        "MathProofs.CorrelationGapBlockGridActual"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridMatrix09": {
+      "path": "MathProofs/CorrelationGapBlockGridMatrix09.lean",
+      "sha256": "b7100e62a0e27fcd0fec09daefbfc15a5f649283339156d3ef4f41d6feb20a21",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData09",
+        "MathProofs.CorrelationGapBlockGridMatrix"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockCountLawData10": {
+      "path": "MathProofs/CorrelationGapBlockCountLawData10.lean",
+      "sha256": "a64804119dac4f41f623044bf088a0790c33a5845b8d0100383436350a06f2b5",
+      "imports": [
+        "MathProofs.CorrelationGapBlockZeroData10",
+        "MathProofs.CorrelationGapBlockGridOpt10",
+        "MathProofs.CorrelationGapBlockGridMatrix10",
+        "MathProofs.CorrelationGapBlockCountUniqueness"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockZeroData10": {
+      "path": "MathProofs/CorrelationGapBlockZeroData10.lean",
+      "sha256": "ea30575311469c4dba1a4371d90e1146eb8ffb4ff20e5837acd7f64359453f15",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData10",
+        "MathProofs.CorrelationGapBlockZeroCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridData10": {
+      "path": "MathProofs/CorrelationGapBlockGridData10.lean",
+      "sha256": "5c2aa8b196c89c7beeb1a1f59e710c8e5480e9b9be0871652fcc1006b33a0dd7",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridOpt10": {
+      "path": "MathProofs/CorrelationGapBlockGridOpt10.lean",
+      "sha256": "fc18d2774e35b3784ad963896747e64d3ad6b2e9fbf18259fcf48d20e4f0793b",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData10",
+        "MathProofs.CorrelationGapBlockGridActual"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridMatrix10": {
+      "path": "MathProofs/CorrelationGapBlockGridMatrix10.lean",
+      "sha256": "8495f4238f965296d47959d07bdc0cf56c756bc9416a8d2eef1f48d7900b4841",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData10",
+        "MathProofs.CorrelationGapBlockGridMatrix"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockCountLawData11": {
+      "path": "MathProofs/CorrelationGapBlockCountLawData11.lean",
+      "sha256": "01b0aa7aea79b0aa0f5f11dd1f4f273bd857c81aac67b96bc0920b0826562d32",
+      "imports": [
+        "MathProofs.CorrelationGapBlockZeroData11",
+        "MathProofs.CorrelationGapBlockGridOpt11",
+        "MathProofs.CorrelationGapBlockGridMatrix11",
+        "MathProofs.CorrelationGapBlockCountUniqueness"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockZeroData11": {
+      "path": "MathProofs/CorrelationGapBlockZeroData11.lean",
+      "sha256": "3f1ddd13a6f1fd8857cb94600701a304783041a45f1daf81a3bbf889c0e53c19",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData11",
+        "MathProofs.CorrelationGapBlockZeroCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridData11": {
+      "path": "MathProofs/CorrelationGapBlockGridData11.lean",
+      "sha256": "b87ce9a5b449a4e885c0e727f4a13f96d210d892c9bff53c5b41329affac9bfe",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridOpt11": {
+      "path": "MathProofs/CorrelationGapBlockGridOpt11.lean",
+      "sha256": "9220fa46aec31664abc2b8599521f0d4333182ac508037f535f6e8c8b73d34c8",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData11",
+        "MathProofs.CorrelationGapBlockGridActual"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridMatrix11": {
+      "path": "MathProofs/CorrelationGapBlockGridMatrix11.lean",
+      "sha256": "4fbd1ff79af6d9a8b755433fce373cd7a2b414f9581a258a115b93c14e211ab8",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData11",
+        "MathProofs.CorrelationGapBlockGridMatrix"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockCountLawData12": {
+      "path": "MathProofs/CorrelationGapBlockCountLawData12.lean",
+      "sha256": "493e90053e0e42709edc93b0941b626ac7fd3b5ecef79017287835603e51cd6a",
+      "imports": [
+        "MathProofs.CorrelationGapBlockZeroData12",
+        "MathProofs.CorrelationGapBlockGridOpt12",
+        "MathProofs.CorrelationGapBlockGridMatrix12",
+        "MathProofs.CorrelationGapBlockCountUniqueness"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockZeroData12": {
+      "path": "MathProofs/CorrelationGapBlockZeroData12.lean",
+      "sha256": "6df82f38fccda27b42c5880dedf4ad4627e40b401dcd93bc0cd2132c2cfd1563",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData12",
+        "MathProofs.CorrelationGapBlockZeroCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridData12": {
+      "path": "MathProofs/CorrelationGapBlockGridData12.lean",
+      "sha256": "e1d2f82414a3b131fd3c095452e5b24199685fae577982d062b23669869d69b0",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridOpt12": {
+      "path": "MathProofs/CorrelationGapBlockGridOpt12.lean",
+      "sha256": "8474fd474792c6ba7bd8f476891d0ba53cd75d751784801f400cf74c5f536e5f",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData12",
+        "MathProofs.CorrelationGapBlockGridActual"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridMatrix12": {
+      "path": "MathProofs/CorrelationGapBlockGridMatrix12.lean",
+      "sha256": "9aeed694cb486affd8456b7fac3836f4cf6b9fceb40e720cde464c19f7b40c91",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData12",
+        "MathProofs.CorrelationGapBlockGridMatrix"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockCountLawData13": {
+      "path": "MathProofs/CorrelationGapBlockCountLawData13.lean",
+      "sha256": "cf1066b9b9369527a0317c3c109aa556f27e7a473f18f5c7b523c2c6c832ffe9",
+      "imports": [
+        "MathProofs.CorrelationGapBlockZeroData13",
+        "MathProofs.CorrelationGapBlockGridOpt13",
+        "MathProofs.CorrelationGapBlockGridMatrix13",
+        "MathProofs.CorrelationGapBlockCountUniqueness"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockZeroData13": {
+      "path": "MathProofs/CorrelationGapBlockZeroData13.lean",
+      "sha256": "b9550c3a0dd0addbd60d3bcd8a82a1e47afa3422bd31dbf03d5cb12e4bc5feb2",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData13",
+        "MathProofs.CorrelationGapBlockZeroCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridData13": {
+      "path": "MathProofs/CorrelationGapBlockGridData13.lean",
+      "sha256": "d7a31aac0648ebb84d863f1cc2f96ed5f08062fcebcda29eef2c10c6c1fcd078",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridOpt13": {
+      "path": "MathProofs/CorrelationGapBlockGridOpt13.lean",
+      "sha256": "3db79c43eb70eccf29b86ea9edb005a8d3cbf7a2811263b7ede7a851b43b5564",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData13",
+        "MathProofs.CorrelationGapBlockGridActual"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridMatrix13": {
+      "path": "MathProofs/CorrelationGapBlockGridMatrix13.lean",
+      "sha256": "e55e44c426816d7bb338a9d2f5c1f1cff5a22844933ebb40e7f84d65f8c98325",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData13",
+        "MathProofs.CorrelationGapBlockGridMatrix"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockCountLawData14": {
+      "path": "MathProofs/CorrelationGapBlockCountLawData14.lean",
+      "sha256": "b058b9d6d5a12ab7dd9957ccbe181bf789c5e06d121b174a010a6fbfe5493268",
+      "imports": [
+        "MathProofs.CorrelationGapBlockZeroData14",
+        "MathProofs.CorrelationGapBlockGridOpt14",
+        "MathProofs.CorrelationGapBlockGridMatrix14",
+        "MathProofs.CorrelationGapBlockCountUniqueness"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockZeroData14": {
+      "path": "MathProofs/CorrelationGapBlockZeroData14.lean",
+      "sha256": "827c7d03988c6b589b7df332a12ea269ca36a341ecce684282ba77f63b85097f",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData14",
+        "MathProofs.CorrelationGapBlockZeroCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridData14": {
+      "path": "MathProofs/CorrelationGapBlockGridData14.lean",
+      "sha256": "42308395e9efd75ed3901c45425837677bfaad132379f607c7f3f7ad22b4ed6b",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridOpt14": {
+      "path": "MathProofs/CorrelationGapBlockGridOpt14.lean",
+      "sha256": "ba99ac771ac0ad6647a8808ed6df89ff57c547110fe8fa9ac2d6a579f83bf04b",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData14",
+        "MathProofs.CorrelationGapBlockGridActual"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridMatrix14": {
+      "path": "MathProofs/CorrelationGapBlockGridMatrix14.lean",
+      "sha256": "cc196b271184572fe82eab04b4dba94756df243253bdf5dcbb733439b653ad99",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData14",
+        "MathProofs.CorrelationGapBlockGridMatrix"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockCountLawData15": {
+      "path": "MathProofs/CorrelationGapBlockCountLawData15.lean",
+      "sha256": "50f263a508aa6e029688d406451c1b10d25ee71f3ccc3bd6853a5891db52f155",
+      "imports": [
+        "MathProofs.CorrelationGapBlockZeroData15",
+        "MathProofs.CorrelationGapBlockGridOpt15",
+        "MathProofs.CorrelationGapBlockGridMatrix15",
+        "MathProofs.CorrelationGapBlockCountUniqueness"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockZeroData15": {
+      "path": "MathProofs/CorrelationGapBlockZeroData15.lean",
+      "sha256": "1d2a7b7959c445db7108175c1e706d6bb34fa689cd7436d7984dc5019018e840",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData15",
+        "MathProofs.CorrelationGapBlockZeroCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridData15": {
+      "path": "MathProofs/CorrelationGapBlockGridData15.lean",
+      "sha256": "afdcb973da2218e717d6b4fb87304948bfd35e9cf3e5ad5a2abf80cdd0444c4b",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridOpt15": {
+      "path": "MathProofs/CorrelationGapBlockGridOpt15.lean",
+      "sha256": "b9971be007b300653a2cfd62b85ebf4493c6b7bac983b6046943c41050e79c8f",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData15",
+        "MathProofs.CorrelationGapBlockGridActual"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridMatrix15": {
+      "path": "MathProofs/CorrelationGapBlockGridMatrix15.lean",
+      "sha256": "780d3bbe7603aac4bca44dac4f99029e21e4c186c88b76e2a420b811e3110852",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData15",
+        "MathProofs.CorrelationGapBlockGridMatrix"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockCountLawData16": {
+      "path": "MathProofs/CorrelationGapBlockCountLawData16.lean",
+      "sha256": "66578434291f0208a1f98cea1ea614c8bd86044981331a76b1009aa094e88e2d",
+      "imports": [
+        "MathProofs.CorrelationGapBlockZeroData16",
+        "MathProofs.CorrelationGapBlockGridOpt16",
+        "MathProofs.CorrelationGapBlockGridMatrix16",
+        "MathProofs.CorrelationGapBlockCountUniqueness"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockZeroData16": {
+      "path": "MathProofs/CorrelationGapBlockZeroData16.lean",
+      "sha256": "c0be83be01b04b276ae1d646e6568b11331831c7b4edb8effdc15263e3e691bb",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData16",
+        "MathProofs.CorrelationGapBlockZeroCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridData16": {
+      "path": "MathProofs/CorrelationGapBlockGridData16.lean",
+      "sha256": "aae06d7d32a23a5b42fd39aef0e2b051d8f4c050d5f0bf7ecba72feeba2cf0cc",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridOpt16": {
+      "path": "MathProofs/CorrelationGapBlockGridOpt16.lean",
+      "sha256": "3550a77ed51b95faef2b72e4d5fce79dfdb44e93ad4b0b7faec6138dfcf56de3",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData16",
+        "MathProofs.CorrelationGapBlockGridActual"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridMatrix16": {
+      "path": "MathProofs/CorrelationGapBlockGridMatrix16.lean",
+      "sha256": "049d081227ebcd4140a89f0f4971b750b5a740a355376d52124cc27697fca909",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData16",
+        "MathProofs.CorrelationGapBlockGridMatrix"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockCountLawData17": {
+      "path": "MathProofs/CorrelationGapBlockCountLawData17.lean",
+      "sha256": "a28e8f50ab192fe2481ac7863c753dec1ff60e3eac111cc41ddae41925c98b5c",
+      "imports": [
+        "MathProofs.CorrelationGapBlockZeroData17",
+        "MathProofs.CorrelationGapBlockGridOpt17",
+        "MathProofs.CorrelationGapBlockGridMatrix17",
+        "MathProofs.CorrelationGapBlockCountUniqueness"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockZeroData17": {
+      "path": "MathProofs/CorrelationGapBlockZeroData17.lean",
+      "sha256": "6c56ff07d0004fc944f089bed52732adf6e324f65ba065b8e8710717d6d5f81c",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData17",
+        "MathProofs.CorrelationGapBlockZeroCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridData17": {
+      "path": "MathProofs/CorrelationGapBlockGridData17.lean",
+      "sha256": "d4f21cd21a2ac8bf7c49f4452845b560d7b8abc6436ddd03a505240758f63bb5",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridOpt17": {
+      "path": "MathProofs/CorrelationGapBlockGridOpt17.lean",
+      "sha256": "b7e6594be32d2598b6921c3a718c00ae9851219c54469cdc46812de5747be411",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData17",
+        "MathProofs.CorrelationGapBlockGridActual"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridMatrix17": {
+      "path": "MathProofs/CorrelationGapBlockGridMatrix17.lean",
+      "sha256": "54d1c30246acaa8efbf22c64be778d7f127e41afd58ffe7e90bec0334cd67b85",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData17",
+        "MathProofs.CorrelationGapBlockGridMatrix"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockCountLawData18": {
+      "path": "MathProofs/CorrelationGapBlockCountLawData18.lean",
+      "sha256": "072c00c399ba9b65f4a59eda0b3ed3464a438a8e2524440fb03489eaa09c9fcb",
+      "imports": [
+        "MathProofs.CorrelationGapBlockZeroData18",
+        "MathProofs.CorrelationGapBlockGridOpt18",
+        "MathProofs.CorrelationGapBlockGridMatrix18",
+        "MathProofs.CorrelationGapBlockCountUniqueness"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockZeroData18": {
+      "path": "MathProofs/CorrelationGapBlockZeroData18.lean",
+      "sha256": "bcf9f0e6487deded6ba488469d4df54e5a9c6b4f1a1c9d5ace993c181d205cc9",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData18",
+        "MathProofs.CorrelationGapBlockZeroCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridData18": {
+      "path": "MathProofs/CorrelationGapBlockGridData18.lean",
+      "sha256": "b2d523683e9556e21d26c1c5df373d903198db7830bbf1d3a2e596d4e4453e32",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridOpt18": {
+      "path": "MathProofs/CorrelationGapBlockGridOpt18.lean",
+      "sha256": "c84645bd9a30bf36920848d26f9d1f63dadd679d3055dfeed805f1c2888dd6c0",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData18",
+        "MathProofs.CorrelationGapBlockGridActual"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridMatrix18": {
+      "path": "MathProofs/CorrelationGapBlockGridMatrix18.lean",
+      "sha256": "98d6267814ae9b99d8ce1e6f1769df8a9bd2fe9bb69e0e18989fd41529c9d7d9",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData18",
+        "MathProofs.CorrelationGapBlockGridMatrix"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockCountLawData19": {
+      "path": "MathProofs/CorrelationGapBlockCountLawData19.lean",
+      "sha256": "2d493212417746d996e6a4a5d352a604e030dbc3d28445827e1a8213ffc49cde",
+      "imports": [
+        "MathProofs.CorrelationGapBlockZeroData19",
+        "MathProofs.CorrelationGapBlockGridOpt19",
+        "MathProofs.CorrelationGapBlockGridMatrix19",
+        "MathProofs.CorrelationGapBlockCountUniqueness"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockZeroData19": {
+      "path": "MathProofs/CorrelationGapBlockZeroData19.lean",
+      "sha256": "4367c3309693a93471b66b53bccefb749335a7b07c69036984c08da2f0a500c1",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData19",
+        "MathProofs.CorrelationGapBlockZeroCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridData19": {
+      "path": "MathProofs/CorrelationGapBlockGridData19.lean",
+      "sha256": "8e333a1a4253a86af5b6bf24f2b45c1f29937a1038fc46ef8ef2a49c1bff3499",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridOpt19": {
+      "path": "MathProofs/CorrelationGapBlockGridOpt19.lean",
+      "sha256": "97d2991c510b2eccb1d35e4b4c4ca6590ba0db8dbc79bf7d9afc87230a89e10c",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData19",
+        "MathProofs.CorrelationGapBlockGridActual"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridMatrix19": {
+      "path": "MathProofs/CorrelationGapBlockGridMatrix19.lean",
+      "sha256": "ad7f4bf91d6542d4372a0b2ae0ce1be5da716c3cff82ab294fe2192315ebcd15",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData19",
+        "MathProofs.CorrelationGapBlockGridMatrix"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockCountLawData20": {
+      "path": "MathProofs/CorrelationGapBlockCountLawData20.lean",
+      "sha256": "3fa8f46008963c095914b66a1018aebbc5f151e0045e24084c9fab187f2eeecc",
+      "imports": [
+        "MathProofs.CorrelationGapBlockZeroData20",
+        "MathProofs.CorrelationGapBlockGridOpt20",
+        "MathProofs.CorrelationGapBlockGridMatrix20",
+        "MathProofs.CorrelationGapBlockCountUniqueness"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockZeroData20": {
+      "path": "MathProofs/CorrelationGapBlockZeroData20.lean",
+      "sha256": "e7d18ea080ed9e4ba7ffaf8956ae320c199133f5b3869e714cd8912f7e8d6957",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData20",
+        "MathProofs.CorrelationGapBlockZeroCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridData20": {
+      "path": "MathProofs/CorrelationGapBlockGridData20.lean",
+      "sha256": "db0c3addc0595252965dd5d1a37184000aeba2edf289095ef7c316ef1037d2a1",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridOpt20": {
+      "path": "MathProofs/CorrelationGapBlockGridOpt20.lean",
+      "sha256": "4ccec8cf79405c06d2c02a2f0058b1d6248e6e59afebaa56aa63561814302fc2",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData20",
+        "MathProofs.CorrelationGapBlockGridActual"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridMatrix20": {
+      "path": "MathProofs/CorrelationGapBlockGridMatrix20.lean",
+      "sha256": "b94d7f0c2d5ffd8bdb6472256cc53457814a3c23e1e8b08ca462d5bf9b7104af",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridData20",
+        "MathProofs.CorrelationGapBlockGridMatrix"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridLarge": {
+      "path": "MathProofs/CorrelationGapBlockGridLarge.lean",
+      "sha256": "31c964a2743e3099e0a75f14b2042825f2c229fe9b3c1c908a154c1bcdd9b769",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridOpt00",
+        "MathProofs.CorrelationGapBlockGridOpt01",
+        "MathProofs.CorrelationGapBlockGridOpt02",
+        "MathProofs.CorrelationGapBlockGridOpt03",
+        "MathProofs.CorrelationGapBlockGridOpt04",
+        "MathProofs.CorrelationGapBlockGridOpt05",
+        "MathProofs.CorrelationGapBlockGridOpt06",
+        "MathProofs.CorrelationGapBlockGridOpt07",
+        "MathProofs.CorrelationGapBlockGridOpt08",
+        "MathProofs.CorrelationGapBlockGridOpt09",
+        "MathProofs.CorrelationGapBlockGridOpt10",
+        "MathProofs.CorrelationGapBlockGridOpt11",
+        "MathProofs.CorrelationGapBlockGridOpt12",
+        "MathProofs.CorrelationGapBlockGridOpt13",
+        "MathProofs.CorrelationGapBlockGridOpt14",
+        "MathProofs.CorrelationGapBlockGridOpt15",
+        "MathProofs.CorrelationGapBlockGridOpt16",
+        "MathProofs.CorrelationGapBlockGridOpt17",
+        "MathProofs.CorrelationGapBlockGridOpt18",
+        "MathProofs.CorrelationGapBlockGridOpt19",
+        "MathProofs.CorrelationGapBlockGridOpt20"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockCountExceptional": {
+      "path": "MathProofs/CorrelationGapBlockCountExceptional.lean",
+      "sha256": "3d7d71cd1f2f8fbd02662c10dc1dadffa59b819642a396245f37c4e2fec1d766",
+      "imports": [
+        "MathProofs.CorrelationGapBlockZeroSmall12",
+        "MathProofs.CorrelationGapBlockCountUniqueness",
+        "MathProofs.CorrelationGapBlockCountWitness"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockCountWitness": {
+      "path": "MathProofs/CorrelationGapBlockCountWitness.lean",
+      "sha256": "a0ba8c62dc60c0c18677e2fbd2493c2f639d5acac9340a25b33ffae9a8c5bab3",
+      "imports": [
+        "MathProofs.CorrelationGapBlockCountLaw"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockCountOne": {
+      "path": "MathProofs/CorrelationGapBlockCountOne.lean",
+      "sha256": "bde28c70929822437bba849d3ec0e6a4e295c75af855fb931f27033e821d12ce",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridOne",
+        "MathProofs.CorrelationGapBlockCountUniqueness"
+      ]
+    },
+    "MathProofs.CorrelationGapBlockGridOne": {
+      "path": "MathProofs/CorrelationGapBlockGridOne.lean",
+      "sha256": "8ed18c759a4f6c8e6c38a30fd6a304c5b5533676b65ea664a234c977f3c733c8",
+      "imports": [
+        "MathProofs.CorrelationGapBlockGridActual"
+      ]
+    }
+  }
+}
