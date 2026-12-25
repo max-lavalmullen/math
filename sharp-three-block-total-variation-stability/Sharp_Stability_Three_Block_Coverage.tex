@@ -1,0 +1,359 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TV}{\operatorname{TV}}
+\title{Sharp Total-Variation Stability of Optimal\\Three-Block Pairwise-Independent Coverage}
+\author{Maximilien Laval-Mullen (project lead)\\Research and formalization with an OpenAI assistant}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For three equal blocks of size $L$ with pairwise-independent membership
+bits of marginal probability $1/3$, we determine the sharp constant
+in the bound of total-variation distance from the set of optimal
+sorted-count laws by the coverage deficit. The constant is attained
+at every positive block size by actual membership laws. For
+$L\neq12$, the unique optimum has at most four count types;
+a signed determinant comparison computes the sharp constant.
+At $L=12$ the optimal face is a segment and the sharp constant
+is $29744/7$. The exceptional face is handled by exact dual
+certificates and an explicit extremizer. The constants grow
+quadratically with the block size, with a nonconstant periodic
+leading coefficient of period dividing $21$.
+\end{abstract}
+
+\section{Setting and statement}
+Partition a ground set into three blocks of $L\ge1$ elements.
+Let $N_i$ denote the number selected in block $i$ and use the coverage
+function
+\[
+ F=1-\prod_{i=1}^{3}(1-N_i/L).
+\]
+Let $V_L$ be the greatest possible $\E F$ subject to marginal
+probability $1/3$ and pairwise independence of all membership bits.
+Write $T=(N_{(1)},N_{(2)},N_{(3)})$ for the sorted counts and
+$p$ for its law. Let $\mathcal O_L$ be the set of laws of $T$
+induced by optimal membership laws; define
+\[
+ d(p,\mathcal O_L)=\min_{p'\in\mathcal O_L}\tfrac12\sum_v|p(v)-p'(v)|,
+ \qquad \Delta=V_L-\E F .
+\]
+The minimum exists by finite-dimensional compactness.
+This is a distance between \emph{sorted count laws}, not between
+laws on all $3L$ bits. No exchangeability assumption is needed. The existence of such a linear error bound for a finite linear program is consistent with the classical Hoffman and weak-sharp-minimum theory~\cite{hoffman,burke}; our question is to compute the best constant for this specific moment polytope at every size and to exhibit an attaining law.
+
+\begin{theorem}\label{main}
+There is a unique sharp constant $K_L$ satisfying
+\[
+ d(p,\mathcal O_L)\le K_L\Delta
+\]
+for every admissible membership law, and with equality at some
+law of strictly positive deficit. Its values are $K_1=4$,
+$K_{12}=29744/7$, and the constants in formula~\eqref{ratio}
+for all other sizes, with a maximizing count triple given in the tables.
+\end{theorem}
+The result refines the exact optimum and equality classification in
+the companion papers~\cite{all,unique}. The block coverage construction
+is related to the growing-block asymptotic correlation gap in
+Ramachandra~\cite{rama}; the present question is at fixed three blocks
+and concerns distance to the maximizing face, rather than a universal
+ratio for all submodular functions~\cite{rn}.
+
+\section{Reduction to a moment polytope}
+For a sorted triple $v=(i,j,k)$, put $S=i+j+k$, $D=i^2+j^2+k^2$,
+$C=ij+jk+ki$, $H=ijk$, and $f(v)=(1,S,D,C)$.
+Pairwise independence implies
+\[
+ \E f(T)=\mu=(1,L,(L^2+2L)/3,L^2/3),\qquad
+ \E F=2/3+\E H(T)/L^3.
+\]
+Conversely, for $L\ge2$, any nonnegative sorted-count probabilities
+with these four moments are realizable. Choose the count triple
+with its given probabilities, permute the three coordinates uniformly
+(or cyclically), and choose each block's specified number of bits
+uniformly and independently conditional on the counts.
+The first, same-block pair and different-block pair probabilities
+are then $1/3,1/9,1/9$, respectively. This allows perturbations of
+count laws without an unproved assumption that the moment relaxation
+is exact.
+
+For $L\ne1,12$, the four contact triples from~\cite{unique} are
+as follows. Write $L=3m+r$ with $r\in\{0,1,2\}$ and let $J$
+be the nearest integer to $6L/7+\eta_r$, where
+$(\eta_0,\eta_1,\eta_2)=(-3/4,3/196,-18/49)$; increase $J$ by one
+at $L\in\{8,29,50,71\}$. Except for $L=2,3,5,6$ the contacts are
+$(0,0,J),(L,L,L),C_r,D_r$, where
+\[
+\begin{array}{c|cc}
+r&C_r&D_r\\\hline
+0&(m-1,m,m)&(m,m,m)\\
+1&(m,m,m)&(m,m,m+1)\\
+2&(m,m,m+1)&(m,m+1,m+1).
+\end{array}
+\]
+For $L=2,3,5,6$ respectively, use the four contacts
+\[
+\begin{array}{c|cccc}
+2&(0,0,1)&(0,0,2)&(1,1,1)&(2,2,2)\\
+3&(0,0,2)&(0,0,3)&(1,1,1)&(3,3,3)\\
+5&(0,0,4)&(1,1,2)&(2,2,2)&(5,5,5)\\
+6&(0,0,4)&(0,0,5)&(2,2,2)&(6,6,6).
+\end{array}
+\]
+Denote these contacts by $c_1,\ldots,c_4$. With $A$ the matrix having rows $f(c_i)$,
+the optimal weights $w=\mu A^{-1}$ are strictly positive in this
+range. Write $e=\det A$ after reordering rows so that $e>0$.
+There is an optimal residual polynomial
+\[
+ P(v)=a+bS(v)+cD(v)+dC(v)-eH(v)\ge0
+\]
+with zeros precisely at the contacts. Its coefficients are uniquely
+defined by these four zeros and the specified coefficient of $H$.
+In particular $\Delta=\E P(T)/(eL^3)$.
+For any triple $v$, define $\alpha(v)=f(v)A^{-1}$; then
+$\alpha(c_i)$ is the $i$th unit vector and $\sum_i\alpha_i(v)=1$.
+
+\begin{lemma}\label{tv}
+For any noncontact triple $v$, set
+$R(v)=(1+\sum_i|\alpha_i(v)|)/2$. Then
+\begin{equation}\label{ratio}
+ K_L= eL^3\max_{v\notin\{c_i\}}\frac{R(v)}{P(v)}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The moment constraints imply
+$w_i=\sum_v p(v)\alpha_i(v)$. As a signed measure,
+\[
+ p-\sum_iw_i\delta_{c_i}
+ =\sum_{v\notin\{c_i\}}p(v)\Big(\delta_v-\sum_i\alpha_i(v)\delta_{c_i}\Big).
+\]
+The triangle inequality for the $\ell_1$ norm proves the upper
+bound. For a maximizing triple $v$, take a sufficiently small
+$\varepsilon>0$ and use weights $w_i-\varepsilon\alpha_i(v)$ at
+the contacts, plus mass $\varepsilon$ at $v$. All weights are
+nonnegative, the four moments are unchanged, and the distance
+is exactly $\varepsilon R(v)$. Its positive deficit is
+$\varepsilon P(v)/(eL^3)$. The preceding realization gives actual
+membership bits for this law. Since the optimal count law is
+unique, the distance is to the entire optimal set.
+\end{proof}
+
+\section{Exact maximization of the signed determinant ratio}
+Write $B(v)=e+\sum_i|e\alpha_i(v)|$. Then~\eqref{ratio} equals
+$L^3 B(v_*)/(2P(v_*))$ for any maximizing triple $v_*$. The signed
+numerators $e+\sum_i\sigma_i e\alpha_i(v)$, $\sigma_i\in\{-1,1\}$,
+are linear combinations of $(1,S,D,C)$ by Cramer's rule.
+Consequently it is sufficient to check the sixteen cubic inequalities
+\[
+ Q_\sigma(v)=B(v_*)P(v)-P(v_*)
+       \left(e+\sum_i\sigma_i e\alpha_i(v)\right)\ge0
+ \quad(v\notin\{c_i\}).
+\]
+Each polynomial has the symmetric form $a'+b'S+c'D+d'C-e'H$.
+A strict grid reduction compares any triple to an edge, an adjacent
+diagonal of a full face, or a balanced triple, unless a unit transfer
+toward such a triple encounters a deleted contact. In that case the
+last noncontact point is one of its immediate unit-transfer neighbors.
+It suffices to check these neighbors as well as the reduced one-dimensional
+families, excluding the contact points. The signs in the reduction
+and the polynomial inequalities on those families are certified by
+integer coefficient inequalities after substituting the appropriate
+affine progression in the block size. The separate finite cases use
+integer finite checks. The Lean project contains the exact signed
+comparisons and checks, including the reduction that justifies omitting
+all other triples. This is a finite arithmetic certificate for
+infinitely many block sizes, not a grid test at a handful of sizes.
+
+The following table supplies a maximizing triple on each progression.
+Here $n\ge0$ is an integer; the contact triples and residual polynomial
+are determined for the given $L$ as above. The final column is the
+leading coefficient $\kappa_h$ of $K_L/L^2$ as $n\to\infty$.
+\begin{center}\small\begin{tabular}{rlll}\toprule
+$h=L\bmod21$&$L$&$v_*$&$\kappa_h$\\\midrule
+0 & $84+21n$ & $(0,0,18n+72)$ & $1620/49$\\
+1 & $85+21n$ & $(7n+28,7n+29,7n+29)$ & $648/23$\\
+2 & $86+21n$ & $(0,0,18n+74)$ & $54$\\
+3 & $87+21n$ & $(7n+28,7n+28,7n+29)$ & $648/23$\\
+4 & $88+21n$ & $(0,0,18n+76)$ & $1620/11$\\
+5 & $89+21n$ & $(7n+30,7n+30,7n+30)$ & $648/23$\\
+6 & $90+21n$ & $(0,0,18n+77)$ & $540/7$\\
+7 & $91+21n$ & $(7n+30,7n+31,7n+31)$ & $648/23$\\
+8 & $92+21n$ & $(0,0,18n+79)$ & $810$\\
+9 & $72+21n$ & $(7n+23,7n+23,7n+24)$ & $648/23$\\
+10 & $73+21n$ & $(0,0,18n+62)$ & $1620/17$\\
+11 & $74+21n$ & $(7n+25,7n+25,7n+25)$ & $648/23$\\
+12 & $75+21n$ & $(0,0,18n+63)$ & $1620/7$\\
+13 & $76+21n$ & $(7n+25,7n+26,7n+26)$ & $648/23$\\
+14 & $77+21n$ & $(0,0,18n+65)$ & $810/13$\\
+15 & $78+21n$ & $(7n+25,7n+25,7n+26)$ & $648/23$\\
+16 & $79+21n$ & $(0,0,18n+67)$ & $36$\\
+17 & $80+21n$ & $(7n+27,7n+27,7n+27)$ & $648/23$\\
+18 & $81+21n$ & $(0,0,18n+68)$ & $324/7$\\
+19 & $82+21n$ & $(0,0,18n+71)$ & $540/13$\\
+20 & $146+21n$ & $(0,0,18n+124)$ & $30$\\
+\bottomrule\end{tabular}\end{center}
+The following explicit values cover the remaining sizes, excluding $1$ and $12$.
+\begin{center}\scriptsize\begin{tabular}{rll@{\qquad}rll}\toprule
+$L$&$v_*$&$K_L$&$L$&$v_*$&$K_L$\\\midrule
+2 & $(0,1,1)$ & $76$ & 21 & $(6,6,7)$ & $4774491/326$\\
+3 & $(0,1,1)$ & $108$ & 22 & $(0,0,18)$ & $1188583/103$\\
+4 & $(0,0,4)$ & $512$ & 23 & $(0,0,20)$ & $2045503873/56075$\\
+5 & $(1,2,2)$ & $62500/9$ & 24 & $(7,7,8)$ & $859869/46$\\
+6 & $(1,2,2)$ & $9126/5$ & 25 & $(0,0,22)$ & $9109375/161$\\
+7 & $(0,0,5)$ & $15435/17$ & 26 & $(9,9,9)$ & $272344514/11339$\\
+8 & $(0,0,6)$ & $591872/95$ & 27 & $(0,0,23)$ & $1894860/37$\\
+9 & $(2,2,3)$ & $38988/11$ & 28 & $(9,10,10)$ & $63119840/3401$\\
+10 & $(0,0,8)$ & $63000$ & 29 & $(0,0,24)$ & $1382831911/3358$\\
+11 & $(4,4,4)$ & $46992/7$ & 30 & $(9,9,10)$ & $198504/7$\\
+13 & $(4,5,5)$ & $60180224/17793$ & 31 & $(0,0,26)$ & $26543781/208$\\
+14 & $(5,5,5)$ & $34050296/3789$ & 32 & $(11,11,11)$ & $5412093952/156093$\\
+15 & $(4,4,5)$ & $136899/17$ & 33 & $(0,0,27)$ & $385317$\\
+16 & $(0,0,13)$ & $5849088/523$ & 34 & $(11,12,12)$ & $17026807232/604831$\\
+17 & $(6,6,6)$ & $5561516/467$ & 35 & $(0,0,29)$ & $1031958375/15803$\\
+18 & $(0,0,14)$ & $90909/5$ & 36 & $(11,11,12)$ & $14337783/358$\\
+19 & $(0,0,17)$ & $1749045/148$ & 37 & $(0,0,31)$ & $48019044/899$\\
+20 & $(7,7,7)$ & $1224128000/79339$ & 38 & $(13,13,13)$ & $107788965512/2275525$\\
+\bottomrule\end{tabular}\end{center}
+\begin{center}\scriptsize\begin{tabular}{rll@{\qquad}rll}\toprule
+$L$&$v_*$&$K_L$&$L$&$v_*$&$K_L$\\\midrule
+39 & $(0,0,32)$ & $1911168/25$ & 57 & $(18,18,19)$ & $91221984/941$\\
+40 & $(0,0,35)$ & $38080000/647$ & 58 & $(0,0,49)$ & $604847200/4747$\\
+41 & $(14,14,14)$ & $26951281366/494505$ & 59 & $(20,20,20)$ & $36584572028/339147$\\
+42 & $(0,0,36)$ & $57375$ & 60 & $(0,0,50)$ & $702405/4$\\
+43 & $(14,15,15)$ & $268870253026/5801363$ & 61 & $(0,0,53)$ & $2345848635/16468$\\
+44 & $(0,0,38)$ & $96831229616/819849$ & 62 & $(21,21,21)$ & $285393966752/2407151$\\
+45 & $(14,14,15)$ & $3252879/53$ & 63 & $(0,0,54)$ & $908685/7$\\
+46 & $(0,0,40)$ & $10901632/47$ & 64 & $(21,22,22)$ & $1445646565376/13572305$\\
+47 & $(16,16,16)$ & $106730044/1519$ & 65 & $(0,0,56)$ & $1193154284725/4821309$\\
+48 & $(0,0,41)$ & $1348785/8$ & 66 & $(21,21,22)$ & $498411171/3866$\\
+49 & $(16,17,17)$ & $31695514564/519585$ & 67 & $(0,0,58)$ & $1247264161/2333$\\
+50 & $(0,0,42)$ & $118370421875/31931$ & 68 & $(23,23,23)$ & $6510019308352/46028925$\\
+51 & $(16,16,17)$ & $25162947/322$ & 69 & $(0,0,59)$ & $32215752/91$\\
+52 & $(0,0,44)$ & $87792120/283$ & 70 & $(23,24,24)$ & $107709971320/839749$\\
+53 & $(18,18,18)$ & $62580893581/710710$ & 71 & $(0,0,60)$ & $52912130596/1177$\\
+54 & $(0,0,45)$ & $853470$ & 83 & $(28,28,28)$ & $13219615949062/63710405$\\
+55 & $(18,19,19)$ & $742442281625/9557618$ & 104 & $(35,35,35)$ & $25671268253696/79900965$\\
+56 & $(0,0,47)$ & $130751160960/739777$ & 125 & $(42,42,42)$ & $155149457031250/337328683$\\
+\bottomrule\end{tabular}\end{center}
+
+\section{The exceptional segment at twelve}
+At $L=12$, the residual is
+$P=1440-304S+16D+42C-9H$. The five contacts are
+\[(0,0,9),\ (0,0,10),\ (4,4,4),\ (3,4,4),\ (12,12,12).\]
+Their optimal weights form $w(t)=a+bt$ on
+$[1/81,2/153]$, where
+\[
+ a=(16/9,-4/3,29/9,-8/3,0),\qquad b=(-136,108,-189,216,1).
+\]
+Every point of this segment is realized by optimal membership bits.
+If $r$ comprises the contact masses of an arbitrary feasible law
+and $m$ its mass outside the contacts, its distance to the optimal
+segment is
+\[
+ \tfrac12\left(m+\min_{t\in[1/81,2/153]}\|r-a-bt\|_1\right).
+\]
+To bound the minimum by $D=2K\Delta-m$, one needs
+$\sigma\cdot(r-a)-t\sigma\cdot b\le D$ for all thirty-two signs
+$\sigma\in\{-1,1\}^5$. Such a $t$ exists if each inequality is
+compatible with the interval endpoints and each lower bound on $t$
+is compatible with each upper bound. These conditions can be tested
+using the thirty-two signs plus the mixed vectors
+\[
+ f=\frac{-s_\tau\sigma+s_\sigma\tau}{s_\sigma-s_\tau},
+ \quad s_\sigma=\sigma\cdot b>0>s_\tau=\tau\cdot b.
+\]
+There are 243 distinct test vectors. For each, the exact certified
+dual inequality is
+\[
+ \frac{m+f\cdot r}{2}
+ \le\frac12\max(f\cdot w(1/81),f\cdot w(2/153))+K\Delta.
+\]
+Specifically, its left-hand score at each triple is bounded by an
+affine combination of $(1,S,D,C,P)$; the constant moment part is
+no greater than the endpoint maximum divided by two and the coefficient
+of $P$ times $9\cdot12^3$ is at most $K=29744/7$. All 455 sorted
+triples are tested with exact scaled integer arithmetic for each
+certificate. Hence the compatibility conditions hold with this $K$.
+
+For sharpness take the count distribution
+\[
+ \begin{array}{c|rrrr}
+ v&(0,0,10)&(3,3,4)&(4,4,4)&(12,12,12)\\\hline
+ p(v)&34/429&32/429&5/6&1/78 .
+ \end{array}
+\]
+It has the required four moments, is realizable, and has
+$\Delta=1/34749$. The vector \[f=(-1,1,29/189,-1,1)\] has $\|f\|_\infty=1$ and $f\cdot b=0$. Thus for every $t$ in the
+optimal segment,
+\[
+ \tfrac12(m+\|r-w(t)\|_1)\ge
+ \tfrac12(m+f\cdot(r-w(t)))=208/1701.
+\]
+This equals $(29744/7)\Delta$. The upper bound already proved
+therefore establishes the sharpness without having to select a
+particular minimizer in the segment.
+
+For $L=1$, if $t$ is the probability of the sorted count $(0,1,1)$,
+the other three probabilities are $2/9+t/3,2/3-t,1/9-t/3$.
+The deficit is $t/3$ and the distance is $4t/3$. The independent
+product law has $t>0$. This gives the sharp constant $4$.
+
+\section{Quadratic scaling}
+The residual and the signed determinant at the winning triple are
+integer polynomials in $n$ on each progression. Their degrees
+are five and four, respectively, and the leading coefficient of
+$L$ is $21$. Dividing $K_L=L^3 B(v_*)/(2P(v_*))$ by $L^2$
+gives the constants in the final column of the progression table.
+More quantitatively, direct nonnegative-coefficient certificates
+give
+\[
+ n\left|\frac{K_L}{L^2}-\kappa_h\right|\le3000\qquad(n\ge0).
+\]
+Indeed, if $\kappa_h=a_h/b_h$ in lowest terms, the two integer
+polynomials
+\[
+ 6000b_h P(v_*)\ \pm\ n(b_h L B(v_*)-2a_h P(v_*))
+\]
+have nonnegative coefficients after the affine substitution for
+each progression. Positivity of the residual therefore gives the
+displayed error bound. In particular there is no single leading
+coefficient for all integer sizes; the smallest residue limit is
+$648/23$ and the largest is $810$.
+
+\section{Reproducibility}
+The companion Lean project formalizes the actual pairwise-independent
+membership laws, the sorted-grid moment realization, the sharp
+nearest-optimal stability predicate, the exceptional optimal face and
+its matching lower witness, and the exact residue certificate checks.
+The project uses pinned Lean and Mathlib; its replay script verifies
+the source closure, checks theorem statements and reports their
+transitive axioms. Independent exact-source replay passed for the 429-module dependency
+closure and all 243 final statements; the reported axioms are limited
+to standard Lean axioms. No independent peer review is implied.
+The exact source files and replay instructions are provided together
+with the final manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{hoffman} A. J. Hoffman. On approximate solutions of systems of linear inequalities.
+\emph{Journal of Research of the National Bureau of Standards} 49 (1952), 263--265.
+\href{https://nvlpubs.nist.gov/nistpubs/jres/049/4/V49.N04.A05.pdf}{Original paper}.
+\bibitem{burke} J. V. Burke and M. C. Ferris. Weak sharp minima in mathematical programming.
+\emph{SIAM Journal on Control and Optimization} 31 (1993), 1340--1359.
+\href{https://doi.org/10.1137/0331063}{DOI:10.1137/0331063}.
+\bibitem{rn} A. Ramachandra and K. Natarajan. Pairwise independent correlation gap.
+\emph{Operations Research Letters} 60 (2025), 107255.
+\href{https://arxiv.org/abs/2209.08563}{arXiv:2209.08563}.
+\bibitem{rama} A. Ramachandra. Dimension Dependent Correlation Gap Bounds under Restricted Independence.
+\href{https://arxiv.org/abs/2609.02659}{arXiv:2609.02659} (2026).
+\bibitem{all} M. Laval-Mullen (project lead, with an OpenAI assistant).
+Exact all-size three-block coverage optimum (2026).
+\href{https://github.com/max-lavalmullen/math/tree/main/exact-all-sizes-three-block-coverage}{Source and formalization}.
+\bibitem{unique} M. Laval-Mullen (project lead, with an OpenAI assistant).
+Unique optimal count laws for three-block pairwise-independent coverage, except at size twelve (2026).
+\href{https://github.com/max-lavalmullen/math/tree/main/unique-optimal-three-block-count-laws}{Source and formalization}.
+\end{thebibliography}
+\end{document}
