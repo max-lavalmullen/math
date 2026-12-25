@@ -1,0 +1,260 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TV}{\operatorname{TV}}
+\title{Rigidity of the Sharp Three-Block\\Pairwise-Independent Coverage Stability Bound}
+\author{Maximilien Laval-Mullen (project lead)\\Research and formalization with an OpenAI assistant}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We characterize the equality cases of the sharp total-variation
+stability estimate for the sorted-count law in three-block
+pairwise-independent coverage. Apart from size twelve and the
+binary case, there is exactly one extremizing noncontact count
+type. Equality laws form a single line segment: their mass on this
+type determines every contact weight. At size twelve, equality
+laws instead form an explicit two-dimensional polygon supported
+on six types. A quantitative penalty for mass outside the six
+types enforces this exceptional rigidity. Every distribution in the
+characterizations is realized by actual pairwise-independent
+membership bits. The proof uses strengthened integer polynomial
+certificates and the exact moment realization.
+\end{abstract}
+
+\section{Definitions and main result}
+Let $L\ge1$ be an integer. In three blocks of $L$ bits each,
+require all bits to have marginal probability $1/3$ and every two
+distinct bits to be independent. Let $N_i$ be the selected counts,
+$T$ their sorted triple, and $p$ its distribution.
+The normalized coverage function is
+\[
+ F=1-\prod_{i=1}^{3}(1-N_i/L);
+ \qquad \Delta=V_L-\E F,
+\]
+where $V_L$ is its optimal expectation under the stated constraints.
+By the previous exact solution~\cite{sharp}, the sharp estimate is
+\[
+ d(p,\mathcal O_L)\le K_L\Delta,
+ \qquad d(p,\mathcal O_L)=\min_{p'\in\mathcal O_L}\TV(p,p'),
+ \quad \TV(p,p')=\tfrac12\sum_x|p(x)-p'(x)|.
+\]
+Here $\mathcal O_L$ is the set of optimal sorted-count laws.
+We call equality in this inequality sharp equality; this convention
+includes optimal laws of zero deficit. The general existence of a linear-program error bound is classical~\cite{hoffman,burke}; the problem here concerns the equality geometry for the exact optimal constant.
+
+\begin{theorem}\label{main}
+If $L\ge2$ and $L\ne12$, let $c_1,\ldots,c_4$ be the four optimal
+contact triples, $w$ their uniquely determined probability vector,
+and $v_*$ the maximizing off-contact triple in the exact tables
+of~\cite{sharp}. Put
+\[
+ f(i,j,k)=(1,i+j+k,i^2+j^2+k^2,ij+jk+ki),
+ \qquad A=(f(c_i))_{i=1}^4,
+ \qquad \alpha=f(v_*)A^{-1}.
+\]
+The triple $v_*$ is the unique maximizer of the sharp ratio.
+A feasible law has sharp equality if and only if its sorted-count
+distribution is
+\[
+ p=t\delta_{v_*}+\sum_{i=1}^{4}(w_i-t\alpha_i)\delta_{c_i},
+ \qquad t\ge0,\quad w_i-t\alpha_i\ge0\quad(1\le i\le4).
+\tag{1}
+\]
+Every such distribution occurs. Moreover, if $m_{\rm off}$ is the
+probability of triples outside $\{c_1,c_2,c_3,c_4,v_*\}$, then
+\[
+ m_{\rm off}\le 2\det(A)P(v_*)\bigl(K_L\Delta-d(p,\mathcal O_L)\bigr),
+\]
+where $P$ is the oriented integral residual from~\cite{sharp}.
+For $L=1$, every feasible law has sharp equality.
+\end{theorem}
+
+\begin{theorem}\label{exception}
+For $L=12$ the equality laws are precisely the distributions supported
+on the six triples in the indicated order, with respective weights
+\[
+\begin{array}{c|l}
+(0,0,9)&16/9-136t-11\varepsilon/24\\
+(0,0,10)&108t-4/3+3\varepsilon/8\\
+(4,4,4)&29/9-189t+11\varepsilon/24\\
+(3,4,4)&216t-8/3-11\varepsilon/8\\
+(12,12,12)&t\\
+(3,3,4)&\varepsilon
+\end{array}
+\tag{2}
+\]
+where all six weights are nonnegative. Every point of this polygon
+is realizable. The maximum possible $\varepsilon$ is $32/429$,
+attained at $t=1/78$.
+Moreover, writing $m_{\rm bad}$ for the probability of all other
+triples, every feasible law satisfies
+\[
+ d(p,\mathcal O_{12})\le \frac{29744}{7}\Delta-
+ \frac{m_{\rm bad}}{400}.
+\tag{3}
+\]
+The penalty in (3) is a proved positive uniform penalty, not a
+claim that $1/400$ is optimal.
+\end{theorem}
+These are statements about count distributions, not uniqueness of
+the full underlying membership law.
+
+\section{A finite-moment equality criterion}
+Pairwise independence implies $\E f(T)=\mu$ with
+$\mu=(1,L,(L^2+2L)/3,L^2/3)$. For $L\ge2$ the converse moment
+realization holds: sample the counts, cyclically permute them, and
+select each prescribed number of bits uniformly in its block.
+The resulting first and pair probabilities are the required ones.
+
+For $L\ne1,12$, an optimal cubic residual $P$ has positive coefficient
+$e$ of $-ijk$, precisely the four dual zeros $c_i$, and
+$\Delta=\E P/(eL^3)$. Orient the four contacts so $e=\det A>0$.
+Put $\alpha(x)=f(x)A^{-1}$ and define signed directions
+$D_x=\delta_x-\sum_i\alpha_i(x)\delta_{c_i}$. The moment identity
+is
+\[
+ p-\sum_iw_i\delta_{c_i}=\sum_{x\notin\{c_i\}}p(x)D_x.
+\]
+Each off-contact direction has norm
+$\|D_x\|_1=1+\sum_i|\alpha_i(x)|$.
+There are two inequalities in the stability estimate: the triangle
+inequality for this sum and the pointwise sharp ratio bound.
+Equality requires every positively weighted off-contact direction
+to achieve the sharp ratio and, at each coordinate of the signed
+measure, every positively weighted direction to have a consistent
+sign. The converse follows by equality in those two inequalities.
+This general criterion is formalized without assuming uniqueness
+of the sharp direction.
+
+We establish uniqueness by writing
+$B(x)=\det A+\sum_i|(\det A)\alpha_i(x)|$ and, for signs
+$\sigma\in\{-1,1\}^4$, the signed cubic
+\[
+ Q_\sigma(x)=B(v_*)P(x)
+   -P(v_*)\bigl(\det A+\sum_i\sigma_i(\det A)\alpha_i(x)\bigr).
+\]
+The previous nonnegative comparisons are strengthened to
+\[
+ Q_\sigma(x)\ge1\quad
+ \text{for all }x\notin\{c_1,c_2,c_3,c_4,v_*\},\text{ and all }\sigma.
+\tag{4}
+\]
+We check $Q_\sigma-1$ using the excluded-grid reduction, now with
+five forbidden triples. In the active edge the left and right
+anchor can be moved by one step if the previous anchor is the
+winning triple; likewise the high balanced-cubic anchor can move
+from $m+1$ to $m+2$ on the relevant line. The proof checks those
+anchors, the remaining central points, edge and face endpoints, and
+the unit-transfer neighbors of all five deleted types. The
+21 affine residue progressions admit exact nonnegative
+integer-polynomial coefficient checks for every signed cubic.
+The remaining finite sizes use exact integer grid reduction checks.
+Thus (4) holds, including the first size of each progression, and
+implies the winner is unique by choosing the signs of the Cramer
+numerators at $x$.
+Dividing the strict ratio gap in (4) by $2\det(A)P(v_*)$ yields
+a positive penalty at every excluded off-ray type. Summing these
+penalties with weights $p(x)$, and applying the triangle inequality,
+gives the quantitative bound in Theorem~\ref{main}. This coefficient
+is a certified uniform penalty for the specified integral
+orientation, not a purported best secondary stability constant.
+
+Consequently any nonoptimal equality law has support only on the
+contacts and $v_*$. The moment equations give (1) with
+$t=p(v_*)$. Conversely any nonnegative weights in (1) have the
+required moments and realize equality directly: the signed
+difference is exactly $tD_{v_*}$. The binary calculation follows
+from its direct count-mass formula in~\cite{sharp}.
+
+\section{The exceptional six-type polygon}
+At $L=12$ let the five contacts be ordered as in the first five
+rows of (2). The optimal line is $w(t)=a+bt$ on
+$[1/81,2/153]$, where
+\[
+ a=(16/9,-4/3,29/9,-8/3,0),\quad
+ b=(-136,108,-189,216,1).
+\]
+For a feasible count law write $r$ for its five contact probabilities
+and $m$ for its off-contact mass. Its distance is
+$(m+\min_t\|r-a-bt\|_1)/2$.
+The thirty-two sign inequalities for the absolute values, together
+with compatibility of each lower and upper bound on the scalar $t$,
+give the test set of 243 vectors used in~\cite{sharp}.
+For each such $f$ a dual certificate provides the inequality
+\[
+ \tfrac12(m+f\cdot r)
+ \le\tfrac12\max(f\cdot w(1/81),f\cdot w(2/153))+K_f\Delta.
+\tag{5}
+\]
+The sharp certificate is unique among this set: it has
+\[
+ f_*=(-1,1,29/189,-1,1),\qquad K_{f_*}=29744/7.
+\]
+All other certificates satisfy $K_f\le199584/47$.
+The maximal certificate also has a strict pointwise slack at all
+triples outside the six types in (2). In the integer scaling
+of 6804 used for its score and dual, the slack on those triples
+is at least 18. The residual
+$P=1440-304S+16D+42C-9ijk$ is at least 17 on each of them.
+These are finite exact checks over the 455 sorted triples, not
+floating-point estimates.
+
+In particular $\Delta\ge17m_{\rm bad}/15552$.
+For any nonmaximal test vector, the improvement over the last
+term of (5) at the sharp constant is at least
+$(880/329)\Delta\ge m_{\rm bad}/400$. For the maximal vector
+the pointwise improvement is at least $18m_{\rm bad}/6804$,
+which is also greater than $m_{\rm bad}/400$.
+All 243 compatibility inequalities therefore hold with the
+same improved bound. The scalar interval condition gives an
+optimal $t$ at distance at most the right hand side of (3).
+In particular sharp equality forces $m_{\rm bad}=0$.
+
+Conversely, on the six types the maximal dual score has zero slack.
+The vector $f_*$ annihilates $b$ and has infinity norm one. For
+a law supported on the six types, equality of the maximal dual
+score gives, for every optimal $t$,
+\[
+ \tfrac12(m+f_*\cdot(r-w(t)))=\frac{29744}{7}\Delta
+ \ \le\ \tfrac12(m+\|r-w(t)\|_1).
+\]
+The sharp upper bound gives equality. The four moment equations
+on this set of six types reduce exactly to (2), where $t$ is
+the mass at $(12,12,12)$ and $\varepsilon$ at $(3,3,4)$.
+The nonnegative polygon is sufficient by the moment realization
+and the score argument. The two constraints that the first and fourth
+weights in (2) be nonnegative imply $\varepsilon\le32/429$;
+direct substitution proves attainment at $(t,\varepsilon)=(1/78,32/429)$.
+
+\section{Reproducibility and scope}
+The exact source dependency closure was independently replayed in Lean 4.22.0: 520 source modules and all 481 final theorem statements, with only the standard axioms of Mathlib.
+The accompanying proofs formalize the count-law moment constraints,
+equality in the signed-direction triangle inequality, strict
+comparison certificates, the exceptional interval argument, and
+realizability of every equality law. The fixed-three-block setting
+refines the correlation-gap construction of
+Ramachandra~\cite{rama}; no claim is made for all submodular
+functions~\cite{rn}. No outside peer review is implied.
+
+\begin{thebibliography}{9}
+\bibitem{hoffman} A. J. Hoffman. On approximate solutions of systems of linear inequalities.
+\emph{Journal of Research of the National Bureau of Standards} 49 (1952), 263--265.
+\href{https://nvlpubs.nist.gov/nistpubs/jres/049/4/V49.N04.A05.pdf}{Original paper}.
+\bibitem{burke} J. V. Burke and M. C. Ferris. Weak sharp minima in mathematical programming.
+\emph{SIAM Journal on Control and Optimization} 31 (1993), 1340--1359.
+\href{https://doi.org/10.1137/0331063}{DOI:10.1137/0331063}.
+\bibitem{sharp} M. Laval-Mullen (project lead, with an OpenAI assistant).
+Sharp total-variation stability of optimal three-block pairwise-independent
+coverage (2026). \href{https://github.com/max-lavalmullen/math/tree/main/sharp-three-block-total-variation-stability}{Companion manuscript and Lean project}.
+\bibitem{rama} A. Ramachandra. Dimension Dependent Correlation Gap Bounds under Restricted Independence.
+\href{https://arxiv.org/abs/2609.02659}{arXiv:2609.02659} (2026).
+\bibitem{rn} A. Ramachandra and K. Natarajan. Pairwise independent correlation gap.
+\emph{Operations Research Letters} 60 (2025), 107255.
+\href{https://arxiv.org/abs/2209.08563}{arXiv:2209.08563}.
+\end{thebibliography}
+\end{document}
