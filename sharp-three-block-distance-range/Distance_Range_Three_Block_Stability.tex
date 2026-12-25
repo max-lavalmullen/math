@@ -1,0 +1,173 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\E}{\mathbb E}
+\title{The Exact Distance Range of Sharp\\Three-Block Coverage Stability Laws}
+\author{Maximilien Laval-Mullen (project lead)\\Research and formalization with an OpenAI assistant}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the possible total-variation distances from the optimal
+sorted-count law among sharp equality cases of the three-block
+pairwise-independent coverage stability inequality. The range is an
+entire interval, with explicit rational endpoints at every block size.
+Along the eventual residue classes the upper endpoint has three distinct
+asymptotic behaviors: it is of order $1/L$ for an active-edge extremizer
+and tends to one of two positive constants for a balanced extremizer.
+The exceptional size twelve and binary size admit explicit intervals.
+\end{abstract}
+
+\section{Setting and a distance interval}
+Consider three blocks of $L$ bits of marginal $1/3$, all distinct pairs
+independent. If $N_i$ denotes the selected count in block $i$, put
+$F=1-\prod_{i=1}^{3}(1-N_i/L)$ and $\Delta=V_L-\E F$, where $V_L$
+is the optimal expectation. Write $p$ for the sorted-count law and
+$\mathcal O_L$ for the set of optimal sorted-count laws. Define
+$d(p,\mathcal O_L)=\min_{p'\in\mathcal O_L}\TV(p,p')$ with
+$\TV(p,p')=\tfrac12\sum_x|p(x)-p'(x)|$.
+The sharp stability inequality and its rigidity theorem
+\cite{sharp,rigidity} give $d(p,\mathcal O_L)\le K_L\Delta$.
+We include optimum laws of zero deficit among the sharp equality cases.
+The general existence of such an error bound follows from classical
+polyhedral error-bound theory \cite{hoffman,burke}; our question is
+the exact distance range at equality.
+
+\begin{theorem}
+For $L\ge2$, $L\ne12$, write $c_i$ for the four optimal contacts,
+$w_i$ for their positive masses, and $v_*$ for the unique sharp
+noncontact type determined in \cite{rigidity}. Let
+\[
+ f(i,j,k)=(1,i+j+k,i^2+j^2+k^2,ij+jk+ki),\quad
+ A=(f(c_i))_{i=1}^4,\quad \alpha=f(v_*)A^{-1}.
+\]
+Then the attainable parameter values of sharp laws are exactly
+\[
+ 0\le t\le T_L,\qquad T_L=\min_{i:\,\alpha_i>0}\frac{w_i}{\alpha_i}.
+\]
+Their attainable distances are exactly $[0,D_L]$, where
+\[
+ D_L=\frac{T_L}{2}\left(1+\sum_i|\alpha_i|\right).
+\]
+In particular, if $A$ is oriented with $D=\det A>0$ and
+$N_i=D\alpha_i$, $B=D+\sum_i|N_i|$, then a minimizing
+index $j$ gives $D_L=w_jB/(2N_j)$.
+\end{theorem}
+\begin{proof}
+The rigidity result expresses each sharp law as
+$p_t=t\delta_{v_*}+\sum_i(w_i-t\alpha_i)\delta_{c_i}$.
+Feasibility is precisely $t\ge0$ and $t\alpha_i\le w_i$ for all $i$;
+the latter constraints for nonpositive $\alpha_i$ hold automatically.
+Since $\sum_i\alpha_i=1$, the positive-index set is nonempty.
+For each admissible $t$, an actual pairwise-independent membership law
+realizes $p_t$. Direct summation of its difference from $p_0$
+gives $t(1+\sum_i|\alpha_i|)/2$. This coefficient is strictly
+positive, proving the entire interval, and substitution of Cramer's
+rule proves the formula.
+\end{proof}
+
+\section{Residue classes}
+For the same eventual indexing $L=L_h+21n$ ($n\ge0$) used
+in the exact stability tables, number contacts from zero, and let
+$j$ denote the index of the minimizing constraint. The following
+table collects the exact eventual bottleneck indices and scaled
+limits. The block sizes not covered by the eventual families are
+handled by exact finite rational certificates.
+\[
+\begin{array}{c|l|c|c}
+ j & h & \text{parameter limit} & \text{distance limit}\\\hline
+0&0,2,4,6,8,10,12,14,16,18,19,20&LT_L\to49/54&LD_L\to245/108\\
+3&1,5,7,11,13,17&T_L\to29/72&D_L\to29/36\\
+2&3,9,15&T_L\to7/72&D_L\to7/36
+\end{array}
+\]
+To certify the index, write $w_i=W_i/M$, with $M>0$.
+The integer polynomial $N_j$ is coefficientwise nonnegative
+with strictly positive constant term, and every polynomial
+$W_iN_j-W_jN_i$ has nonnegative coefficients. Consequently
+$\alpha_j>0$ and $w_j\alpha_i\le w_i\alpha_j$ simultaneously.
+This argument includes constraints with negative $N_i$.
+The ratio formulas reduce to positive-denominator integer
+polynomials. To bound a scaled ratio $U(n)/Q(n)$ with target
+$a/b$, verify coefficientwise nonnegativity of
+\[
+ bQ\pm k n(bU-aQ).
+\]
+For $Q>0$, $b>0$, this implies
+$|n(U/Q-a/b)|\le1/k$. The parameter ratios use $k=7$ and the
+distance ratios use $k=3$. The certificates prove these bounds for
+every $n\ge0$, separately for all 21 eventual residue classes.
+Thus these are quantitative limits, not numerical extrapolations.
+
+\section{Exceptional values}
+At $L=12$ the sharp equality polygon of \cite{rigidity}
+has parameters $(s,\varepsilon)$ with masses on its six types
+\[
+ (16/9-136s-11\varepsilon/24,\;108s-4/3+3\varepsilon/8,\;
+ 29/9-189s+11\varepsilon/24,\;216s-8/3-11\varepsilon/8,\;
+ s,\;\varepsilon).
+\]
+The first and fourth displayed contact constraints imply
+$0\le\varepsilon\le32/429$. At $s=1/78$ every such
+$\varepsilon$ is feasible. The gap is exactly
+$\varepsilon/2592$. Since sharp equality holds and
+$K_{12}=29744/7$, the attained nearest-optimum distance range
+is $[0,208/1701]$.
+For $L=1$, feasible count-size probabilities have form
+$(2/9+t/3,2/3-t,t,1/9-t/3)$ with $0\le t\le1/3$,
+and every law is a sharp equality case. The endpoint $t=1/3$
+is realized by mass $1/3$ on the empty set and $1/9$ on
+each singleton and each doubleton, with zero tripleton mass.
+Mixing this law with the optimum realizes the entire interval
+$[0,4/9]$.
+
+\section{Exact finite-size data}
+The companion table \texttt{distance-finite-table.csv} lists all 72
+finite cases, with the bottleneck index, $T_L$, and $D_L$ as reduced fractions.
+The eventual progression start sizes $L_h$, for $h=0,\ldots,20$,
+are
+\[
+\begin{array}{c|rrrrrrrrrrr}
+ h&0&1&2&3&4&5&6&7&8&9&10\\\hline
+ L_h&84&85&86&87&88&89&90&91&92&72&73\\[2pt]
+ h&11&12&13&14&15&16&17&18&19&20&\\\hline
+ L_h&74&75&76&77&78&79&80&81&82&146&\\
+\end{array}
+\]
+Here are several exact finite values, including the first size
+and the three isolated fallback cases.
+\[
+\begin{array}{r|r|r}
+ L&T_L&D_L\\\hline
+2&8/15&76/135\\
+3&2/7&8/21\\
+4&2/15&16/45\\
+5&2/3&200/297\\
+6&2/13&26/123\\
+7&28/197&60/197\\
+8&592/4761&1258/4761\\
+9&9/320&361/5940\\
+10&20/217&6/31\\
+11&242/609&344608/456547\\
+83&1109129/2774277&25642869491554/32301603454527\\
+104&15228928/38035215&347549477896192/436515518997225\\
+125&286531250/714917097&22761045944312500/28531638577763649\\
+\end{array}
+\]
+The rational expressions and their exact inequalities are checked at
+the actual membership-law level through the moment realization and
+the sharpness theorem, rather than solely in a continuous relaxation.
+
+\section{Formal verification status}
+The exact source dependency closure was independently replayed in Lean 4.22.0: 736 source modules and all 549 final theorem statements, using only the standard axioms of Mathlib. No independent peer review is implied.
+
+\begin{thebibliography}{9}
+\bibitem{sharp} M. Laval-Mullen, \emph{Sharp Total-Variation Stability in Three-Block Coverage}, research manuscript. \href{https://github.com/max-lavalmullen/math/tree/main/sharp-three-block-total-variation-stability}{Paper and Lean source}.
+\bibitem{rigidity} M. Laval-Mullen, \emph{Rigidity of the Sharp Three-Block Pairwise-Independent Coverage Stability Bound}, research manuscript. \href{https://github.com/max-lavalmullen/math/tree/main/rigidity-three-block-stability}{Paper and Lean source}.
+\bibitem{hoffman} A. J. Hoffman, On approximate solutions of systems of linear inequalities, J. Research Nat. Bur. Standards 49 (1952), 263--265.
+\bibitem{burke} J. V. Burke and M. C. Ferris, Weak sharp minima in mathematical programming, SIAM J. Control Optim. 31 (1993), 1340--1359.
+\end{thebibliography}
+\end{document}
