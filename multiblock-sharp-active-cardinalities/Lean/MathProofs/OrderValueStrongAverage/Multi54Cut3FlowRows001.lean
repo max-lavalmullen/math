@@ -1,0 +1,31 @@
+import MathProofs.OrderValueStrongAverage.Multi54Cut3Data
+namespace OrderValue
+namespace HeterogeneousSure
+namespace StrongAverage
+namespace Multi54Cut3
+open Finset
+noncomputable section
+set_option maxHeartbeats 0
+set_option maxRecDepth 100000
+theorem insideRow4:∀ t:Fin 13,insideCheck ![0, 1, 0, 0, t.val]:=by
+  intro t
+  fin_cases t <;> decide +kernel
+#print axioms insideRow4
+theorem insideRow5:∀ t:Fin 13,insideCheck ![0, 1, 0, 1, t.val]:=by
+  intro t
+  fin_cases t <;> decide +kernel
+#print axioms insideRow5
+theorem insideRow6:∀ t:Fin 13,insideCheck ![0, 1, 1, 0, t.val]:=by
+  intro t
+  fin_cases t <;> decide +kernel
+#print axioms insideRow6
+theorem insideRow7:∀ t:Fin 13,insideCheck ![0, 1, 1, 1, t.val]:=by
+  intro t
+  fin_cases t <;> decide +kernel
+#print axioms insideRow7
+
+end
+end Multi54Cut3
+end StrongAverage
+end HeterogeneousSure
+end OrderValue

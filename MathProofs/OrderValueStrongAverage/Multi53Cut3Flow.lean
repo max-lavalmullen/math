@@ -1,0 +1,69 @@
+import MathProofs.OrderValueStrongAverage.Multi53Cut3FlowRows000
+import MathProofs.OrderValueStrongAverage.Multi53Cut3FlowRows001
+import MathProofs.OrderValueStrongAverage.Multi53Cut3FlowRows002
+import MathProofs.OrderValueStrongAverage.Multi53Cut3FlowRows003
+import MathProofs.OrderValueStrongAverage.Multi53Cut3FlowRows004
+import MathProofs.OrderValueStrongAverage.Multi53Cut3FlowRows005
+import MathProofs.OrderValueStrongAverage.Multi53Cut3FlowRows006
+import MathProofs.OrderValueStrongAverage.Multi53Cut3FlowRows007
+namespace OrderValue
+namespace HeterogeneousSure
+namespace StrongAverage
+namespace Multi53Cut3
+open Finset
+noncomputable section
+set_option maxHeartbeats 0
+set_option maxRecDepth 100000
+theorem insideTuple (i0:Fin 8)(i1:Fin 2)(i2:Fin 2)(i3:Fin 12):insideCheck ![i0.val, i1.val, i2.val, i3.val]:=by
+  fin_cases i0
+  all_goals fin_cases i1
+  all_goals fin_cases i2
+  · exact insideRow0 i3
+  · exact insideRow1 i3
+  · exact insideRow2 i3
+  · exact insideRow3 i3
+  · exact insideRow4 i3
+  · exact insideRow5 i3
+  · exact insideRow6 i3
+  · exact insideRow7 i3
+  · exact insideRow8 i3
+  · exact insideRow9 i3
+  · exact insideRow10 i3
+  · exact insideRow11 i3
+  · exact insideRow12 i3
+  · exact insideRow13 i3
+  · exact insideRow14 i3
+  · exact insideRow15 i3
+  · exact insideRow16 i3
+  · exact insideRow17 i3
+  · exact insideRow18 i3
+  · exact insideRow19 i3
+  · exact insideRow20 i3
+  · exact insideRow21 i3
+  · exact insideRow22 i3
+  · exact insideRow23 i3
+  · exact insideRow24 i3
+  · exact insideRow25 i3
+  · exact insideRow26 i3
+  · exact insideRow27 i3
+  · exact insideRow28 i3
+  · exact insideRow29 i3
+  · exact insideRow30 i3
+  · exact insideRow31 i3
+theorem inside_flow:∀ k∈compactGrid ext,0<∑ i,k i→β k=fastChoiceWeight 53 sizes choice k+∑ j,fastIncoming sizes β j k:=by
+  intro k hk
+  let i0:Fin 8:=⟨k 0,(mem_compactGrid ext k).mp hk 0⟩
+  let i1:Fin 2:=⟨k 1,(mem_compactGrid ext k).mp hk 1⟩
+  let i2:Fin 2:=⟨k 2,(mem_compactGrid ext k).mp hk 2⟩
+  let i3:Fin 12:=⟨k 3,(mem_compactGrid ext k).mp hk 3⟩
+  have E:k=![i0.val, i1.val, i2.val, i3.val]:=by
+    funext j;fin_cases j <;> rfl
+  rw [E]
+  exact insideTuple i0 i1 i2 i3
+#print axioms inside_flow
+
+end
+end Multi53Cut3
+end StrongAverage
+end HeterogeneousSure
+end OrderValue

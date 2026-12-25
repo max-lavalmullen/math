@@ -6,6 +6,7 @@ Welcome to my collection of mathematical proofs and research notes. Each problem
 
 ### Optimal stopping and order information
 
+- **[Multiblock Certificates for the Sharp Price of Hidden Random Order](./multiblock-sharp-active-cardinalities/)** — [PDF](./multiblock-sharp-active-cardinalities/Multiblock_Hidden_Order.pdf) · [LaTeX](./multiblock-sharp-active-cardinalities/Multiblock_Hidden_Order.tex) · [Lean](./multiblock-sharp-active-cardinalities/Lean/)
 - **[Fourth-Order Rigidity and Inactive-Offer Neutrality in Hidden Random Order](./fourth-order-rigidity-inactive-offers/)** — [PDF](./fourth-order-rigidity-inactive-offers/Fourth_Order_Rigidity_and_Inactive_Offers.pdf) · [LaTeX](./fourth-order-rigidity-inactive-offers/Fourth_Order_Rigidity_and_Inactive_Offers.tex) · [Lean](./fourth-order-rigidity-inactive-offers/Lean/)
 - **[The Sharp Fourth-Order Price of Hidden Random Order](./sharp-fourth-order-hidden-order/)** — [PDF](./sharp-fourth-order-hidden-order/Sharp_Fourth_Order_Hidden_Order.pdf) · [LaTeX](./sharp-fourth-order-hidden-order/Sharp_Fourth_Order_Hidden_Order.tex) · [Lean](./sharp-fourth-order-hidden-order/Lean/)
 - **[The Fourth-Order Cost of Two-Level Hidden-Order Stopping Panels](./fourth-order-two-level-stopping-panels/)** — [PDF](./fourth-order-two-level-stopping-panels/Fourth_Order_Two_Level_Stopping_Panels.pdf) · [LaTeX](./fourth-order-two-level-stopping-panels/Fourth_Order_Two_Level_Stopping_Panels.tex) · [Lean](./fourth-order-two-level-stopping-panels/Lean/)

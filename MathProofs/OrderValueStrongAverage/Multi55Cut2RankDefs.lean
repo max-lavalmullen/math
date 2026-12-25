@@ -1,0 +1,19 @@
+import MathProofs.OrderValueStrongAverage.CompactMass
+import MathProofs.OrderValueStrongAverage.Multi55Cut2Data
+namespace OrderValue
+namespace HeterogeneousSure
+namespace StrongAverage
+namespace Multi55Cut2
+open Finset
+noncomputable section
+set_option maxHeartbeats 0
+set_option maxRecDepth 100000
+def masses:Fin 6→List ℚ:=![[(0:ℚ), (143891313304/10445946225:ℚ), (1256993/247775:ℚ), (957991/743325:ℚ), (2113/13515:ℚ), (1046/67575:ℚ), (11/13515:ℚ), (8/473025:ℚ)], [(0:ℚ), (277495102223/292486494300:ℚ)], [(0:ℚ), (28611740483/31907617560:ℚ)], [(0:ℚ), (1601168391313/1754918965800:ℚ)], [(0:ℚ), (297291253684877/331491657504150:ℚ)], [(0:ℚ), (10342159584494039/1856353282023240:ℚ), (41092758379987/12277468796450:ℚ), (174648019846459/88397775334440:ℚ), (28421646194783/24817557246300:ℚ), (1348737787532/2068129770525:ℚ), (8316866822504/22749427475775:ℚ), (13807993974136/68248282427325:ℚ), (501012646432/4549885495155:ℚ), (27879183872/484030371825:ℚ), (287377418176/9749754632475:ℚ), (8434232806/505542832795:ℚ), (5357604884/583318653225:ℚ), (111331261/23332746129:ℚ), (17296760/7777582043:ℚ), (266104/338155741:ℚ)]]
+def mass(j:Fin 6)(t:ℕ):ℚ:=(masses j).getD t 0
+#print axioms sliceMass_eq
+
+end
+end Multi55Cut2
+end StrongAverage
+end HeterogeneousSure
+end OrderValue

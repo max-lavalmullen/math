@@ -1,0 +1,21 @@
+import MathProofs.OrderValueStrongAverage.Multi55Cut1RankDefs
+import MathProofs.OrderValueStrongAverage.CompactMassSix
+namespace OrderValue
+namespace HeterogeneousSure
+namespace StrongAverage
+namespace Multi55Cut1
+open Finset
+noncomputable section
+set_option maxHeartbeats 0
+set_option maxRecDepth 100000
+theorem mass_0_6:mass 0 6=sliceMass ext entries 0 6:=by
+  change mass 0 6=sliceMass massExt6 entries 0 6
+  rw [sliceMass_six entries 0 6 (by decide +kernel) (by decide +kernel) (by decide +kernel)]
+  decide +kernel
+#print axioms mass_0_6
+
+end
+end Multi55Cut1
+end StrongAverage
+end HeterogeneousSure
+end OrderValue

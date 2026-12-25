@@ -1,0 +1,130 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\renewcommand{\arraystretch}{1.35}
+\begin{document}
+\title{Multiblock Certificates for the Sharp Price of Hidden Random Order}
+\author{Maximilien Laval-Mullen (project lead)\\Research and formalization with an OpenAI assistant}
+\date{December 2026}
+\maketitle
+\begin{abstract}
+We extend the conditional count-partition method for the information value of a uniformly random labelled order from two rank blocks to arbitrarily many ordered rank blocks. The resulting valid linear inequalities admit exact reverse-deletion coefficients and efficient rank-mass compression. Applied to one nonnegative integrable random offer and arbitrary sure offers, the method gives exact sharp constants at six successive active cardinalities $50$--$55$, with matching grouped affine witnesses. The universal bounds, strictness, and matching actual-law constructions are verified in Lean 4.
+\end{abstract}
+\section{Setting and sharp constants}
+Consider one random nonnegative integrable offer $X$ and a finite collection of labelled nonnegative sure amounts. A permutation is uniformly sampled independently of $X$. An irrevocable stopping rule receives the currently realized value and the current label; it may stop, or reject it and proceed. Rejecting everything gives zero. Let $H$ and $R$ be the optimal expected rewards when the permutation is respectively learned at arrival and announced in advance. The comparator is the optimal announced-order stopping policy, not the offline maximum. This distinction separates the present question from the classical prophet secretary \cite{prophet} and from the comparison with order selection in \cite{bubna,giambartolomei}.
+Let $F(t)=\mathbb E\max(X,t)$ and let $B$ be the highest sure amount, with one of its labels distinguished. The remaining sure label of amount $c$ is active when $F(c)\ge B$. For positive $m$, let $\rho_m$ denote the infimum of $H/R$ over actual panels with $R>0$ and exactly $m$ active lower labels. The previous two-block certificate \cite{reentrant} established the exact constants through $m=49$, including reentrant repeated-family extremality. We now use more than two blocks.
+\begin{theorem}[Sharp multiblock constants]
+For every $m=50,\ldots,55$, $\rho_m$ is the corresponding rational number in Table~\ref{tab}. Arbitrary inactive labels are permitted; every value is an infimum approached by positive-mean two-point random laws, not attained by an actual positive-value integrable panel.
+\end{theorem}
+\begin{table}[!ht]
+\centering
+\begin{tabular}{r r r r}
+\toprule
+$m$ & Exact $\rho_m$ & Retention (\%) & Count cuts\\\midrule
+50 & \(\frac{74843805256154231}{75324575759831440}\) & 99.3617349 & 4 \\
+51 & \(\frac{58919608455846154}{59291637501457725}\) & 99.3725438 & 6 \\
+52 & \(\frac{283769773110327983529}{285531555341179674800}\) & 99.3829816 & 6 \\
+53 & \(\frac{3958815024031245427312}{3982988601691701112875}\) & 99.3930794 & 5 \\
+54 & \(\frac{178162107458786764952363}{179232393335225439108900}\) & 99.4028502 & 6 \\
+55 & \(\frac{5724643057345345367410569}{5758487109347072405905600}\) & 99.4122753 & 5 \\
+\bottomrule
+\end{tabular}
+\caption{Exact sharp retention constants.}\label{tab}
+\end{table}
+\section{An arbitrary-block inequality}
+If $\mu=F(0)\ge B$, the revealed and hidden policies have equal value. Otherwise discard inactive lower labels: this preserves $R$ and cannot increase $H$. Write $H_a$ for the pruned hidden value. Sort the remaining active sure amounts $c_i$ in descending order and write
+\[
+x_i=B-\max(c_i,\mu),\qquad y_i=F(c_i)-B,\qquad C=F(B),\quad D=R-H_a.
+\]
+The six valid structural rows are $x_i+y_i-\mu$, $x_i+\mu-B$, $2x_i+y_i-B$, $3x_i+2y_i-C$, $B+y_i-C$, and $B-\mu+2x_i+2y_i-C$; each is nonpositive. The ordering rows $x_i-x_{i+1}$ and $y_{i+1}-y_i$ are nonpositive as well. In the subset recurrence of \cite{reentrant}, the clipped gap $G(S)$ and revealed increment $V(S)$ obey
+\[
+G(S)\le V(S),\qquad G(S)\le |S|^{-1}\sum_{i\in S}x_i,
+\]
+\[
+ND=\sum_{r=1}^m\overline G_r,\quad
+R=\frac{B+C}{2}+\sum_{i=1}^m\frac{y_i}{(i+1)(i+2)},\qquad N=(m+1)(m+2),
+\]
+where bars denote uniform subset averaging at a prescribed positive size.
+Partition the ordered ranks into $d$ nonempty consecutive blocks $A_1,\ldots,A_d$ of sizes $s_j$. For $\mathbf k=(k_1,\ldots,k_d)$ with $0\le k_j\le s_j$ and $r=\sum_jk_j>0$, set
+\[
+w(\mathbf k)=\frac{\prod_j\binom{s_j}{k_j}}{\binom m r}.
+\]
+At the origin put $w(\mathbf 0)=0$. Select any set $\mathcal X$ of count cells. Let $w^X=w\mathbf1_{\mathcal X}$ and $w^V=w-w^X$. Conditional on a count cell, each block supplies an independent uniformly chosen subset of its prescribed size. Define $\beta$ at positive cells by reverse deletion,
+\[
+\beta(\mathbf k)=w^V(\mathbf k)+
+\sum_{j:k_j<s_j}\frac{k_j+1}{r+1}\beta(\mathbf k+e_j).
+\]
+The origin is immaterial because $V(\varnothing)=0$. Let $j(\mathbf k)$ be the first block with positive count and, for $t=k_{j(\mathbf k)}$, let $p_i(\mathbf k)$ be the probability that rank $i$ is the highest selected rank. It is zero outside block $j(\mathbf k)$, and for position $h$ within that block (highest is position $1$),
+\[
+p_i(\mathbf k)=\frac{\binom{s_j-h}{t-1}}{\binom{s_j}{t}}.
+\]
+The following inequality holds for every ordered block partition and every choice of cells:
+\begin{lemma}
+\[
+ND\le\sum_j a_j\sum_{i\in A_j}x_i+\sum_i b_i y_i,
+\quad
+a_j=\sum_{\mathbf k:r>0}w^X(\mathbf k)\frac{k_j}{s_jr},
+\quad b_i=\sum_{\mathbf k:r>0}\beta(\mathbf k)p_i(\mathbf k).
+\]
+\end{lemma}
+\begin{proof}
+The conditional expected average deficit is $\sum_j k_j(s_jr)^{-1}\sum_{i\in A_j}x_i$. The conditional revealed increment $V_{\mathbf k}$ satisfies
+\[
+V_{\mathbf k}=\sum_i p_i(\mathbf k)y_i+
+\sum_{j:k_j>0}\frac{k_j}{r}V_{\mathbf k-e_j}.
+\]
+Indeed deletion is uniformly distributed within the chosen labels and the best remaining sure value belongs to the first nonempty block. Average $G$ at every size and use the deficit bound on $\mathcal X$, the revealed-increment bound otherwise. Multiply the recurrence by $\beta$, sum over the count grid, and relabel each deletion term by its predecessor. The coefficient on every positive $V_{\mathbf k}$ after cancellation equals $w^V(\mathbf k)$; the origin contributes zero. The result is the stated inequality.
+\end{proof}
+\paragraph{Exact compression.}
+All cells taken with the deficit bound would have $a_j=1$ independently of $j$: for each size a uniform subset has mean equal to the full population mean, and the sum over $m$ sizes cancels the factor $1/m$. Thus it suffices to subtract the complementary-cell sums. When the reverse flow is zero outside a smaller rectangular grid, its coefficients can be restricted to that grid; the zero-tail flow identity follows because successor count cells of an outside point are outside as well. To calculate the rank coefficients, group $\beta$ by the first nonempty block $j$ and its count $t$:
+\[
+M_{jt}=\sum_{\substack{\mathbf k: k_j=t>0\\k_l=0\ (l<j)}}\beta(\mathbf k).
+\]
+Then $b_i=\sum_{j,t}M_{jt}p_i(j,t)$. This grouping avoids repeated rank calculations over the entire count grid. The prefix zeros and the fixed count $t$ may be imposed directly in the sum.
+\section{Exact certificates and sharpness}
+The selected inequalities, divided by $N$, are combined with the structural and ordering rows using nonnegative rational multipliers. For each of the six cardinalities, the resulting row is exactly $D-(1-\rho_m)R$; every residual is zero. Each certificate has a strictly positive multiplier on a deficit row. All exact input rationals, cuts, and the independent checker are retained alongside the formal proof.
+For matching witnesses we normalize $\mu=1$ and use the following profiles, where $v^{[n]}$ indicates $n$ copies of the sure value $v$:
+\begin{center}
+\small
+\begin{tabular}{r l l}
+\toprule
+$m$ & $B$ & Lower sure amounts\\\midrule
+50 & $\frac{21}{11}$ & $\left(\frac{25973}{25300}\right)^{[13]},\quad \left(\frac{515}{506}\right)^{[2]},\quad \left(1\right)^{[35]}$ \\
+51 & $\frac{23}{12}$ & $\left(\frac{59}{57}\right)^{[14]},\quad \left(\frac{95}{92}\right)^{[1]},\quad \left(1\right)^{[36]}$ \\
+52 & $\frac{3491}{1818}$ & $\left(\frac{105}{101}\right)^{[14]},\quad \left(\frac{484271}{466923}\right)^{[1]},\quad \left(\frac{20444}{20301}\right)^{[1]},\quad \left(1\right)^{[36]}$ \\
+53 & $\frac{3491}{1818}$ & $\left(\frac{105}{101}\right)^{[14]},\quad \left(\frac{735386}{710535}\right)^{[1]},\quad \left(\frac{20444}{20301}\right)^{[1]},\quad \left(1\right)^{[37]}$ \\
+54 & $\frac{27}{14}$ & $\left(\frac{419}{399}\right)^{[14]},\quad \left(\frac{407}{392}\right)^{[1]},\quad \left(\frac{480}{469}\right)^{[1]},\quad \left(\frac{3245}{3192}\right)^{[1]},\quad \left(1\right)^{[37]}$ \\
+55 & $\frac{297409}{153291}$ & $\left(\frac{162646}{153291}\right)^{[15]},\quad \left(\frac{2576375}{2452656}\right)^{[1]},\quad \left(\frac{53462}{51097}\right)^{[1]},\quad \left(1\right)^{[38]}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+For grouped counts $\mathbf k$, put $t(\mathbf k)=\max(\{0\}\cup\{a_j:k_j>0\})$ where $a_j$ are the grouped lower sure amounts. With the affine limiting stage $F_0(t)=1+t$ the hidden and $B$-clipped announced values without the top label satisfy
+\begin{align*}
+(r+1)H_{\mathbf k}&=F_0(t(\mathbf k))+\sum_j k_j\max(a_j,H_{\mathbf k-e_j}),\\
+(r+1)R_{\mathbf k}&=\max(B,F_0(t(\mathbf k)))+\sum_j k_jR_{\mathbf k-e_j}.
+\end{align*}
+After including the top sure label,
+\begin{align*}
+(r+2)H^+_{\mathbf k}&=F_0(B)+\max(B,H_{\mathbf k})+\sum_j k_j\max(a_j,H^+_{\mathbf k-e_j}),\\
+(r+2)R^+_{\mathbf k}&=F_0(B)+R_{\mathbf k}+\sum_j k_jR^+_{\mathbf k-e_j}.
+\end{align*}
+Terms with zero coefficient are omitted. The finite rational tables evaluate these recurrences at all count states of each panel, and the endpoint ratios equal the certificate targets. An independent raw-count recurrence verifies the same ratios. All profiles lie in $[1,2)$ and $B<2$. The actual two-point laws $X_p=1/p$ with probability $p$ and zero otherwise have $F_p(t)=1+(1-p)t$ for $0\le t\le2$ and $0<p\le1/2$. Consequently $\sup_{[0,2]}|F_p-F_0|\le2p$. For sufficiently small positive $p$ every lower label remains active, because $F_p(1)=2-p>B$. Nonexpansiveness of maximum and of the labelled averaging recurrences implies $H_p\to H_0$ and $R_p\to R_0$. Since $R_0>2$, their ratio tends to the affine endpoint ratio. Hence the affine stage is used only as a limit and does not stand in for an integrable law.
+\section{Nonattainment and repeated-family comparison}
+When $0<\mu<B$, activity implies $c_i>0$; then $F(c_i)=\mu+c_i-\mathbb E\min(c_i,X)<\mu+c_i$. Thus $x_i+y_i-\mu<0$. A positive multiplier on such a row makes the certificate strict. If $\mu=0$ or $\mu\ge B$, the announcement gain vanishes. No positive-valued actual panel attains a target strictly below one.
+The repeated-family optimum has loss
+\[
+\max_{1\le q\le m}\frac{q(2m-q+1)}{(m+1)((5m+10)q+4m+6)}.
+\]
+Its maximizing cutoff is $8$ for $50\le m\le53$ and $9$ for $54\le m\le55$. The rational losses of Table~\ref{tab} strictly exceed these repeated-family losses. This does not classify the exact retention for any active cardinality above $55$.
+\section*{Formal verification and scope}
+The associated Lean 4 project proves the general multiblock coefficient inequality, exact count-grid compression, the six actual integrable panel bounds and their strict versions, and the actual two-point witnesses approaching all six constants. The strict repeated-family comparisons are checked at each cardinality. The exact rational certificate and supplementary independent count-table checker are included. The result is AI-assisted independent mathematical research commissioned and directed by Maximilien Laval-Mullen, not an externally peer-reviewed publication.
+\begin{thebibliography}{9}
+\bibitem{prophet} H. Esfandiari, M. Hajiaghayi, V. Liaghat, and M. Monemizadeh, \emph{Prophet Secretary}, SIAM J. Discrete Math. 31 (2017), \url{https://doi.org/10.1137/15M1029394}.
+\bibitem{bubna} A. Bubna and A. Chiplunkar, \emph{Prophet Inequality: Order Selection Beats Random Order}, EC 2023, \url{https://arxiv.org/abs/2211.04145}.
+\bibitem{giambartolomei} G. Giambartolomei, F. Mallmann-Trenn, and R. Saona, \emph{Prophet Inequalities: Separating Random Order from Order Selection}, \url{https://arxiv.org/abs/2304.04024}.
+\bibitem{reentrant} M. Laval-Mullen (project lead), \emph{Reentrant Symmetry in the Sharp Price of Hidden Random Order}, December 2026, \url{https://github.com/max-lavalmullen/math/tree/5ff423e09bbb1e7a0f36bcb062768b84563291ce/reentrant-symmetry-hidden-order}.
+\end{thebibliography}
+\end{document}
