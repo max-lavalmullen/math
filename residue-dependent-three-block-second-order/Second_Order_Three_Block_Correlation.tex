@@ -1,0 +1,326 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\title{The Residue-Dependent Sharp Second-Order Correction\\for Three-Block Pairwise-Independent Coverage}
+\author{Maximilien Laval-Mullen (project lead)\\Research and formalization with an OpenAI assistant}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $V_\ell$ be the optimal expected normalized coverage of three blocks
+of size $\ell$ with marginal membership probability $1/3$, over all
+pairwise-independent membership laws. We determine the sharp second-order
+term:
+\[
+V_\ell=\frac{19}{27}+\frac{49}{486\ell}
+       -\frac{c_{\ell\bmod 3}}{\ell^2}+o(\ell^{-2}),\qquad
+(c_0,c_1,c_2)=
+\left(\frac{343}{11664},\frac{893}{11664},\frac{89}{972}\right).
+\]
+The dependence on the residue class is a genuine lattice effect. A perturbed
+quadratic certificate gives a universal upper bound with an explicit
+$O(\ell^{-3})$ error for sufficiently large sizes. An explicit four-orbit
+mixture of integer occupancy patterns supplies matching second-order
+witnesses, with exact pairwise independence of the underlying bits.
+\end{abstract}
+
+\section{Setup and result}
+Ramachandra~\cite{rama} constructs normalized union-coverage instances by
+partitioning the ground set into blocks and using every selection of one
+element per block as a feature. For three equal blocks of size $\ell$,
+write $U_i$ for the fraction of block $i$ selected. The normalized coverage is
+\[
+F(U)=1-\prod_{i=1}^{3}(1-U_i).
+\]
+At the common marginal $1/3$, independent membership has value $19/27$,
+and unrestricted dependence can attain one by selecting a uniformly
+chosen entire block. Let $V_\ell$ be the supremum of $\E F$ over all
+pairwise-independent laws of the $3\ell$ membership bits with these
+marginals. The sharp leading correction for this fixed-three-block
+family was proved in~\cite{first}.
+\begin{theorem}\label{main}
+For $r\in\{0,1,2\}$, let
+\[
+(c_0,c_1,c_2)=\left(\frac{343}{11664},\frac{893}{11664},\frac{89}{972}\right).
+\]
+Then
+\[
+\lim_{n\to\infty}(3n+r)^2
+\left[\frac{19}{27}+\frac{49}{486(3n+r)}-V_{3n+r}\right]=c_r.
+\tag{1}
+\]
+Moreover, for all sufficiently large $\ell$ with $\ell\bmod3=r$,
+\[
+V_\ell\le\frac{19}{27}+\frac{49}{486\ell}
+   -\frac{c_r}{\ell^2}+\frac{50\,000\,000}{3\ell^3}.
+\tag{2}
+\]
+There is an explicit sequence of actual pairwise-independent membership
+laws that attains the limit in (1) along every residue class.
+\end{theorem}
+The constants are approximately $0.0294067$, $0.0765604$, and $0.0915638$.
+Unlike the leading coefficient, the second coefficient depends on whether
+the mean block count $\ell/3$ is an integer. The result is for this fixed
+coverage family, not the global optimum over all submodular functions.
+
+\section{The cubic deficit and its contact geometry}
+Set $t=1/\ell$, $x_i=U_i-1/3$, $A=49/324$ and $B=23/324$. Define
+\[
+Q(x)=A\sum_i x_i^2+B\sum_{i<j}x_ix_j,\qquad
+P(x)=Q(x)-x_1x_2x_3.
+\]
+The preceding sharp first-order result~\cite{first} establishes $P\ge0$
+on the cube $K=[-1/3,2/3]^3$. For clarity we record the geometry used
+here. If $z\ge-25/108$ and $u=(x+y)/2$, then
+\[
+P(x,y,z)-P(u,u,z)=\frac{z+25/108}{4}(x-y)^2.
+\]
+For $u\le50/81$,
+\[
+4AP(u,u,z)=(2Az+2Bu-u^2)^2+
+  \frac{u^2(3u+1)(50-81u)}{243}.
+\]
+For $50/81\le u\le2/3$, $P(u,u,z)\ge P(u,u,2/3)$ and
+$P(u,u,2/3)=(2-3u)(285u+98)/2916$.
+If all coordinates are below $-25/108$, the polynomial is strictly positive.
+These identities also identify its entire zero set: the origin, the three
+permutations of $(11/21,-1/3,-1/3)$, and $(2/3,2/3,2/3)$. Indeed, the
+square identity can vanish only at $u=0,-1/3,50/81$; the last would require
+$z>2/3$. The high branch vanishes only at the full contact. At all such
+zeros the pair-averaging coefficient is strictly positive, giving equality
+of the averaged coordinates.
+
+With $\|x\|^2=\sum_i x_i^2$, the following elementary estimates
+are useful. Within a coordinatewise distance $1/100$ of the origin,
+$P(x)\ge\|x\|^2/10$. This follows from
+$Q\ge(25/216)\|x\|^2$ and $|x_1x_2x_3|\le (x_1^2+x_2^2)/200$.
+Within that distance of any nonzero contact $v$, in the cube,
+$P(x)\ge\|x-v\|^2/20$. To check the active contact,
+write $x=(11/21+u,-1/3+v,-1/3+w)$ with $v,w\ge0$ and all
+displacements at most $1/100$ in absolute value. Expansion gives
+\[
+P=A(u^2+v^2+w^2)+\frac{131}{324}u(v+w)
+ -\frac{1027}{2268}vw-uvw+\frac{11}{126}(v+w).
+\]
+The negative terms are dominated by the last linear term, since
+$u(v+w)\ge-(v+w)/100$, $vw\le v/100$, and $uvw\le vw/100$.
+At the full contact write the inward displacements as $u,v,w\ge0$;
+the expansion is
+\[
+P=A(u^2+v^2+w^2)+uvw-\frac{193}{324}(uv+vw+wu)
+ +\frac4{27}(u+v+w),
+\]
+and the same bounds give the stated inequality. On the compact
+complement of these five open neighborhoods, $P$ has a strictly positive
+minimum.
+
+For any admissible law, pairwise independence of actual membership bits
+implies the exact occupancy moments
+\[
+\E x_i=0,\qquad \E x_i^2=2t/9,\qquad
+\E x_ix_j=0\quad(i\ne j).
+\]
+Expanding coverage therefore gives the exact identity
+\[
+\E F=\frac{19}{27}+\E x_1x_2x_3
+      =\frac{19}{27}+\frac{49}{486}t-\E P(x).
+\tag{3}
+\]
+
+\section{A lattice-corrected universal upper certificate}
+For $r=\ell\bmod3$, each $K_i=x_i/t$ belongs to $\mathbb Z-r/3$.
+Put $S=K_1+K_2+K_3\in\mathbb Z$. The following three lattice
+envelopes hold:
+\[
+Q(K)\ge k_r+s_r S,\qquad
+\begin{array}{c|cc}
+r & k_r & s_r\\\hline
+0&0&-49/324\\
+1&25/324&1/324\\
+2&25/324&-2/27
+\end{array}
+\tag{4}
+\]
+To see this, write $Q=(25/216)\sum K_i^2+(23/648)S^2$.
+The integer inequality $S(S+1)\ge0$ gives $S^2\ge-S$.
+For $r=0$, $K_i(K_i+1)\ge0$ gives $\sum K_i^2\ge-S$.
+For $r=1,2$, apply $j(j-1)\ge0$ to $j=K_i+r/3$,
+obtaining $\sum K_i^2\ge(1-2r/3)S+r(1-r/3)$.
+Substitution yields (4).
+
+Define
+\[
+R_s(x)=s\sum_i x_i-\frac{7s}{24}\sum_i x_i^2
+                         -\frac{29s}{24}\sum_{i<j}x_ix_j.
+\]
+This polynomial vanishes at all five contacts of $P$. For $|s|\le1$ it
+is Lipschitz on the cube, with
+$|R_s(x)-R_s(y)|\le4\sum_i|x_i-y_i|$,
+as follows by factoring differences of squares and products on $[-1,1]^3$.
+Also
+$|R_s(x)-s\sum x_i|\le(3/2)\|x\|^2$.
+
+\begin{lemma}\label{dual}
+For each of the three pairs $(s,k)$ in (4), for all sufficiently small
+$t>0$ and all lattice points $x\in K$ satisfying (4) after scaling,
+\[
+P(x)\ge t R_s(x)+t^2 k-10^7t^3-10^7t^2\|x\|^2.
+\tag{5}
+\]
+\end{lemma}
+\begin{proof}
+Near the origin, put $M=\max_i |x_i|$. If $M\ge200t$,
+the local coercivity $P\ge M^2/10$ and
+$R_s(x)\le12M$ imply $P\ge tR_s+t^2k$ (using $k\le1$).
+If $M\le200t$, homogeneity of $Q$ and (4) give
+$Q(x)\ge k t^2+t s\sum_i x_i$. The bound on the cubic is
+$|x_1x_2x_3|\le8\cdot10^6t^3$, and
+$t|R_s-s\sum x_i|\le180000t^3$. Together they give (5).
+
+Near a nonzero contact $v$, use $P\ge\|x-v\|^2/20$ and
+$R_s(v)=0$. Completing each square shows
+$4t|x_i-v_i|-(x_i-v_i)^2/20\le80t^2$.
+Hence $tR_s+t^2k-P\le241t^2$. In these neighborhoods
+$\|x\|^2\ge1/100$, so the last error term of (5) covers this.
+Away from all contacts, $P$ has a positive minimum and $|R_s|\le12$;
+the inequality follows for sufficiently small $t$.
+\end{proof}
+Taking expectations gives $\E R_s=-7st/36$ and $\E\|x\|^2=2t/3$.
+Thus
+\[
+\E P\ge (k_r-7s_r/36)t^2-\frac{50\,000\,000}{3}t^3.
+\tag{6}
+\]
+The three values $k_r-7s_r/36$ are exactly $c_r$.
+Combining (6) with (3) proves (2) for every admissible law, not just
+a symmetric law.
+
+\section{Matching feasible integer-count laws}
+Let $\ell=3n+r$, $j=\lfloor(6\ell+3)/7\rfloor$,
+$a=j/\ell$, and $t=1/\ell$. Then $|a-6/7|\le t$.
+An orbit will mean taking the three cyclic shifts of a specified
+integer count vector equally, then choosing uniformly and independently
+within each block among subsets of the prescribed counts.
+
+Use four types, denoted $A_*,B_*,C_*,D_*$:
+\[
+A_*=(j,0,0),\qquad B_*=(\ell,\ell,\ell),
+\]
+with $C_*,D_*$ as follows:
+\begin{center}
+\begin{tabular}{cllcc}
+\toprule
+$r$ & $C_*$ & $D_*$ & $e_C$ & $e_D$\\
+\midrule
+0 & $(n-1,n,n)$ & $(n,n,n)$ & 1 & 0\\
+1 & $(n,n,n)$ & $(n+1,n,n)$ & 0 & 1\\
+2 & $(n+1,n,n)$ & $(n+1,n+1,n)$ & 1 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $e_Ct^2$ and $e_Dt^2$ are the respective dispersions
+$\sum x_i^2-\sum_{i<j}x_ix_j$ of the centered occupancy vectors.
+The total weights of these four types will be $t\alpha,t\beta,c,d$.
+
+The total centered sums of the four types are $a-1,2,-t,0$; their
+dispersions are $a^2,0,e_Ct^2,e_Dt^2$. To meet all first and second
+moments after cyclic symmetrization, it suffices to make the weight
+sum one and impose
+\[
+\begin{aligned}
+(a-1)t\alpha+2t\beta-tc&=0,\\
+(a-1)^2t\alpha+4t\beta+t^2c&=2t/3,\\
+a^2t\alpha+t^2(e_Cc+e_Dd)&=2t/3.
+\end{aligned}
+\tag{7}
+\]
+Indeed, if $X=\E\sum x_i^2$ and $Y=\E\sum_{i<j}x_ix_j$,
+then (7) gives $X+2Y=X-Y=2t/3$, hence $X=2t/3$ and $Y=0$.
+Cyclic symmetrization makes each centered coordinate mean zero,
+each diagonal variance $2t/9$, and each cross moment zero.
+
+For a real solution to (7), set
+\[
+\beta=\frac{c+(1-a)\alpha}{2},\qquad d=1-t(\alpha+\beta)-c.
+\]
+The two remaining conditions are
+$a_1\alpha+b_1c=u$ and $a_2\alpha+b_2c=v$, where
+\[
+\begin{array}{ll}
+a_1=(1-a)(3-a),& b_1=2+t,\\
+a_2=a^2-e_Dt^2(3-a)/2,&b_2=t(e_C-e_D-e_Dt/2),\\
+u=2/3,&v=2/3-e_Dt.
+\end{array}
+\]
+Put $\Delta=a_2b_1-a_1b_2$ and
+\[
+\alpha=\frac{vb_1-ub_2}{\Delta},\qquad
+c=\frac{ua_2-va_1}{\Delta}.
+\tag{8}
+\]
+At $(t,a)=(0,6/7)$ the determinant is $72/49>0$. The limiting weights are
+\[ (\alpha,\beta,c,d)\longrightarrow(49/54,35/216,7/36,29/36). \]
+Consequently all four weights are nonnegative for sufficiently large
+$\ell$ in each residue, sum to one, and satisfy (7) exactly.
+
+The witness is a law on the actual finite membership bits. Given an
+occupancy vector, each bit in block $i$ has success probability $U_i$;
+two distinct bits in the same block have joint success probability
+$(\ell U_i^2-U_i)/(\ell-1)$, and two in distinct blocks have joint
+success probability $U_iU_j$. The raw moments implied by (7)
+give success probability $1/3$ and joint success probability $1/9$
+for every distinct pair. Thus this witness is genuinely pairwise
+independent.
+
+\section{Exact asymptotics of the witness}
+For the active type, the deficit is
+\[
+P(a-1/3,-1/3,-1/3)=A(a-6/7)^2\le A t^2.
+\]
+Its weight $t\alpha$ tends to zero, so its contribution to
+$\E P/t^2$ vanishes. The full type has zero deficit.
+For the two central types, the centered occupancy vectors have the form
+$tK_C,tK_D$, respectively, with residue-specific constant offsets:
+\[
+\begin{array}{c|cc}
+r & K_C & K_D\\\hline
+0 &(-1,0,0)&(0,0,0)\\
+1 &(-1/3,-1/3,-1/3)&(2/3,-1/3,-1/3)\\
+2 &(1/3,-2/3,-2/3)&(1/3,1/3,-2/3).
+\end{array}
+\]
+Homogeneity gives $P(tK)/t^2=Q(K)-t K_1K_2K_3$.
+With the limiting weights from (8), the scaled deficit tends to
+\[
+\frac7{36}Q(K_C)+\frac{29}{36}Q(K_D)=c_r.
+\]
+This is the matching upper bound on the optimal deficit. In combination
+with (6) and (3), it proves Theorem~\ref{main}. In particular the
+arithmetic dependence cannot be removed by choosing a nonsymmetric
+pairwise-independent distribution: the upper certificate applies to
+every such law.
+
+\section*{Formal verification and scope}
+The associated Lean 4 project proves the lattice envelopes, contact
+classification, local and compactness estimates, global perturbed dual,
+actual-law expectation bound, exact finite witness via randomized
+relabeling, positivity and convergence of its weights, and all three
+optimal second-order limits. Its supplemental exact-rational checker
+tests the finite witness independently. The coefficient is an exact
+second-order asymptotic, not a claim about the exact optimum for each
+finite size. This is AI-assisted independent mathematical research directed
+by Maximilien Laval-Mullen, not an externally peer-reviewed publication.
+\begin{thebibliography}{9}
+\bibitem{rama} A. Ramachandra, \emph{Dimension Dependent Correlation Gap
+Bounds under Restricted Independence}, arXiv:2609.02659, 2026.
+\url{https://arxiv.org/abs/2609.02659}.
+\bibitem{first} M. Laval-Mullen (project lead), with an OpenAI assistant,
+\emph{The Sharp First-Order Improvement for Three-Block Pairwise-Independent
+Coverage}, 2026.
+\url{https://github.com/max-lavalmullen/math/tree/eeeedc99bd8ba47710e8a1c89eb2b70c0d5d2e94/sharp-three-block-correlation-rate}.
+\end{thebibliography}
+\end{document}

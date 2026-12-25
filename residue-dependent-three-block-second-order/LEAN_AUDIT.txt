@@ -1,0 +1,68 @@
+Lean 4.22.0 / Mathlib pinned manifest. Exact public source dependency closure: 34 kernel-checked modules (16 new canonical sources); 131 named axiom reports, within propext, Classical.choice, Quot.sound. All 44 final statements verified. Independent source replay; unchanged dependency receipts from prior fresh exact build reused, all new modules freshly kernel-checked.
+
+'MathProofs.CorrelationGapBlockThreeLattice.lattice_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlockThreeLattice.lattice_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlockThreeLattice.lattice_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlockThreeLattice.lattice_exact_values' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockThreeLattice.R_contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlockThreeSharp.cubic_zero_contacts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockThreeSharp.origin_coercive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlockThreeSharp.active_coercive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlockThreeSharp.full_coercive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlockThreeSecondWeights.centered_sum_square_moment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockThreeSecondWeights.dispersion_moment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockThreeSecondWeights.limiting_weights' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockThreeSecondWeights.weights_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockThreeSecondWeights.eventual_positive_weights' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockThreeSharp.away_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlockThreeLattice.R_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlockThreeLattice.R_quadratic_remainder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockThreeLattice.local_rare_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlockThreeLattice.local_origin_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockThreeLattice.perturbed_dual_global' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlock.centeredOcc_lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlock.residue_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlock.expect_R_centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlock.expect_P_centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlock.second_upper_eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlock.secondSeed_occupancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlock.secondA_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlock.secondMass_nonneg_eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlock.second_center_squares_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlock.secondWitness_PI_eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlock.secondLoss_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlock.secondLoss_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlock.secondOpt_eventual_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlock.threeOpt_second_order_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlock.threeOpt_second_order_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlock.threeOpt_second_order_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlock.threeOpt_second_order_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlock.threeOpt_second_order_all_sizes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlock.block_coverage_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlock.blockLaw_marginals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlock.blockLaw_coverage_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlock.coverage_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlock.product_block_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlock.three_block_sharp_upper' depends on axioms: [propext, Classical.choice, Quot.sound]

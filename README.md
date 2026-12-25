@@ -63,6 +63,7 @@ Welcome to my collection of mathematical proofs and research notes. Each problem
 
 ### Correlation gaps and limited independence
 
+- **[The Residue-Dependent Sharp Second-Order Correction for Three-Block Pairwise-Independent Coverage](./residue-dependent-three-block-second-order/)** — [PDF](./residue-dependent-three-block-second-order/Second_Order_Three_Block_Correlation.pdf) · [LaTeX](./residue-dependent-three-block-second-order/Second_Order_Three_Block_Correlation.tex) · [Lean](./residue-dependent-three-block-second-order/Lean/)
 - **[The Sharp First-Order Improvement for Three-Block Pairwise-Independent Coverage](./sharp-three-block-correlation-rate/)** — [PDF](./sharp-three-block-correlation-rate/Sharp_Three_Block_Correlation.pdf) · [LaTeX](./sharp-three-block-correlation-rate/Sharp_Three_Block_Correlation.tex) · [Lean](./sharp-three-block-correlation-rate/Lean/)
 - **[A Nonasymptotic and Uniform Pairwise-Independent Correlation Bound for Block Coverage](./finite-block-correlation-rate/)** — [PDF](./finite-block-correlation-rate/Finite_Block_Correlation_Rate.pdf) · [LaTeX](./finite-block-correlation-rate/Finite_Block_Correlation_Rate.tex) · [Lean](./finite-block-correlation-rate/Lean/)
 - **[The Five-Event Phase Diagram under Four-Wise Independence](./five-event-union-phase-diagram/)** — [PDF](./five-event-union-phase-diagram/Five_Event_Union_Phase_Diagram.pdf) · [LaTeX](./five-event-union-phase-diagram/Five_Event_Union_Phase_Diagram.tex) · [Lean](./five-event-union-phase-diagram/Lean/)
