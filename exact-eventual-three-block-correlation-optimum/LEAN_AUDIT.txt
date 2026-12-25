@@ -1,0 +1,93 @@
+Lean 4.22.0 / Mathlib pinned manifest. Exact public source dependency closure: 43 kernel-checked modules (11 new canonical sources); 145 named axiom reports, within propext, Classical.choice, Quot.sound. All 35 final statements verified. Independent source replay; unchanged dependency receipts from prior fresh exact build reused, all new modules freshly kernel-checked.
+
+'MathProofs.CorrelationGapBlockThreeExactDual.residual_low_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockThreeExactDual.residual_high_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockThreeExactDual.full_contact_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockThreeExactDual.active_contact_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockThreeExactDual.dual_values_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockThreeExactDual.dual_tendsto_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockThreeExactDual.determinant_eventual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockThreeExactDual.edge_grid_eventual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockThreeExactDual.near_active_residual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockThreeExactDual.near_full_residual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockThreeExactDual.lattice_zero_equality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockThreeExactDual.lattice_one_equality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockThreeExactDual.lattice_two_equality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockThreeExactDual.lattice_gap_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockThreeExactDual.lattice_gap_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockThreeExactDual.period_count_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockThreeExactDual.periodA_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlockThreeExactDual.periodDelta_near' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockThreeExactDual.periodA_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockThreeExactDual.exactSeed_occupancy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockThreeExactDual.exactWitness_PI_eventual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockThreeExactDual.each_grid_residual_eventual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockThreeExactDual.bounded_grid_eventual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockThreeExactDual.large_origin_residual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockThreeExactDual.global_grid_eventual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockThreeExactDual.exact_residual_nonneg_eventual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockThreeExactDual.exactWitness_residual_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockThreeExactDual.exact_period_optimum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockThreeExactDual.exact_all_large_optimum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlock.block_coverage_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlock.blockLaw_marginals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlock.blockLaw_coverage_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlock.coverage_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlock.product_block_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlock.three_block_sharp_upper' depends on axioms: [propext, Classical.choice, Quot.sound]

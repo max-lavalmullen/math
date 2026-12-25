@@ -1,0 +1,403 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\title{The Exact Eventual Finite Optimum\\for Three-Block Pairwise-Independent Coverage}
+\author{Maximilien Laval-Mullen (project lead)\\Research and formalization with an OpenAI assistant}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For three equal blocks of size $L$ with marginal membership probability
+$1/3$, we determine the exact maximum normalized coverage achievable
+under pairwise independence, for every sufficiently large integer $L$.
+The answer is an explicit rational function on each of 21 residue classes.
+Four integer occupancy patterns suffice for an attaining law; their
+weights solve a four-equation moment system. A quadratic dual
+interpolating these same four patterns is nonnegative on the entire
+integer occupancy grid for all sufficiently large $L$. This strengthens
+the earlier first- and second-order asymptotics to exact finite optimality.
+\end{abstract}
+\section{Result and explicit formula}
+Let three disjoint blocks each contain $L$ elements, and let $U_i$ be
+the fraction selected in block $i$. Use the normalized union-coverage
+function $F(U)=1-\prod_{i=1}^{3}(1-U_i)$. Let $V_L=\sup \mathbb E F(U)$
+over all joint laws of the $3L$ bits whose marginals are $1/3$ and whose
+distinct pairs are independent. This instance family comes from
+Ramachandra~\cite{rama}, who analyzes a dimension-dependent worst-case
+gap with a growing number of blocks. Here the number of blocks is fixed
+at three. Earlier results~\cite{first,second} gave its first two sharp
+asymptotic corrections; the present theorem is an exact finite formula.
+
+Set $t=1/L$, $r=L\bmod 3$, $m=\lfloor L/3\rfloor$, and
+$A=49/324$, $B=23/324$. For a vector $x$ use
+$S(x)=\sum x_i$, $D(x)=\sum x_i^2$, $C(x)=\sum_{i<j}x_ix_j$,
+$H(x)=x_1x_2x_3$, $Q=AD+BC$, and $P=Q-H$.
+Let $j$ be the nearest integer to $6L/7+\eta_r$, where
+\[
+(\eta_0,\eta_1,\eta_2)=(-3/4,3/196,-18/49).
+\]
+There are no half-integer ties. Write $a=j/L$, $\delta=j-6L/7$.
+Equivalently, if $L=21(n+1)+u$, $0\le u<21$, then
+$j=18n+b_u$, with
+\[
+\begin{array}{c|rrrrrrrrrrr}
+u&0&1&2&3&4&5&6&7&8&9&10\\
+b_u&17&19&19&20&21&22&22&24&24&25&27\\\hline
+u&11&12&13&14&15&16&17&18&19&20&\\
+b_u&27&28&29&30&30&32&32&33&34&35&
+\end{array}
+\]
+Let the two central offset vectors be
+\[
+\begin{array}{c|cc}
+r&K_C&K_D\\\hline
+0&(-1,0,0)&(0,0,0)\\
+1&(-1/3,-1/3,-1/3)&(2/3,-1/3,-1/3)\\
+2&(1/3,-2/3,-2/3)&(1/3,1/3,-2/3)
+\end{array}
+\]
+Define $k,s,g,h$ uniquely (for sufficiently small $t>0$ in
+each residue class) by requiring the residual
+\[
+R_t(x)=P(x)-t^2 k-t sS(x)-tgD(x)-thC(x)
+\]
+to vanish at $(a-1/3,-1/3,-1/3)$, $(2/3,2/3,2/3)$,
+$t K_C$, and $t K_D$.
+\begin{theorem}\label{main}
+There is an integer $L_0$ such that for every $L\ge L_0$,
+\[
+\boxed{V_L=\frac{19}{27}+\frac{49}{486L}
+                -\frac{k+(2/3)g}{L^2}.}
+\]
+The optimum is attained by a mixture of the four count patterns
+corresponding to the four interpolation nodes, cyclically symmetrized
+and then uniformly randomized within each block.
+The coefficients are rational functions of $t$ within each of the
+21 residue classes; the proof establishes existence of a common
+threshold, not an explicit value of $L_0$.
+\end{theorem}
+The unrestricted numerator can equal one (select a uniformly chosen
+whole block), so the pairwise-independent gap of this particular
+coverage instance is $1/V_L$. This is not a formula for the worst
+case over all submodular functions.
+
+\section{Computing the dual coefficients}
+For any vector $K$ write $H(K)=K_1K_2K_3$. Set
+\[
+\begin{array}{ll}
+k_0=Q(K_D)-tH(K_D),&s_0=Q(K_D)-Q(K_C)+t(H(K_C)-H(K_D)),\\
+k_g=-tD(K_D),&s_g=t(D(K_C)-D(K_D)),\\
+k_h=-tC(K_D),&s_h=t(C(K_C)-C(K_D)).
+\end{array}
+\]
+The two central equations give $k=k_0+k_g g+k_h h$,
+$s=s_0+s_g g+s_h h$, since $S(K_C)=-1$ and $S(K_D)=0$.
+The full and active equations become $B_g g+B_h h=-B_0$
+and $A_g g+A_h h=-A_0$, respectively, where
+\[
+\begin{aligned}
+B_0&=tk_0+2s_0,&A_0&=tk_0+(a-1)s_0-A\delta^2t,\\
+B_g&=tk_g+2s_g+4/3,&A_g&=tk_g+(a-1)s_g+(a-1/3)^2+2/9,\\
+B_h&=tk_h+2s_h+4/3,&A_h&=tk_h+(a-1)s_h+1/3-2a/3.
+\end{aligned}
+\]
+With $\Delta_*=B_g A_h-B_h A_g$,
+\[
+g=\frac{-B_0 A_h+B_h A_0}{\Delta_*},\qquad
+h=\frac{-B_g A_0+B_0 A_g}{\Delta_*}.
+\]
+At $t=0$ the determinant is $-48/49$, so these equations
+give the desired unique interpolation eventually. The limits are
+\[
+(k,s,g,h)\longrightarrow(k_r,s_r,-7s_r/24,-29s_r/24),
+\qquad
+\begin{array}{c|rr}
+r&k_r&s_r\\\hline
+0&0&-49/324\\
+1&25/324&1/324\\
+2&25/324&-2/27
+\end{array}
+\tag{1}
+\]
+by direct substitution at $t=0$. All coefficients therefore stay bounded.
+\section{The cubic deficit and its contact geometry}
+Set $t=1/L$, $x_i=U_i-1/3$, $A=49/324$ and $B=23/324$. Define
+\[
+Q(x)=A\sum_i x_i^2+B\sum_{i<j}x_ix_j,\qquad
+P(x)=Q(x)-x_1x_2x_3.
+\]
+The preceding sharp first-order result~\cite{first} establishes $P\ge0$
+on the cube $K=[-1/3,2/3]^3$. For clarity we record the geometry used
+here. If $z\ge-25/108$ and $u=(x+y)/2$, then
+\[
+P(x,y,z)-P(u,u,z)=\frac{z+25/108}{4}(x-y)^2.
+\]
+For $u\le50/81$,
+\[
+4AP(u,u,z)=(2Az+2Bu-u^2)^2+
+  \frac{u^2(3u+1)(50-81u)}{243}.
+\]
+For $50/81\le u\le2/3$, $P(u,u,z)\ge P(u,u,2/3)$ and
+$P(u,u,2/3)=(2-3u)(285u+98)/2916$.
+If all coordinates are below $-25/108$, the polynomial is strictly positive.
+These identities also identify its entire zero set: the origin, the three
+permutations of $(11/21,-1/3,-1/3)$, and $(2/3,2/3,2/3)$. Indeed, the
+square identity can vanish only at $u=0,-1/3,50/81$; the last would require
+$z>2/3$. The high branch vanishes only at the full contact. At all such
+zeros the pair-averaging coefficient is strictly positive, giving equality
+of the averaged coordinates.
+
+With $\|x\|^2=\sum_i x_i^2$, the following elementary estimates
+are useful. Within a coordinatewise distance $1/100$ of the origin,
+$P(x)\ge\|x\|^2/10$. This follows from
+$Q\ge(25/216)\|x\|^2$ and $|x_1x_2x_3|\le (x_1^2+x_2^2)/200$.
+Within that distance of any nonzero contact $v$, in the cube,
+$P(x)\ge\|x-v\|^2/20$. To check the active contact,
+write $x=(11/21+u,-1/3+v,-1/3+w)$ with $v,w\ge0$ and all
+displacements at most $1/100$ in absolute value. Expansion gives
+\[
+P=A(u^2+v^2+w^2)+\frac{131}{324}u(v+w)
+ -\frac{1027}{2268}vw-uvw+\frac{11}{126}(v+w).
+\]
+The negative terms are dominated by the last linear term, since
+$u(v+w)\ge-(v+w)/100$, $vw\le v/100$, and $uvw\le vw/100$.
+At the full contact write the inward displacements as $u,v,w\ge0$;
+the expansion is
+\[
+P=A(u^2+v^2+w^2)+uvw-\frac{193}{324}(uv+vw+wu)
+ +\frac4{27}(u+v+w),
+\]
+and the same bounds give the stated inequality. On the compact
+complement of these five open neighborhoods, $P$ has a strictly positive
+minimum.
+
+For any admissible law, pairwise independence of actual membership bits
+implies the exact occupancy moments
+\[
+\E x_i=0,\qquad \E x_i^2=2t/9,\qquad
+\E x_ix_j=0\quad(i\ne j).
+\]
+Expanding coverage therefore gives the exact identity
+\[
+\E F=\frac{19}{27}+\E x_1x_2x_3
+      =\frac{19}{27}+\frac{49}{486}t-\E P(x).
+\tag{2}
+\]
+
+\section{Strict lattice envelope and global dual}
+For $r=L\bmod3$, each $K_i=x_i/t$ belongs to $\mathbb Z-r/3$.
+Put $S=K_1+K_2+K_3\in\mathbb Z$. The following three lattice
+envelopes hold:
+\[
+Q(K)\ge k_r+s_r S,\qquad
+\begin{array}{c|cc}
+r & k_r & s_r\\\hline
+0&0&-49/324\\
+1&25/324&1/324\\
+2&25/324&-2/27
+\end{array}
+\tag{3}
+\]
+To see this, write $Q=(25/216)\sum K_i^2+(23/648)S^2$.
+The integer inequality $S(S+1)\ge0$ gives $S^2\ge-S$.
+For $r=0$, $K_i(K_i+1)\ge0$ gives $\sum K_i^2\ge-S$.
+For $r=1,2$, apply $j(j-1)\ge0$ to $j=K_i+r/3$,
+obtaining $\sum K_i^2\ge(1-2r/3)S+r(1-r/3)$.
+Substitution yields (3).
+
+
+Equality in (3) requires $S(K)\in\{-1,0\}$. For $r=0$ equality
+also requires every $K_i\in\{-1,0\}$; for $r=1,2$ it requires
+every $K_i+r/3\in\{0,1\}$. Thus the complete equality set consists
+of exactly the cyclic permutations of $K_C,K_D$.
+
+\begin{lemma}\label{dual}
+For every sufficiently large $L$, $R_t(x)\ge0$ at every
+feasible occupancy grid point $x\in[-1/3,2/3]^3$.
+\end{lemma}
+\begin{proof}
+Fix a residue $u$ modulo 21, so $\delta$ is constant and $t\to0^+$.
+First consider the rare active edge: $x=(a-1/3+td,-1/3,-1/3)$,
+where $d$ is an integer because the selected count $j$ is an integer.
+As $R_t(a-1/3,-1/3,-1/3)=0$, direct expansion gives
+\[
+\frac{R_t(x)}{t^2}=(A-tg)d^2+
+\left(2A\delta-s-2g(a-1/3)+\tfrac23h\right)d.
+\tag{4}
+\]
+The coefficient of $d$ tends to $2A\delta-3s_r/2$ by (1).
+The strict nearest-integer choice means
+$|\delta-3s_r/(4A)|<1/2$; equivalently the absolute limit is
+strictly less than $A$. This inequality follows for all 21 cases
+from the table, or from the displayed shifts $\eta_r$.
+Eventually $A-tg$ is strictly larger than the absolute linear
+coefficient. Since $d^2\ge|d|$ for every integer $d$, the residual
+on this edge is nonnegative.
+
+Near an active contact, let $x=(11/21+v,-1/3+w,-1/3+z)$,
+with $|v|,w,z\le1/100$ and $w,z\ge0$. The polynomial
+expansion in Section 3, subtracting its value at $w=z=0$,
+shows that $P(x)-P(11/21+v,-1/3,-1/3)\ge(w+z)/20$.
+Near the full contact, the analogous expansion gives
+$P(x)-P(2/3,2/3,2/3)\ge(u_1+u_2+u_3)/20$
+for the nonnegative inward displacements $u_i\le1/100$.
+In both cases the correction $t^2k+t(sS+gD+hC)$ has a Lipschitz
+constant $O(t)$ in the sum of absolute coordinate differences,
+by (1) and boundedness of the cube. For small enough $t$ the
+residual at the interior point is therefore at least the residual
+at the corresponding edge or corner. The edge result and the exact
+full-contact interpolation give nonnegativity in these four
+neighborhoods.
+
+Near the origin let $M=\max_i |x_i|\le1/100$. The earlier
+coercivity estimate gives $P(x)\ge M^2/10$. For small enough $t$
+we have $|k|,|s|,|g|,|h|\le1$, so the correction is bounded
+above by $t^2+3tM+6tM^2$. If $M\ge200t$ and $t$ is sufficiently
+small, this is less than $M^2/10$.
+If $M\le200t$, put $K=x/t$. There are finitely many possible
+lattice triples $K_i\in\mathbb Z-r/3$ in this bounded box.
+For each fixed triple,
+\[
+\frac{R_t(tK)}{t^2}
+=Q(K)-tH(K)-k-sS(K)-tgD(K)-thC(K)
+\longrightarrow Q(K)-k_r-s_rS(K).
+\]
+The limit is strictly positive except at the complete equality
+set of (3). At equality points the residual is exactly zero for
+every $t$, by interpolation and symmetry. Taking the maximum
+of finitely many eventual thresholds proves nonnegativity on the
+entire bounded lattice box.
+
+Finally, on the compact complement of the five contact
+neighborhoods, $P$ has strictly positive minimum while the dual
+correction converges uniformly to zero. This proves the claimed
+grid inequality for each residue class. A common threshold exists
+because there are only 21 classes.
+\end{proof}
+Taking expectations of the residual for any admissible law,
+using the occupancy moments in Section 3, gives
+\[
+\mathbb E R_t=\frac{19}{27}+\frac{49}{486}t
+                 -t^2(k+2g/3)-\mathbb E F.
+\tag{5}
+\]
+Lemma~\ref{dual} proves the required universal upper bound.
+
+\section{An attaining actual membership law}
+Let $L=3m+r$ and use the exact count $j$ given above.
+An orbit will mean taking the three cyclic shifts of a specified
+integer count vector equally, then choosing uniformly and independently
+within each block among subsets of the prescribed counts.
+
+Use four types, denoted $A_*,B_*,C_*,D_*$:
+\[
+A_*=(j,0,0),\qquad B_*=(L,L,L),
+\]
+with $C_*,D_*$ as follows:
+\begin{center}
+\begin{tabular}{cllcc}
+\toprule
+$r$ & $C_*$ & $D_*$ & $e_C$ & $e_D$\\
+\midrule
+0 & $(m-1,m,m)$ & $(m,m,m)$ & 1 & 0\\
+1 & $(m,m,m)$ & $(m+1,m,m)$ & 0 & 1\\
+2 & $(m+1,m,m)$ & $(m+1,m+1,m)$ & 1 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $e_Ct^2$ and $e_Dt^2$ are the respective dispersions
+$\sum x_i^2-\sum_{i<j}x_ix_j$ of the centered occupancy vectors.
+The total weights of these four types will be $t\alpha,t\beta,c,d$.
+
+The total centered sums of the four types are $a-1,2,-t,0$; their
+dispersions are $a^2,0,e_Ct^2,e_Dt^2$. To meet all first and second
+moments after cyclic symmetrization, it suffices to make the weight
+sum one and impose
+\[
+\begin{aligned}
+(a-1)t\alpha+2t\beta-tc&=0,\\
+(a-1)^2t\alpha+4t\beta+t^2c&=2t/3,\\
+a^2t\alpha+t^2(e_Cc+e_Dd)&=2t/3.
+\end{aligned}
+\tag{6}
+\]
+Indeed, if $X=\E\sum x_i^2$ and $Y=\E\sum_{i<j}x_ix_j$,
+then (6) gives $X+2Y=X-Y=2t/3$, hence $X=2t/3$ and $Y=0$.
+Cyclic symmetrization makes each centered coordinate mean zero,
+each diagonal variance $2t/9$, and each cross moment zero.
+
+For a real solution to (6), set
+\[
+\beta=\frac{c+(1-a)\alpha}{2},\qquad d=1-t(\alpha+\beta)-c.
+\]
+The two remaining conditions are
+$a_1\alpha+b_1c=u$ and $a_2\alpha+b_2c=v$, where
+\[
+\begin{array}{ll}
+a_1=(1-a)(3-a),& b_1=2+t,\\
+a_2=a^2-e_Dt^2(3-a)/2,&b_2=t(e_C-e_D-e_Dt/2),\\
+u=2/3,&v=2/3-e_Dt.
+\end{array}
+\]
+Put $\Delta=a_2b_1-a_1b_2$ and
+\[
+\alpha=\frac{vb_1-ub_2}{\Delta},\qquad
+c=\frac{ua_2-va_1}{\Delta}.
+\tag{7}
+\]
+At $(t,a)=(0,6/7)$ the determinant is $72/49>0$. The limiting weights are
+\[ (\alpha,\beta,c,d)\longrightarrow(49/54,35/216,7/36,29/36). \]
+Consequently all four weights are nonnegative for sufficiently large
+$L$ in each residue, sum to one, and satisfy (6) exactly.
+
+The witness is a law on the actual finite membership bits. Given an
+occupancy vector, each bit in block $i$ has success probability $U_i$;
+two distinct bits in the same block have joint success probability
+$(L U_i^2-U_i)/(L-1)$, and two in distinct blocks have joint
+success probability $U_iU_j$. The raw moments implied by (6)
+give success probability $1/3$ and joint success probability $1/9$
+for every distinct pair. Thus this witness is genuinely pairwise
+independent.
+
+
+These four count types are precisely the interpolation nodes,
+up to cyclic shifts, and $R_t$ is symmetric. Hence
+$\mathbb E R_t=0$ for the constructed law. Equation (5) gives
+equality, proving Theorem~\ref{main}. This argument does not require
+the optimizing law to satisfy any symmetry assumption: the
+upper bound holds for every pairwise-independent membership law.
+
+\section*{Verification and finite-size scope}
+The associated Lean 4 project verifies the exact interpolation,
+strict periodic nearest margins, the global integer-grid inequality,
+the actual pairwise-independent mixture, the expectation identity,
+and the exact supremum for all sufficiently large $L$.
+The supplemental rational-arithmetic checker independently solves the
+four primal and four dual equations and enumerates sorted occupancy
+triples. It tests over nine million triples from sizes 3 through 120
+where the candidate primal system is feasible; the candidate is not
+valid at sizes 3, 5, 6, 8, 29, 50 and 71. Each tested size 81 through
+120 is certified. These finite checks are not a proof of an explicit
+threshold such as 72. The theorem uses the eventual threshold proved
+above, not an extrapolation from numerical tests.
+
+This is AI-assisted independent mathematical research directed by
+Maximilien Laval-Mullen. It has not been externally peer-reviewed.
+\begin{thebibliography}{9}
+\bibitem{rama} A. Ramachandra, \emph{Dimension Dependent Correlation Gap
+Bounds under Restricted Independence}, arXiv:2609.02659, 2026, Sec.~4.
+\url{https://arxiv.org/abs/2609.02659}.
+\bibitem{first} M. Laval-Mullen (project lead), with an OpenAI assistant,
+\emph{The Sharp First-Order Improvement for Three-Block Pairwise-Independent
+Coverage}, 2026.
+\href{https://github.com/max-lavalmullen/math/tree/eeeedc99bd8ba47710e8a1c89eb2b70c0d5d2e94/sharp-three-block-correlation-rate}{Paper and formal proof}.
+\bibitem{second} M. Laval-Mullen (project lead), with an OpenAI assistant,
+\emph{The Residue-Dependent Sharp Second-Order Correction for Three-Block
+Pairwise-Independent Coverage}, 2026.
+\href{https://github.com/max-lavalmullen/math/tree/4c9ab7b5be27a7859bb5cacf67ba4b7277fb6aea/residue-dependent-three-block-second-order}{Paper and formal proof}.
+\end{thebibliography}
+\end{document}
