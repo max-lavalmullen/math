@@ -1,0 +1,137 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.76in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pp}[1]{(#1)_+}
+\title{The Exponential Rank Profile and Crossing Shift of Fourth-Order-Sharp Hidden-Order Stopping Panels}
+\author{Maximilien Laval-Mullen (project lead)\\Research and formalization with an OpenAI assistant}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We establish rigidity of the entire expected-rank-maximum profile for every fourth-order-sharp sequence with one nonnegative integrable random offer and arbitrary heterogeneous sure offers. After normalization by the actual crossing slope, the profile converges uniformly over all integral ranks to an exponential saturation curve. The first crossing itself has a prescribed second asymptotic term, different from the first correction of its reciprocal slope. The argument strengthens the exact gap inequality by amplifying any excess crossing-prefix deficit over a block of intermediate ranks. It imposes no support restriction on the random law and permits arbitrarily many inactive offers.
+\end{abstract}
+
+\section{Setting and result}
+Consider a uniformly random labelled order of one arbitrary nonnegative integrable random offer $X$ and finitely many nonnegative sure amounts. The decision maker observes the arrived labels and values and may stop irrevocably at one offer. Write $H$ and $R$ for the optimal expected stopping values when the permutation is respectively hidden or announced in advance, not when realized values are revealed. This information comparison is distinct from the prophet-secretary benchmark \cite{secretary}. Set $F(s)=\E\max(X,s)$ and distinguish a largest sure amount $B$. A remaining sure label of amount $c_i$ is active if $F(c_i)\ge B$; let $m$ count the active labels. Inactive labels may be deleted without changing $R$ and without increasing $H$.
+
+Let $u=m^{-1/4}$, $b=\sqrt{2/5}$, $\alpha=\sqrt b$ and write
+\[
+ C_4=\frac{2/5-m(1-H/R)-(2b/5)u^2-(4/(5\alpha))u^3}{u^4}.
+\]
+The sharp universal fourth-order lower coefficient is $-12/25$, approached by actual two-point laws with two levels of active sure offers \cite{fourth}. The equality analysis in \cite{rigidity} forces a definite correction to the crossing slope and the disappearance of several finite-envelope slacks. We now show that the full rank shape and the crossing rank are forced.
+
+On the active population define
+\[
+ d=\frac1m\sum_i\big(B-\max(c_i,F(0))\big),\qquad
+ a_j=\frac{\E[F(\max_{i\in S_{\min(j+1,m)}} c_i)-B]}{d}\quad(j\ge0),
+\]
+where $S_r$ is a uniform subset of size $r$. The rank profile is clamped at the full population for $j\ge m-1$. Put $V_r=\sum_{j<r} a_j$, and let $t$ be the first positive integer with $V_t\ge1$, with $p=a_{t-1}$. These quantities are eventually well defined with $d,p>0$ on sharp sequences by the actual linked rank certificate. Set $\tau=pt-1$, $v=u^2/p$.
+
+\begin{theorem}[Uniform rank rigidity and crossing shift]\label{main}
+Along every sequence of the specified actual panels with $m\to\infty$, eventually $R>0$, and $C_4\to-12/25$,
+\begin{align}
+ \frac{\tau}{u}&\longrightarrow\frac{1}{b\alpha},&
+ \frac{tu^2-b}{u}&\longrightarrow\frac2\alpha,\label{cross}\\
+ \sup_{j\ge0}\left|\frac{a_j}{p}-\big(1-e^{-\alpha u(j+1)}\big)\right|
+ &\longrightarrow0.\label{profile}
+\end{align}
+Equivalently, $t=b\sqrt m+(2/\alpha)m^{1/4}+o(m^{1/4})$. In particular, if $u(j+1)\to x$ for any sequence of integral ranks, with $x\in[0,\infty)$, then $a_j/p\to1-e^{-\alpha x}$. These are necessary conditions for all actual fourth-order-sharp sequences, not a sufficient condition for extremality.
+\end{theorem}
+The crossing shift in \eqref{cross} is not the first correction for $v=u^2/p$: the latter is $\alpha/b=1/\alpha$ \cite{rigidity}. The rank profile in \eqref{profile} refers to an expected maximum of the stage-surplus population, rather than a claim of a unique microscopic population or random-offer law.
+
+\section{Amplifying finite rank slack}
+The actual minimal-crossing certificate supplies $1\le t\le m$, $V_t\ge1$, $V_r<1$ for $1\le r<t$, monotonicity of $a_j$, and clipped normalized gap increments $g_r\le\min(1,V_r)$. For clarity we retain the notation of \cite{fourth,rigidity}. Write $b_0=\pp{F(F(0))-B}/d$, $z_i=\pp{(F(c_i)-B)/d-b_0}$, $Y=\E_i z_i$, $P=\E\max_{i\in S_t}z_i$, $M=\max_i(F(c_i)-B)/d$, and $\rho=Y/P$. The certificate gives
+\[
+ tu^2\to b,\quad p/u^2\to1/b,\quad M/u^2\to1/b,\quad
+ Y/u^3\to1/\alpha,\quad b_0/u^3\to0,\quad\tau\to0,
+\]
+and consequently $P/p\to1$ and $\rho/u\to\alpha$.
+
+Choose $k=\lfloor u^{-5/4}\rfloor$ and $n=\lfloor t/2\rfloor$. Eventually $k\le t/8$ and $t\ge128$. Let
+\begin{align*}
+ e_1&=\frac{b_0}{1+tY/M}+P\left(\frac{k^2}{2n^2}+\frac{k^2}{m-k}\right),
+ & E&=k e_1,\\
+ f_j&=P(1-\rho)^{j+1}, &L&=\sum_{j<k} f_j,\\
+ S&=L-E, & A&=1+S,\\
+ Q&=P(1-\rho)^2/\rho^2, & D_r&=pr-V_r.
+\end{align*}
+The exact early-rank inequality in \cite{fourth} reads $a_j\le p-f_j+e_1$ for $j<k$. It implies $D_k\ge S$, and monotonicity of $a_j$ below the crossing implies $D_k\le D_r\le D_t$ for $k\le r\le t$.
+
+The prior envelope and slack are
+\[
+ G_*=m-\frac{A^2}{2p}+\frac A2+Q,\qquad s_g=G_*-\sum_{r=1}^m g_r\ge0 .
+\]
+The sharp fourth-order hypothesis implies $s_g\to0$ \cite{rigidity}. The following strengthening of the rank inequality is the main new step.
+
+\begin{lemma}[Block amplification]\label{block}
+If $k\le r_0\le r_1\le t$ and $pr_1\le A$, then
+\[
+ (r_1-r_0)(D_{r_0}-S)\le s_g.
+\]
+\end{lemma}
+\begin{proof}
+The early inequality gives $V_r\le pr-\sum_{j<r}f_j+E$ for $r\le k$, and $V_r\le pr-S$ for $k\le r\le t$. In particular $A\le pt$. The pointwise rank inequality used in the gap envelope is
+\[
+ \pp{A-pr}\le 1-g_r+W_r,qquad
+ W_r=\begin{cases} L-\sum_{j<r}f_j,&1\le r\le k,\\0,&r>k.\end{cases}
+\]
+For $r_0<r\le r_1$, $W_r=0$ and $A-pr\ge0$. Since $g_r\le V_r$, we can strengthen the right-hand comparison to
+\[
+ (A-pr)+(D_{r_0}-S)\le 1-g_r.
+\]
+Indeed $1-V_r=A-pr+D_r-S$ and $D_r\ge D_{r_0}$. Sum the strengthened pointwise inequality over all ranks. The exact triangular bound $\sum_{r=1}^m\pp{A-pr}\ge A^2/(2p)-A/2$ and $\sum W_r\le Q$ give the assertion.
+\end{proof}
+Take $r_0=\lfloor t/4\rfloor$, $r_1=\lfloor t/2\rfloor$. Since $pt\to1$ and $A\to1$, eventually $pr_1\le A$. Also $t\le8(r_1-r_0)$ and $t-r_0\le15(r_0-k)$. The deficit increments $p-a_j$ are nonnegative and nonincreasing for $j<t$. With $q=p-a_{r_0-1}$, the exact bounds are
+\[
+ D_t-D_{r_0}\le(t-r_0)q,\qquad D_{r_0}-D_k\ge(r_0-k)q,
+\]
+hence $D_t-S\le16(D_{r_0}-S)$. Lemma \ref{block} now yields
+\[
+ 0\le t(D_t-S)\le128s_g\longrightarrow0 .
+\]
+Since $pt\to1$, the crossing deficit is saturated to $o(p)$:
+\begin{equation}\label{crossdef}
+ (D_t-S)/p\longrightarrow0.
+\end{equation}
+
+\section{The complete normalized profile}
+For $j<k$, the nonnegative local residuals $\eta_j=p-a_j-f_j+e_1$ sum to $D_k-S$. Thus $|p-a_j-f_j|\le D_t-S+E$ uniformly in those ranks. Equations \eqref{crossdef}, $E/p\to0$ and $P/p\to1$ imply
+\[
+ \sup_{j<k}\left|\frac{p-a_j}{p}-(1-\rho)^{j+1}\right|\to0.
+\]
+The no-hit tail $(1-\rho)^k\to0$; indeed $k\rho$ has order $u^{-1/4}$. It follows that $a_{k-1}/p\to1$. At every later rank $a_{k-1}\le a_j\le M$ by monotonicity and the actual full-population cap, and $M/p\to1$. Thus the preceding approximation is uniform over \emph{all} $j\ge0$.
+
+To convert this to \eqref{profile}, put $\lambda=-\log(1-\rho)/u$. Eventually $0\le\rho<1$. The elementary bounds $-\rho/(1-\rho)\le\log(1-\rho)\le-\rho$ give $\lambda\to\alpha>0$. For any positive rates $a,b$ and real $s\ge0$,
+\[
+ |e^{-as}-e^{-bs}|\le\frac{|a-b|}{\min(a,b)} .
+\]
+For example, if $a\le b$, use $1-e^{-(b-a)s}\le(b-a)s$ and $as\,e^{-as}\le1$. Applying this inequality at $s=u(j+1)$ proves the uniform exponential approximation. The statement for any changing scaled rank tending to $x$ follows also by continuity.
+
+\section{Crossing displacement}
+By the exact geometric-prefix expansion in \cite{fourth},
+\[
+ S=p^2/Y-p+p s_0,\qquad s_0\to0 .
+\]
+Since $p/u^2\to1/b$ and $Y/u^3\to1/\alpha$, we have $S/u\to1/(b\alpha)$. Equation \eqref{crossdef} and $p/u\to0$ show $D_t/u\to1/(b\alpha)$. Minimality of $t$ gives $0\le V_t-1\le p$ (when $t=1$ the same conclusion follows from $V_0=0$). As $\tau=D_t+V_t-1$, the first limit in \eqref{cross} follows.
+
+Finally $tu^2=v(1+\tau)$. From \cite{rigidity}, $(v-b)/u\to\alpha/b$. Therefore
+\[
+ \frac{tu^2-b}{u}=\frac{v-b}{u}+v\frac{\tau}{u}
+ \longrightarrow\frac{\alpha}{b}+\frac1\alpha=\frac2\alpha .
+\]
+This completes the proof.
+\hfill$\square$
+
+\section*{Formal verification and scope}
+The associated Lean 4 project checks the exact rank-block amplification, the finite deficit comparison, the uniform profile approximation, the actual minimal-crossing and rank-average linkage, and the final statement \texttt{actual\_fourth\_sharp\_rank\_profile}. The latter quantifies over arbitrary changing probability spaces, integrable nonnegative laws, and sure-offer populations. The statement concerns the one-random-offer class and does not resolve general multiple-random-offer stopping. This is AI-assisted independent mathematical research commissioned and directed by Maximilien Laval-Mullen, not an externally peer-reviewed publication.
+\begin{thebibliography}{9}
+\bibitem{fourth} M. Laval-Mullen (project lead), Research with an OpenAI assistant, \emph{The Sharp Fourth-Order Price of Hidden Random Order}, 2026. \url{https://github.com/max-lavalmullen/math/tree/main/sharp-fourth-order-hidden-order}.
+\bibitem{rigidity} M. Laval-Mullen (project lead), Research with an OpenAI assistant, \emph{Fourth-Order Rigidity and Inactive-Offer Neutrality in Hidden Random Order}, 2026. \url{https://github.com/max-lavalmullen/math/tree/main/fourth-order-rigidity-inactive-offers}.
+\bibitem{secretary} H. Esfandiari, M. Hajiaghayi, V. Liaghat and M. Monemizadeh, \emph{Prophet Secretary}, SIAM J. Discrete Math. 31 (2017), 1685--1701. \href{https://doi.org/10.1137/15M1029394}{doi:10.1137/15M1029394}.
+\end{thebibliography}
+\end{document}
