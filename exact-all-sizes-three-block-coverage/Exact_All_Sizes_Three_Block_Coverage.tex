@@ -1,0 +1,279 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\title{The Exact Three-Block Pairwise-Independent\\Coverage Optimum at Every Finite Size}
+\author{Maximilien Laval-Mullen (project lead)\\Research and formalization with an OpenAI assistant}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the exact maximum normalized union coverage of three
+equal blocks of size $L$ under pairwise-independent membership with
+marginals $1/3$, for every positive integer $L$. The previously
+established eventual four-pattern formula is valid starting at
+$L=72$, and the threshold is sharp for its count-rounding rule.
+A new structural reduction for symmetric cubic polynomials on integer
+grids reduces global dual certification to three edges, two types of
+near-diagonal points on the full face, and three balanced diagonals.
+This gives a finite set of rational polynomial certificates valid
+at every size above the threshold, and an exact finite verification
+below it. Each optimum is attained by a law on the actual membership
+bits.
+\end{abstract}
+
+\section{The all-size formula}
+For three blocks of $L$ elements each, let $N_i$ be the selected
+count in block $i$, and put $U_i=N_i/L$. Write
+$F=1-\prod_{i=1}^{3}(1-U_i)$. Its optimal expectation $V_L$
+is taken over all laws of the $3L$ bits having marginal success
+probability $1/3$ and every two distinct bits independent.
+Ramachandra~\cite{rama} used block coverage in an asymptotic
+worst-case correlation-gap construction with growing block number.
+Here the block number is fixed at three. The prior exact eventual
+formula~\cite{prior} did not determine its finite threshold.
+
+For a count vector $v=(i,j,k)$, set
+\[
+S(v)=i+j+k,\quad D(v)=i^2+j^2+k^2,\quad
+C(v)=ij+jk+ki,\quad H(v)=ijk.
+\]
+Write $L=3m+r$, $0\le r\le2$, and define $J$ as the unique
+nearest integer to $6L/7+\eta_r$, where
+$(\eta_0,\eta_1,\eta_2)=(-3/4,3/196,-18/49)$.
+For $L\in\{8,29,50,71\}$ only, increase $J$ by one.
+Except at $L=1,2,3,5,6$, use the four count types
+$(J,0,0),(L,L,L),C_r,D_r$, with
+\[
+\begin{array}{c|cc}
+r&C_r&D_r\\\hline
+0&(m-1,m,m)&(m,m,m)\\
+1&(m,m,m)&(m+1,m,m)\\
+2&(m+1,m,m)&(m+1,m+1,m).
+\end{array}
+\]
+At the four remaining sizes $L\ge2$, use
+\[
+\begin{array}{c|cccc}
+L&v_1&v_2&v_3&v_4\\\hline
+2&(0,0,1)&(0,0,2)&(1,1,1)&(2,2,2)\\
+3&(0,0,2)&(0,0,3)&(1,1,1)&(3,3,3)\\
+5&(0,0,4)&(1,1,2)&(2,2,2)&(5,5,5)\\
+6&(0,0,4)&(0,0,5)&(2,2,2)&(6,6,6).
+\end{array}
+\]
+Let $M$ have rows $(1,S(v_i),D(v_i),C(v_i))$. Define
+$w$ and $\lambda=(\lambda_0,\lambda_1,\lambda_2,\lambda_3)^T$ by
+\[
+M^T w=(1,L,(L^2+2L)/3,L^2/3)^T,\qquad
+M\lambda=(H(v_1),\ldots,H(v_4))^T.
+\tag{1}
+\]
+\begin{theorem}\label{main}
+$V_1=7/9$. For every $L\ge2$, the indicated matrix is nonsingular,
+the weights $w$ in (1) are nonnegative, and
+\[
+\boxed{V_L=\frac23+
+ \frac{\lambda_0+\lambda_1 L+\lambda_2(L^2+2L)/3+\lambda_3 L^2/3}{L^3}.}
+\tag{2}
+\]
+An attaining law chooses a type with probability $w_i$,
+applies a uniform cyclic permutation of the block counts, and selects
+uniform subsets of those counts independently within the blocks.
+\end{theorem}
+The unrestricted numerator in the pairwise-independent correlation
+gap equals one, attained by choosing a uniformly random whole block.
+Thus this particular coverage gap is $1/V_L$. This is not a
+claim about the global dimension-dependent worst-case gap over all
+monotone submodular functions.
+
+\section{Moment reduction and the exact dual}
+For every admissible bit law,
+\[
+\E S=L,\quad \E D=(L^2+2L)/3,\quad \E C=L^2/3,
+\qquad \E F=2/3+\E H/L^3.
+\]
+Indeed, each count has mean $L/3$ and variance $2L/9$,
+and distinct counts have zero covariance. Conversely, after cyclic
+symmetrization, the four moment equations in (1) imply exactly these
+coordinatewise moments. Conditional on the counts, a bit has expectation
+$N_i/L$, two distinct bits within one block have joint expectation
+$N_i(N_i-1)/(L(L-1))$, and two in distinct blocks have joint
+expectation $N_iN_j/L^2$. The moments yield respectively $1/3$
+and $1/9$. Consequently the constructed membership law is
+genuinely pairwise-independent.
+
+Choose any positive common denominator $e$ and set
+$(a,b,c,d)=e\lambda$. Define
+\[
+P(i,j,k)=a+bS(i,j,k)+cD(i,j,k)+dC(i,j,k)-eijk.
+\tag{3}
+\]
+If $P\ge0$ on $\{0,\dots,L\}^3$, the expected residual is
+nonnegative for every admissible bit law, giving (2) as an upper
+bound. All four indicated types have zero residual by (1), so the
+actual feasible mixture attains equality.
+
+\section{A structural reduction of the entire integer grid}
+\begin{lemma}\label{grid}
+Suppose $2c-d<0$. The minimum of the symmetric polynomial (3)
+on the integer cube is attained among the following points:
+\[
+\begin{array}{ll}
+\text{edges:}&(0,0,q),(0,L,q),(L,L,q),\\
+\text{full face:}&(q,q,L),(q,q+1,L),\\
+\text{balanced:}&(q,q,q),(q,q,q+1),(q,q+1,q+1),
+\end{array}
+\]
+where all counts are within $0,\ldots,L$.
+\end{lemma}
+\begin{proof}
+Among global minimizers choose one maximizing $D$ and sort its counts
+$i\le j\le k$. For any two interior counts $i\le j$ with third count $k$,
+the operation $(i,j)\to(i-1,j+1)$ is feasible and changes the
+polynomial by
+\[
+(2c-d+ek)(j-i+1).
+\]
+It also strictly increases $D$. Hence $2c-d+ek>0$ whenever both
+chosen counts are interior. If $j-i\ge2$, however, the averaging
+operation $(i,j)\to(i+1,j-1)$ decreases the polynomial by
+$(2c-d+ek)(j-i-1)$, contradiction. Thus any two interior counts
+differ by at most one.
+
+If some count is zero and the other two are interior, the same
+spreading test would require $2c-d>0$, impossible. A point with
+a zero coordinate therefore lies on an edge. If the largest
+count is $L$, the two others are either boundary counts, giving
+an edge, or adjacent interior counts, giving one of the full-face
+types. If no count is on the boundary, all counts differ by at most
+one, so one of the three balanced types applies. These cases exhaust
+the possible minimizers.
+\end{proof}
+In particular the grid certificate can be checked in time linear in
+$L$ rather than cubic in $L$, including at finite exceptional sizes.
+
+\section{Certifying every size above 71}
+For $L\ge72$ put $h=L\bmod21$, $L_0=72+(h-72)\bmod21$ and
+$L=L_0+21n$ for $n\in\mathbb N$. Then $m=m_0+7n$ and
+$J=J_0+18n$, where $m_0=\lfloor L_0/3\rfloor$ and $J_0$
+is the rounded active count at $L_0$.
+Let $e=\det M$. On these 21 progressions it is positive.
+Use the Cramer numerator determinants for $a,b,c,d$ in (3),
+with $e$ as the common denominator. Use the Cramer numerators
+for $M^T$ with right side $(3,3L,L^2+2L,L^2)$
+and denominator $3\det M$ to compute the weights.
+
+All of these coefficients are integer polynomials in $n$. We verify
+the following finite collection of polynomial inequalities, separately
+on each residue class, by expansion into powers of $n$ and
+nonnegativity of every coefficient. The exact deterministic
+certificate generator is included with the paper.
+\begin{enumerate}
+\item $e>0$, all four weight numerators nonnegative, positive common
+mass; the raw moment identities and the four zero-residual identities
+hold as polynomial identities.
+\item $c\ge0$, $2c-d<0$, and $2c+d-eL\le0$.
+\item $P(0,0,J)=P(L,L,L)=0$ and
+$P(0,0,J\pm1)\ge0$; $P(0,L,0)\ge0$,
+$b+dL\ge0$, and $b+2dL-eL^2+2cL\le0$.
+\end{enumerate}
+The active edge is a convex quadratic with a zero at integer $J$.
+Its adjacent values are nonnegative, so all integer values are
+nonnegative. More explicitly, its value at $J+q$ is
+$cq^2+\ell q$, where $|\ell|\le c$ by the adjacent checks, and
+$q^2\ge|q|$ for integer $q$. The mixed edge is a convex
+quadratic with nonnegative constant and derivative at zero.
+The full edge is convex with derivative nonpositive at $L$
+and vanishes at $L$. Consequently all three edges are nonnegative.
+For the full face at $(q,q+v,L)$, $v=0,1$, the quadratic
+coefficient is $2c+d-eL\le0$. Both endpoints are edge points;
+concavity supplies nonnegativity in between.
+
+It remains to check the balanced types. For $v\in\{0,1,2\}$,
+let $f_v(q)$ be the residual with $v$ counts $q+1$ and
+$3-v$ counts $q$. It is a cubic with leading coefficient $-e$.
+Define $\Delta_v(q)=f_v(q+1)-f_v(q)$, a concave quadratic,
+and $b_v=L$ if $v=0$, $b_v=L-1$ otherwise.
+The remaining polynomial checks are
+\[
+\begin{gathered}
+\Delta_v(m-2)\le0,\quad\Delta_v'(m-2)\ge0,
+\quad \Delta_v(m+1)\ge0,\\
+f_v(m-1), f_v(m), f_v(m+1),f_v(b_v)\ge0 .
+\end{gathered}
+\tag{4}
+\]
+For $q\le m-2$ the concave quadratic $\Delta_v$ is nonpositive,
+since its derivative at $m-2$ is nonnegative. Hence
+$f_v(q)\ge f_v(m-1)$ in the low region. On $[m+1,b_v]$,
+the quadratic starts nonnegative; after its first negative value it
+remains nonpositive. This follows from concavity by comparing secant
+slopes from $m+1$. Thus $f_v$ has its minimum on this upper interval
+at one of its endpoints. The three central values and the upper
+endpoint in (4) certify the entire balanced diagonal.
+
+These checks reduce the infinite assertion to 21 explicit polynomial
+certificates. Expanding the determinant, moment, and residual
+coefficients as indicated gives 735 sign checks in the 21 classes;
+the strict conditions have positive constant coefficients after
+the sign is oriented positively. Every coefficient is exact.
+Lemma~\ref{grid} then certifies the whole grid for every $L\ge72$.
+
+\section{Small sizes and sharpness of the threshold}
+For $2\le L\le71$, using (1) and the displayed count choices,
+the integers $a,b,c,d,e$ are obtained by clearing rational
+denominators with $e>0$. All 70 cases satisfy $2c-d<0$.
+The reduced grid points in Lemma~\ref{grid} are checked by exact
+integer evaluation, and the moment and zero-residual conditions
+by exact rational arithmetic. The self-contained certificate
+data give the individual rational values and feasible weights.
+No real-number numerical tolerance is used.
+
+For $L=1$, the count product $ijk$ is at most $(ij+jk+ki)/3$
+for binary counts. Therefore its expectation is at most $1/9$
+and $V_1\le7/9$. The law assigning probability $2/9$ to the
+empty vector and to each of the three singletons, and $1/9$
+to the full vector, is pairwise-independent and attains equality.
+
+The previous eventual formula used the unshifted nearest-integer
+choice. On each of the 21 progressions above, the rational expression
+in the previous paper equals (2): clearing denominators yields an
+identical polynomial in $n$. The accompanying exact symbolic checker
+and Lean bridge verify these identities. The old formula is therefore
+valid for every $L\ge72$. It fails at $L=71$: its count is 60 instead
+of 61. The corresponding four-pattern value and the true optimum
+are respectively
+\[
+\frac{5903711180}{8372803581}
+\;<\;
+\frac{134248283377}{190394562405}.
+\]
+Since the original rounding rule is valid at every integer
+$L\ge72$, the threshold 72 cannot be decreased. The difference
+at 71 is small but exact and strictly positive.
+
+\section*{Computational and formal verification}
+The supplemental code constructs the dual and primal coefficients
+independently by exact rational Cramer determinants, verifies
+the positive-coefficient identities in the 21 progressions, and
+checks the small finite grids. The accompanying Lean 4 project
+formalizes the global cubic grid reduction, the univariate
+inequalities, all residue and finite certificates, the
+actual pairwise-independent membership laws and the exact optimum.
+This is AI-assisted independent mathematical research directed by
+Maximilien Laval-Mullen; it has not received external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{rama} A. Ramachandra, \emph{Dimension Dependent Correlation Gap
+Bounds under Restricted Independence}, arXiv:2609.02659, 2026.
+\url{https://arxiv.org/abs/2609.02659}.
+\bibitem{prior} M. Laval-Mullen (project lead), with an OpenAI assistant,
+\emph{The Exact Eventual Finite Optimum for Three-Block Pairwise-Independent
+Coverage}, 2026.
+\href{https://github.com/max-lavalmullen/math/tree/9c88ad61005a551a850c23a3682c717ebc938429/exact-eventual-three-block-correlation-optimum}{Paper and formal proof}.
+\end{thebibliography}
+\end{document}
