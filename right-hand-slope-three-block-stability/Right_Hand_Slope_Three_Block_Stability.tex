@@ -1,0 +1,224 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\TV}{\operatorname{TV}}
+\title{The Right-Hand Slope at the Sharp Three-Block Coverage Stability Endpoint}
+\author{Maximilien Laval-Mullen (project lead)\\Research and formalization with an OpenAI assistant}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We investigate the first local departure from the sharp homogeneous
+total-variation stability bound for pairwise-independent three-block coverage.
+The signed-moment representation of total variation gives a finite family
+of affine dual certificates, and a two-type perturbation attains a
+supporting line to the right of the equality endpoint. The
+all-size theorem identifies the right-hand slope, with a special
+five-point certificate at size twelve. The local bound applies to the actual sorted-count law; the slope ratios exhibit distinct
+residue-class limits, including a common $23/96$ scaled limit in nine
+classes.
+\end{abstract}
+
+\section{The local problem}
+In three blocks of $L$ bits each, all bits have marginal $1/3$ and every
+pair of distinct bits is independent. For selected counts $N_i$, let
+$F=1-\prod_{i=1}^{3}(1-N_i/L)$ and $\Delta=V_L-\mathbb E F$,
+where $V_L$ is the optimum. Let $p$ be the law of the sorted count
+triple, and let $\mathcal O_L$ be the set of optimal sorted-count laws.
+Define the worst nearest-optimum distance at fixed deficit by
+\[
+ H_L(g)=\max_{p:\Delta=g}\min_{p'\in\mathcal O_L}\TV(p,p').
+\]
+The prior sharp stability and rigidity results determine $K_L$ and
+the last equality distance $D_L$, so $H_L(g)=K_Lg$ on
+$0\le g\le D_L/K_L$. Our goal is the right-hand derivative at
+$g_0=D_L/K_L$, not the entire subsequent piecewise-linear graph.
+The pairwise-independent correlation gap was introduced in
+\cite{rn}; the block-coverage construction in \cite{ram} establishes
+the asymptotic worst-case gap as the number of blocks grows.
+Here we instead fix three blocks and study the local geometry of
+near-optimal sorted-count laws at every finite block size.
+
+\begin{theorem}[First right-hand segment]
+For every integer $L\ge2$, there is an $s_L\in(0,K_L)$ and an
+$\varepsilon_L>0$ such that
+\[
+ H_L(g)=D_L+s_L(g-D_L/K_L),
+ \qquad D_L/K_L\le g\le D_L/K_L+\varepsilon_L.
+\]
+Every gap in this interval is realized by a pairwise-independent bit law.
+The exact rational slope is given by the signed certificate below,
+except at $L=12$ where $s_{12}=5720/21$.
+At $L=1$ the homogeneous inequality is exact at every feasible gap,
+so there is no such right-hand interval.
+\end{theorem}
+
+For $L\ge2$, $L\ne12$, use the four contact types $c_i$, optimal
+masses $w_i$, and unique maximizing noncontact type $v$ determined in
+the companion papers. Write $A=(f(c_i))_{i=1}^4$ with
+$f(x)=(1,x_1+x_2+x_3,\sum x_i^2,\sum_{i<j}x_ix_j)$ and orientation
+$D=\det A>0$. Put $\alpha_x=f(x)A^{-1}$ and $N_{xi}=D\alpha_{xi}$.
+The cubic residual $P$ satisfies $G=eL^3\Delta=\mathbb E P$.
+Let $B=D+\sum_i|N_{vi}|$, $j$ be the positive binding contact of the
+sharp ray, and $T=w_j/\alpha_{vj}$. The endpoint is $G_0=TP(v)$.
+
+\section{Signed affine certificates}
+For each sign vector $\sigma\in\{-1,1\}^4$ let
+\[
+ R_\sigma(x)=
+ \begin{cases}0&x\text{ is a contact},\\
+ (1+\sum_i\sigma_i\alpha_{xi})/2&\text{otherwise.}
+ \end{cases}
+\]
+The moment relation $\sum_xp_x\alpha_x=w$ implies
+$\TV(p,p_*)=\max_\sigma\sum_xp_xR_\sigma(x)$. Indeed, off-contact
+differences are nonnegative, and each of the four contact differences
+can independently choose its sign.
+
+Let $u$ be the second witness type and $\sigma$ the controlling sign mask, compatible with $N_v$ and with $N_u$ wherever $N_v$ is zero. The finite table gives the mask for each fallback size; in the eventual classes the mask is unique.
+With $C=D+\sum_i\sigma_iN_{ui}$, put
+\[
+ d=P(u)N_{vj}-P(v)N_{uj},\quad
+ a=CN_{vj}-BN_{uj},\quad b=BP(u)-CP(v).
+\]
+The two-point interpolation gives the slope and contact price
+$\gamma=a/(2Dd)$ and $\beta=b/(2d)$ in raw-gap units. The sharp
+affine line is $\gamma G+\beta w_j$. For every mask $\tau$ compatible with $N_v$, the certificate checks the same inequality
+\[
+ R_\tau(x)\le\gamma P(x)+\beta\alpha_{xj}
+ \quad(x\notin\{c_i\}),
+\]
+and a strict smaller homogeneous bound $R_\tau(x)\le kP(x)$
+for every sign mask not compatible with $N_v$, where $k<K_L/(eL^3)$.
+The chosen mask $\sigma$ is one of these compatible masks. The checked
+polynomial, after multiplying by $2D d>0$, has the form
+\[
+ aP(x)+bN_{xj}-d\left(D+\sum_i\tau_iN_{xi}\right).
+\]
+For the other masks the analogous polynomial uses the smaller homogeneous
+coefficient and zero contact price. Each is of the form
+$A_0+A_1\sum x_i+A_2\sum x_i^2+A_3\sum_{i<j}x_ix_j-A_4 x_1x_2x_3$.
+For the 72 fallback sizes the finite grid inequalities and the
+contact-neighbor tests are exact integer checks. For the 21 eventual
+classes the coefficients are integer polynomials in $n$; the
+polynomial sign tests and the excluded-contact grid reduction from
+the companion sharp stability proof certify all nonnegative integer $n$,
+including the shifted class $h=20$. These are finite certificate checks
+for an infinite set of block sizes, not a numerical extrapolation.
+
+These bounds also hold at contacts in the summed inequality because
+$\beta\ge0$ and contact coordinates are standard basis vectors.
+For $G$ sufficiently close to $G_0$ from above, the nonmatching
+masks are below the affine line. This proves an upper bound.
+
+For attainment, put mass $r$ on $u$ and
+$t=T-rN_{uj}/N_{vj}$ on $v$, and mass
+$w_i-t\alpha_{vi}-r\alpha_{ui}$ on each contact.
+The unique binding contact stays zero and all others stay nonnegative
+for sufficiently small $r\ge0$. Moment realization gives an actual
+pairwise-independent law. Its gap is
+$G=G_0+r(P(u)-P(v)N_{uj}/N_{vj})$, strictly increasing since $d>0$.
+The signed score of this law equals $\gamma G+\beta w_j$.
+Thus the affine upper bound is attained on a nonzero right interval.
+
+\section{Exact residue limits}
+The normalized right slope is $s_L=eL^3\gamma$ and its ratio to the
+homogeneous slope is $s_L/K_L=aP(v)/(dB)$.
+For $L=L_h+21n$, $n\ge0$, the following are the exact limits.
+Here $h$ is the residue of $L$ modulo 21, $m=\lfloor L/3\rfloor$, and
+\[
+ L_h=\begin{cases}
+ 84+h & 0\le h\le8,\\
+ 63+h & 9\le h\le19,\\
+ 146 & h=20.
+ \end{cases}
+\]
+Writing $\ell_h$ for the tabulated limit, the coefficient certificates
+give the uniform error inequality
+$\lvert n(s_L/K_L-\ell_h)\rvert\le1/3$.
+\[
+\begin{array}{c|c|c}
+ h&u&\lim s_L/K_L\\\hline
+0&(m,m,m+1)&1/5\\
+2&(m+1,m+1,m+1)&12/23\\
+4&(m,m+1,m+1)&22/115\\
+6&(m,m,m+1)&3/35\\
+8&(m+1,m+1,m+1)&4/115\\
+10&(m-1,m,m)&17/245\\
+12&(m-1,m-1,m)&14/115\\
+14&(m,m,m)&52/115\\
+16&(m-1,m,m)&9/49\\
+18&(m-1,m-1,m)&14/23\\
+19&(m,m+1,m+1)&78/115\\
+20&(m,m,m)&108/115\\
+1,3,5,7,9,11,13,15,17&(L-1,L,L)&0
+\end{array}
+\]
+In the nine zero-ratio classes the stronger limit is
+$L s_L/K_L\to23/96$, with $\lvert n(Ls_L/K_L-23/96)\rvert\le1/3$. The polynomial denominator is positive and
+the coefficient inequalities certify $0<s_L/K_L<1$.
+The supplementary finite-size table supplies exact rational raw local
+slopes and a certified nonzero right interval in all 72 fallback sizes
+($2\le L\le71$, $L\ne12$, and $L\in\{83,104,125\}$).
+The mask is encoded as $\sum_{i:\sigma_i=1}2^{i-1}$ in the
+contact ordering of the corresponding Lean module (indices $i=1,\ldots,4$).
+The price $\beta$ multiplies the binding contact mass $w_j$, not the
+whole intercept. The certified endpoints need not be maximal breakpoints.
+The eventual witness and coefficient tables give the polynomials in
+ascending powers of $n$; the formal source also gives the contact
+ordering and the residual normalization $e$.
+
+\section{Exceptional size twelve}
+At $L=12$ the five-contact optimal segment and its 243 signed dual
+tests replace the 16-sign formula: these characterize distance to a
+segment rather than distance to one fixed optimal law.
+The homogeneous constant and endpoint distance are
+$K_{12}=29744/7$ and $D_{12}=208/1701$. In raw units $G=15552\Delta$,
+the equality endpoint is $G_0=64/143$. The controlling sign mask is
+$(-1,1,29/189,-1,1)$. The exact affine line is
+\[
+ H_{12}(G/15552)=\frac{584}{5103}+\frac{715}{40824}G,
+ \qquad \frac{64}{143}\le G\le\frac{219584}{490303}.
+\]
+This gives normalized slope $5720/21$, ratio $5/78$.
+The integer dual has scale 40824 and moment coefficients
+$(114012,-12560,320,510,715)$ on
+$(1,\sum x_i,\sum x_i^2,\sum_{i<j}x_ix_j,P(x))$.
+Its score inequality holds on all 455 sorted triples, and the moment
+identity bounds the expected integer score by $5692+715G$.
+The support value of the optimal segment is constant for this mask.
+The following five-type witness attains the affine line. Its initial masses and variation (per unit
+$G-G_0$) are as follows:
+\[
+\begin{array}{c|r|r}
+\text{type}&p_0&dp/dG\\\hline
+(0,0,10)&34/429&-25/59616\\
+(3,3,4)&32/429&49/3726\\
+(4,4,4)&5/6&-143/3456\\
+(4,4,5)&0&143/4968\\
+(12,12,12)&1/78&-11/79488
+\end{array}
+\]
+The other 242 tests obey the earlier strict homogeneous cap $199584/47$ in normalized deficit units, below the displayed affine line throughout the certified interval. At size
+one every feasible law already attains the homogeneous inequality;
+there is no right neighborhood beyond its maximal feasible gap.
+
+\section{Verification status}
+The exact dependency closure was independently replayed in Lean 4.22.0 with pinned Mathlib: 974 source modules and 590 final statements. All 2,941 named axiom reports use only the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The full source, manifest, and certificate tables accompany this paper. This is AI-assisted independent mathematical research, not an external peer review.
+\begin{thebibliography}{9}
+\bibitem{rn} A. Ramachandra and K. Natarajan, Pairwise independent correlation gap,
+\emph{Operations Research Letters} 60 (2025), 107255.
+\href{https://doi.org/10.1016/j.orl.2025.107255}{DOI}.
+\bibitem{ram} A. Ramachandra, Dimension dependent correlation gap bounds under restricted independence,
+\href{https://arxiv.org/abs/2609.02659}{arXiv:2609.02659} (2026).
+\bibitem{sharp} M. Laval-Mullen, \emph{Sharp Total-Variation Stability in Three-Block Coverage},
+\href{https://github.com/max-lavalmullen/math/tree/main/sharp-three-block-total-variation-stability}{paper and Lean source}.
+\bibitem{rigid} M. Laval-Mullen, \emph{Rigidity of the Sharp Three-Block Pairwise-Independent Coverage Stability Bound},
+\href{https://github.com/max-lavalmullen/math/tree/main/rigidity-three-block-stability}{paper and Lean source}.
+\bibitem{range} M. Laval-Mullen, \emph{The Exact Distance Range of Sharp Three-Block Coverage Stability Laws},
+\href{https://github.com/max-lavalmullen/math/tree/main/sharp-three-block-distance-range}{paper and Lean source}.
+\end{thebibliography}
+\end{document}
