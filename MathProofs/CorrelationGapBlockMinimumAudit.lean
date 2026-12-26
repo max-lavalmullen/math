@@ -1,0 +1,22 @@
+import MathProofs.CorrelationGapBlockMinimumAsymptotics
+#print axioms MathProofs.CorrelationGapBlockMinimumGrid.grid_reduction
+#print axioms MathProofs.CorrelationGapBlockMinimumGrid.R0.all_grid
+#print axioms MathProofs.CorrelationGapBlockMinimumGrid.R1.all_grid
+#print axioms MathProofs.CorrelationGapBlockMinimumGrid.R2.all_grid
+#print axioms MathProofs.CorrelationGapBlockGridReduction.sharp_minimum_from_grid
+#print axioms MathProofs.CorrelationGapBlockMinimumGrid.R0.residue_minimum
+#print axioms MathProofs.CorrelationGapBlockMinimumGrid.R1.residue_minimum
+#print axioms MathProofs.CorrelationGapBlockMinimumGrid.R2.residue_minimum
+#print axioms MathProofs.CorrelationGapBlockGridReduction.minimum_one
+#print axioms MathProofs.CorrelationGapBlockGridReduction.Minimum2.minimum
+#print axioms MathProofs.CorrelationGapBlockGridReduction.Minimum3.minimum
+#print axioms MathProofs.CorrelationGapBlockGridReduction.Minimum4.minimum
+#print axioms MathProofs.CorrelationGapBlockGridReduction.Minimum5.minimum
+#print axioms MathProofs.CorrelationGapBlockGridReduction.all_sizes_minimum
+#print axioms MathProofs.CorrelationGapBlockGridReduction.residue_rate0
+#print axioms MathProofs.CorrelationGapBlockGridReduction.residue_rate1
+#print axioms MathProofs.CorrelationGapBlockGridReduction.residue_rate2
+#print axioms MathProofs.CorrelationGapBlockGridReduction.residue2_second_order
+#print axioms MathProofs.CorrelationGapBlockGridReduction.all_sizes_rate
+#print axioms MathProofs.CorrelationGapBlockGridReduction.uniform_constant_sharp
+#print axioms MathProofs.CorrelationGapBlockGridReduction.minLoss_limit
