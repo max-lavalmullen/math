@@ -1,0 +1,58 @@
+Lean 4.22.0 / Mathlib pinned manifest. Exact public source dependency closure: 259 kernel-checked modules (20 new canonical sources); 663 named axiom reports, within propext, Classical.choice, Quot.sound. All 22 final statements verified. Independent source replay; unchanged dependency receipts from prior fresh exact build reused, all new modules freshly kernel-checked.
+
+'MathProofs.CorrelationGapBlockMinimumGrid.grid_zero_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlockMinimumGrid.R0.all_zero_contact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockMinimumGrid.R1.all_zero_contact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockMinimumGrid.R2.all_zero_contact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.minimum_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.supported_moments' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.moments_unique_on_basis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.minimum_unique_basis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockMinimumGrid.R0.residue_rigidity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockMinimumGrid.R1.residue_rigidity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockMinimumGrid.R2.residue_rigidity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.FiniteMinimum1.rigidity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.FiniteMinimum2.rigidity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.FiniteMinimum3.rigidity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.FiniteMinimum4.rigidity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.FiniteMinimum5.rigidity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.FiniteMinimum3.all_laws_realized' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.massN_tv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.unique_except_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.three_min_tv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.three_distance_range' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.unique_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

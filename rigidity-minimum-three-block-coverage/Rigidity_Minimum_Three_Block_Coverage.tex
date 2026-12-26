@@ -1,0 +1,165 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\TV}{\operatorname{TV}}
+\title{Rigidity of the Minimum Three-Block Coverage Law, with One Exceptional Size}
+\author{Maximilien Laval-Mullen (project lead)\\Research and formalization with an OpenAI assistant}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For pairwise-independent bits of marginal $1/3$ in three equally
+sized blocks, the minimum expected coverage is known exactly.
+We classify the minimizing sorted-count laws. There is a unique
+such law for every positive block size except three, where the set of
+minimizers is a closed line segment of total-variation diameter $2/3$.
+A strict version of an integer-grid balancing argument shows that
+every equality point of the cubic moment minorant belongs to a small
+explicit contact set. The moment equations then determine all
+attaining laws.
+\end{abstract}
+
+\section{The equality problem}
+Let $X,Y,Z$ be the counts of selected bits in three blocks of size $L$.
+Each bit has marginal $1/3$ and every two distinct bits are independent.
+Write
+\[
+ F=1-(1-X/L)(1-Y/L)(1-Z/L),\qquad M_L=\min\mathbb E F.
+\]
+The exact value $M_L$ and explicit attaining laws were obtained in the
+\href{https://github.com/max-lavalmullen/math/tree/main/sharp-minimum-three-block-coverage}{companion minimum-coverage paper}.
+Let $p$ be the distribution of the sorted count triple. Here uniqueness
+means uniqueness of $p$, not uniqueness of the underlying bit law.
+Define $\mathcal M_L$ to be the set of all $p$ achieving $M_L$.
+\begin{theorem}[Rigidity]
+If $L\ge1$ and $L\ne3$, $\mathcal M_L$ is a singleton,
+given by the law in the companion paper. At $L=3$, the only possible
+contact types are
+\[
+ (0,0,0),\ (0,1,1),\ (0,2,2),\ (0,3,3),\ (1,1,1).
+\]
+The full set of minimizing laws consists of their mass vectors
+\[
+ p_t=(1/6-t,\ 3t,\ 1/2-3t,\ t,\ 1/3),\qquad 0\le t\le1/6.
+\]
+Every such vector is realized by a pairwise-independent bit law.
+\end{theorem}
+
+\section{All zeros of the moment minorant}
+Put $S=x+y+z$, $D=x^2+y^2+z^2$, $C=xy+yz+zx$ and
+$R(x,y,z)=xyz-a-bS-cD-dC$. The minimum proof gives $R\ge0$
+on the integer cube for its displayed coefficients. We strengthen
+the balancing argument to classify \emph{every} zero.
+\begin{lemma}
+Assume $c\le0$, $d>0$, $T=d-2c>0$, and $L^2-b-2dL>0$.
+If $R\ge0$ on $[0,L]^3\cap\mathbb Z^3$, any sorted zero is
+either $(0,k,k)$ or a triple of range at most one.
+\end{lemma}
+\begin{proof}
+For $x=0$ use the same balancing identity as in the minimum proof:
+a gap at least two between $y,z$ strictly decreases $R$ under inward
+balancing. If $z=y+1$, twice $R(0,y,y+1)$ exceeds the sum
+of $R(0,y,y)$ and $R(0,y+1,y+1)$ by $d>0$. Thus $y=z$.
+
+Suppose $x>0$ and $z-x\ge2$. If $y<T$, balancing the extremes
+strictly decreases $R$. If $y\ge T$ and $z<L$, outward balancing
+to $(x-1,y,z+1)$ changes $R$ by $(T-y)(z-x+1)\le0$.
+Nonnegativity forces the new triple to be another zero; its range
+has increased and its first coordinate decreased.
+By strong induction on $x$ it cannot occur, since even if the new
+first coordinate is zero its last two coordinates are distinct.
+If $z=L$ and $y<L$, outward balancing the first two coordinates
+strictly decreases $R$ because the fixed coordinate $L>y\ge T$.
+Finally if $y=z=L$, then
+\[
+ R(x,L,L)-R(0,L,L)=x(L^2-b-2dL-cx)>0.
+\]
+These alternatives exhaust the possibilities.
+\end{proof}
+Substituting the exact cubic residuals from the companion paper into
+the boundary and range-one diagonal gives the following contact sets.
+Strict positivity off the indicated roots follows by the same shifted
+polynomial expansions, now each nonzero polynomial having a positive
+constant term. In particular there are no extra contacts at the
+integer threshold where outward balancing is non-strict.
+\begin{table}[htbp]
+\centering
+\begin{tabular}{cll}
+\toprule
+$L$ & contact types & moment matrix determinant\\\midrule
+$3m$ & $(0,3m-1,3m-1),(0,3m,3m)$ & $3m(2m-1)(3m+1)$\\
+ & $(m-1,m,m),(m,m,m)$ & \\
+$3m+1$ & $(0,3m,3m),(0,3m+1,3m+1)$ & $3m(2m+1)(3m-1)$\\
+ & $(m,m,m),(m,m,m+1)$ & \\
+$3m+2$ & $(0,3m+2,3m+2),(m,m,m)$ & $(m+1)(9m+4)$\\
+ & $(m,m,m+1),(m,m+1,m+1)$ & \\
+\bottomrule
+\end{tabular}
+\caption{All zero types for $m\ge2$, in row order for the determinant.}
+\end{table}
+
+\section{Moment equality and the small sizes}
+For each feasible $p$, the four moments are
+$\mathbb E(1,S,D,C)=(1,L,(L^2+2L)/3,L^2/3)$.
+Equality in the minorant gives $\mathbb E R=0$; every nonnegative
+term $p(x)R(x)$ is therefore zero. With the four contact types in
+Table 1, the determinant of their feature rows $(1,S,D,C)$ is
+strictly positive. This makes the moment system invertible, including
+the case where an attaining law has a zero contact weight. The
+previously constructed law is consequently the only one. In the row
+order of Table 1, the unique mass vectors for $m\ge2$ are
+\[
+\begin{aligned}
+r=0:\;&\left(0,\frac{2}{3(3m+1)},\frac{2m}{3m+1},\frac13\right),\\
+r=1:\;&\left(\frac{3m+1}{9(2m+1)(3m-1)},\frac{1}{3(2m+1)},
+ \frac{4(3m+1)}{9(2m+1)},\frac{(2m-1)(3m+1)}{3(2m+1)(3m-1)}\right),\\
+r=2:\;&\left(\frac{2(3m+1)}{3(m+1)(9m+4)},\frac{3m+2}{3(9m+4)},
+ \frac{4m(3m+2)}{3(m+1)(9m+4)},\frac{4(3m+2)}{3(9m+4)}\right).
+\end{aligned}
+\]
+
+For $L=1,2,3,4,5$, the finite support and moment equations are
+given by the same method. At $L=2$ use the stronger minorant
+$R=xyz+(D-2C)/6$ (with the same expected dual value), whose only
+zeros are $(0,0,0),(0,1,1),(0,2,2)$. At $L=3$ the five contact
+types yield four independent moment equations; solving them with
+$t=p(0,3,3)$ gives precisely the displayed segment.
+For $L=1,2,4,5$, the finite equations instead force the masses in Table~2.
+The nonnegative interval at $L=3$ is sharp, and realization follows by
+uniformly permuting the counts and selecting uniform subsets of
+the prescribed sizes within blocks.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{cll}
+\toprule
+$L$ & sorted types & masses, in order\\\midrule
+1 & $(0,0,0),(0,0,1),(0,1,1)$ & $1/3,1/3,1/3$\\
+2 & $(0,0,0),(0,1,1),(0,2,2)$ & $1/6,2/3,1/6$\\
+4 & $(0,3,3),(0,4,4),(1,1,1),(1,2,2)$ & $5/36,1/12,25/36,1/12$\\
+5 & $(0,4,4),(0,5,5),(1,1,1),(1,2,2)$ & $1/15,1/15,4/15,3/5$\\
+\bottomrule
+\end{tabular}
+\caption{The unique minimizing laws at the nonexceptional small sizes.}
+\end{table}
+
+\begin{theorem}[Exceptional diameter]
+For minimizing laws $p_t,p_u$ at $L=3$,
+$\TV(p_t,p_u)=4|t-u|$. The full attainable distance range is
+$[0,2/3]$, while at every other positive size it is $\{0\}$.
+\end{theorem}
+The absolute differences of the five masses sum to
+$8|t-u|$. Choose $u=0$ and $t=d/4$ to attain any $d\in[0,2/3]$.
+
+\section{Formal verification}
+The exact dependency closure of 259 Lean 4.22.0 modules was independently
+replayed with pinned Mathlib. All 22 final statements, including the
+classification, realizability and exceptional distance range, were
+kernel-checked; all 663 named axiom reports use only the standard axioms
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+The source manifest and replay instructions accompany this paper.
+This is AI-assisted independent research, not externally peer reviewed.
+\end{document}

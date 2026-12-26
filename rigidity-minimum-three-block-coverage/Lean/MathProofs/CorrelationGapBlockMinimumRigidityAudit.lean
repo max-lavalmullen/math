@@ -1,0 +1,23 @@
+import MathProofs.CorrelationGapBlockMinimumRigidityAll
+#print axioms MathProofs.CorrelationGapBlockMinimumGrid.grid_zero_shape
+#print axioms MathProofs.CorrelationGapBlockMinimumGrid.R0.all_zero_contact
+#print axioms MathProofs.CorrelationGapBlockMinimumGrid.R1.all_zero_contact
+#print axioms MathProofs.CorrelationGapBlockMinimumGrid.R2.all_zero_contact
+#print axioms MathProofs.CorrelationGapBlockGridReduction.minimum_support
+#print axioms MathProofs.CorrelationGapBlockGridReduction.supported_moments
+#print axioms MathProofs.CorrelationGapBlockGridReduction.moments_unique_on_basis
+#print axioms MathProofs.CorrelationGapBlockGridReduction.minimum_unique_basis
+#print axioms MathProofs.CorrelationGapBlockMinimumGrid.R0.residue_rigidity
+#print axioms MathProofs.CorrelationGapBlockMinimumGrid.R1.residue_rigidity
+#print axioms MathProofs.CorrelationGapBlockMinimumGrid.R2.residue_rigidity
+#print axioms MathProofs.CorrelationGapBlockGridReduction.FiniteMinimum1.rigidity
+#print axioms MathProofs.CorrelationGapBlockGridReduction.FiniteMinimum2.rigidity
+#print axioms MathProofs.CorrelationGapBlockGridReduction.FiniteMinimum3.rigidity
+#print axioms MathProofs.CorrelationGapBlockGridReduction.FiniteMinimum4.rigidity
+#print axioms MathProofs.CorrelationGapBlockGridReduction.FiniteMinimum5.rigidity
+#print axioms MathProofs.CorrelationGapBlockGridReduction.FiniteMinimum3.all_laws_realized
+#print axioms MathProofs.CorrelationGapBlockGridReduction.massN_tv
+#print axioms MathProofs.CorrelationGapBlockGridReduction.unique_except_three
+#print axioms MathProofs.CorrelationGapBlockGridReduction.three_min_tv
+#print axioms MathProofs.CorrelationGapBlockGridReduction.three_distance_range
+#print axioms MathProofs.CorrelationGapBlockGridReduction.unique_iff
