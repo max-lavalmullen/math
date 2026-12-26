@@ -1,0 +1,104 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\TV}{\operatorname{TV}}
+\title{Quantitative Rigidity of Sharp Stability toward the Exceptional Three-Block Minimum}
+\author{Maximilien Laval-Mullen (project lead)\\Research and formalization with an OpenAI assistant}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For pairwise-independent bits of marginal $1/3$ in three blocks of size three,
+we classify all laws attaining the sharp total-variation stability bound
+toward the minimum-coverage family. The equality set is exactly a triangle
+of sorted-count laws. A quantitative penalty of one sixth of the mass
+outside six count types separates every other law from equality.
+\end{abstract}
+\section{Result}
+Let $p$ be the distribution of the sorted counts $(x,y,z)$ of selected
+bits in three blocks of size three. The feasible distributions on the
+20 sorted count triples satisfy
+\[
+ \mathbb E_p(1,S,D,C)=(1,3,5,3),
+\quad S=x+y+z,\ D=x^2+y^2+z^2,\ C=xy+yz+zx.
+\]
+Every such distribution is realized by a pairwise-independent bit law,
+by uniform permutation of counts and independent uniform subsets within
+the blocks. Expected coverage is
+$\mathbb E F=2/3+\mathbb E_p xyz/27$, where
+$F=1-(1-x/3)(1-y/3)(1-z/3)$.
+The previously established \href{https://github.com/max-lavalmullen/math/tree/main/rigidity-minimum-three-block-coverage}{minimizing sorted-count family} is
+$q_t=(1/6-t,3t,1/2-3t,t,1/3)$, $0\le t\le1/6$, on the first five
+types in the table below. Define $\delta(p)=\mathbb E F-55/81$ and
+$d(p)=\min_t\TV(p,q_t)$, with $\TV(p,q)=\tfrac12\sum_x|p(x)-q(x)|$.
+\begin{theorem}
+Let $U$ be the six count types in the table. Then the \href{https://github.com/max-lavalmullen/math/tree/main/sharp-stability-exceptional-minimum-three-block}{sharp stability bound} admits the following refinement:
+\[
+ d(p)\le \frac{243}{2}\delta(p)-\frac{p(U^c)}6.
+\]
+Equality in $d(p)\le(243/2)\delta(p)$ holds if and only if $p$ has
+the following form, with $a,b,c\ge0$ and $a+b+c=1$:
+\[
+\begin{array}{c|c}
+(x,y,z)&p(x,y,z)\\\hline
+(0,0,0)&a/6+c/9\\
+(0,1,1)&b/2\\
+(0,2,2)&a/2\\
+(0,3,3)&b/6+c/9\\
+(1,1,1)&(a+b)/3+4c/9\\
+(0,1,2)&c/3
+\end{array}
+\]
+All other masses vanish. Every point of this triangle is feasible;
+its excess is $c/243$ and its distance is $c/2$.
+\end{theorem}
+\section{A strengthened moment certificate}
+Write $b_0=(1/6,0,1/2,0,1/3)$ and $v=(-1,3,-3,1,0)$.
+For a sign vector $s\in\{-1,1\}^5$, let $r_s$ take the contact
+signs and equal one elsewhere. Then
+$2\TV(p,q_t)=\max_s(A_s-B_st)$, where
+$A_s=\mathbb E_p r_s-s\cdot b_0$ and $B_s=s\cdot v$.
+A scalar bound $A_s-B_st\le H$ holds simultaneously at some
+$t\in[0,1/6]$ precisely when
+\[
+ A_s\le H+\max(0,B_s/6),\qquad
+ (-B_u)A_s+B_s A_u\le(B_s-B_u)H\quad(B_s>0>B_u).
+\]
+The first condition handles each endpoint and zero slope; the second
+orders every lower bound on $t$ below every upper bound.
+For opposite slopes use the mixed sign vector
+$w=(-B_u s+B_su)/(B_s-B_u)$. It has $w\cdot v=0$.
+For all 32 endpoint masks and the 119 distinct mixed masks, the
+accompanying exact rational certificate supplies coefficients $h_w$
+satisfying, on every sorted triple,
+\[
+ r_w(x,y,z)+\tfrac13\mathbf1_{U^c}(x,y,z)
+ \le9xyz+h_w\cdot(1,S,D,C),
+\]
+and
+$h_w\cdot(1,3,5,3)\le
+\max(w\cdot b_0,w\cdot(b_0+v/6))-3$.
+The 151 certificate rows are explicitly recorded in the accompanying
+Lean data; every inequality is checked in rational arithmetic.
+Taking expectations yields both scalar feasibility conditions with
+$H=243\delta(p)-p(U^c)/3$. This proves the claimed penalty.
+\section{All equality laws}
+By the penalty, equality requires support on $U$.
+The four moment equations on its six masses, solved with
+$a=2p(0,2,2)$, $b=2p(0,1,1)$ and $c=3p(0,1,2)$,
+give precisely the table and $a+b+c=1$.
+Conversely, substituting the table verifies nonnegativity and all four
+moments. Its product moment is $1/3+c/9$, so its excess is $c/243$.
+The mask $(1,-1,-1,1,1)$ has zero slope and baseline zero.
+On $U$ its extended signed reward is $(1,-1,-1,1,1,1)$,
+whose expectation under the table is $c$.
+Hence $2\TV(p,q_t)\ge c$ for every $t$. The upper bound
+already proved gives the matching distance $d(p)=c/2$.
+No other sorted-count laws attain equality.
+\section{Formal verification}
+The exact certificate and the two directions of the equality
+classification, including realization by bit laws, are formulated in
+Lean 4. The independent exact source replay checked 303 modules and 21 named final statements. All 703 recorded axiom reports use only the standard axioms of Lean/Mathlib (propext, Classical.choice, Quot.sound). The self-contained source directory includes the pinned toolchain and reproducible replay script. This is AI-assisted independent research, not externally peer reviewed.
+\end{document}

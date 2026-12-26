@@ -1,0 +1,59 @@
+Lean 4.22.0 / Mathlib pinned manifest. Exact public source dependency closure: 303 kernel-checked modules (21 new canonical sources); 703 named axiom reports, within propext, Classical.choice, Quot.sound. All 21 final statements verified. Independent source replay; unchanged dependency receipts from prior fresh exact build reused, all new modules freshly kernel-checked.
+
+'MathProofs.CorrelationGapBlockGridReduction.finite_segment_inequalities' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.gridProd_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.affine_moment_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.signReward_tv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.rewardR_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.tightAll' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.outsideSlack_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.tight_pointwise' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.tight_data_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.tight_endpoint_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.tight_pair_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.tight_segment_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.tight_actual_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.zero_slack_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.supported_triangle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.triangle_moments' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.triangle_prod' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.triangle_sign' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.triangle_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.sharp_triangle_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.sharp_triangle_realized' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

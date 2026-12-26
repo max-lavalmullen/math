@@ -1,0 +1,6 @@
+import MathProofs.CorrelationGapBlockMinimumThreeTightData
+namespace MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV
+set_option maxHeartbeats 0
+set_option maxRecDepth 100000
+theorem tight150:tightCert 150:=by decide +kernel
+end MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV
