@@ -1,0 +1,64 @@
+Lean 4.22.0 / Mathlib pinned manifest. Exact public source dependency closure: 365 kernel-checked modules (83 new canonical sources); 891 named axiom reports, within propext, Classical.choice, Quot.sound. All 28 final statements verified. Independent source replay; unchanged dependency receipts from prior fresh exact build reused, all new modules freshly kernel-checked.
+
+'MathProofs.CorrelationGapBlockGridReduction.minimum_tv_from_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.binary_min_tv_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.binary_min_sharp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.min_stability_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.intCert_to_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.min_stability_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.min_stability_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.min_stability_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.min_stability_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.min_stability_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.min_stability_11' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.min_stability_14' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.min_stability_17' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.min_stability_20' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.min_stability_23' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.min_stability_26' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.min_stability_r0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.min_stability_r1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.min_stability_r2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.min_stability_K_r0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.min_stability_K_r1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.min_stability_K_r2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.sharp_minimum_tv_every_size' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockMinimumGrid.r0_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlockMinimumGrid.r0_rate_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlockMinimumGrid.r1_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlockMinimumGrid.r1_rate_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.CorrelationGapBlockMinimumGrid.r2_rate' depends on axioms: [propext, Classical.choice, Quot.sound]

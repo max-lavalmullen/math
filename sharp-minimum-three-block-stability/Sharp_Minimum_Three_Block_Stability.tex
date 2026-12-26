@@ -1,0 +1,142 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\TV}{\operatorname{TV}}
+\title{Sharp Total-Variation Stability at the Minimum of Three-Block Coverage}
+\author{Maximilien Laval-Mullen (project lead)\\Research and formalization with an OpenAI assistant}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For pairwise-independent bits of marginal $1/3$ arranged in three
+equal-sized blocks, we study stability toward the entire family of
+minimum-coverage sorted-count laws. Exact sharp constants have
+a quadratic growth regime in two residue classes and a cubic regime
+in the third. The exceptional size three has a line segment of
+minimizers, rather than a single law.
+\end{abstract}
+\section{Statement}
+For any positive integer $L$, let $X,Y,Z$ count selected bits in
+three blocks of size $L$ and write
+\[
+ F=1-(1-X/L)(1-Y/L)(1-Z/L).
+\]
+Let $p$ be the law of the sorted count triple. Denote by $M_L$ the minimum
+expected coverage over all pairwise-independent bit laws with marginal
+$1/3$ and by $\mathcal M_L$ the associated set of sorted-count laws.
+Define $\delta(p)=\mathbb E_p F-M_L$ and
+$d(p)=\min_{q\in\mathcal M_L}\TV(p,q)$.
+The pairwise-independent correlation gap literature \cite{rn,ram}
+studies the loss in the \emph{maximum} expected value caused by
+restricted independence. Here we study the opposite extremum for
+a fixed three-block coverage function. The exact minimum and its
+minimizers are described in the companion papers \cite{min,rigid}.
+The sharp constant is given by the following table and formulas.
+\[
+\begin{array}{c|rrrrrr}
+ L&1&2&3&4&5&6\\\hline
+ K_L&4&36&243/2&1728&1425&15120/17\\
+ L&8&11&14&17&20&23\\\hline
+ K_L&23808&171699/17&11319&19652&32000&48668
+\end{array}
+\]
+Also $K_{26}=70304$. All other sizes are given by
+\begin{align*}
+ K_{3m}&=\frac{27m^2(3m+1)(12m-5)}{4m^2+3m-3} &&(m\ge3),\\
+ K_{3m+1}&=\frac{3(3m+1)^3(12m^2+7m-1)}{m(4m^2-3m-3)} &&(m\ge2),\\
+ K_{3m+2}&=4(3m+2)^3 &&(m\ge9).
+\end{align*}
+\begin{theorem}[Sharp minimum-side stability]
+For every admissible law, $d(p)\le K_L\delta(p)$.
+For every $L\ge1$ a law with strictly positive excess attains equality.
+\end{theorem}
+The normalized rates have explicit one-sided errors:
+\begin{align*}
+ 27-\frac{K_{3m}}{(3m)^2}
+ &=\frac{90m-66}{4m^2+3m-3}\in (0,45/(2m)],\\
+ \frac{K_{3m+1}}{(3m+1)^2}-27
+ &=\frac{180m^2+93m-3}{m(4m^2-3m-3)}\in (0,150/m].
+\end{align*}
+Thus the first two residue classes satisfy $K_L/L^2\to27$ from opposite
+sides, whereas the third satisfies $K_L/L^3=4$ eventually.
+\section{Grid moments and signed stability}
+The admissible sorted-count distributions are characterized by the
+moment vector $b_L=(1,L,L(L+2)/3,L^2/3)$ for the features
+$\phi=(1,x+y+z,x^2+y^2+z^2,xy+xz+yz)$; for $L\ge2$, realization
+is by random permutations and uniform subsets of the prescribed sizes.
+Then $\mathbb E F=2/3+\mathbb E xyz/L^3$.
+For a unique minimizing law on four moment-independent contact points
+$c_i$, write its weights as $w_i$ and let $\alpha_i(x)$ be the unique
+coordinates with $\phi(x)=\sum_i\alpha_i(x)\phi(c_i)$.
+Thus $w_i=\mathbb E_p\alpha_i$. The minimizing affine moment minorant
+of $xyz$ gives a nonnegative residual $R(x)$ vanishing at the contacts,
+with $\delta(p)=\mathbb E_p R/L^3$.
+For each sign mask $\sigma\in\{-1,1\}^4$ let
+\[
+ r_\sigma(x)=\begin{cases}0&x\in\{c_i\},\\
+ (1+\sum_i\sigma_i\alpha_i(x))/2&\text{otherwise.}\end{cases}
+\]
+Then
+$\TV(p,q)=\max_\sigma\mathbb E_p r_\sigma$, by writing the deviation
+from $q$ as the sum of off-contact directions
+$\delta_x-\sum_i\alpha_i(x)\delta_{c_i}$.
+A zero-weight contact (in the $L=3m$ residue class) requires a correction:
+if $w_j=0$, a certificate
+\[
+ r_\sigma(x)\le K_LR(x)/L^3+\beta_\sigma\alpha_j(x),
+ \qquad \beta_\sigma\ge0
+\]
+is sufficient off the contact set. It extends to the contacts because
+their coordinates are the standard basis vectors. Its correction
+has expectation zero. In the other two residue classes take
+$\beta_\sigma=0$.
+\section{Sharpness and finite cases}
+For the three eventual residue classes the extremizing
+off-contact points are respectively $(m-1,m-1,m)$,
+$(m,m+1,m+1)$ and $(m+1,m+1,m+1)$.
+A sufficiently small positive mass $t$ at such a point $v$, compensated
+by subtracting $t\alpha_i(v)$ from each contact weight, preserves the
+moments. At a zero-weight contact feasibility requires
+$\alpha_i(v)\le0$; this holds for the stated witnesses. Its distance
+is $t(1+\sum_i|\alpha_i(v)|)/2$ and excess $tR(v)/L^3$.
+The ratio evaluates to the respective expressions above. In particular,
+if $L=3m$ then the positive ratio is quadratic despite the fact that
+one of the contacts has zero weight. For $L=3m+2$ the competing
+central atom has residual of constant order and the resulting ratio
+is cubic. These are statements about the sorted-count distribution,
+not total variation on the original $3L$ labelled bits.
+The finite exceptional sizes other than 1 and 3 use direct rational
+moment duals (one for each contact-sign reward), together with
+explicit admissible witnesses. For $L=3$ the earlier
+\href{https://github.com/max-lavalmullen/math/tree/main/sharp-stability-exceptional-minimum-three-block}{exceptional-segment theorem}
+gives $K_3=243/2$.
+For $L=1$ the sorted probabilities on $(000),(001),(011),(111)$
+are $(1/3-t,1/3+3t,1/3-3t,t)$, $0\le t\le1/9$.
+The excess is $t$ and distance to the unique minimizer is $4t$.
+Independent bits give a positive-excess realization.
+\section{Exact certification status}
+The eventual signed-mask certificates reduce pointwise inequalities
+to finite boundary and diagonal-neighbor tests and polynomial
+nonnegativity after shifting the residue parameter to its lower
+endpoint. In detail the signed inequality multiplied by its positive
+denominators is a symmetric cubic polynomial of the form
+$A xyz+B(xy+xz+yz)+C(x^2+y^2+z^2)+D(x+y+z)+E$.
+One checks the boundary faces and the neighboring balanced triples
+that can minimize the polynomial on the sorted integer grid.
+This includes the corrections for the zero-mass contact and the
+small sizes not covered by the eventual formulas. Finite-sized
+certificates are checked by exact rational and integer arithmetic. The exact source dependency closure was independently replayed in Lean 4.22.0 with pinned Mathlib: 365 source modules and 28 final statements. All 891 named axiom reports use only standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The full source and manifest accompany this paper. This is AI-assisted independent mathematical research, not an external peer review.
+\begin{thebibliography}{9}
+\bibitem{rn} A. Ramachandra and K. Natarajan, Pairwise independent correlation gap,
+\emph{Operations Research Letters} 60 (2025), 107255.
+\href{https://doi.org/10.1016/j.orl.2025.107255}{DOI}.
+\bibitem{ram} A. Ramachandra, Dimension dependent correlation gap bounds under restricted independence,
+\href{https://arxiv.org/abs/2609.02659}{arXiv:2609.02659} (2026).
+\bibitem{min} M. Laval-Mullen, Sharp minimum three-block coverage,
+\href{https://github.com/max-lavalmullen/math/tree/main/sharp-minimum-three-block-coverage}{paper and Lean source}.
+\bibitem{rigid} M. Laval-Mullen, Rigidity at the minimum of three-block coverage,
+\href{https://github.com/max-lavalmullen/math/tree/main/rigidity-minimum-three-block-coverage}{paper and Lean source}.
+\end{thebibliography}
+\end{document}
