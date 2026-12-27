@@ -1,0 +1,107 @@
+Lean 4.22.0 / Mathlib pinned manifest. Exact public source dependency closure: 410 kernel-checked modules (126 new canonical sources); 748 named axiom reports, within propext, Classical.choice, Quot.sound. All 35 final statements verified. Independent source replay; unchanged dependency receipts from prior fresh exact build reused, all new modules freshly kernel-checked.
+
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.profile0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.profile1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.profile2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.profile3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.profile4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.profile5' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.profile6' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.profile7' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.profile8' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.raw_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.gap_domain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.all_laws_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.all_gaps_realized' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.profile_not_concave' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.profile_terminal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.worst_family_not_convex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.S0.bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.S0.exact_segment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.S1.bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.S1.exact_segment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.S2.bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.S2.exact_segment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.S3.bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.S3.exact_segment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.S4.bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.S4.exact_segment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.S5.bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.S5.exact_segment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.S6.bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.S6.exact_segment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.S7.bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.S7.exact_segment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.S8.bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.S8.exact_segment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.Nonconvex.actual_witnesses' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
