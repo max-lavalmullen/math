@@ -1,0 +1,39 @@
+Lean 4.22.0 / Mathlib pinned manifest. Exact public source dependency closure: 322 kernel-checked modules (22 new canonical sources); 770 named axiom reports, within propext, Classical.choice, Quot.sound. All 13 final statements verified. Independent source replay; unchanged dependency receipts from prior fresh exact build reused, all new modules freshly kernel-checked.
+
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.MaximumSimplex.represented' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.MaximumSimplex.representation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.MaximumSimplex.upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.MaximumSimplex.weights_classify' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.MaximumSimplex.mixture_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.MaximumSimplex.mixture_sharp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.MaximumSimplex.actual_simplex_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.MaximumSimplex.actual_realization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.MaximumSimplex.diametral_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterMax.actual_sharp_at_max' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.FiniteMomentCompression.private_coordinate_readout' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.FiniteMomentCompression.private_mixture_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.FiniteMomentCompression.private_mixture_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
