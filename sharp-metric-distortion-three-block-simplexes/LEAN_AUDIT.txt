@@ -1,0 +1,315 @@
+Lean 4.22.0 / Mathlib pinned manifest. Exact public source dependency closure: 477 kernel-checked modules (89 new canonical sources); 1031 named axiom reports, within propext, Classical.choice, Quot.sound. All 109 final statements verified. Independent source replay; unchanged dependency receipts from prior fresh exact build reused, all new modules freshly kernel-checked.
+
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex00.Metric.lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex00.Metric.lower_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex00.Metric.sharp_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex01.Metric.lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex01.Metric.lower_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex01.Metric.sharp_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex03.Metric.lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex03.Metric.lower_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex03.Metric.sharp_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex04.Metric.lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex04.Metric.lower_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex04.Metric.sharp_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex05.Metric.lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex05.Metric.lower_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex05.Metric.sharp_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex06.Metric.lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex06.Metric.lower_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex06.Metric.sharp_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex09.Metric.lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex09.Metric.lower_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex09.Metric.sharp_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex00.Forward.upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex00.Forward.sharp_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex01.Forward.upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex01.Forward.sharp_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex03.Forward.upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex03.Forward.sharp_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex04.Forward.upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex04.Forward.sharp_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex05.Forward.upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex05.Forward.sharp_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex06.Forward.upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex06.Forward.sharp_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex09.Forward.upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex09.Forward.sharp_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex00.Homothety.homothetic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex01.Homothety.homothetic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex03.Homothety.homothetic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex04.Homothety.homothetic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex09.Homothety.homothetic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex00.Actual.actual_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex00.Actual.actual_realization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex01.Actual.actual_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex01.Actual.actual_realization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex02.Actual.actual_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex02.Actual.actual_realization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex03.Actual.actual_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex03.Actual.actual_realization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex04.Actual.actual_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex04.Actual.actual_realization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex05.Actual.actual_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex05.Actual.actual_realization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex06.Actual.actual_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex06.Actual.actual_realization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex07.Actual.actual_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex07.Actual.actual_realization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex08.Actual.actual_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex08.Actual.actual_realization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex09.Actual.actual_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex09.Actual.actual_realization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex00.simplex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex00.mixture_feasible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex00.mixture_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex01.simplex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex01.mixture_feasible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex01.mixture_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex03.simplex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex03.mixture_feasible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex03.mixture_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex04.simplex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex04.mixture_feasible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex04.mixture_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex05.simplex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex05.mixture_feasible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex05.mixture_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex06.simplex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex06.mixture_feasible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex06.mixture_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex09.simplex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex09.mixture_feasible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex09.mixture_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex00.Metric.coefficient_ray' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex00.Metric.equality_pairs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex00.Rectangle.contraction_classify' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex01.Metric.coefficient_ray' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex01.Metric.equality_pairs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex01.Rectangle.contraction_classify' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex03.Metric.coefficient_ray' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex03.Metric.equality_pairs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex03.Rectangle.contraction_classify' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex04.Metric.coefficient_ray' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex04.Metric.equality_pairs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex04.Rectangle.contraction_classify' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex05.Metric.coefficient_ray' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex05.Metric.equality_pairs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex05.Rectangle.contraction_classify' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex06.Metric.coefficient_ray' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex06.Metric.equality_pairs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex06.Rectangle.contraction_classify' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex09.Metric.coefficient_ray' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex09.Metric.equality_pairs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.PrivateSimplex09.Rectangle.contraction_classify' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.SimplexRayPairs.circuit_ray_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.SimplexRayPairs.ray_pair_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.SimplexRayPairs.private_ray_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.SimplexRayPairs.ray_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.SimplexRayPairs.residual_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.SimplexRayPairs.ray_total_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.DiametralMixtures.contraction_equality_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]

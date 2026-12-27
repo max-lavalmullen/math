@@ -1,0 +1,306 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Homothetic Moment Simplexes and Their Sharp Total-Variation Distortion}
+\author{Maximilien Laval-Mullen (project lead)\\Research and formalization with an OpenAI assistant}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine both sharp metric distortion constants of the barycentric
+coordinate map for the private-coordinate moment simplexes arising
+in three-block minimum stability. In each open simplex cell, the
+entire total-variation metric is constant after rescaling by a single
+affine function of the raw coverage gap. Five distinct condition
+numbers occur; the largest is $974/5$. The minimum distortion in
+each cell is attained on one explicitly classified signed moment
+circuit. The proof uses two exact rational moment duals per cell,
+rather than enumerating all sign patterns or all moment bases.
+\end{abstract}
+\section{Moment coordinates and statement}
+The pairwise-independent correlation gap is a measure of the
+cost of restricting dependence in stochastic optimization
+\cite{ramachandra-natarajan}. Equal-block coverage constructions
+also enter the asymptotic dimension-dependent analysis
+\cite{ramachandra}. Here the comparison is different: we fix three
+blocks, each containing three Bernoulli bits of marginal $1/3$,
+and examine the geometry of the count laws that realize the
+greatest distance to the minimum-coverage family at a given excess.
+This refines the exact stability profile and the fixed eleven-vertex
+case in \cite{profile,simplex}, rather than a new bound on the
+unrestricted correlation-gap ratio.
+
+For the normalized coverage function
+$F=1-(1-x/3)(1-y/3)(1-z/3)$, the expectation is $2/3+\mathbb E[xyz]/27$,
+with minimum $55/81$. The minimizing segment on the sorted types
+$000,011,022,033,111$ has masses
+$(1/6-u,3u,1/2-3u,u,1/3)$ for $0\le u\le1/6$.
+Writing it as $q_u$, put
+\[
+G=27(\mathbb E F-55/81),\quad
+d(p)=\min_{0\le u\le1/6}\mathrm{TV}(p,q_u),\quad
+H(G)=\max_{p:\mathrm{gap}=G}d(p).
+\]
+A sharp law means $d(p)=H(G)$, not merely a law attaining
+the coverage excess. The feasible moment reduction is exact:
+uniformly permute the sorted counts and select uniform subsets
+of the indicated sizes within the blocks. Distances below refer
+to sorted-count laws, not arbitrary unsymmetrized bit laws.
+Write $x$ for a sorted triple $0\le x_1\le x_2\le x_3\le3$, and set
+\[
+\phi(x)=(1,x_1+x_2+x_3,x_1^2+x_2^2+x_3^2,
+x_1x_2+x_2x_3+x_3x_1,x_1x_2x_3).
+\]
+A feasible count law has moment vector $m(G)=(1,3,5,3,1/3+G)$.
+For the seven positive-dimensional private-simplex cells in
+Table~\ref{tab:dist} (counting the two indicated knots separately),
+the sharp count laws have exactly the moment equations and
+support restriction described below. This follows by complementary
+slackness in the signed dual certificates for $H(G)$: an interior
+sharp law is supported on a common zero-slack group of a dual tight
+at both endpoints, and the feasible maximal group is unique. Some tight groups have incompatible gap ranges:
+their four-moment feasible polytopes have extrema outside the
+open interval, as checked by exact finite moment certificates.
+For the cells listed here, $H(G)$ is $9G/2$ in cell 0,
+$1/2$ in cell 1, $1$ in cells 3--6, and $2/3$ in cell 9.
+At the two knots the controlling plateau still applies.
+The remaining three private-coordinate cells have one vertex each:
+$G\in(4/15,7/15)$, $(202/177,38/27)$, and
+$(38/27,37/26)$. Their sharp fibers are singletons, so the metric
+is identically zero there. This paper does not classify the
+metric geometry of the other sharp fibers outside these ten cells.
+For a private simplex cell choose complement $C$ and distinct
+private types $u_i$ with weights $W_i>0$, listed below. Restrict
+support to $S=C\cup\{u_i\}$. The vertex $V_i(G)$ is the unique
+law on $C\cup\{u_i\}$ satisfying the moments and the private masses
+$V_i(u_j)=\mathbf1_{i=j}T(G)/W_j$.
+The complement columns are independent; the displayed positive
+scale $T(G)$ is the expectation of the corresponding separating
+moment functional. Exact endpoint and moment certificates ensure the
+laws are feasible. For any feasible law $p$ on $S$,
+$\alpha_i=W_ip(u_i)/T(G)$ are nonnegative and sum to one.
+The difference $p-\sum_i\alpha_i V_i$ has zero moments
+and vanishes at every private type, hence vanishes on the
+independent complement as well. Every feasible law on $S$ is a unique mixture
+$V(G)a=\sum_i a_i V_i(G)$ with probability weights $a_i$.
+
+\begin{theorem}
+For every pair of probability coefficient vectors $a,b$,
+\[
+  \frac{T(G)}{K}\mathrm{TV}(a,b)
+  \le \mathrm{TV}(V(G)a,V(G)b)
+  \le T(G)\,r\mathrm{TV}(a,b),
+\]
+with both constants sharp. The parameters are given in
+Table~\ref{tab:dist}. For cells 3 and 4 the same bounds at the
+isolated knots $G=2/3$ and $23/21$, respectively, follow from the
+fixed simplex certificates. Inside each open cell, the metric
+divided by $T(G)$ is independent of $G$.
+\end{theorem}
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.35}\begin{tabular}{rccccc}
+\toprule Cell&Gap $G$&$T(G)$&$K$&$r$&Condition $Kr$\\\midrule
+0&$(0,\frac{1}{9})$&$-18G+2$&$3$&$\frac{1}{3}$&$1$\\
+1&$(\frac{1}{9},\frac{1}{8})$&$18G-2$&$\frac{5844}{25}$&$\frac{5}{6}$&$\frac{974}{5}$\\
+3&$(\frac{7}{15},\frac{2}{3})$&$5G-\frac{7}{3}$&$\frac{1168}{25}$&$\frac{3}{4}$&$\frac{876}{25}$\\
+4&$(\frac{23}{21},\frac{202}{177})$&$-118G+\frac{404}{3}$&$524$&$\frac{17}{513}$&$\frac{8908}{513}$\\
+9&$(\frac{37}{26},\frac{32}{21})$&$-21G+32$&$77$&$\frac{28}{99}$&$\frac{196}{9}$\\
+\bottomrule
+\end{tabular}
+\caption{Sharp lower and upper metric distortions, after normalizing by $T(G)$.}
+\label{tab:dist}
+\end{table}
+\section{Why the entire metric is homothetic}
+For a coefficient difference $z=a-b$ the ambient difference has
+zero moments and private entries $T(G)z_i/W_i$. Two such
+differences at gaps $G,H$, scaled respectively by $T(H),T(G)$,
+agree at all private entries and outside the support. Their
+difference lies on $C$ and has zero moments; independence of the
+complement columns makes it zero. Thus
+\[
+ T(H)\,\mathrm{TV}(V(G)a,V(G)b)
+ =T(G)\,\mathrm{TV}(V(H)a,V(H)b).
+\]
+This proves homothety of the whole metric, not merely of its diameter.
+The upper bound is the finite-kernel Dobrushin contraction
+coefficient (see, e.g., \cite{arlotto-steele}); it follows from
+the maximum vertex-pair TV and the
+positive/negative decomposition of $a-b$. Dividing those parts by
+$\mathrm{TV}(a,b)$ gives two probability vectors; their mixtures
+differ by the same scaling factor. The sharp upper witnesses are
+the exact vertex pairs, with their coefficient TV equal to one.
+The full upper-bound equality classification also follows from the
+normalization. In each cell, let $A,B$ be the two disjoint sets of
+vertices in the diametral rectangle. An arbitrary coefficient pair
+attains the upper Lipschitz bound precisely when, in either orientation,
+\[
+  \{i:a_i>b_i\}\subseteq A,\qquad
+  \{i:b_i>a_i\}\subseteq B .
+\]
+The diagonal satisfies this criterion vacuously. For nonidentical
+coefficients, the normalized positive and negative difference
+probabilities must attain the diameter. Exact vertex-pair certificates
+exclude every pair outside the rectangle and certify a common signed
+TV functional on the rectangle. This yields the stated criterion.
+Label each vertex by its private type, so no ordering convention
+is needed. The rectangles are
+\[
+\begin{array}{c|c|c}
+\text{cell}&A&B\\\hline
+0&\{022\}&\{011\}\\
+1&\{001\}&\{023\}\\
+3,5&\{122\}&\{002,013\}\\
+4,6&\{003\}&\{222\}\\
+9&\{001\}&\{112\}
+\end{array}
+\]
+
+
+\section{Lower bound, sharpness and rigidity}
+Let $d=V(G)a-V(G)b$. Then $\sum d_x\phi(x)=0$ and
+\[
+ T(G)\sum_i|a_i-b_i|=\sum_x c_x|d_x|,
+ \qquad c_{u_i}=W_i,\quad c_x=0\text{ otherwise}.
+\]
+We show $\sum c_x|d_x|\le K\sum|d_x|$.
+After replacing $d$ by $-d$ if necessary, the first anchor
+coordinate is nonnegative. For each sign of the second anchor,
+choose the corresponding row of Table~\ref{tab:duals}, assigning either sign at a zero coordinate.
+The certificate inequality
+\[
+ |\operatorname{sgn}(d_x)c_x-y\cdot\phi(x)|\le K
+\]
+holds for every allowed type and for both signs at each
+unconstrained coordinate. Multiplication by $|d_x|$ and summation
+using the vanishing moments proves the result.
+\begin{table}[htbp]
+\centering\small
+\renewcommand{\arraystretch}{1.35}\begin{tabular}{rcccl}
+\toprule Cell&First anchor&Second anchor&Sign&$y$\\\midrule
+0&011&022&-&$(3,-1,0,0,3)$\\
+0&011&022&+&$(0,3,-5,8,-18)$\\
+1&233&333&-&$(\frac{-5844}{25},\frac{1911}{25},\frac{-537}{25},\frac{2884}{75},\frac{-8806}{225})$\\
+1&233&333&+&$(152,\frac{-1191}{17},\frac{329}{17},\frac{-410}{17},\frac{560}{17})$\\
+3&233&333&-&$(\frac{-342}{5},\frac{656}{25},\frac{-114}{25},\frac{284}{75},\frac{-1493}{225})$\\
+3&233&333&+&$(\frac{858}{17},\frac{-464}{17},\frac{82}{17},\frac{30}{17},\frac{43}{17})$\\
+4&023&133&-&$(319,0,-13,\frac{-1}{3},\frac{-161}{9})$\\
+4&023&133&+&$(\frac{-236}{3},-269,\frac{269}{3},\frac{284}{3},\frac{-302}{3})$\\
+9&023&133&-&$(\frac{178}{3},0,\frac{-1}{3},-6,2)$\\
+9&023&133&+&$(118,\frac{-901}{10},\frac{131}{10},\frac{166}{5},-21)$\\
+\bottomrule
+\end{tabular}
+\caption{Two robust signed moment duals for each distinct cell.}
+\label{tab:duals}
+\end{table}
+
+The nonzero equality directions are exactly scalar multiples of
+one of the following signed circuits (unlisted masses zero):
+\[
+\begin{array}{c|l}
+0&000:1,\;011:-3,\;022:3,\;033:-1\\
+1,3&003:1,\;133:-6,\;223:-9,\;233:24,\;333:-10\\
+4,9&013:1,\;023:-2,\;133:2,\;233:-1
+\end{array}
+\]
+Indeed, equality in the dual-bound sum excludes every coordinate
+where strict residual inequality holds. The union of the tight
+coordinates in each cell has moment-kernel dimension one, verified
+by exact left-inverse certificates. Each displayed circuit lies
+in this kernel and attains the ratio $K$. For actual probability
+weights, take the normalized positive and negative parts of
+$z_i=W_i d_{u_i}$; both sums are equal and nonzero. Their mixture
+difference is the indicated circuit times $T(G)$ divided by that
+common sum, as verified by exact affine-coefficient identities.
+This proves attainability and the full equality classification.
+More explicitly, let $u,v$ be the two disjointly supported probability
+coefficient vectors obtained by normalizing the positive and negative
+parts of the private readout of the circuit. Every lower-bound equality pair
+is, in either orientation, exactly
+\[
+  a=t u+c,\qquad b=t v+c,\qquad
+  0\le t\le1,\quad c_i\ge0,\quad \sum_i c_i=1-t.
+\]
+The coefficient TV equals $t$. To see necessity, injectivity of the
+private readout implies that $a-b$ is a scalar multiple of $u-v$;
+orient the pair to make that scalar nonnegative. Subtract $tu$ from $a$
+and $tv$ from $b$; the residual is the same at every coordinate and is
+nonnegative by disjointness. Its total mass is $1-t$. Sufficiency follows
+by reversing these steps. The residual is unique for each oriented pair.
+
+\section{Private-coordinate data}
+The complement and private weights specify each vertex together
+with its moment equations; they avoid the need to print large
+dense vertex tables. For the knots (cells 5 and 6) use the
+same type labels and weights as cells 3 and 4, respectively.
+The normalizers are
+\[
+\begin{array}{c|rrrrr}
+0&0&3&-5&8&-18\\
+1&0&-3&5&-8&18\\
+3,5&-2&0&2&-4&5\\
+4,6&162&-243&81&112&-118\\
+9&54&-45&9&25&-21
+\end{array}
+\]
+in the order of the five moment rows above.
+\par\noindent Cell 0: complement 000, 012, 033, 111; private types and weights: $022:4$, $011:4$.
+\par\noindent Cell 1: complement 000, 012, 033, 111; private types and weights: $001:2$, $002:14$, $333:378$, $233:242$, $133:116$, $223:152$, $123:72$, $222:90$, $003:36$, $113:38$, $122:38$, $013:14$, $112:14$, $023:2$.
+\par\noindent Cell 3: complement 001, 012, 023, 112; private types and weights: $133:21$, $233:48$, $223:28$, $123:12$, $222:14$, $122:4$, $002:6$, $333:79$, $113:7$, $003:16$, $013:6$.
+\par\noindent Cell 4: complement 001, 002, 112, 333; private types and weights: $003:162$, $013:336$, $113:268$, $012:62$, $023:672$, $123:362$, $122:100$, $223:214$, $133:618$, $222:76$, $233:228$.
+\par\noindent Cell 9: complement 002, 003, 111, 333; private types and weights: $001:18$, $112:11$, $222:24$, $122:26$, $223:40$, $113:40$, $123:59$, $233:39$, $013:39$, $133:96$, $023:96$, $012:14$.
+\par\noindent Singleton cells: the supports of the unique sharp laws are
+$\{001,012,023,111,112\}$ on $(4/15,7/15)$,
+$\{001,002,111,112,333\}$ on $(202/177,38/27)$, and
+$\{002,003,111,112,333\}$ on $(38/27,37/26)$.
+They are determined by the same five moment equations.
+\section{Reproducibility}
+An independent rational reconstruction solves the five-column
+moment equations on each $C\cup\{u_i\}$, using Gaussian elimination
+rather than the original vertex trajectory enumeration and without
+a numerical optimization oracle. It reproduces all 75 vertices
+in the ten private-coordinate cells (including three singleton
+cells), and checks 181 vertex--gap combinations for nonnegativity,
+the five moments, the private entries, and the bit and bit-pair
+marginals. The 1,656 endpoint vertex-pair comparisons and 828
+homothety identities reproduce the sharp upper constants and
+rectangles. The signed lower certificates require 372 checks
+including the two repeated knot certificates, and 17 exact
+sharpness-witness evaluations. To check the sharp support
+restriction independently, enumerate the 288 basic four-moment
+laws and restrict each active dual's zero set. The resulting gap
+ranges exclude all 11 incompatible active masks in the listed
+segments. The 21,140 pointwise inequalities and 2,114 endpoint
+comparisons for those seven profile segments use only rational
+arithmetic. These checks complement the kernel proof. The accompanying Lean 4.22.0 project, with pinned Mathlib, was
+independently replayed from its exact 477-module source closure. All
+109 final statements were kernel-checked, with no axioms beyond
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+This independent research has not been externally peer reviewed.
+\begin{thebibliography}{9}
+\bibitem{ramachandra-natarajan}
+A. Ramachandra and K. Natarajan,
+\emph{Pairwise independent correlation gap},
+Operations Research Letters 60 (2025), 107255.
+\href{https://doi.org/10.1016/j.orl.2025.107255}{doi:10.1016/j.orl.2025.107255}.
+\bibitem{ramachandra}
+A. Ramachandra, \emph{Dimension dependent correlation gap bounds under restricted independence},
+arXiv:2609.02659 (2026).
+\href{https://arxiv.org/abs/2609.02659}{arXiv}.
+\bibitem{arlotto-steele}
+A. Arlotto and J. M. Steele,
+\emph{A central limit theorem for temporally nonhomogeneous Markov chains with applications to dynamic programming},
+Mathematics of Operations Research 41(4) (2016).
+\href{https://people.duke.edu/~aa249/ArlottoSteele-DobrushinNplusMCLT-MOOR2016.pdf}{Author-hosted article}, Section 4.
+\bibitem{profile}
+M. Laval-Mullen (project lead), research with an OpenAI assistant,
+\emph{The complete stability profile toward the exceptional three-block minimum} (2026).
+\href{https://github.com/max-lavalmullen/math/tree/210f20f24e38b47d27341998772421923b429f0c/global-minimum-three-block-stability-profile}{Proof and formalization}.
+\bibitem{simplex}
+M. Laval-Mullen (project lead), research with an OpenAI assistant,
+\emph{The eleven-vertex simplex of sharp three-block minimum stability} (2026).
+\href{https://github.com/max-lavalmullen/math/tree/7d20658d15eeb36030a7136869ee0045c54a111b/eleven-vertex-sharp-minimum-simplex}{Proof and formalization}.
+\end{thebibliography}
+\end{document}
