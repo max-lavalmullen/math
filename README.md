@@ -6,6 +6,7 @@ Welcome to my collection of mathematical proofs and research notes. Each problem
 
 ### Optimal stopping and order information
 
+- **[Sharp diffuse hidden-order stopping with two sure offers](./sharp-diffuse-two-sure-mesh-limit/)** — [PDF](./sharp-diffuse-two-sure-mesh-limit/Sharp_Diffuse_Two_Sure_Mesh_Limit.pdf) · [LaTeX](./sharp-diffuse-two-sure-mesh-limit/Sharp_Diffuse_Two_Sure_Mesh_Limit.tex) · [Lean](./sharp-diffuse-two-sure-mesh-limit/Lean/)
 - **[Uniform Random-Order Retention for Affine Stages and Two Sure Stages](./uniform-affine-two-sure-retention/)** — [PDF](./uniform-affine-two-sure-retention/Uniform_Affine_Two_Sure_Retention_Bound.pdf) · [LaTeX](./uniform-affine-two-sure-retention/Uniform_Affine_Two_Sure_Retention_Bound.tex) · [Lean](./uniform-affine-two-sure-retention/Lean/)
 - **[Two-Level Sure-Offer Rigidity at the Sharp Fourth Order in Hidden Random Order](./two-level-sure-offer-rigidity/)** — [PDF](./two-level-sure-offer-rigidity/Two_Level_Sure_Offer_Rigidity.pdf) · [LaTeX](./two-level-sure-offer-rigidity/Two_Level_Sure_Offer_Rigidity.tex) · [Lean](./two-level-sure-offer-rigidity/Lean/)
 - **[Binary Population Rigidity at the Sharp Fourth Order in Hidden Random Order](./binary-population-rigidity/)** — [PDF](./binary-population-rigidity/Binary_Population_Rigidity.pdf) · [LaTeX](./binary-population-rigidity/Binary_Population_Rigidity.tex) · [Lean](./binary-population-rigidity/Lean/)

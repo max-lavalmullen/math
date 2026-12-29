@@ -1,0 +1,217 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Sharp diffuse hidden-order stopping with two sure offers}
+\author{Maximilien Laval-Mullen (project lead)\\AI-assisted research and formalization by Dot}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We consider a random-order optimal stopping model with two sure
+offers and an arbitrary finite partition of affine escaped first
+moments. In the diffuse limit the exact worst-case retention
+is $1-\lambda_*$, approximately $0.9853220483709$, with a unique
+optimizing normalized sure pair. The constant satisfies a scalar
+algebraic equation. A rational Bernstein certificate excludes
+the competing curved regime. We prove that the finite-panel
+values and ratios converge uniformly as the maximum shift tends
+to zero, independently of the partition or sure sizes. Thus the
+limiting optimum is genuinely attained as a limit of the
+finite-panel optima. The result is for this compactified subclass,
+not unrestricted random-order stopping.
+\end{abstract}
+\section{Order model and subset identity}
+A stage $t\mapsto e+t$ represents a nonnegative escaped first moment;
+it is a limit, not a literal finite-valued offer: an offer $e/p$ with
+probability $p$ and zero otherwise has stop-loss stage
+$t+ (e-pt)_+$, which tends to $t+e$ uniformly on bounded
+nonnegative continuation intervals. Each fixed finite compactified
+panel can thus be approximated by ordinary independent offers;
+the quantitative finite-law comparison is established in \cite{Affine}.
+A sure offer $u$ acts as $t\mapsto\max(u,t)$. We compare the dynamic
+value when labels are revealed as they arrive with the averaged
+value when the complete order is known beforehand. The order is
+uniform over all permutations of the labels. This distinguishes
+the order-aware and order-unaware variants discussed in
+\cite{Bubna,Giambartolomei}, but our denominator is the random
+order-aware stopping value, not the offline prophet maximum. For two sure-stage stop-loss maps $F,G$ and $k$ affine stages
+$a_i+t$, put $s=\sum_i a_i$ and for a subset $T$ of affine stages
+write $s_T=\sum_{i\in T}a_i$.
+If only $G$ and $T$ remain, the hidden and revealed values agree
+after averaging: affine stages commute and contribute their
+shift before or after $G$. The revealed continuation $V_G(T)$ takes
+values $s_T-s_U+G(s_U)$ with probabilities
+\[
+ \Pr(U)=\frac{|U|!(|T|-|U|)!}{(|T|+1)!},\quad U\subseteq T .
+\]
+Here $U$ is the set after $G$. Conditional on $F$ being the first
+nonaffine stage and $T$ remaining, the preceding affine stages
+contribute $s-s_T$, and this event has probability
+$w_T=(k-|T|)!(|T|+1)!/(k+2)!$. The expected preceding
+shift is $s/3$ by the three-label order probability. Consequently
+\begin{align*}
+ H &=s/3+\sum_T w_T\bigl(F(\mathbb E V_G(T))+G(\mathbb E V_F(T))\bigr),\\
+ R &=s/3+\sum_T w_T\bigl(\mathbb E F(V_G(T))+\mathbb E G(V_F(T))\bigr).
+\end{align*}
+These identities are valid even when some shifts are zero.
+For total shift $s>0$, write $\varepsilon=\max_i a_i$.
+The diffuse limit is in fact independent of the mesh of the
+partition. Give every label an independent uniform priority.
+Let $P$ be the earlier of the two nonaffine priorities.
+The remaining affine set $T$, conditional on $P$, has total
+shift of mean $s(1-P)$ and variance
+$P(1-P)\sum_i a_i^2\le s\varepsilon/4$.
+Conditional on $P,T$, the later nonaffine priority and all remaining
+affine priorities are independent uniform on $[P,1]$. Thus if
+$x\sim\mathrm{Unif}[0,1]$ is the fraction of that remaining
+priority interval after the later nonaffine stage, the total
+shift after it has conditional mean $xs_T$ and variance at most
+$s_T\varepsilon/4$.
+For the sure stage $G(t)=\max(v,t)$, the map
+$t\mapsto r-t+G(t)$ is 1-Lipschitz on $[0,r]$, and
+$r\mapsto r(1-x)+G(rx)$ is 1-Lipschitz.
+By the variance bound (equivalently the quadratic Young inequality
+proved in the Lean source), replacing the random after-shift by $xs_T$,
+and then $s_T$ by $s(1-P)$, changes either expected outer-stage
+value by at most $\sqrt{s\varepsilon}$ in total.
+The preceding expected shift is unchanged at $s/3$.
+Consequently both $H$ and $R$ differ from their mesh-independent
+diffuse values by at most $\sqrt{s\varepsilon}$, uniformly in the two sure values. For sure stages both values are at least $s$ (replace
+both nonaffine stages by the identity); hence the retention
+ratios differ by at most $2\sqrt{\varepsilon/s}$.
+
+Normalize $s=1$ by homogeneity. Since $P$ has density $2(1-P)$
+and either nonaffine stage is first with probability $1/2$,
+we obtain the diffuse values
+\[
+ H_\infty=\frac13+\int_0^1 r\{F(\overline V_G(r))+G(\overline V_F(r))\}\,dr,
+\]
+where $V_G(r)=r-t+G(t)$ for uniform $t\in[0,r]$ and $\overline V_G$
+is its mean. Replace each outer stage of the mean by the mean
+of the outer stage to obtain $R_\infty$.
+
+\section{Reduction to a planar optimization}
+Let $F(t)=\max(u,t)$ and $G(t)=\max(v,t)$ with $0\le u\le v$.
+The $F$-first Jensen deficit vanishes because $V_G(r)\ge v$.
+Write $d=v-u$, and $m_u(r)=\mathbb E V_F(r)$:
+\[
+ m_u(r)=\begin{cases}u+r/2&r\le u,\\
+ r+u^2/(2r)&r\ge u.\end{cases}
+\]
+For $r\ge v$ the second Jensen deficit also vanishes. For
+$r<v$, the contribution to $r\,\mathbb E(V_F(r)-v)_+$
+is $(r-d)_+^2/2$. Therefore, with $L=\min(v,1)$,
+\[
+ D=R_\infty-H_\infty=\frac{(L-d)_+^3}{6}
+  -\int_0^L r(m_u(r)-v)_+\,dr.
+\]
+Direct integration for $v\le1$ gives
+$R_\infty=1+v^2/2+u^3/6+u^2(1-v)/2$.
+Holding $\beta=u/v$ fixed, $D$ scales as $v^3$,
+while $R_\infty(u,v)/v^3\ge R_\infty(u/v,1)$, strictly if $v<1$.
+The case $v=0$ has zero loss. It suffices to take $v\ge1$. For $v\ge1$ with $u\ge1$,
+$D$ depends only on $d$ and
+$R_\infty=1/2+v+(1-d)_+^3/6$; reducing $u$ to 1
+at fixed $d$ can only increase the loss ratio. If $d\ge1$, the loss
+vanishes. It remains to take $0\le u\le1\le v$ and $d<1$.
+\section{Sharp constant}
+\begin{theorem}
+Let $\lambda_*$ be the unique root in $(1467/100000,1468/100000)$
+of
+\[
+ 4\lambda\sqrt{2\lambda}+(1-\lambda)b(\lambda)^2
+    -2\lambda b(\lambda)-10\lambda=0,
+ \quad b(\lambda)=\frac{1-\lambda+\sqrt{1-7\lambda+2\lambda^2}}{5-\lambda}.
+\]
+The worst-case diffuse retention is $1-\lambda_*$.
+With $u\le v$, the optimizing normalized sure offers are uniquely
+$u=1-\sqrt{2\lambda_*}$ and $v=u+b(\lambda_*)$.
+\end{theorem}
+First suppose $d\le u/2$. The positive part of $m_u(r)-v$ starts
+at $r=2d$. Setting $x=1-u$, elementary integration yields
+\[
+ \frac{D}{R_\infty}
+ =\frac{3d^2-5d^3-x^3}{10-6x+3d+3d^2-d^3},
+ \qquad 0\le x\le d,\quad 2d+x\le1.
+\]
+Subtracting $\lambda$ times the denominator from the numerator gives
+\[
+ (-x^3+6\lambda x)+(-(5-\lambda)d^3+3(1-\lambda)d^2-3\lambda d)-10\lambda .
+\]
+For $\lambda$ in the stated interval, these separated terms have
+unique global maximizers on $[0,1]$ and $[0,1/2]$, respectively,
+$x=\sqrt{2\lambda}$ and $d=b(\lambda)$. The second term has
+a local minimum at the smaller quadratic root, and its maximum is
+not at zero since its value at $3/8$ is positive. Both critical points
+are strictly feasible: rational enclosures give $0.17128<x<0.17135$,
+$0.38769<d<0.38771$. Substituting the critical points gives precisely
+the equation in the theorem.
+The maximum of numerator minus $\lambda$ denominator decreases
+strictly with $\lambda$, since the denominator is positive
+on the compact feasible triangle. At the lower bracket the
+rational point $(171/1000,388/1000)$ gives a positive value;
+at the upper bracket the exact square-root interval arithmetic
+in the accompanying certificate gives a negative value.
+This proves the assertion and uniqueness within this regime.
+\section{Excluding the other regime}
+If $d\ge u/2$ and $m_u(1)\le v$, then
+$d\ge 1-u+u^2/2\ge1/2$. Thus
+$D/R_\infty\le (1/48)/(3/2+1/48)=1/73<1467/100000$.
+Otherwise the positive-part threshold is
+$t=(v+\sqrt{v^2-2u^2})/2\in[u,1]$ and
+\[
+ D=\frac{(1-d)^3}{6}
+  -\left(\frac{1-t^3}{3}-\frac{v(1-t^2)}2+
+                    \frac{u^2(1-t)}2\right).
+\]
+Set $z=u/t\in[0,1]$, so $v=t(1+z^2/2)$.
+The constraint $v\ge1$ permits
+$t=(1+wz^2/2)/(1+z^2/2)$ for $w\in[0,1]$
+(the case $z=0$ is immediate).
+The polynomial
+\[
+ P(z,w)=6\left(\tfrac{1467}{100000}R_\infty-D\right)(1+z^2/2)^3
+\]
+has bidegree $(12,3)$ and 23 nonzero monomials.
+Its Bernstein form on seven dyadic rectangles covering the unit
+square has all 364 coefficients strictly positive; the smallest
+coefficient is $1672293/819200000$. Exact rational data, binary
+partition, and a separate direct polynomial expansion audit
+accompany the proof. Therefore this regime has loss ratio strictly
+less than $1467/100000$, completing the optimization.
+Numerical evaluation gives $1-\lambda_*\approx0.9853220483709$;
+the rigorous characterization is the scalar equation and its unique
+root in the stated rational interval.
+\section{Relation to finite-stage minima}
+For every normalized finite affine panel of maximum shift $\varepsilon$,
+every pair of nonnegative sure offers has retention at least
+$1-\lambda_*-2\sqrt{\varepsilon}$. Conversely the fixed diffuse
+optimizing pair gives a finite-panel retention at most
+$1-\lambda_*+2\sqrt{\varepsilon}$. These two bounds imply that the
+infimum over sure sizes, for every sequence of affine partitions
+of total shift $s>0$ and vanishing normalized mesh $\varepsilon/s$,
+converges to $1-\lambda_*$.
+In particular this holds for equal shifts $1/k$, with uniform
+retention error at most $2/\sqrt{k}$.
+
+\section{Verification and scope}
+The accompanying Lean 4.22.0 project has been independently replayed
+from all 44 exact source modules, including 13 named final statements,
+using only the standard axioms of classical Lean mathematics.
+The formal statement uses the recursive hidden and revealed stopping
+values, and includes the scaled finite-panel error bound, the
+diffuse optimizer and attainment, scalar equation and uniqueness.
+An independent rational audit also encloses the numerical retention
+between $0.98532204837089$ and $0.98532204837091$.
+The result determines the diffuse limit for this subclass; it does
+not assert a sharp finite-cardinality constant or solve unrestricted
+four-offer stopping.
+
+\begin{thebibliography}{9}
+\bibitem{Bubna} A. Bubna and A. Chiplunkar, Prophet Inequality: Order selection beats random order, EC (2023), \href{https://doi.org/10.1145/3580507.3597687}{DOI}.
+\bibitem{Giambartolomei} G. Giambartolomei, F. Mallmann-Trenn and R. Saona, Prophet Inequalities: Separating Random Order from Order Selection, \href{https://arxiv.org/abs/2304.04024}{arXiv:2304.04024}.
+\bibitem{Affine} M. Laval-Mullen (project lead), A Uniform Random-Order Retention Bound for Arbitrarily Many Affine Stages and Two Sure Stages (2026), \href{https://github.com/max-lavalmullen/math/tree/main/uniform-affine-two-sure-retention}{paper and Lean proof}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,15 @@
+Lean 4.22.0 / Mathlib pinned manifest. Exact public source dependency closure: 44 kernel-checked modules (21 new canonical sources); 194 named axiom reports, within propext, Classical.choice, Quot.sound. All 13 final statements verified. Independent source replay; unchanged dependency receipts from prior fresh exact build reused, all new modules freshly kernel-checked.
+
+'MathProofs.DiffuseTwoSure.objective_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.DiffuseTwoSure.scalar_root_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.DiffuseTwoSure.finiteRetention_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.DiffuseTwoSure.actual_normalized_mesh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.DiffuseTwoSure.actual_scaled_mesh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.DiffuseTwoSure.actual_diffuse_mesh_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.DiffuseTwoSure.diffuse_exact_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.DiffuseTwoSure.root_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.DiffuseTwoSure.actual_hidden_mesh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.DiffuseTwoSure.actual_revealed_mesh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.DiffuseTwoSure.actual_ratio_mesh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.DiffuseTwoSure.mesh_panel_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.DiffuseTwoSure.mesh_panel_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
