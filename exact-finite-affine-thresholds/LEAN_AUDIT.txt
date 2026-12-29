@@ -1,0 +1,14 @@
+Lean 4.22.0 / Mathlib pinned manifest. Exact public source dependency closure: 70 kernel-checked modules (9 new canonical sources); 285 named axiom reports, within propext, Classical.choice, Quot.sound. All 12 final statements verified. Independent source replay; unchanged dependency receipts from prior fresh exact build reused, all new modules freshly kernel-checked.
+
+'MathProofs.TwoSureAffineEnvelope.grid_lower_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.TwoSureAffineEnvelope.grid_gap_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.TwoSureAffineEnvelope.lower_neighbor_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.TwoSureAffineEnvelope.gap_neighbor_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.TwoSureAffineEnvelope.gap_step_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.TwoSureAffineEnvelope.grid_rectangle_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.DiffuseTwoSure.grid_objective_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.DiffuseTwoSure.actual_grid_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.DiffuseTwoSure.exact_grid_threshold_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.DiffuseTwoSure.actual_grid_maximizers_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.DiffuseTwoSure.actual_grid_maximizers_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.DiffuseTwoSure.grid_signed_root' depends on axioms: [propext, Classical.choice, Quot.sound]

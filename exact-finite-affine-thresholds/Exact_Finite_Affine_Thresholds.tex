@@ -1,0 +1,184 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Exact finite optimizer thresholds for equal affine stopping stages}
+\author{Maximilien Laval-Mullen (project lead)\\AI-assisted research and formalization by Dot}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For uniformly random-order optimal stopping with $k$ equal affine
+escaped-moment stages and two sure offers, we characterize the
+worst retention by two discrete threshold tests. For all
+sufficiently large $k$, an exact maximizing pair is found on the
+lattice with integer lower sure value and half-integer gap. Within
+the critical rectangle the tests are necessary and sufficient.
+A signed objective on the full rectangle, including infeasible
+pairs, has its unique zero at the global loss. All globally
+maximizing lattice points differ by at most one step along
+each coordinate. These are finite, exact characterizations,
+not merely an asymptotic expansion.
+\end{abstract}
+\section{Model and exact thresholds}
+Consider $k$ affine stages $t\mapsto t+1$ and sure stages
+$t\mapsto\max(t,U)$ and $t\mapsto\max(t,V)$, with $0\le U\le V$.
+The affine stage is a compactified escaped-moment limit;
+it is not a literal finite-valued offer. With uniform random
+permutation of labels, let $H_k$ and $R_k$ denote the optimal
+hidden-order and average revealed-order values. Unlike the
+usual prophet inequality \cite{G,BC}, the denominator is not the
+offline maximum. Set the loss $L_k(U,V)=1-H_k(U,V)/R_k(U,V)$.
+
+Write $C_k=(k+1)(k+2)$, $D=V-U$ and define
+\[
+ A_k(t)=\sum_{m=0}^{k}\sum_{j=0}^{m}(j-t)_+,\qquad
+ B_k(t)=\sum_{m=0}^{k}(m+1)(m/2-t)_+.
+\]
+From the exact identities in \cite{First},
+on $U,D\ge0$, $U+D\ge k$ and $D\le U/2$,
+\[
+ L_k(U,U+D)=\frac{A_k(D)-B_k(D)-A_k(U)}
+ {C_k(k/2+U+D)+A_k(D)}.
+\]
+Let $T(n)=n(n+1)/2$, $j_0=\lceil3k/4\rceil$, and for
+$0\le q\le k$ put
+\[
+ s_k(q,r)=\frac12\left[
+ (1/2-r)C_k-\frac{(q+1)(q+2)}2
+ -(1-r)T(k-\lfloor q/2\rfloor)\right].
+\]
+Denote the global maximum loss by $r_k^*$.
+\begin{theorem}
+For every sufficiently large $k$ there exists a globally
+maximizing pair $U=p$, $V=p+q/2$ with
+$0<p<k$ and $j_0<q<k$. A feasible grid pair in that rectangle
+is globally maximizing if and only if, with $r=L_k(p,p+q/2)$,
+\[
+ T(k-p)\le rC_k\le T(k-p+1),\qquad
+ s_k(q,r)\le0\le s_k(q-1,r).
+\tag{1}
+\]
+Any two globally maximizing grid pairs have lower coordinates
+at distance at most one and gap indices at distance at most one.
+In particular there are at most four globally maximizing grid
+pairs.
+\end{theorem}
+The theorem is for the affine subclass. It does not assert
+a solution of general finite-valued random-order optimal
+stopping, or uniqueness among arbitrary real sure pairs.
+
+\section{The separable signed objective}
+For any real $r$ let
+\[
+ J_r(U,D)=(1-r)A_k(D)-B_k(D)-A_k(U)
+                -rC_k(k/2+U+D).
+\]
+It equals the strictly positive denominator of $L_k$ times
+$L_k-r$ at a feasible pair in the main regime. More importantly
+it separates into a function of $U$ and a function of $D$,
+even when evaluated outside the main feasible triangle.
+
+For $p\in\{0,\ldots,k\}$ the exact lower-coordinate increment is
+\[
+ J_r(p+1,D)-J_r(p,D)=T(k-p)-rC_k .
+\]
+Indeed the increment of $A_k$ is $-T(k-p)$. For the gap coordinate
+the exact increment of $A_k$ is
+$-T(k-\lfloor q/2\rfloor)/2$ and that of $B_k$ is
+$-[C_k-(q+1)(q+2)]/4$. Therefore
+\[
+ J_r(U,(q+1)/2)-J_r(U,q/2)=s_k(q,r).
+\]
+The identities follow by summing integer positive parts
+on each interval of length $1$ or $1/2$, including their endpoints.
+The lower increment is strictly decreasing when $p<k$. The gap
+increment is strictly decreasing for $j_0\le q<k$ and $0\le r\le1$:
+if the floor does not change, the difference from the quadratic
+term is strictly negative; otherwise the doubled increment
+difference equals
+$-(q+2)+(1-r)(k-\lfloor q/2\rfloor)$, which is strictly negative
+since $3k\le4q$. Consequently the two-neighbor conditions
+are sufficient to maximize each separate coordinate over its
+integer interval, by telescoping the signs of the increments.
+They are necessary at any interior maximizing grid point whose
+neighbors are feasible.
+
+\section{Global localization and ties}
+The sharp first-order theorem \cite{First} gives an attained
+global maximum on the integer/half-integer lattice, and uniform
+localization to the unique normalized diffuse optimizer.
+Write $x=1-U/k$ and $d=D/k$. The critical parameters satisfy
+$0.170\le X\le0.172$, $0.387\le B\le0.389$.
+For large $k$, every grid maximizer has
+$|x-X|,|d-B|<0.01$. Hence
+$0.818\le p/k\le0.840$ and $0.754\le q/k\le0.798$.
+For $k\ge1000$ these imply the strict rectangle bounds and
+feasibility of all four coordinate neighbors:
+$U,D\ge0$, $U+D\ge k$, $D\le U/2$ remain true when $p$ changes by
+one or $q$ changes by one. Thus at a true global maximizing
+grid point equation (1) holds for $r=r_k^*$.
+Since the objective is separable and its increments are decreasing,
+the same point maximizes $J_{r_k^*}$ on the full critical rectangle,
+where its value is zero.
+
+Conversely, suppose a feasible interior grid point satisfies
+(1) for its own loss $r$. It maximizes $J_r$ on that rectangle
+with value zero. The true maximizing grid pair lies in the same
+rectangle and is feasible; its signed objective is nonpositive.
+The positive denominator then implies $r_k^*\le r$, so $r=r_k^*$.
+Finally, at a fixed $r$ two distinct lower thresholds cannot be
+separated by two or more indices: strict monotonicity of
+$T(k-p)$ contradicts the overlapping threshold inequalities.
+The same argument uses the strict decrease of $s_k(q,r)$
+for the gap. The maximizing lattice points therefore fit
+inside a product of two consecutive indices in each coordinate.
+
+\section{Unique zero of the rectangular objective}
+\begin{theorem}
+For all sufficiently large $k$, let
+\[
+ \Psi_k(r)=\max_{0\le p\le k, j_0\le q\le k}
+   J_r(p,q/2),
+\]
+where the indices are integers. Then
+$\Psi_k(r)>0$ if and only if $r<r_k^*$, and
+$\Psi_k(r)\ge0$ if and only if $r\le r_k^*$.
+In particular its unique zero is $r_k^*$.
+\end{theorem}
+Although this rectangle includes points outside the feasible
+main triangle, their signed objectives at $r_k^*$ are
+nonpositive by the preceding argument. For every point
+in the rectangle the signed objective changes by
+\[
+ J_r-J_s=(s-r)\left(C_k(k/2+U+D)+A_k(D)\right),
+\]
+with strictly positive multiplier. Thus for $r>r_k^*$ every
+rectangular value is strictly negative, while for $r<r_k^*$
+the actual maximizing pair gives a strictly positive value.
+The zero statement follows. The characterization permits
+the objective at any fixed $r\in[0,1]$ to be evaluated by
+two independent discrete threshold searches, rather than
+by a two-dimensional search of all grid pairs.
+
+\section{Verification}
+The exact cardinality sums, increment identities, necessary
+and sufficient two-neighbor conditions, strict step decrease,
+global threshold equivalence, pairwise and cardinality
+classification, and signed-root characterization are formalized
+in the accompanying Lean 4 project. The result is AI-assisted
+independent mathematical research, not externally peer reviewed.
+
+\begin{thebibliography}{9}
+\bibitem{BC} A. Bubna and A. Chiplunkar, Prophet Inequality:
+Order selection beats random order, EC (2023),
+\href{https://doi.org/10.1145/3580507.3597687}{DOI}.
+\bibitem{G} G. Giambartolomei, F. Mallmann-Trenn and R. Saona,
+Prophet Inequalities: Separating Random Order from Order Selection,
+\href{https://arxiv.org/abs/2304.04024}{arXiv:2304.04024}.
+\bibitem{First} M. Laval-Mullen (project lead), Sharp first-order finite-size
+correction for equal affine stopping stages (2026),
+\href{https://github.com/max-lavalmullen/math/tree/main/sharp-finite-equal-affine-asymptotics}{paper and Lean proof}.
+\end{thebibliography}
+\end{document}

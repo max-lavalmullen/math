@@ -1,0 +1,15 @@
+import MathProofs.CorrelationGapDiffuseSureGridOptimalCard
+import MathProofs.CorrelationGapDiffuseSureEqualGridRoot
+
+#print axioms MathProofs.TwoSureAffineEnvelope.grid_lower_increment
+#print axioms MathProofs.TwoSureAffineEnvelope.grid_gap_increment
+#print axioms MathProofs.TwoSureAffineEnvelope.lower_neighbor_threshold
+#print axioms MathProofs.TwoSureAffineEnvelope.gap_neighbor_threshold
+#print axioms MathProofs.TwoSureAffineEnvelope.gap_step_strict
+#print axioms MathProofs.TwoSureAffineEnvelope.grid_rectangle_max
+#print axioms MathProofs.DiffuseTwoSure.grid_objective_identity
+#print axioms MathProofs.DiffuseTwoSure.actual_grid_threshold
+#print axioms MathProofs.DiffuseTwoSure.exact_grid_threshold_equivalence
+#print axioms MathProofs.DiffuseTwoSure.actual_grid_maximizers_close
+#print axioms MathProofs.DiffuseTwoSure.actual_grid_maximizers_card
+#print axioms MathProofs.DiffuseTwoSure.grid_signed_root
