@@ -1,0 +1,134 @@
+Lean 4.22.0 / Mathlib pinned manifest. Exact public source dependency closure: 536 kernel-checked modules (119 new canonical sources); 887 named axiom reports, within propext, Classical.choice, Quot.sound. All 44 final statements verified. Independent source replay; unchanged dependency receipts from prior fresh exact build reused, all new modules freshly kernel-checked.
+
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.UniformFloorCertificate.AllCells.piece_cover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.UniformFloorCertificate.AllCells.sharp_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.UniformFloorCertificate.AllCells.radius_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.UniformFloorCertificate.AllCells.radius_global' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.UniformFloorCertificate.AllCells.actual_center' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.UniformFloorCertificate.AllCells.FirstFace.recover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.UniformFloorCertificate.AllCells.FirstFace.optimal_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.UniformFloorCertificate.AllCells.FirstFace.injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.UniformFloorCertificate.AllCells.FirstFace.segment_positive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.UniformFloorCertificate.AllCells.FirstFace.actual_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.UniformFloorCertificate.AllCells.FirstFace.realize_every' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.UniformFloorCertificate.Endpoints.all_actual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.UniformFloorCertificate.Endpoints.radius_max' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.UniformFloorCertificate.Endpoints.radius_eq_max' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.UniformFloorCertificate.Global.best_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.UniformFloorCertificate.Global.branch_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.UniformFloorCertificate.Global.branch_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.UniformFloorCertificate.Global.endpoint_max' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.UniformFloorCertificate.Global.left_at_knot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.UniformFloorCertificate.Global.right_at_knot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.UniformFloorCertificate.Global.every_jump' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.UniformFloorCertificate.Global.interior_strict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.UniformFloorCertificate.Global.end_max_actual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.UniformFloorCertificate.Endpoints.E0.support_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.UniformFloorCertificate.Endpoints.E0.sufficient0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.UniformFloorCertificate.Endpoints.E1.support_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.UniformFloorCertificate.Endpoints.E1.sufficient1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.UniformFloorCertificate.Endpoints.E2.support_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.UniformFloorCertificate.Endpoints.E2.sufficient2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.UniformFloorCertificate.Endpoints.E2.sufficient3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.UniformFloorCertificate.Endpoints.E3.support_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.UniformFloorCertificate.Endpoints.E3.sufficient4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.UniformFloorCertificate.Endpoints.E4.support_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.UniformFloorCertificate.Endpoints.E4.sufficient5' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.UniformFloorCertificate.Endpoints.E5.support_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.UniformFloorCertificate.Endpoints.E5.sufficient6' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.UniformFloorCertificate.Endpoints.E6.support_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.UniformFloorCertificate.Endpoints.E6.sufficient7' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.UniformFloorCertificate.Endpoints.E7.support_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.UniformFloorCertificate.Endpoints.E7.sufficient8' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.UniformFloorCertificate.Endpoints.E8.support_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.UniformFloorCertificate.Endpoints.E8.sufficient9' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.UniformFloorCertificate.Endpoints.E9.support_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.CorrelationGapBlockGridReduction.ThreeMinimumTV.Global.DiameterGrid.UniformFloorCertificate.Endpoints.E9.sufficient10' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

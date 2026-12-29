@@ -1,0 +1,210 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Uniform interior centers of all three-block minimum-stability cells}
+\author{Maximilien Laval-Mullen (project lead)\\AI-assisted research and formalization by Dot}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We solve the maximin coordinate problem on each of the nine open moment
+faces of the sharp three-bit, three-block minimum-coverage stability
+profile. The exact uniform interior radius has sixteen affine pieces.
+The maximizing sorted-count law is unique except on the first small-gap
+subinterval, where the complete optimal set is an explicit segment.
+The largest radius over these cell-specific supports is $1/7$ at
+scaled gap $8/21$. We distinguish endpoint continuations from actual
+endpoint fibers. On the ten actual endpoint gaps there are eleven
+maximal support families, each with a unique center; the largest
+branchwise radius over the closed domain is $1/4$ at $G=1/6$.
+\end{abstract}
+\section{Setting and relation to earlier work}
+The pairwise-independent correlation gap was introduced by Ramachandra
+and Natarajan \cite{RN}; Ramachandra's subsequent work \cite{R}
+establishes sharp four-dimensional and asymptotic worst-case bounds.
+Here we study a different, fixed nine-bit coverage model and the geometry
+of its extremal count laws, rather than a universal correlation-gap bound.
+There are three blocks of three pairwise-independent Bernoulli bits
+with all marginal probabilities $1/3$. For sorted block counts
+$(a,b,c)$, the four moment constraints are
+$\mathbb E(1,a+b+c,a^2+b^2+c^2,ab+ac+bc)=(1,3,5,3)$.
+Conversely, those moment constraints on a nonnegative law suffice:
+uniformly permute the counts and select uniform subsets of the stated
+sizes. The coverage function on occupied block counts is
+$F(a,b,c)=1-(1-a/3)(1-b/3)(1-c/3)$. Expanding and applying
+the four moments gives $\mathbb E F=2/3+\mathbb E(abc)/27$, with
+minimum $55/81$. The minimizing segment on types
+$000,011,022,033,111$ has masses
+$(1/6-u,3u,1/2-3u,u,1/3)$ for $0\le u\le1/6$.
+At scaled excess $G=\mathbb E(abc)-1/3$, call a law sharp if its
+total-variation distance to this segment is largest possible at that
+excess. The complete nine-piece stability profile and its exact moment
+supports were derived in the companion research \cite{profile}.
+We determine the maximum uniform positive mass on those support families.
+
+\section{Moment coordinates and statement}
+Index $0\le a\le b\le c\le3$ lexicographically by $i=0,\ldots,19$.
+Let $\phi_i=(1,a+b+c,a^2+b^2+c^2,ab+ac+bc,abc)$ with target
+$m(G)=(1,3,5,3,1/3+G)$, where $\Delta=\mathbb E F-55/81$ and $G=27\Delta$.
+On each of the nine open stability cells the sharp sorted law is
+exactly a nonnegative vector supported on the cell's specified maximal
+support $S$ and satisfying $\sum_i p_i\phi_i=m(G)$.
+For clarity, the following lists give the actual support indices of
+the nine open cells in lexicographic order (indexing starts at zero).
+\begin{center}\small
+\begin{tabular}{cl}\toprule Cell & Maximal support $S$ \\ \midrule
+1 & $0,4,5,7,9,10$ \\
+2 & $0,1,2,3,5,6,8,9,10,11,12,13,14,15,16,17,18,19$ \\
+3 & $0,1,4,5,7,8,9,10$ \\
+4 & $1,2,3,5,6,8,10,11,12,13,14,15,16,17,18,19$ \\
+5 & $1,5,8,10,11$ \\
+6 & $1,2,3,5,6,8,11,12,13,14,15,16,17,18,19$ \\
+7 & $1,2,10,11,19$ \\
+8 & $2,3,10,11,19$ \\
+9 & $1,2,3,5,6,8,10,11,12,13,14,15,16,17,18,19$ \\
+\bottomrule\end{tabular}\end{center}
+Its uniform interior radius is
+\[
+ R_S(G)=\max_{p\text{ feasible}}\min_{i\in S}p_i .
+\]
+At a cell endpoint the formula denotes the continuation within that
+cell's support, not the radius of a different endpoint support.
+
+\begin{theorem}
+The exact radius and the size of the tight residual support are listed
+below. Every open cell has strictly positive radius. All maximizers
+are unique except for the first piece, whose explicit maximizing
+segment is given in Section 4 (it collapses at the first interior knot).
+\end{theorem}
+\begin{center}
+\renewcommand{\arraystretch}{1.35}\begin{tabular}{cllc}
+\toprule Cell & Closed continuation & $R_S(G)$ & Tight size \\
+\midrule
+1 & $[0,\frac{1}{33}]$ & $3G$ & 5 \\
+1 & $[\frac{1}{33},\frac{1}{15}]$ & $\frac{1}{4}G+\frac{1}{12}$ & 4 \\
+1 & $[\frac{1}{15},\frac{1}{9}]$ & $-\frac{9}{4}G+\frac{1}{4}$ & 4 \\
+2 & $[\frac{1}{9},\frac{1}{8}]$ & $\frac{9}{604}G-\frac{1}{604}$ & 4 \\
+3 & $[\frac{1}{8},\frac{1}{6}]$ & $-G+\frac{1}{6}$ & 4 \\
+4 & $[\frac{1}{6},\frac{4}{15}]$ & $\frac{2}{127}G-\frac{1}{381}$ & 4 \\
+5 & $[\frac{4}{15},\frac{8}{21}]$ & $\frac{2}{3}G-\frac{1}{9}$ & 4 \\
+5 & $[\frac{8}{21},\frac{7}{15}]$ & $-\frac{5}{3}G+\frac{7}{9}$ & 4 \\
+6 & $[\frac{7}{15},\frac{370}{483}]$ & $\frac{5}{241}G-\frac{7}{723}$ & 4 \\
+6 & $[\frac{370}{483},\frac{695}{678}]$ & $-\frac{1}{145}G+\frac{1}{87}$ & 4 \\
+6 & $[\frac{695}{678},\frac{202}{177}]$ & $-\frac{59}{1549}G+\frac{202}{4647}$ & 4 \\
+7 & $[\frac{202}{177},\frac{191}{165}]$ & $\frac{59}{53}G-\frac{202}{159}$ & 4 \\
+7 & $[\frac{191}{165},\frac{125}{93}]$ & $\frac{4}{53}G-\frac{11}{159}$ & 4 \\
+7 & $[\frac{125}{93},\frac{38}{27}]$ & $-\frac{27}{53}G+\frac{38}{53}$ & 4 \\
+8 & $[\frac{38}{27},\frac{37}{26}]$ & $\frac{9}{11}G-\frac{38}{33}$ & 4 \\
+9 & $[\frac{37}{26},\frac{32}{21}]$ & $-\frac{21}{502}G+\frac{16}{251}$ & 4 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\section{Proof by exact dual certificates}
+Write $p_i=r+z_i$ on $S$, with $z_i\ge0$. The additional moment
+column is $K_S=\sum_{i\in S}\phi_i$. For each of the sixteen pieces
+the accompanying exact certificate supplies a rational dual vector
+$y$ with $y\cdot K_S=1$, $y\cdot\phi_i\ge0$ for every $i\in S$,
+and an affine candidate $p^*(G)$. It follows that
+\[
+ y\cdot m(G)=r+\sum_{i\in S}z_i(y\cdot\phi_i)\ge r.
+\]
+The affine candidate satisfies the five moments, vanishes off $S$, and
+has every supported coordinate at least $y\cdot m(G)$. These
+inequalities hold on its closed subinterval because they hold at both
+endpoints. Thus the dual value is the exact radius.
+When the lower bound is attained, all residuals vanish off the tight
+dual set $U=\{i\in S:y\cdot\phi_i=0\}$. On fifteen of the pieces
+$U$ has four independent columns. The residual is therefore unique,
+even at junctions. The certificates provide a rational left inverse
+for each independent set. No LP solver or floating point calculation
+is used by the final proof. The sixteen witnesses and all dual vectors
+are recorded in the accompanying exact data and Lean sources.
+\section{The exceptional small-gap interval}
+For $0\le G\le1/33$ the cell support is
+$\{0,4,5,7,9,10\}$. Every feasible moment law in that support has
+the form
+\[
+(p_0,p_4,p_5,p_7,p_9,p_{10})=
+(G/2-t+1/6,\ 3(t-G),\ 3G,\ 1/2-3G/2-3t,\ t,\ G+1/3).
+\]
+This follows by fixing $p_9=t$ and solving the five independent
+remaining columns. In this piece the optimal floor is $3G$.
+Requiring each listed coordinate to be at least $3G$ reduces exactly
+to
+\[
+3G\le t\le 1/6-5G/2.
+\]
+The map is injective by reading $p_9$. For $0<G<1/33$ this interval
+has positive length $1/6-11G/2$; at $G=1/33$ it collapses.
+Every point is realized by a pairwise-independent bit law on the
+open cell. This is the only nonunique interior center.
+\section{Global maximum and interpretation}
+Each affine piece is bounded by the larger of its endpoint values.
+Comparison of the rational endpoints shows that the unique gap where
+the radius reaches $1/7$ is $G=8/21$, in the five-type cell
+$4/15<G<7/15$. The radii are normalized coordinate floors on each
+cell's own maximal support. In particular a support change can
+produce different one-sided limits even when the underlying stability
+profile is continuous. No equality is asserted between these
+different support-specific endpoint problems.
+
+\section{Actual endpoints and branchwise radius}
+At a knot of the stability profile we now use the actual maximal
+feasible support, not a closed continuation of the adjacent open cell.
+At $G=1/8$ the sharp set has two maximal support families. We compute
+the radius separately on each, and define the endpoint value to be
+the larger of their two radii. In particular we do not optimize over
+arbitrary smaller supports of individual probability vectors.
+The endpoint support sets, in the same zero-based ordering as above,
+are recorded explicitly with the unique optimizer and dual vector in
+the accompanying endpoint certificate data.
+
+\begin{theorem}
+The actual endpoint radii and the one-sided limits of the open-cell
+radius are as follows. Every endpoint support family has a unique
+maximizer. The two families at $G=1/8$ have radii $1/24$ and $1/4832$,
+respectively. The branchwise maximum radius on the whole closed
+gap domain is $1/4$, uniquely at $G=1/6$.
+\end{theorem}
+\begin{center}
+\begin{tabular}{cccc}
+\toprule $G$ & Left limit & Actual endpoint & Right limit \\
+\midrule
+$0$ & -- & $1/12$ & $0$ \\
+$1/9$ & $0$ & $1/9$ & $0$ \\
+$1/8$ & $1/4832$ & $1/24$ & $1/24$ \\
+$1/6$ & $0$ & $1/4$ & $0$ \\
+$4/15$ & $1/635$ & $1/635$ & $1/15$ \\
+$7/15$ & $0$ & $1/10$ & $0$ \\
+$202/177$ & $0$ & $1/59$ & $0$ \\
+$38/27$ & $0$ & $1/27$ & $0$ \\
+$37/26$ & $1/78$ & $55/13052$ & $55/13052$ \\
+$32/21$ & $0$ & $1/21$ & -- \\
+\bottomrule
+\end{tabular}
+\end{center}
+For each of the eleven actual support families the fixed moment
+certificate consists of a rational dual vector with unit sum on the
+support, a positive primal witness, and a left inverse on the tight
+residual columns. The proof uses the same weighted sum inequality
+as the open cells, but directly at the endpoint target (no affine
+extension is needed for lower-rank moment faces). This identifies
+the unique optimal sorted law in every family. The support at
+$G=1/6$ is $\{(0,0,1),(0,2,3),(1,1,1)\}$, whose only law has
+masses $(1/4,1/4,1/2)$. Every open cell has radius at most $1/7$;
+the remaining endpoints are strictly below $1/4$. The branchwise
+radius is discontinuous at every stability knot, including
+the two domain endpoints in their relative one-sided sense.
+\begin{thebibliography}{9}
+\bibitem{RN} A. Ramachandra and K. Natarajan,
+Pairwise independent correlation gap, Operations Research Letters 60
+(2025), 107255. \href{https://doi.org/10.1016/j.orl.2025.107255}{DOI}.
+\bibitem{R} A. Ramachandra, Dimension dependent correlation gap bounds
+under restricted independence, \href{https://arxiv.org/abs/2609.02659}{arXiv:2609.02659} (2026).
+\bibitem{profile} M. Laval-Mullen (project lead), The complete stability
+profile toward the exceptional three-block minimum (2026).
+\href{https://github.com/max-lavalmullen/math/tree/main/global-minimum-three-block-stability-profile}{Proof and Lean source}.
+\end{thebibliography}
+\end{document}
