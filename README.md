@@ -6,6 +6,7 @@ Welcome to my collection of mathematical proofs and research notes. Each problem
 
 ### Optimal stopping and order information
 
+- **[Sharp first-order finite-size correction for equal affine stopping stages](./sharp-finite-equal-affine-asymptotics/)** — [PDF](./sharp-finite-equal-affine-asymptotics/Sharp_Finite_Equal_Affine_Asymptotics.pdf) · [LaTeX](./sharp-finite-equal-affine-asymptotics/Sharp_Finite_Equal_Affine_Asymptotics.tex) · [Lean](./sharp-finite-equal-affine-asymptotics/Lean/)
 - **[Sharp diffuse hidden-order stopping with two sure offers](./sharp-diffuse-two-sure-mesh-limit/)** — [PDF](./sharp-diffuse-two-sure-mesh-limit/Sharp_Diffuse_Two_Sure_Mesh_Limit.pdf) · [LaTeX](./sharp-diffuse-two-sure-mesh-limit/Sharp_Diffuse_Two_Sure_Mesh_Limit.tex) · [Lean](./sharp-diffuse-two-sure-mesh-limit/Lean/)
 - **[Uniform Random-Order Retention for Affine Stages and Two Sure Stages](./uniform-affine-two-sure-retention/)** — [PDF](./uniform-affine-two-sure-retention/Uniform_Affine_Two_Sure_Retention_Bound.pdf) · [LaTeX](./uniform-affine-two-sure-retention/Uniform_Affine_Two_Sure_Retention_Bound.tex) · [Lean](./uniform-affine-two-sure-retention/Lean/)
 - **[Two-Level Sure-Offer Rigidity at the Sharp Fourth Order in Hidden Random Order](./two-level-sure-offer-rigidity/)** — [PDF](./two-level-sure-offer-rigidity/Two_Level_Sure_Offer_Rigidity.pdf) · [LaTeX](./two-level-sure-offer-rigidity/Two_Level_Sure_Offer_Rigidity.tex) · [Lean](./two-level-sure-offer-rigidity/Lean/)

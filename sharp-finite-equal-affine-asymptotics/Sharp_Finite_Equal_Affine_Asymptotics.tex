@@ -1,0 +1,253 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Sharp first-order finite-size correction for equal affine stopping stages}
+\author{Maximilien Laval-Mullen (project lead)\\ AI-assisted research and formalization by Dot}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the first-order correction to the sharp diffuse
+hidden-order stopping ratio for $k$ equal affine escaped-moment
+stages and two sure offers. The minimum ratio is
+$1-\lambda_*-\gamma_*/k+O(k^{-2})$, with an exact strictly
+positive algebraic coefficient $\gamma_*$. The proof uses
+finite cardinality identities, a uniform remainder independent
+of fractional parts, and a quadratic gap for the diffuse
+optimum. The result concerns compactified affine stages, not
+arbitrary finite-valued independent random offers.
+\end{abstract}
+\section{Model and result}
+An affine stage adds its shift to the continuation value, whereas
+a sure stage applies $t\mapsto\max(u,t)$. The $k$ affine stages
+all have shift one. Labels arrive in a uniform random permutation.
+Let $H_k(U,V)$ and $R_k(U,V)$ denote, respectively, the optimal
+hidden-order value and the average optimal value when the order
+is disclosed in advance; $0\le U\le V$ are the sure sizes.
+The ratio is homogeneous in a common scale. Define
+\[
+ \rho_k=\inf_{0\le U\le V}H_k(U,V)/R_k(U,V).
+\]
+The denominator is positive for $k\ge1$. Unlike the usual
+prophet inequalities \cite{G,BC}, it is not the offline maximum;
+the benchmark knows only the order. The affine map is the limit
+of the stop-loss map $t\mapsto t+(1-pt)_+$ of a two-point random
+offer of mean one. The results below concern that limit; they
+are not an assertion of a sharp constant for finite-valued laws.
+
+Let $\lambda_*$ be the unique root in $(.01467,.01468)$ described in
+\cite{Mesh}, with
+\[
+ X=\sqrt{2\lambda_*},\quad B=\frac{1-\lambda_*+
+ \sqrt{1-7\lambda_*+2\lambda_*^2}}{5-\lambda_*}.
+\]
+The defining scalar equation is $4\lambda_*X+(1-\lambda_*)B^2-2\lambda_*B-10\lambda_*=0$.
+Write
+\begin{align*}
+ D_3(x,d)&=(3d^2-5d^3-x^3)/6, &
+ D_2(x,d)&=(d-d^2-x^2)/2,\\
+ R_3(x,d)&=(10-6x+3d+3d^2-d^3)/6,&
+ R_2(x,d)&=(d^2+4d-6x+10)/2.
+\end{align*}
+\begin{theorem}
+As $k\to\infty$,
+\[
+ \rho_k=1-\lambda_*-\frac{\gamma_*}{k}+O(k^{-2}),\qquad
+ \gamma_*=\frac{D_2(X,B)-\lambda_*R_2(X,B)}{R_3(X,B)}>0.
+\]
+In particular the finite minimum approaches its diffuse limit
+from below. The fixed normalized sure pair $(1-X,1-X+B)$
+achieves the expansion up to its $O(k^{-2})$ remainder.
+For every sufficiently large $k$ the finite infimum is attained.
+Every normalized pair attaining at least as large a loss as that
+fixed witness lies within $O(k^{-1})$ of the diffuse optimizing
+pair, in coordinates $(1-U/k,(V-U)/k)$.
+\end{theorem}
+The exact algebraic coefficient is approximately $0.0146393$;
+the numerical figure is illustrative. The asymptotic is sharp
+in its first-order coefficient rather than a closed expression
+for every finite $k$.
+
+\section{Exact sums at finite cardinality}
+If $m$ affine stages remain after the first sure offer, the number
+$j$ after the other sure offer is uniform on $\{0,\ldots,m\}$.
+This follows by multiplying the subset weight
+$j!(m-j)!/(m+1)!$ by $\binom mj$. The outer weight at cardinality
+$m$ is $(m+1)/((k+1)(k+2))$. A continuation past a sure offer of size
+$q$ has value $m+(q-j)_+$. The hidden continuation averages this
+value before applying the first sure max; the revealed continuation
+averages after the max. The expected preceding affine shift is
+$k/3$. These identities determine both recursive values exactly.
+
+For the main regime $V\ge k$, $D=V-U\le U/2$, define
+\[
+ A_k(t)=\sum_{m=0}^k\sum_{j=0}^m(j-t)_+,\qquad
+ B_k(t)=\sum_{m=0}^k(m+1)(m/2-t)_+,\qquad C_k=(k+1)(k+2).
+\]
+The lower-sure-first contribution is linear in $V$ because
+the later sure stage guarantees at least $V$. For higher-sure-first,
+the revealed excess over $V$ is the averaged positive part
+$(m+U-V-j)_+$; reversing $j$ yields $A_k(D)$. For the hidden
+case the excess is $(m/2-D)_+$ plus the mean $(j-U)_+$,
+because $D\le U/2$ makes the first term nonnegative whenever
+the second can be positive. Summing gives
+\[
+ R_k=k/2+V+A_k(D)/C_k,\qquad
+ H_k=k/2+V+(B_k(D)+A_k(U))/C_k .
+\]
+Therefore the fractional loss $L_k=1-H_k/R_k$ is
+\[
+ L_k=\frac{A_k(D)-B_k(D)-A_k(U)}
+ {C_k(k/2+V)+A_k(D)} .
+\tag{1}
+\]
+Normalize $x=1-U/k$, $d=D/k$. The main triangle is
+$x\ge0$, $x\le d$, $2d+x\le1$. With
+$t=r+\alpha$, $r=\lfloor t\rfloor$, $n=k-r$, $0\le\alpha<1$,
+direct arithmetic progression sums yield
+\[
+ A_k(t)=\frac{n(n+1)(n+2)}6-\frac{\alpha n(n+1)}2.
+\]
+For $2t=r+\beta$, $n=k-r$,
+\[
+ B_k(t)=\frac{n(n+1)(2n+1)}{12}
+ +\frac{(r+1-\beta)n(n+1)}4-\frac{\beta(r+1)n}2 .
+\]
+The identities include the integer endpoints, and remain valid
+with $\alpha$ or $\beta$ equal to one when the same $t$ has the
+alternative representation. They are proved by induction in the
+formal development.
+
+\section{Uniform expansion}
+Substitution into (1), with
+$\alpha=\{kd\}$, $\beta=\{2kd\}$, $\chi=\{k(1-x)\}$,
+expresses its numerator and denominator as exact cubics in $k$.
+The $k^3$ and $k^2$ coefficients are respectively
+$(D_3,D_2)$ and $(R_3,R_2)$ as defined above, independent of all
+three fractional parts. On $0\le x,d,\alpha,\beta,\chi\le1$
+the remaining coefficients are uniformly bounded, and $R_3\ge1/2$.
+The lower-order denominator coefficients are nonnegative as
+shown directly by factoring. Dividing by $k^3$ and using the
+exact quotient remainder identity yields uniformly on the main
+triangle
+\[
+ \left|L_k-\frac{D_3}{R_3}-\frac{g(x,d)}k\right|
+ \le\frac{60200}{k^2},\qquad
+ g=\frac{D_2-(D_3/R_3)R_2}{R_3}.
+\tag{2}
+\]
+The constant is deliberately conservative. This uniform bound,
+rather than a pointwise Taylor expansion at a fixed pair, is
+essential because fractional parts depend discontinuously on the
+optimizing pair and on $k$.
+
+\section{Localization and sharpness}
+The diffuse theorem \cite{Mesh} gives a uniform discrepancy
+at most $2/\sqrt{k}$ between finite loss and diffuse loss,
+and its unique maximum is $\lambda_*$ at $(X,B)$.
+Write $F=6D_3$, $G=6R_3$. The exact factorization
+\begin{align*}
+ \lambda_*G(x,d)-F(x,d)
+ &= (x-X)^2(x+2X)\\
+ &\quad+(d-B)^2\bigl((5-\lambda_*)(d+2B)-3(1-\lambda_*)\bigr)
+\end{align*}
+follows from $F(X,B)=\lambda_*G(X,B)$,
+$X^2=2\lambda_*$ and
+$(5-\lambda_*)B^2-2(1-\lambda_*)B+\lambda_*=0$.
+Both factors are bounded below by positive constants on
+$0\le x\le1,0\le d\le1/2$, and $G\le16$ there. Thus
+$D_3/R_3\le\lambda_*-c[(x-X)^2+(d-B)^2]$ for some $c>0$.
+
+There is also a uniform strict gap outside the main triangle
+in normalized sure coordinates. If $v<1$, the diffuse loss
+is no larger than the loss at $(u/v,1)$ (zero when $v=0$).
+If $u>1$ and $v-u<1$, shifting both sure offers down to lower
+sure size one increases loss ratio. If $v-u\ge1$, the loss is
+zero. These facts are proved in \cite{Mesh}. At $v=1$ or
+$u=1$ within the reduced main regime the quadratic gap is
+positive, using $X<B$ and $X>0$. In the reduced competing
+regime the Bernstein and tail bounds give loss at most $.01467$.
+In particular the outside gap is bounded below by
+\[
+ \min\{\lambda_*-.01467,\;c\min(X^2,(B-X)^2/2)\}>0.
+\]
+Consequently any finite pair with loss at least the critical
+witness must eventually be in the main triangle and arbitrarily
+near $(X,B)$, by the uniform mesh bound and the quadratic gap.
+The function $g$ is smooth near this point because $R_3>0$;
+hence for some $M<\infty$,
+$|g(x,d)-g(X,B)|\le M r$ there, where
+$r=\max(|x-X|,|d-B|)$.
+Using (2), the loss of any pair at least as bad as the witness
+is at most
+\[
+ \lambda_*+g(X,B)/k-c r^2+Mr/k+60200/k^2
+ \le\lambda_*+g(X,B)/k+(60200+M^2/(4c))/k^2.
+\]
+The witness gives the matching lower estimate from (2).
+Moreover a pair at least as bad as it must satisfy
+$c r^2\le Mr/k+120400/k^2$, proving $r=O(1/k)$.
+Loss is continuous by the exact finite sums; for large $k$,
+all pairs beating the witness lie in the compact box
+$[0,1]\times[1,2]$ of normalized sure values. The witness itself
+is in the box, so the maximum is attained there. Finally the
+rational bounds $.170\le X\le.172$, $.387\le B\le.389$,
+and $.01467<\lambda_*<.01468$ give
+$D_2(X,B)-\lambda_*R_2(X,B)>0$ directly.
+This establishes the asserted sign and sharp expansion.
+\section{Eventual exact lattice reduction}
+\begin{theorem}
+For every sufficiently large integer $k$, some minimizing sure
+pair can be chosen with $U$ an integer and $V-U$ a nonnegative
+half-integer, in the unit-shift convention. Equivalently the
+normalized pair has the form
+\[
+ (u,v)=(p/k,(p+q/2)/k),\qquad p,q\in\mathbb Z_{\ge0}.
+\]
+\end{theorem}
+To prove this, put $D=V-U$ and fix the actual maximal loss $r$,
+which is attained for large $k$ by the preceding theorem.
+The sign of $L_k-r$ in the main regime is the sign of
+\[
+ (1-r)A_k(D)-B_k(D)-A_k(U)-r C_k(k/2+U+D).
+\]
+On each rectangle with integer endpoints in $U$ and
+half-integer endpoints in $D$, the displayed objective is
+affine separately in both coordinates: each positive-part
+summand is affine between consecutive applicable grid points.
+It is therefore the bilinear interpolation of the four
+corner values. If an interior point has nonnegative objective,
+at least one corner does too.
+For sufficiently large $k$, localization places every
+maximizer within $1/100$ of $(X,B)$ in normalized $(x,d)$
+coordinates. The coarse critical box in the previous section
+and $k\ge200$ guarantee that rounding $U$ by at most one and
+$D$ by at most one half preserves
+$U,D\ge0$, $U+D\ge k$, and $D\le U/2$.
+All four grid corners are thus feasible in the main regime.
+A nonnegative-objective corner achieves loss at least $r$;
+by global maximality it achieves exactly $r$.
+This is an eventual exact reduction, not a uniqueness claim or
+a closed expression for the finite-$k$ minimizing grid point.
+\section{Verification}
+The exact statement correspondence, finite cardinality
+identities, floor transport, coefficient bounds, uniform
+quotient estimate, quadratic gap, localization, attainment,
+optimizer rate, exact infimum, and lattice reduction are formalized in the accompanying Lean
+project. The independent rational and symbolic audit uses
+the original finite cardinality sums. This manuscript is
+AI-assisted independent research, not external peer review.
+\begin{thebibliography}{9}
+\bibitem{BC} A. Bubna and A. Chiplunkar, Prophet Inequality:
+Order selection beats random order, EC (2023),
+\href{https://doi.org/10.1145/3580507.3597687}{DOI}.
+\bibitem{G} G. Giambartolomei, F. Mallmann-Trenn and R. Saona,
+Prophet Inequalities: Separating Random Order from Order Selection,
+\href{https://arxiv.org/abs/2304.04024}{arXiv:2304.04024}.
+\bibitem{Mesh} M. Laval-Mullen (project lead), Sharp diffuse hidden-order
+stopping with two sure offers (2026),
+\href{https://github.com/max-lavalmullen/math/tree/main/sharp-diffuse-two-sure-mesh-limit}{paper and Lean proof}.
+\end{thebibliography}
+\end{document}

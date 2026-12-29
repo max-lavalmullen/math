@@ -1,0 +1,485 @@
+{
+  "mathlib_revision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+  "final_module": "MathProofs.CorrelationGapDiffuseSureEqualFinal",
+  "final_theorems": [
+    "MathProofs.TwoSureAffineEnvelope.equal_panel_hidden",
+    "MathProofs.TwoSureAffineEnvelope.equal_panel_revealed",
+    "MathProofs.TwoSureAffineEnvelope.equal_main_loss",
+    "MathProofs.TwoSureAffineEnvelope.triangular_above_closed",
+    "MathProofs.TwoSureAffineEnvelope.half_above_closed",
+    "MathProofs.TwoSureAffineEnvelope.equal_main_floor_loss",
+    "MathProofs.DiffuseTwoSure.finite_D_expansion",
+    "MathProofs.DiffuseTwoSure.finite_R_expansion",
+    "MathProofs.DiffuseTwoSure.finite_uniform_second_order",
+    "MathProofs.DiffuseTwoSure.diffuse_outside_bound",
+    "MathProofs.DiffuseTwoSure.strong_gap_bound",
+    "MathProofs.DiffuseTwoSure.equal_loss_eventual_asymptotic",
+    "MathProofs.DiffuseTwoSure.equal_loss_witness_expansion",
+    "MathProofs.DiffuseTwoSure.sharp_correction_pos",
+    "MathProofs.DiffuseTwoSure.equal_loss_attained",
+    "MathProofs.DiffuseTwoSure.equal_optimizer_rate",
+    "MathProofs.DiffuseTwoSure.equal_worst_retention_expansion",
+    "MathProofs.TwoSureAffineEnvelope.grid_rectangle_interp",
+    "MathProofs.DiffuseTwoSure.equal_grid_eventual"
+  ],
+  "modules": {
+    "MathProofs.CorrelationGapTwoSureAffineConditional": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineConditional.lean",
+      "sha256": "3ca778c109cb4070612d73fe53ff57f12116d85010d2558586d240de2ecffaf5",
+      "imports": []
+    },
+    "MathProofs.CorrelationGapTwoSureAffineBernoulliCore": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineBernoulliCore.lean",
+      "sha256": "874140cb00394a00e3d2c8f434a3eeddafe3f4d9d157554d77220103757e358e",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineConditional"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineBetaWeights": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineBetaWeights.lean",
+      "sha256": "e51b64c5a74184424baaf83c6e78a0d534abc503fb56be779968988544b688ff",
+      "imports": []
+    },
+    "MathProofs.CorrelationGapTwoSureAffineSubsetLaw": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineSubsetLaw.lean",
+      "sha256": "5c4c2fd3c39d0c9fd0e7711ec087cbb2a3e404195c98151702e9e1222c13cbfa",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineBernoulliCore",
+        "MathProofs.CorrelationGapTwoSureAffineBetaWeights"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineSubsetMirror": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineSubsetMirror.lean",
+      "sha256": "2bfe7e3c908465bec65fa2de86b263d5c726cf48ddaf676840384ff2a1d640b4",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSubsetLaw"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongCertificate": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongCertificate.lean",
+      "sha256": "2439b412e128d530b95fac6968ffd046b2fcc53f872ebca73b6c3d4b7d8ef9b6",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineBernoulliCore"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongIntegral": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongIntegral.lean",
+      "sha256": "7dd0b0a77cd75b98f89e8c2f89a5474ccf27ffd68964a0239ae02a12163d7de3",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineStrongCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineRationalCertificate": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineRationalCertificate.lean",
+      "sha256": "e41eaf81e46e93ac195eee1e7bba4d98a0e943ec1b560414b113ec7b6a33a637",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineStrongIntegral"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineBoxCertificate": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineBoxCertificate.lean",
+      "sha256": "baf35695a2951d52634e1415ff56f49f4fded3e6e7181e18752699d42d536401",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineRationalCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongOutside": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongOutside.lean",
+      "sha256": "46af2177ab4b95f840daec9f8f044bb9de621c5457c0c55d78d00cb69bb90d20",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineBoxCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineSubsetBound": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineSubsetBound.lean",
+      "sha256": "05449af08f4629604f93cb91d198b2ba6d845db8b2b42b2b75a41358fa6eb6e3",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSubsetMirror",
+        "MathProofs.CorrelationGapTwoSureAffineStrongOutside"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineEqualCounts": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineEqualCounts.lean",
+      "sha256": "2cf67876c68fc47123daa90a2fa3ed7abd84f31e48b6d65c7017f6bd2d8f94e1",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSubsetBound"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineEqualMain": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineEqualMain.lean",
+      "sha256": "c89cb8fc3bc0227d8a2da7e3d14f72fa71dfcceffa34f8397be1d8c1893e5b67",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineEqualCounts"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineEqualMainPanel": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineEqualMainPanel.lean",
+      "sha256": "b95203be0fb7933d2e67a6aa63b8ecfeacbd0acc32dd1c3f14f74a16370a8742",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineEqualMain"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineEqualClosedSums": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineEqualClosedSums.lean",
+      "sha256": "e67fb14630917a0426807bea675cc60ed44cedfd267f3b21dbb2eb11587a92a4",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineEqualMainPanel"
+      ]
+    },
+    "MathProofs.CorrelationGapDiffuseSureFiniteExpansion": {
+      "path": "MathProofs/CorrelationGapDiffuseSureFiniteExpansion.lean",
+      "sha256": "e3fef9375f4aae22ab1294f37594c04e10d8e46ca5e69cb5b4b6eb0cd418e24f",
+      "imports": []
+    },
+    "MathProofs.CorrelationGapTwoSureAffineEqualFloor": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineEqualFloor.lean",
+      "sha256": "88e9a9a8a3a929ea688e5f8312e15fb991fd379934d97d327d18647e16f8b362",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineEqualClosedSums",
+        "MathProofs.CorrelationGapDiffuseSureFiniteExpansion"
+      ]
+    },
+    "MathProofs.CorrelationGapDiffuseSureUniformExpansion": {
+      "path": "MathProofs/CorrelationGapDiffuseSureUniformExpansion.lean",
+      "sha256": "5c8c4be6917e4de755d23e3e79871406e15e45ceb8f8014120b59b5e014b4e28",
+      "imports": [
+        "MathProofs.CorrelationGapDiffuseSureFiniteExpansion"
+      ]
+    },
+    "MathProofs.CorrelationGapDiffuseSureFiniteBounds": {
+      "path": "MathProofs/CorrelationGapDiffuseSureFiniteBounds.lean",
+      "sha256": "967f2898dc85d4c5b9e176ee5f9d7d44a8e4685cb6c28b34ab22d86edde32ba6",
+      "imports": [
+        "MathProofs.CorrelationGapDiffuseSureUniformExpansion"
+      ]
+    },
+    "MathProofs.CorrelationGapDiffuseSureFiniteUniform": {
+      "path": "MathProofs/CorrelationGapDiffuseSureFiniteUniform.lean",
+      "sha256": "97941dbe5873c08e394d53541a5c2c124f4d296f9b5a64d4baf0a97510453d49",
+      "imports": [
+        "MathProofs.CorrelationGapDiffuseSureFiniteBounds"
+      ]
+    },
+    "MathProofs.CorrelationGapDiffuseSureAlgebraCore": {
+      "path": "MathProofs/CorrelationGapDiffuseSureAlgebraCore.lean",
+      "sha256": "8e746eeaff2f8b71401a5bcbb1c35c589b9b7002d8c73d9e6e00b778cea6f4dc",
+      "imports": []
+    },
+    "MathProofs.CorrelationGapDiffuseSureRoot": {
+      "path": "MathProofs/CorrelationGapDiffuseSureRoot.lean",
+      "sha256": "5807648441b5ea9945b44261f0a4680f2a7c67f3ccb0b7be1dbcffe9c01aa1d4",
+      "imports": [
+        "MathProofs.CorrelationGapDiffuseSureAlgebraCore"
+      ]
+    },
+    "MathProofs.CorrelationGapDiffuseSureQuadraticGap": {
+      "path": "MathProofs/CorrelationGapDiffuseSureQuadraticGap.lean",
+      "sha256": "e1d4b2357d865a009b28d37dd3000d9774cc0bafc1b32bf7f0dbbefcd4c21e05",
+      "imports": [
+        "MathProofs.CorrelationGapDiffuseSureRoot",
+        "MathProofs.CorrelationGapDiffuseSureFiniteExpansion"
+      ]
+    },
+    "MathProofs.CorrelationGapDiffuseSurePerturbation": {
+      "path": "MathProofs/CorrelationGapDiffuseSurePerturbation.lean",
+      "sha256": "799939b3fdd85bce8c8ed02497efd15fd9c6f47c40bb2c093da5e9091a791ac3",
+      "imports": [
+        "MathProofs.CorrelationGapDiffuseSureFiniteUniform",
+        "MathProofs.CorrelationGapDiffuseSureQuadraticGap"
+      ]
+    },
+    "MathProofs.CorrelationGapDiffuseSureIntegrals": {
+      "path": "MathProofs/CorrelationGapDiffuseSureIntegrals.lean",
+      "sha256": "6eee40e74bd80b8468801d66ef281df9b2e6c012971a94f9a0b013922dc034fa",
+      "imports": []
+    },
+    "MathProofs.CorrelationGapDiffuseSureActualIntegrals": {
+      "path": "MathProofs/CorrelationGapDiffuseSureActualIntegrals.lean",
+      "sha256": "44c9b87b714428f33e5ba7b8ee00485753e5ad07cf5d200fa4c3759f703ec1da",
+      "imports": [
+        "MathProofs.CorrelationGapDiffuseSureIntegrals",
+        "MathProofs.CorrelationGapDiffuseSureAlgebraCore"
+      ]
+    },
+    "MathProofs.CorrelationGapDiffuseSureBernstein": {
+      "path": "MathProofs/CorrelationGapDiffuseSureBernstein.lean",
+      "sha256": "5b31103a6abc931fa4712e9a847720f06fccd7a0ce77cf2cd3fdfcd02a5d9d90",
+      "imports": []
+    },
+    "MathProofs.CorrelationGapDiffuseSureAlgebra": {
+      "path": "MathProofs/CorrelationGapDiffuseSureAlgebra.lean",
+      "sha256": "4ef101d242a6017a720f60d4c754fa40d3edc2a5b751dee6bcd3b46fe425f869",
+      "imports": [
+        "MathProofs.CorrelationGapDiffuseSureAlgebraCore",
+        "MathProofs.CorrelationGapDiffuseSureBernstein"
+      ]
+    },
+    "MathProofs.CorrelationGapDiffuseSureReduced": {
+      "path": "MathProofs/CorrelationGapDiffuseSureReduced.lean",
+      "sha256": "b2b9b72625bb555bef2ece26bc4aed5f9ca9f73105515ed1f77f9e9f697f28ee",
+      "imports": [
+        "MathProofs.CorrelationGapDiffuseSureRoot",
+        "MathProofs.CorrelationGapDiffuseSureAlgebra"
+      ]
+    },
+    "MathProofs.CorrelationGapDiffuseSureActualCurved": {
+      "path": "MathProofs/CorrelationGapDiffuseSureActualCurved.lean",
+      "sha256": "e9053a43a1b4613eb041ff9cb00827588d3633c0b6101fb2f591d78b8e858471",
+      "imports": [
+        "MathProofs.CorrelationGapDiffuseSureActualIntegrals",
+        "MathProofs.CorrelationGapDiffuseSureReduced"
+      ]
+    },
+    "MathProofs.CorrelationGapDiffuseSureOuterReduction": {
+      "path": "MathProofs/CorrelationGapDiffuseSureOuterReduction.lean",
+      "sha256": "df207a87b874e44b53e6e3906cee2a3c9c7e0e9f9c8bdead373447fd7f418e07",
+      "imports": [
+        "MathProofs.CorrelationGapDiffuseSureActualCurved"
+      ]
+    },
+    "MathProofs.CorrelationGapDiffuseSureLargeOptimal": {
+      "path": "MathProofs/CorrelationGapDiffuseSureLargeOptimal.lean",
+      "sha256": "a556a758cddde34c52d3220b9d0c108c4c1bfdf2e413d25c1ffb130148fe0ac1",
+      "imports": [
+        "MathProofs.CorrelationGapDiffuseSureOuterReduction"
+      ]
+    },
+    "MathProofs.CorrelationGapDiffuseSureSmallScale": {
+      "path": "MathProofs/CorrelationGapDiffuseSureSmallScale.lean",
+      "sha256": "1069e0449e1672c221da20ae4f912d68f357bebbcd6f74010d665930ea4154ed",
+      "imports": [
+        "MathProofs.CorrelationGapDiffuseSureLargeOptimal"
+      ]
+    },
+    "MathProofs.CorrelationGapDiffuseSureSmallOptimal": {
+      "path": "MathProofs/CorrelationGapDiffuseSureSmallOptimal.lean",
+      "sha256": "1cf14e12cb42dd8daf1389df0306a9d7fbdd7f436d56899672cdc6911f54c3f2",
+      "imports": [
+        "MathProofs.CorrelationGapDiffuseSureSmallScale"
+      ]
+    },
+    "MathProofs.CorrelationGapDiffuseSureGlobalSharp": {
+      "path": "MathProofs/CorrelationGapDiffuseSureGlobalSharp.lean",
+      "sha256": "a138298dbcc8994a2007589677291ec9b6f59f381b0d980acc7d79b1e42d1225",
+      "imports": [
+        "MathProofs.CorrelationGapDiffuseSureSmallOptimal"
+      ]
+    },
+    "MathProofs.CorrelationGapDiffuseSureOutsideGap": {
+      "path": "MathProofs/CorrelationGapDiffuseSureOutsideGap.lean",
+      "sha256": "d775ce684f57f5c3ae71055f4d01f7922d74c6d0a260fbf504810168ba4e8a41",
+      "imports": [
+        "MathProofs.CorrelationGapDiffuseSureGlobalSharp",
+        "MathProofs.CorrelationGapDiffuseSureQuadraticGap"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineBernoulliVariance": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineBernoulliVariance.lean",
+      "sha256": "29d31e5a35472024806901b649ebe6846d8b173fb52960806a89ac666b255829",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineBernoulliCore"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineBernoulliMesh": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineBernoulliMesh.lean",
+      "sha256": "cebee1d618d49df84db230b47d3bed1d804f5ba6a25bcf57acbc811641591ace",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineBernoulliVariance"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineSubsetMesh": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineSubsetMesh.lean",
+      "sha256": "1b053c080d28dbff57bcb7511fd8d83164dc5df0ebf8e9c9496da5d52039627f",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineBernoulliMesh",
+        "MathProofs.CorrelationGapTwoSureAffineSubsetMirror"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineContinuumInner": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineContinuumInner.lean",
+      "sha256": "ccbe7b0118e0a5c7d5eeac652d3892c5ad1f4e2e8e66636f2999c05a2128256f",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSubsetMesh",
+        "MathProofs.CorrelationGapTwoSureAffineSubsetBound"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineContinuumOuter": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineContinuumOuter.lean",
+      "sha256": "434840bb4288a1e56a955522d97a680f237aa395135675a48ec182c0e3e20e03",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineContinuumInner"
+      ]
+    },
+    "MathProofs.CorrelationGapDiffuseSureMeshTransport": {
+      "path": "MathProofs/CorrelationGapDiffuseSureMeshTransport.lean",
+      "sha256": "8c330918fb90513b41ad48168bc914be476391b28edcd5037e3aa3ed48ff758e",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineContinuumOuter",
+        "MathProofs.CorrelationGapDiffuseSureGlobalSharp"
+      ]
+    },
+    "MathProofs.CorrelationGapDiffuseSureMeshRatio": {
+      "path": "MathProofs/CorrelationGapDiffuseSureMeshRatio.lean",
+      "sha256": "680191673144214a209b9592c1da12eacfd459c4d649750c78f2ffa6881e7726",
+      "imports": [
+        "MathProofs.CorrelationGapDiffuseSureMeshTransport"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineOrderRecurrence": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineOrderRecurrence.lean",
+      "sha256": "2767ac596dda2cff80d1a49f26eb8cbfa7e2b1d361b27e9467ca7a9a904e2a7c",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSubsetLaw"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineActualRecurrence": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineActualRecurrence.lean",
+      "sha256": "53ad4667eff8afaac8d38fa45cab16562a2c0fba8ded1597346b643342b650f4",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineOrderRecurrence",
+        "MathProofs.CorrelationGapTwoSureAffineSubsetBound"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineActualRetention": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineActualRetention.lean",
+      "sha256": "a559f5665d2c9f6d4b4f06578615a5c3968c00607b18d3759cea7d9ad4fd1dd2",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineActualRecurrence"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineSpikeBridge": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineSpikeBridge.lean",
+      "sha256": "5727f6f35b8a95c5219208f9fb2f430cda282b264187570b0f7bda3f3d1563cd",
+      "imports": []
+    },
+    "MathProofs.CorrelationGapTwoSureAffineSpikeAverage": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineSpikeAverage.lean",
+      "sha256": "7abf8a7808296cefea3ac0f314404f0e933e8633fa471f73c29a6ec2884deda3",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSpikeBridge"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineSpikePositive": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineSpikePositive.lean",
+      "sha256": "83823bc09b88304e81636dd16a5ff6c097504e193096824d59b06b9e8ecb3b80",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSpikeAverage"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineTaggedHidden": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineTaggedHidden.lean",
+      "sha256": "c63755ced2cbf13d2399ee2091097e137dc072a86f244c1fe943aabadd8ec08b",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineActualRetention",
+        "MathProofs.CorrelationGapTwoSureAffineSpikePositive"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineTaggedKnown": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineTaggedKnown.lean",
+      "sha256": "af353b55253f76505e95c25763b889a3dc78a00d6f41ee237e17046861d747a6",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineTaggedHidden"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineKnownRecursion": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineKnownRecursion.lean",
+      "sha256": "ccbac6a86a0d381e9cc08c23100f612f19a12faac9f049efa3b2e4c4b19f1600",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSpikePositive"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineTaggedFinite": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineTaggedFinite.lean",
+      "sha256": "941604300b8d8210ef55791295e10cdb38358282f893e50bfa1e023e01369944",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineTaggedKnown",
+        "MathProofs.CorrelationGapTwoSureAffineKnownRecursion"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineValues": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineValues.lean",
+      "sha256": "27b19d60303b93ed599f826efc9a5f3d64b9e04d06c8ff85cafee5c8fd2c545a",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineKnownRecursion"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineActualFinite": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineActualFinite.lean",
+      "sha256": "b8b26acf2f0b3f40d2d126b10656754119ba0648d7608df72d289429ecfc0d69",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineTaggedFinite",
+        "MathProofs.CorrelationGapTwoSureAffineValues"
+      ]
+    },
+    "MathProofs.CorrelationGapDiffuseSureMeshFinal": {
+      "path": "MathProofs/CorrelationGapDiffuseSureMeshFinal.lean",
+      "sha256": "c0fd08b6a05d5c74ca86717c218acf6a9ee1e9e602e8464227a250cd6e45af8b",
+      "imports": [
+        "MathProofs.CorrelationGapDiffuseSureMeshRatio",
+        "MathProofs.CorrelationGapTwoSureAffineActualFinite"
+      ]
+    },
+    "MathProofs.CorrelationGapDiffuseSureEqualAsymptotic": {
+      "path": "MathProofs/CorrelationGapDiffuseSureEqualAsymptotic.lean",
+      "sha256": "7f927a41caab4f95ae8ed7b1448a42743c6d85e9d17de9f5ff94032b2facf30b",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineEqualFloor",
+        "MathProofs.CorrelationGapDiffuseSurePerturbation",
+        "MathProofs.CorrelationGapDiffuseSureOutsideGap",
+        "MathProofs.CorrelationGapDiffuseSureMeshFinal"
+      ]
+    },
+    "MathProofs.CorrelationGapDiffuseSureEqualSharp": {
+      "path": "MathProofs/CorrelationGapDiffuseSureEqualSharp.lean",
+      "sha256": "703ed259ada954523f63b0cba4280b6ae535ce14c01aa834456ba7d9ad2f6e27",
+      "imports": [
+        "MathProofs.CorrelationGapDiffuseSureEqualAsymptotic"
+      ]
+    },
+    "MathProofs.CorrelationGapDiffuseSureEqualAttainment": {
+      "path": "MathProofs/CorrelationGapDiffuseSureEqualAttainment.lean",
+      "sha256": "b5fce2ebf57994344943044341758fde2e1d1b2b2fee56c72c92be817aed2467",
+      "imports": [
+        "MathProofs.CorrelationGapDiffuseSureEqualSharp"
+      ]
+    },
+    "MathProofs.CorrelationGapDiffuseSureEqualOptimizerRate": {
+      "path": "MathProofs/CorrelationGapDiffuseSureEqualOptimizerRate.lean",
+      "sha256": "9288d77f844d7fc56a7597eccfa771ded2c755b44a21d1e0e2cad96c28a487f7",
+      "imports": [
+        "MathProofs.CorrelationGapDiffuseSureEqualAttainment"
+      ]
+    },
+    "MathProofs.CorrelationGapDiffuseSureEqualInfimum": {
+      "path": "MathProofs/CorrelationGapDiffuseSureEqualInfimum.lean",
+      "sha256": "cff4fb5c469c2cf700a64bb53d6e0640f2b95f790c0e6043beaceb5291f41fe9",
+      "imports": [
+        "MathProofs.CorrelationGapDiffuseSureEqualSharp"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineEqualGrid": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineEqualGrid.lean",
+      "sha256": "88d3a7c3ff712d5a99f27e041f8062109fc7aa6c4e267210687aedac7b1728ee",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineEqualFloor"
+      ]
+    },
+    "MathProofs.CorrelationGapDiffuseSureEqualGridActual": {
+      "path": "MathProofs/CorrelationGapDiffuseSureEqualGridActual.lean",
+      "sha256": "2d046e84dc697c7402a09cb171639ee9dac3fa25d329725da71cb4f84fd1661d",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineEqualGrid",
+        "MathProofs.CorrelationGapDiffuseSureEqualAttainment"
+      ]
+    },
+    "MathProofs.CorrelationGapDiffuseSureEqualFinal": {
+      "path": "MathProofs/CorrelationGapDiffuseSureEqualFinal.lean",
+      "sha256": "0791f9ec3ec6f05588f5a625bcfc38be94389967b97ee0ac5f8e349937ec4e2a",
+      "imports": [
+        "MathProofs.CorrelationGapDiffuseSureEqualOptimizerRate",
+        "MathProofs.CorrelationGapDiffuseSureEqualInfimum",
+        "MathProofs.CorrelationGapDiffuseSureEqualGridActual"
+      ]
+    }
+  }
+}
