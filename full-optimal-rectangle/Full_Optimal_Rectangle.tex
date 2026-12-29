@@ -1,0 +1,133 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{The exact continuous optimizer set for equal affine stopping stages}
+\author{Maximilien Laval-Mullen (project lead)\\AI-assisted research and formalization by Dot}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We classify every globally optimal pair of sure values for the
+hidden-order loss with $k$ equal affine escaped-moment stages and two
+sure offers. For all sufficiently large $k$, the full maximizing set
+in unnormalized lower-value and gap coordinates is a rectangle of
+width at most $1$ and height at most $1/2$, whose vertices lie on the
+integer/half-integer grid. Degenerate rectangles are allowed:
+there may be a point, a horizontal or vertical segment, or a full
+rectangle. In particular a unique maximizing grid point is
+equivalent to a unique maximizing real pair.
+\end{abstract}
+
+\section{Set-up}
+Take $k$ stages $t\mapsto t+1$ and two sure stages
+$t\mapsto\max(t,U)$, $t\mapsto\max(t,U+D)$, where $U,D\ge0$.
+Let $L_k(U,U+D)$ denote one minus the ratio of optimal hidden-order
+payoff to average revealed-order optimal payoff under a uniformly
+random order. The affine stages are escaped-moment limits, not
+literally finite-valued offers. Write
+\[
+ A_k(t)=\sum_{m=0}^k\sum_{j=0}^m(j-t)_+,
+ \qquad B_k(t)=\sum_{m=0}^k(m+1)(m/2-t)_+,
+ \quad C_k=(k+1)(k+2).
+\]
+In the feasible main regime $U+D\ge k$, $D\le U/2$ the loss is
+$N(U,D)/D_k(U,D)$, where
+\[
+ N=A_k(D)-B_k(D)-A_k(U),\quad
+ D_k=C_k(k/2+U+D)+A_k(D)>0.
+\]
+For maximum loss $r_k$ define
+\[
+ J(U,D)=(1-r_k)A_k(D)-B_k(D)-A_k(U)
+       -r_k C_k(k/2+U+D).
+\]
+It is separable in the two coordinates. In the main regime,
+$J=D_k(L_k-r_k)$, so $J\le0$ and equality characterizes actual
+global maximizers. From the previous finite localization and
+threshold results \cite{First,Threshold}, for sufficiently large $k$:
+(i) there is a global maximizing grid point $(p,q/2)$;
+(ii) every grid maximizer differs from every other by at most one
+integer step per coordinate; and (iii) any real global maximizer
+lies near the critical normalized pair, such that every perturbation
+with $|\Delta U|\le1$, $|\Delta D|\le1/2$ remains feasible in the
+main regime. These statements include all global maximizing pairs,
+not just stationary points.
+
+\section{All active vertices maximize}
+For a true global maximizer $(U,D)$, write $U=p+a$, $2D=q+b$,
+with $p=\lfloor U\rfloor$, $q=\lfloor2D\rfloor$ and $0\le a,b<1$.
+All four cell corners are feasible by localization.
+Since each summand of $J$ is affine in its argument between the
+successive relevant grid points, its value is
+\[
+ J(U,D)=(1-a)(1-b)J_{00}+a(1-b)J_{10}
+        +(1-a)bJ_{01}+abJ_{11}.
+\]
+Here $J_{ij}=J(p+i,(q+j)/2)$. Every summand is nonpositive,
+while the sum is zero. Therefore every corner whose weight is
+strictly positive has $J_{ij}=0$, hence is itself a global
+maximizer. In particular the lower-left corner always maximizes,
+and if $a>0$ the right neighbor maximizes; if $b>0$ the upper
+neighbor maximizes. This proves more than existence of a rounded
+optimal pair.
+
+\section{Cartesian product structure}
+Let $G$ be the finite nonempty set of maximizing grid index pairs.
+For any $(p,q),(a,b)\in G$, closeness of grid maximizers and
+localization show that both crossed points $(p,b/2),(a,q/2)$ are
+feasible. Separability gives the exact identity
+\[
+ J(p,b/2)+J(a,q/2)=J(p,q/2)+J(a,b/2)=0.
+\]
+Both crossed values are nonpositive, so each vanishes. Thus
+$G=P\times Q$, where $P$ and $Q$ are its coordinate projections.
+Each has one or two indices, necessarily consecutive when there are
+two.
+\begin{theorem}
+For all sufficiently large $k$, there exist integers
+$p_-\le p_+\le p_-+1$ and $q_-\le q_+\le q_-+1$
+such that the full set of global maximizers in $(U,D)$ coordinates
+is exactly
+\[
+ [p_-,p_+]\times[q_-/2,q_+/2].
+\]
+Consequently the possible numbers of maximizing grid pairs are
+$1,2,4$, never $3$.
+\end{theorem}
+\begin{proof}
+Let the endpoints be the minima and maxima of the two projections of
+$G$. For any real global maximizer, floor its coordinates as above.
+Its lower-left grid corner is in $G$. If either coordinate has a
+positive fractional part, the corresponding next grid index
+also occurs in $G$. Thus the original real point is within the
+displayed rectangle.
+
+Conversely take a point in the rectangle. It is at most one lower
+step and a half gap step from the minimizing-coordinate grid
+vertex, itself in $G$ by the product property. The point and all
+relevant corners remain feasible. If a coordinate interval has
+positive width, both endpoints belong to its projection.
+The bilinear interpolation consequently averages only globally
+maximizing corners with positive weights (a zero-width coordinate
+has zero weight on its unused neighbor). Its signed objective is
+zero, proving global optimality.
+\end{proof}
+
+\section{Scope}
+The result is an exact description of all real sure-value maximizers
+in the equal affine compactification, without asserting that any
+nondegenerate rectangle actually occurs for a particular finite
+horizon. It does not solve the unrestricted stopping problem for
+four ordinary finite-valued offers. It reduces uniqueness among
+arbitrary real pairs to uniqueness on the discrete lattice.
+
+\begin{thebibliography}{9}
+\bibitem{First} M. Laval-Mullen, \emph{Sharp finite equal-affine asymptotics},
+\url{https://github.com/max-lavalmullen/math/tree/main/sharp-finite-equal-affine-asymptotics}.
+\bibitem{Threshold} M. Laval-Mullen, \emph{Exact finite optimizer thresholds for equal affine stopping stages},
+\url{https://github.com/max-lavalmullen/math/tree/main/exact-finite-affine-thresholds}.
+\end{thebibliography}
+\end{document}

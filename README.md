@@ -6,6 +6,7 @@ Welcome to my collection of mathematical proofs and research notes. Each problem
 
 ### Optimal stopping and order information
 
+- **[The exact continuous optimizer set for equal affine stopping stages](./full-optimal-rectangle/)** — [PDF](./full-optimal-rectangle/Full_Optimal_Rectangle.pdf) · [LaTeX](./full-optimal-rectangle/Full_Optimal_Rectangle.tex) · [Lean](./full-optimal-rectangle/Lean/)
 - **[Exact finite optimizer thresholds for equal affine stopping stages](./exact-finite-affine-thresholds/)** — [PDF](./exact-finite-affine-thresholds/Exact_Finite_Affine_Thresholds.pdf) · [LaTeX](./exact-finite-affine-thresholds/Exact_Finite_Affine_Thresholds.tex) · [Lean](./exact-finite-affine-thresholds/Lean/)
 - **[Sharp first-order finite-size correction for equal affine stopping stages](./sharp-finite-equal-affine-asymptotics/)** — [PDF](./sharp-finite-equal-affine-asymptotics/Sharp_Finite_Equal_Affine_Asymptotics.pdf) · [LaTeX](./sharp-finite-equal-affine-asymptotics/Sharp_Finite_Equal_Affine_Asymptotics.tex) · [Lean](./sharp-finite-equal-affine-asymptotics/Lean/)
 - **[Sharp diffuse hidden-order stopping with two sure offers](./sharp-diffuse-two-sure-mesh-limit/)** — [PDF](./sharp-diffuse-two-sure-mesh-limit/Sharp_Diffuse_Two_Sure_Mesh_Limit.pdf) · [LaTeX](./sharp-diffuse-two-sure-mesh-limit/Sharp_Diffuse_Two_Sure_Mesh_Limit.tex) · [Lean](./sharp-diffuse-two-sure-mesh-limit/Lean/)

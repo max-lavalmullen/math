@@ -1,0 +1,4 @@
+Lean 4.22.0 / Mathlib pinned manifest. Exact public source dependency closure: 70 kernel-checked modules (3 new canonical sources); 276 named axiom reports, within propext, Classical.choice, Quot.sound. All 2 final statements verified. Independent source replay; unchanged dependency receipts from prior fresh exact build reused, all new modules freshly kernel-checked.
+
+'MathProofs.DiffuseTwoSure.grid_max_count_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.DiffuseTwoSure.full_real_optimal_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
