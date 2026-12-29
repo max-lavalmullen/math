@@ -1,0 +1,10 @@
+import MathProofs.CorrelationGapTwoSureAffineSplitAt
+import MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf029
+import MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf030
+namespace MathProofs.TwoSureAffineEnvelope
+noncomputable section
+set_option maxHeartbeats 0
+set_option maxRecDepth 100000
+theorem tree050:BoxBound ⟨(15/32:ℚ),(1/2:ℚ),(45/32:ℚ),(93/64:ℚ)⟩:=(split_v_at ⟨(15/32:ℚ),(1/2:ℚ),(45/32:ℚ),(93/64:ℚ)⟩ (183/128:ℚ) (by norm_num [Rectangle.vc]) (split_d_at ⟨(15/32:ℚ),(1/2:ℚ),(45/32:ℚ),(183/128:ℚ)⟩ (31/64:ℚ) (by norm_num [Rectangle.dc]) (split_v_at ⟨(15/32:ℚ),(31/64:ℚ),(45/32:ℚ),(183/128:ℚ)⟩ (363/256:ℚ) (by norm_num [Rectangle.vc]) (split_d_at ⟨(15/32:ℚ),(31/64:ℚ),(45/32:ℚ),(363/256:ℚ)⟩ (61/128:ℚ) (by norm_num [Rectangle.dc]) (split_v_at ⟨(15/32:ℚ),(61/128:ℚ),(45/32:ℚ),(363/256:ℚ)⟩ (723/512:ℚ) (by norm_num [Rectangle.vc]) (split_d_at ⟨(15/32:ℚ),(61/128:ℚ),(45/32:ℚ),(723/512:ℚ)⟩ (121/256:ℚ) (by norm_num [Rectangle.dc]) box0465 box0466) (split_d_at ⟨(15/32:ℚ),(61/128:ℚ),(723/512:ℚ),(363/256:ℚ)⟩ (121/256:ℚ) (by norm_num [Rectangle.dc]) box0467 box0468)) box0469) (split_d_at ⟨(15/32:ℚ),(31/64:ℚ),(363/256:ℚ),(183/128:ℚ)⟩ (61/128:ℚ) (by norm_num [Rectangle.dc]) (split_v_at ⟨(15/32:ℚ),(61/128:ℚ),(363/256:ℚ),(183/128:ℚ)⟩ (729/512:ℚ) (by norm_num [Rectangle.vc]) (split_d_at ⟨(15/32:ℚ),(61/128:ℚ),(363/256:ℚ),(729/512:ℚ)⟩ (121/256:ℚ) (by norm_num [Rectangle.dc]) box0470 box0471) box0472) box0473)) (split_v_at ⟨(31/64:ℚ),(1/2:ℚ),(45/32:ℚ),(183/128:ℚ)⟩ (363/256:ℚ) (by norm_num [Rectangle.vc]) box0474 box0475)) (split_d_at ⟨(15/32:ℚ),(1/2:ℚ),(183/128:ℚ),(93/64:ℚ)⟩ (31/64:ℚ) (by norm_num [Rectangle.dc]) (split_v_at ⟨(15/32:ℚ),(31/64:ℚ),(183/128:ℚ),(93/64:ℚ)⟩ (369/256:ℚ) (by norm_num [Rectangle.vc]) (split_d_at ⟨(15/32:ℚ),(31/64:ℚ),(183/128:ℚ),(369/256:ℚ)⟩ (61/128:ℚ) (by norm_num [Rectangle.dc]) box0476 box0477) (split_d_at ⟨(15/32:ℚ),(31/64:ℚ),(369/256:ℚ),(93/64:ℚ)⟩ (61/128:ℚ) (by norm_num [Rectangle.dc]) box0478 box0479)) (split_v_at ⟨(31/64:ℚ),(1/2:ℚ),(183/128:ℚ),(93/64:ℚ)⟩ (369/256:ℚ) (by norm_num [Rectangle.vc]) box0480 box0481)))
+end
+end MathProofs.TwoSureAffineEnvelope

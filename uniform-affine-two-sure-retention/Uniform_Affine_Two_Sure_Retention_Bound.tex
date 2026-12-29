@@ -1,0 +1,220 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A Uniform Random-Order Retention Bound for Arbitrarily Many Affine Stages and Two Sure Stages}
+\author{Maximilien Laval-Mullen (project lead)\\ Computational research and proof development with Dot}
+\date{December 2026}
+\begin{document}
+\maketitle
+\paragraph{Model and benchmark.}
+The benchmark is knowledge of the entire labelled arrival order before
+stopping, not knowledge of the future realized offers. Related
+prophet-inequality comparisons use a different benchmark
+\cite{Bubna,Giambartolomei}.
+For a finite set $I$ of labels and stop-loss functions $F_i$, define
+\[
+ H(\varnothing)=0,\qquad
+ |I|H(I)=\sum_{i\in I}F_i(H(I\setminus\{i\})).
+\]
+For a real test function $f$ define $K(\varnothing,f)=f(0)$ and
+\[
+ |I|K(I,f)=\sum_{i\in I} K(I\setminus\{i\}, f\circ F_i).
+\]
+Then $R(I)=K(I,\operatorname{id})$. The recursion for $K$ simply
+conditions the uniform labelled permutation on its first label.
+For actual independent offers, backward induction gives the first
+formula because the maximum of the currently observed payoff and the
+conditional optimal continuation is the optimal one-step reward.
+Both recursions uniquely define the values by induction on $|I|$.
+The same definitions remain meaningful for the compactified affine maps.
+The comparison constant below is from the earlier exact three-offer
+result in this research project \cite{Three}.
+
+\begin{theorem}
+Consider a compactified stopping panel consisting of any finite number of maps
+$t\mapsto a_i+t$, where $a_i\ge0$ and $s=\sum_i a_i>0$, together
+with two sure maps $t\mapsto\max(u,t),t\mapsto\max(v,t)$,
+where $0\le u\le v$. Write $H$ and $R$ for the hidden-order
+and revealed-order stopping values under a uniformly random labelled order.
+Then
+\[
+\frac HR>\frac{4000}{4173}=0.958543\ldots.
+\]
+The estimate is uniform over the number and sizes of the affine increments. In particular it is strictly above the sharp three-independent-offer constant $(267+4\sqrt{102})/321$.
+It is a lower bound, not an asserted sharp constant for this class.
+\end{theorem}
+\paragraph{Conditional gap.}
+Normalize $s=1$, set $d=v-u$, and condition on the affine stages
+remaining at the first sure label. Their total is $r$, and $Z$
+denotes the sum of those after the second sure label. The law of $Z$
+is symmetric under $Z\leftrightarrow r-Z$. With
+$Y_q=r+(q-Z)_+$, the lower sure map is the identity on the later
+higher sure continuation, since $Y_v\ge v\ge u$.
+Let $J=\mathbb E\max(v,Y_u)-\max(v,\mathbb E Y_u)$.
+The identity $\mathbb E Z=r/2$ implies
+$\mathbb E Y_q\ge q+r/2$. Therefore $H\ge 1/2+v$ and
+$R-H=\tfrac12\mathbb E J$: the expected prefix contribution is
+$1/3$, and the expected remaining sum is $2/3$.
+
+Write $L(t)=\mathbb E(t-Z)_+$. The gap vanishes unless $d<r<v$,
+and in that case direct subtraction using
+$L(r-t)=r/2-t+L(t)$ gives
+\[
+J=\min\{L(r-d),L(d)-L(r-u)\}.
+\]
+For $0\le t\le r$, convexity and symmetry give $L(t)\le t/2$;
+applying this to $t=d$ and $t=r-d$ bounds $J$ by
+$\tfrac12\min(d,r-d)$. Also $Y_u\ge r$ implies $J\le v-r$.
+Thus for all $r\in[0,1]$,
+\[
+2J\le g(r):=\max\{0,\min(d,r-d,2(v-r))\}.
+\]
+The factor $2$ in the last descending term is essential.
+
+\paragraph{Improved symmetry bound.}
+For $a\le b\le r/2$, the symmetry of $Z$ gives
+$2(L(b)-L(a))\le b-a$: pair each $z$ with $r-z$, and observe
+that both hinge increments are nonnegative, at most $b-a$, and
+at most one is nonzero. Splitting at $r/2$ and using the
+ordinary one-Lipschitz bound for the hinge yields
+\[
+2(L(b)-L(a))\le b-a+(b-r/2)_+\quad(a\le b).
+\]
+Apply this with $a=r-u$, $b=d$. We obtain the stronger tent
+\[
+2J\le g_*(r):=\max\{0,\min(d,r-d,2(v-r),v-r+(d-r/2)_+)\}.
+\]
+\paragraph{Exact labelled-order transport.}
+Let $S$ be a remaining affine-label set, $s_S=\sum_{i\in S}a_i$,
+and put $\beta(k,j)=k!j!/(k+j+1)!$. When only one distinguished
+sure label remains, the probability of the exact affine suffix $T$ is
+$\beta(|T|,|S|-|T|)$. With two distinguished sure labels, the
+probability of a specified sure label appearing first with exact
+affine remainder $T$ is instead $\beta(|T|+1,|S|-|T|)$.
+For a test function $f$ of the suffix, let
+\[
+W_o(S,f)=\sum_{T\subseteq S}\beta(|T|+o,|S|-|T|)f(T).
+\]
+The exact first-step recurrence
+\[
+(|S|+o+1)W_o(S,f)=f(S)+\sum_{i\in S}W_o(S\setminus\{i\},f)
+\]
+holds for $o=0,1$ (indeed every nonnegative integer $o$):
+each proper suffix $T$ occurs in $|S|-|T|$ affine-first branches.
+The factorial coefficients satisfy this identity term by term, while
+the full suffix occurs only in the specified sure-first branch.
+Finite-cardinality induction uniquely determines the recurrence.
+The expected affine prefix is $s_S/(o+2)$, so adding it gives the
+corresponding first-step payoff recurrence with affine increments.
+For one sure stage, the known-order value conditional on suffix $T$
+is $s_S-s_T+\max(q,s_T)$; the same recurrence transports every test
+function of that value, not just its mean. Applying the outer sure map
+before or after averaging yields exactly the revealed and hidden
+payoffs, respectively. In particular no random-order independence of
+the remaining total and its suffix has been assumed.
+
+The beta integral
+\[
+\int_0^1p^k(1-p)^j\,dp=\beta(k,j)
+\]
+follows by integrating the derivative of
+$p^{k+1}(1-p)^{j+1}$ and using induction. Thus, for the remaining sum
+at the first sure label, the law is the weighted Bernoulli law
+conditional on $P=p$, mixed with density $2p$ on $[0,1]$.
+The conditional mean after normalization is $p$. For any concave
+majorant $G$ of $g_*$,
+\[
+\mathbb E g_*(r)\le\int_0^1 2pG(p)\,dp.
+\]
+Equivalently it suffices to certify an affine upper support separately
+on each integration interval, since the conditional expectation of an
+affine function of $r$ is its value at $p$.
+\paragraph{Rational certificate.}
+For $g_*$ use an exact adaptive dyadic partition of
+$(d,v)\in[0,1]\times[0,3/2]$. On a rectangle
+$[l,h]\times[c,w]$, coordinatewise monotonicity of the four
+arguments of the minimum yields the stronger pointwise upper bound
+\[
+ g_*(r;d,v)\le
+ \max\{0,\min(h,r-l,2(w-r),w-r+(h-r/2)_+)\}.
+\]
+Compute the upper concave polygon of this upper relaxation,
+splitting at $r=2h$ and at all branch-affine intersections.
+Let its area under density $2r$ be $A$.
+The certificate verifies
+\[
+ A<\frac{173}{1000}(1/2+c)
+\]
+in all 519 cells (maximum partition depth 19), without adding
+a uniform perturbation error. An independent rational audit checks
+all 4028 segment-majorization comparisons and the polygon integrals using
+the barycentric formula $(b-a)((2a+b)y_a+(a+2b)y_b)/3$.
+A separate line-certificate audit checks 5302 endpoint inequalities
+for 2651 nonnegative two-term affine combinations. Each supporting
+line dominates the relaxation on both branches, allowing the
+Bernoulli expectation bound by affine linearity on each integration
+segment.
+Outside the rectangle, $d>1$ gives no gap, and $v\ge3/2$
+gives $g_*\le r/2$ and area at most $1/3$, sufficient.
+Thus $R-H<(173/4000)H$, giving the announced bound $4000/4173$.
+The comparison with the three-offer constant follows by isolating
+the positive radical and squaring rational quantities.
+\paragraph{Quantitative bridge to finite two-point offers.}
+Replace each affine shift $a_i+t$ by the stop-loss function of an
+ordinary nonnegative offer taking $a_i/p_i$ with probability $p_i$
+and zero otherwise, where $0<p_i\le1$. For $t\ge0$ this function is
+\[
+G_i(t)=(1-p_i)t+p_i\max(a_i/p_i,t).
+\]
+It is nonnegative, bounded above by $a_i+t$, and the difference
+$(a_i+t)-G_i(t)$ is at most $p_i t$, whether or not $t$ exceeds the spike.
+Leave both sure offers unchanged. Write $h,r$ for hidden and known
+order values of these finite laws, and $H,R$ for their affine limits.
+All reference continuation values on a remaining label set $S$
+are bounded by $v+\sum_{i\in S}a_i$ (the sure labels have zero shift).
+Let $s_S=\sum_{i\in S}a_i$, $e_S=\sum_{i\in S}p_i$ and
+$D_S=\sum_{i\in S}a_i p_i$, assigning $p_i=0$ to the sure labels.
+The reference stopping maps are monotone and one-Lipschitz. Thus
+the hidden-value error satisfies the first-step inequality
+\[
+|S|\,\Delta(S)\le\sum_{i\in S}
+  \bigl(\Delta(S\setminus\{i\})+p_i(v+s_{S\setminus\{i\}})\bigr).
+\]
+The exact budget $B(S)=v e_S+(s_S e_S-D_S)/2$ obeys the corresponding
+equality, since each summand $B(S\setminus\{i\})+
+p_i(v+s_{S\setminus\{i\}})$ equals
+$B(S)+(s_S p_i-a_i e_S)/2$.
+Induction therefore gives $0\le H-h\le v e+(se-D)/2$.
+Known-order composition is monotone, so $0<r\le R$ for nonzero
+nonnegative panels. Together with $R\ge v+s/2$ this gives
+\[
+ \frac{h}{r}>
+ \frac{4000}{4173}-e+\frac{D}{2R}
+ \ \ge\ \frac{4000}{4173}-e .
+\]
+In particular, $e\le 1/1200$ suffices for the finite two-point
+panel to strictly exceed the sharp three-offer retention constant:
+the rational margin $4000/4173-1/1200$ still exceeds
+$(267+4\sqrt{102})/321$. This is a concrete finite-law restriction,
+not a uniform guarantee for arbitrary two-point or four-offer instances.
+The lower bound for the finite ratios approaches the affine bound as $e\to0$.
+\paragraph{Scope.}
+The scalar certificate and the labelled recursion transport are exact.
+The accompanying Lean 4.22.0 project was independently replayed
+from 123 exact source modules, including 14 named final statements,
+with only the standard axioms of classical Lean mathematics. The result does not
+settle the unrestricted four-offer problem or the sharp value
+for arbitrary affine splitting. The bound is not asserted sharp for the two-affine subclass.
+\begin{thebibliography}{9}
+\bibitem{Bubna} A. Bubna and A. Chiplunkar,
+Prophet Inequality: Order Selection Beats Random Order,
+EC (2023), \href{https://doi.org/10.1145/3580507.3597687}{DOI}.
+\bibitem{Giambartolomei} G. Giambartolomei, F. Mallmann-Trenn and R. Saona,
+Prophet Inequalities: Separating Random Order from Order Selection,
+\href{https://arxiv.org/abs/2304.04024}{arXiv:2304.04024}.
+\bibitem{Three} M. Laval-Mullen (AI-assisted research with Dot),
+Sharp three-independent-offer hidden-order retention (2026),
+\href{https://github.com/max-lavalmullen/math/tree/main/sharp-three-independent-offers}{paper and Lean proof}.
+\end{thebibliography}
+\end{document}

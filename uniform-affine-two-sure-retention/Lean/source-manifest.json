@@ -1,0 +1,1011 @@
+{
+  "mathlib_revision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+  "final_module": "MathProofs.CorrelationGapTwoSureAffineFinalAudit",
+  "final_theorems": [
+    "MathProofs.TwoSureAffineEnvelope.uniform_actual_affine_retention",
+    "MathProofs.TwoSureAffineEnvelope.uniform_actual_finite_bound",
+    "MathProofs.TwoSureAffineEnvelope.uniform_actual_rare_retention",
+    "MathProofs.TwoSureAffineEnvelope.uniform_affine_retention",
+    "MathProofs.TwoSureAffineEnvelope.uniform_labelled_order_retention",
+    "MathProofs.TwoSureAffineEnvelope.strong_rectangle",
+    "MathProofs.TwoSureAffineEnvelope.beats_three_offer_root",
+    "MathProofs.TwoSureAffineEnvelope.subset_zero_affine",
+    "MathProofs.TwoSureAffineSpike.hiddenValue_rec",
+    "MathProofs.TwoSureAffineSpike.knownValue_rec",
+    "MathProofs.TwoSureAffineSpike.spike_error",
+    "MathProofs.TwoSureAffineSpike.hidden_pair_perturbation",
+    "MathProofs.TwoSureAffineSpike.finite_rec_pair_retention",
+    "MathProofs.TwoSureAffineSpike.rare_probability_retention"
+  ],
+  "modules": {
+    "MathProofs.CorrelationGapTwoSureAffineFinalAudit": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineFinalAudit.lean",
+      "sha256": "12ecc4a7dfd9ce316ac5f5b8342b45e0b34baf4f1f275673e9049611fbaafe6f",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineUniformAudit",
+        "MathProofs.CorrelationGapTwoSureAffineActualFinite"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineUniformAudit": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineUniformAudit.lean",
+      "sha256": "51146ec599ced3aa0a7df5f3a2f01a1a6058f9558ae166923f3a7f2a1173a463",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineActualRetention",
+        "MathProofs.CorrelationGapTwoSureAffineStrongData",
+        "MathProofs.CorrelationGapTwoSureAffineSpikePositive"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineActualRetention": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineActualRetention.lean",
+      "sha256": "a559f5665d2c9f6d4b4f06578615a5c3968c00607b18d3759cea7d9ad4fd1dd2",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineActualRecurrence"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineActualRecurrence": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineActualRecurrence.lean",
+      "sha256": "53ad4667eff8afaac8d38fa45cab16562a2c0fba8ded1597346b643342b650f4",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineOrderRecurrence",
+        "MathProofs.CorrelationGapTwoSureAffineSubsetBound"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineOrderRecurrence": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineOrderRecurrence.lean",
+      "sha256": "2767ac596dda2cff80d1a49f26eb8cbfa7e2b1d361b27e9467ca7a9a904e2a7c",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSubsetLaw"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineSubsetLaw": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineSubsetLaw.lean",
+      "sha256": "5c4c2fd3c39d0c9fd0e7711ec087cbb2a3e404195c98151702e9e1222c13cbfa",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineBernoulliCore",
+        "MathProofs.CorrelationGapTwoSureAffineBetaWeights"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineBernoulliCore": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineBernoulliCore.lean",
+      "sha256": "874140cb00394a00e3d2c8f434a3eeddafe3f4d9d157554d77220103757e358e",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineConditional"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineConditional": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineConditional.lean",
+      "sha256": "3ca778c109cb4070612d73fe53ff57f12116d85010d2558586d240de2ecffaf5",
+      "imports": []
+    },
+    "MathProofs.CorrelationGapTwoSureAffineBetaWeights": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineBetaWeights.lean",
+      "sha256": "e51b64c5a74184424baaf83c6e78a0d534abc503fb56be779968988544b688ff",
+      "imports": []
+    },
+    "MathProofs.CorrelationGapTwoSureAffineSubsetBound": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineSubsetBound.lean",
+      "sha256": "05449af08f4629604f93cb91d198b2ba6d845db8b2b42b2b75a41358fa6eb6e3",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSubsetMirror",
+        "MathProofs.CorrelationGapTwoSureAffineStrongOutside"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineSubsetMirror": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineSubsetMirror.lean",
+      "sha256": "2bfe7e3c908465bec65fa2de86b263d5c726cf48ddaf676840384ff2a1d640b4",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSubsetLaw"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongOutside": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongOutside.lean",
+      "sha256": "46af2177ab4b95f840daec9f8f044bb9de621c5457c0c55d78d00cb69bb90d20",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineBoxCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineBoxCertificate": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineBoxCertificate.lean",
+      "sha256": "baf35695a2951d52634e1415ff56f49f4fded3e6e7181e18752699d42d536401",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineRationalCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineRationalCertificate": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineRationalCertificate.lean",
+      "sha256": "e41eaf81e46e93ac195eee1e7bba4d98a0e943ec1b560414b113ec7b6a33a637",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineStrongIntegral"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongIntegral": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongIntegral.lean",
+      "sha256": "7dd0b0a77cd75b98f89e8c2f89a5474ccf27ffd68964a0239ae02a12163d7de3",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineStrongCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongCertificate": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongCertificate.lean",
+      "sha256": "2439b412e128d530b95fac6968ffd046b2fcc53f872ebca73b6c3d4b7d8ef9b6",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineBernoulliCore"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongData": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongData.lean",
+      "sha256": "4fde0fb7cfa7218dd3065ea9d54e9c91c5f2466178690b285638a29b291792ed",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree062"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree062": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree062.lean",
+      "sha256": "deee89240ce41b8fc7470c96815ca824a9dd5132627852d26ce9626fa6e5e496",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree000",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree061"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineSplitAt": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineSplitAt.lean",
+      "sha256": "5fe0f59896ebb340590ad681d7af44eca975e8d267ca05a62a9ea454d6cad28e",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineBoxCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree000": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree000.lean",
+      "sha256": "4d5437f8bf9fd67e82df59a7df496f4ad97bc2d43d213176508e4a98b9b2a4c5",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf000"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf000": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataLeaf000.lean",
+      "sha256": "3bbbd0253e397cacbab07c8541332500b19f4fe9484fbc6b3a133411681d242c",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineBoxCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree061": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree061.lean",
+      "sha256": "a1b33fc230f8f5184d2c0f3291ef1d4be6d292cbf04e9f37e35cfe96892bf3e3",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree059",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree060"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree059": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree059.lean",
+      "sha256": "aaf7c3011722e7f88d16fd447fd8e0fcaecd30a51304faad4e573b87c00efa5a",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree001",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree058"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree001": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree001.lean",
+      "sha256": "2b07930cd30ef47d5dbc55bca282427ff8bf6aca6bd41153a0d6ccaea8397981",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf000",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf001"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf001": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataLeaf001.lean",
+      "sha256": "3f9ffcdb148a78b1f0af20acdbb4c8d82d077dce32f5071748cde70c9248deeb",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineBoxCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree058": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree058.lean",
+      "sha256": "e5001f41ef95982e20deace36d2202e70ccfdff26e6b5a74d91d201bff32a0b7",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree002",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree057"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree002": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree002.lean",
+      "sha256": "e606c0855134684bf15913a745b33586f9fcc5f0089418517b4fd168ed775fd4",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf001"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree057": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree057.lean",
+      "sha256": "8aac0144e6455c747e24970ac7c045c6e9b1277bc4a8311d7ba5ddb7a1181b72",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree013",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree056"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree013": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree013.lean",
+      "sha256": "194cea5c1d3d7fda9b661da1175af4f3e3346d9b0d16b2f23a9a6a2d604e8627",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree003",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree012"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree003": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree003.lean",
+      "sha256": "87e320e089a9e0e88c5cc9414aac97ac1bed1299b5c449fbe558ab729459a98e",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf001"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree012": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree012.lean",
+      "sha256": "9334500a87faeb3ca7b7a60bcf0f6117adddbc29384b5890f828f627f50b88e9",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree004",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree011"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree004": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree004.lean",
+      "sha256": "3cd238522a88151e10a561877b57eee2ee2e07887dd263ce1d0966d1e50fd27d",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf001",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf002"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf002": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataLeaf002.lean",
+      "sha256": "bb5e1b1b865c26b356b515039b54a67443b73e80248892500831e41773367dc7",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineBoxCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree011": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree011.lean",
+      "sha256": "5b98ee65fcbcbd976f6e4bed84174469647cdf5ff81c54f0d9d6365a74b217a4",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree009",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree010"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree009": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree009.lean",
+      "sha256": "0e229b713ac81375a765fdd238be9507e51906ea909cfa14cab3bc54794e0e22",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree005",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree008"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree005": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree005.lean",
+      "sha256": "5032c8cbd2b93c47c1af8efe262d09b16bcb2f0c198528a2eaad4209a7c17c9d",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf002",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf003"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf003": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataLeaf003.lean",
+      "sha256": "7c2a9c9c3862f122af4bb13f8cfd1a229314f4dd5a25fafdd46ba05e2018d076",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineBoxCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree008": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree008.lean",
+      "sha256": "abd0e8a445509aecb745fdf0005aa68ae089f5c91e5032a9a450cb0080da26fa",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree006",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree007"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree006": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree006.lean",
+      "sha256": "cad723685c2415c0aa74627a87e48e3a2b688552e9730fc5e1844330ea04113f",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf003"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree007": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree007.lean",
+      "sha256": "88dff73cde28b72577e3f60eadd5c69ecf3433ade40489892ac7f5c0376f21c0",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf003",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf004",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf005"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf004": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataLeaf004.lean",
+      "sha256": "c92cd9d7be49f0d6be5a178468554619782da7a7b1ac66616d60bf872c1bf620",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineBoxCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf005": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataLeaf005.lean",
+      "sha256": "6eeb1e90d379768054641f9546ea88b56f0740c12415164e21e14469539bc1c1",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineBoxCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree010": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree010.lean",
+      "sha256": "b8ea91b77f51df6b0cae33a8dc47f3f391f36d6139e0ba96e2cac1e734b8a6e8",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf005",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf006"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf006": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataLeaf006.lean",
+      "sha256": "428eb5aa8a4af2486433425adfc3f975543a8a7d92bd52396027d62c3c83b350",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineBoxCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree056": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree056.lean",
+      "sha256": "59e1d2051b64b641d8cc0e0cdf1f0906a5568b072d17f74235345aa7c96ea7e5",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree014",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree055"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree014": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree014.lean",
+      "sha256": "22ed95fdd606809b7d24ef028a95c5466c8e1b5ffd8c3e6a28d02c069e616b34",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf006"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree055": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree055.lean",
+      "sha256": "fda3945bc435b3f55388eb6416d1a0ba364c700870eaae367f23b0c8766eff48",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree047",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree054"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree047": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree047.lean",
+      "sha256": "24678ad4ff19173c821ac013684bc9207ea76738f520571907d784392a61e727",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree021",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree046"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree021": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree021.lean",
+      "sha256": "bc595531afc907944f6c4ae052dc3c11cf162237219027dd5c76ca803d6f5ac0",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree019",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree020"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree019": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree019.lean",
+      "sha256": "9a56b70353afb92a5dd6469a13a1f2e730a8dd529ee240533d43aac9352bd0c9",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree015",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree018"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree015": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree015.lean",
+      "sha256": "6b9530b38ba33f33f0a52998986ab4b887c0e10222a32de1c99982d20fd98cfa",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf006"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree018": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree018.lean",
+      "sha256": "659beed79bcceb2a251a90a72a009f8ee2788d9fce9aec5f539319a28f952541",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree016",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree017"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree016": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree016.lean",
+      "sha256": "b949c739e3cb87ac636beda228fc4b8ade9dfdba4b6fbca3f5115b734a82445f",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf006",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf007",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf008"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf007": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataLeaf007.lean",
+      "sha256": "25d026ea67809725a2be036d3581145fd26cd9391ea52b2feedf44d829ede038",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineBoxCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf008": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataLeaf008.lean",
+      "sha256": "f424a94489e92941e70e68faf3d44831dd3e67e1e96ea6ca5d7c256b486c64c5",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineBoxCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree017": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree017.lean",
+      "sha256": "c8715ec8fc439257d90717aed79329125cea26e27b96616b984e4cd364ba5591",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf008",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf009",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf010"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf009": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataLeaf009.lean",
+      "sha256": "c0b3cb149a8ab05b2821a417670e333645a255707c4fbef5ebcf360ceb87ffb7",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineBoxCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf010": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataLeaf010.lean",
+      "sha256": "178d8b318bfa790b84fe44b2a483b0461560819f8393a0a05b466bcf95cbaa95",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineBoxCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree020": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree020.lean",
+      "sha256": "c04fe2fdcd00870617556e31cb6c7b954e42b8d108539ec96887c9bfdcc5a870",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf010",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf011"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf011": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataLeaf011.lean",
+      "sha256": "c09954d4137c6ca48a1f359b8733e0dcce0f5380161902809ab5ee6477ba020b",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineBoxCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree046": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree046.lean",
+      "sha256": "c438ce2e1ffb180e135b8a18ab87a238cdfa71f6c618f62f235808559df1a040",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree030",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree045"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree030": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree030.lean",
+      "sha256": "53ab0a0a4b422dc04dc3f6f586ce020c209a48d9a4b96068f454d9bdd870644a",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree028",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree029"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree028": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree028.lean",
+      "sha256": "cab9a33f97e9bda4950461d28025bfbc784515c67769ca8662708e6b9be1c240",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree022",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree027"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree022": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree022.lean",
+      "sha256": "e80323a6bebb70036676120baf0a1de1af49f39b65cda43303e388fccb630280",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf011",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf012",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf013"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf012": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataLeaf012.lean",
+      "sha256": "0ff2d544837a3073dfaecfd494a7466fc55e53cfeae54022e2f047b258f31f31",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineBoxCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf013": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataLeaf013.lean",
+      "sha256": "d48f57ee756bec5db2d0eaab354b3b7d371574feb2e6dc41d03cc04234fa969c",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineBoxCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree027": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree027.lean",
+      "sha256": "720cf5b74d10b9bfd84bea65c6070ee4bf41ed23839574a2752f22f9002e4498",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree025",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree026"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree025": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree025.lean",
+      "sha256": "f0e7183e60395301235c9f49099c02d7786d4aa754a52b035ebabcd28b38a479",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree023",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree024"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree023": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree023.lean",
+      "sha256": "8f546439f0ccaa334a4b75c33508847d52b0814b433696ee01b47516dd0da569",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf013",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf014"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf014": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataLeaf014.lean",
+      "sha256": "2c3135aacca484583d0c00feb786e1be6ecd3393e8145c2719208c36b0ad24a9",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineBoxCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree024": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree024.lean",
+      "sha256": "838fca3baf9b583782340a1e09f357f380d36e24f7e1d8dfd2c6afab88e64360",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf014",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf015",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf016"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf015": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataLeaf015.lean",
+      "sha256": "e952e0f225ea6057c6df3af0e11309ef3e2552ce1bfd6f92d1d71cfa34dcd9fe",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineBoxCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf016": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataLeaf016.lean",
+      "sha256": "ec1b060c9b6f633c514b8a788a5efda5760abcd1604c470ea282ab9540c0619b",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineBoxCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree026": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree026.lean",
+      "sha256": "d338feffeb0b7594c03e1870c06d7c47682e570cf0d5a895b59e657526dfa867",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf016",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf017"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf017": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataLeaf017.lean",
+      "sha256": "8c10746716f44188e32f14640e48d6b9b8ff5773a23eb7e334d99e6e92fb28b0",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineBoxCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree029": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree029.lean",
+      "sha256": "1d338bca870d29d7468799e5f8c45cd91b16d42e440c4278002fc9924f4b349c",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf017",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf018"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf018": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataLeaf018.lean",
+      "sha256": "b8ad04d931005fa9f36d73efbc13d06ba9acda146bd3e0fc6ac5a62fe208febf",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineBoxCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree045": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree045.lean",
+      "sha256": "df861fc1b757b56b9f6bb97d172e000c7beca5ef1d26a6102692a4e7f578aeb1",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree043",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree044"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree043": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree043.lean",
+      "sha256": "f2aea8216c387ed4f8f55285d0207ce47bd83fce0674d683c280bfff431e1ae9",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree037",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree042"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree037": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree037.lean",
+      "sha256": "83dc14670a8e1996ce3d78b3048e030458f7d568ce72115912dc40d2ee16197e",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree033",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree036"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree033": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree033.lean",
+      "sha256": "3a708cd17089cb737c0eb0bb374b3867779218efd34dba37a4d6559577928739",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree031",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree032"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree031": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree031.lean",
+      "sha256": "dcff443b720f7a5acec6e53089e0c426ed7aa8448180334d5999f5382b0a78c7",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf018",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf019"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf019": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataLeaf019.lean",
+      "sha256": "c9c00720b14b7b655330f6b71cae89021299a4039b51df97af8c851312ac5cfb",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineBoxCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree032": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree032.lean",
+      "sha256": "720e6b99025e008b80ca686fbeac75e633289f292bfc5694c0ffd7d68d0bc7b6",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf019",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf020",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf021"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf020": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataLeaf020.lean",
+      "sha256": "95fdb3395a8787209624419e843b0c6c3fbf6a92ed372496bca722740e2f861f",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineBoxCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf021": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataLeaf021.lean",
+      "sha256": "b75940bd5f6b89cbd04da4ad1b3105e38d9452e9b7ddd6de7970ea90ac13f4d2",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineBoxCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree036": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree036.lean",
+      "sha256": "658b67d6f709d7cea254dfa551474d8549dbed0bf1b1b10e46ec008c65f374f3",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree034",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree035"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree034": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree034.lean",
+      "sha256": "c228a48aace0b19119f4b0de607d351705957b76969a980b3095b7cd0090dfdd",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf021",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf022"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf022": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataLeaf022.lean",
+      "sha256": "b2521e9e15eeb2614a977582e7f47b4bd1493c77830309b801c624b9faed729f",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineBoxCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree035": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree035.lean",
+      "sha256": "72929ba6552237e80270726c98b2fe24a42963f5b629502e57c5d169fb12c6bb",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf022",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf023"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf023": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataLeaf023.lean",
+      "sha256": "2734849c1f761d18107d0b15eeec8b2420ad8d9bbd82a848d31a7cf5db231eeb",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineBoxCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree042": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree042.lean",
+      "sha256": "ccd107ba92f6de9dfa8764ab5c3fe356ec5d655f93603db667029568e0910da1",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree038",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree041"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree038": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree038.lean",
+      "sha256": "576d39dc0e6d6afdf39c0f1c8e6f72933d087b22d349445dd19798907b4dbe85",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf023",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf024"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf024": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataLeaf024.lean",
+      "sha256": "da7335a9fdb63b2fd8d4a66531c63124cb93513e8e52623906840b51f8324a6b",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineBoxCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree041": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree041.lean",
+      "sha256": "d90bde1d46445ce63f482944709b741d54ad71a57f37781fd01a535e17cc6ad7",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree039",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree040"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree039": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree039.lean",
+      "sha256": "584f6e946628934dd91049fa9d90c198aeaa2135cd20b538231e55954c582aef",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf024",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf025"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf025": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataLeaf025.lean",
+      "sha256": "6f0b57dfc246928c1c37408add8d4f9c3d9e3b18370fbdee32d5c3b30617b951",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineBoxCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree040": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree040.lean",
+      "sha256": "28bf82934799a8123ff2130a54a13dfb5b4a37bb46e077605d96d71a37ce032f",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf026"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf026": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataLeaf026.lean",
+      "sha256": "33a0f9c2e17f818b78d67762b66f040eeffa754f3ce5d3478c9d006c3ad1580d",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineBoxCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree044": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree044.lean",
+      "sha256": "3a455441d83bce5b5f4debba72fead772ce68dfbfbf7d82a0c8fc8b9b8ba3c14",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf026",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf027"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf027": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataLeaf027.lean",
+      "sha256": "16b1d79007a495b36fb34ba49f5f2a297779196eca0cb379faba62621f18aed7",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineBoxCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree054": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree054.lean",
+      "sha256": "a3488589a3ea3a2c4c7b01fc9e0d2b43044d13877c537237a2d1ea72dc69d790",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree048",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree053"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree048": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree048.lean",
+      "sha256": "f85b671770326d48a3cebe4d4a8e4e36649980a7143c8f72ea73e5a2bf539fcd",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf027"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree053": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree053.lean",
+      "sha256": "8a6fb36e5a8e61ad622370ca71eb90d187c5c4502d3061e22fd7ad3934c9eb9d",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree051",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree052"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree051": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree051.lean",
+      "sha256": "fee0a2610ee8c04d351c22105d3e1742f418b32cda541a1f05e1d3be28b41abf",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree049",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataTree050"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree049": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree049.lean",
+      "sha256": "a753d07cc5e7af997abb2b66c827fbf761ae4891078f9bbb451fccfc3d1118b5",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf027",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf028",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf029"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf028": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataLeaf028.lean",
+      "sha256": "1d96bb80bb8d423e5e8e51e31f06743bd81e4db524fc00d4c42b942a0557f59c",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineBoxCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf029": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataLeaf029.lean",
+      "sha256": "a1d9b360a0e571369409fca12ad2324b5ce465663ad8e8781568ad46e270af31",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineBoxCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree050": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree050.lean",
+      "sha256": "5e6d4744bcd3aa746fcb0e1535b340ddd2bdb8eac0eb6ca182f655f16062fe9b",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf029",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf030"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf030": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataLeaf030.lean",
+      "sha256": "dda1cb35aa6c3c9849002956f895043e0942a38dd649d32456ba0ef5056efcd9",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineBoxCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree052": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree052.lean",
+      "sha256": "e67ad4ae57667b2d7b80c1232050d6a0435147d9f5d3fff300a2d7680e993949",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf030"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataTree060": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataTree060.lean",
+      "sha256": "0c03f05eaa9b33192d31a9a21597a7d8f95666e7af8875ed0fb000168e0cff2f",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSplitAt",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf030",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf031",
+        "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf032"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf031": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataLeaf031.lean",
+      "sha256": "4173f6a72b5f0798cbd4183508d5e320e178cf7eaf25a911482a397ad9e9a373",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineBoxCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf032": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineStrongDataLeaf032.lean",
+      "sha256": "3ac3fcad2f9cafaf6f9b1e038cf7418b132cdd4ed5f77a9d6265114dc4fe34dd",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineBoxCertificate"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineSpikePositive": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineSpikePositive.lean",
+      "sha256": "83823bc09b88304e81636dd16a5ff6c097504e193096824d59b06b9e8ecb3b80",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSpikeAverage"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineSpikeAverage": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineSpikeAverage.lean",
+      "sha256": "7abf8a7808296cefea3ac0f314404f0e933e8633fa471f73c29a6ec2884deda3",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSpikeBridge"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineSpikeBridge": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineSpikeBridge.lean",
+      "sha256": "5727f6f35b8a95c5219208f9fb2f430cda282b264187570b0f7bda3f3d1563cd",
+      "imports": []
+    },
+    "MathProofs.CorrelationGapTwoSureAffineActualFinite": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineActualFinite.lean",
+      "sha256": "b8b26acf2f0b3f40d2d126b10656754119ba0648d7608df72d289429ecfc0d69",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineTaggedFinite",
+        "MathProofs.CorrelationGapTwoSureAffineValues"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineTaggedFinite": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineTaggedFinite.lean",
+      "sha256": "941604300b8d8210ef55791295e10cdb38358282f893e50bfa1e023e01369944",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineTaggedKnown",
+        "MathProofs.CorrelationGapTwoSureAffineKnownRecursion"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineTaggedKnown": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineTaggedKnown.lean",
+      "sha256": "af353b55253f76505e95c25763b889a3dc78a00d6f41ee237e17046861d747a6",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineTaggedHidden"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineTaggedHidden": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineTaggedHidden.lean",
+      "sha256": "c63755ced2cbf13d2399ee2091097e137dc072a86f244c1fe943aabadd8ec08b",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineActualRetention",
+        "MathProofs.CorrelationGapTwoSureAffineSpikePositive"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineKnownRecursion": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineKnownRecursion.lean",
+      "sha256": "ccbac6a86a0d381e9cc08c23100f612f19a12faac9f049efa3b2e4c4b19f1600",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineSpikePositive"
+      ]
+    },
+    "MathProofs.CorrelationGapTwoSureAffineValues": {
+      "path": "MathProofs/CorrelationGapTwoSureAffineValues.lean",
+      "sha256": "27b19d60303b93ed599f826efc9a5f3d64b9e04d06c8ff85cafee5c8fd2c545a",
+      "imports": [
+        "MathProofs.CorrelationGapTwoSureAffineKnownRecursion"
+      ]
+    }
+  }
+}

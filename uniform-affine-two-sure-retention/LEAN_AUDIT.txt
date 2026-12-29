@@ -1,0 +1,24 @@
+Lean 4.22.0 / Mathlib pinned manifest. Exact public source dependency closure: 123 kernel-checked modules (123 new canonical sources); 119 named axiom reports, within propext, Classical.choice, Quot.sound. All 14 final statements verified. Independent source replay; unchanged dependency receipts from prior fresh exact build reused, all new modules freshly kernel-checked.
+
+'MathProofs.TwoSureAffineEnvelope.uniform_actual_affine_retention' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.TwoSureAffineEnvelope.uniform_actual_finite_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.TwoSureAffineEnvelope.uniform_actual_rare_retention' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.TwoSureAffineEnvelope.uniform_affine_retention' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.TwoSureAffineEnvelope.uniform_labelled_order_retention' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathProofs.TwoSureAffineEnvelope.strong_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.TwoSureAffineEnvelope.beats_three_offer_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.TwoSureAffineEnvelope.subset_zero_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.TwoSureAffineSpike.hiddenValue_rec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.TwoSureAffineSpike.knownValue_rec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.TwoSureAffineSpike.spike_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.TwoSureAffineSpike.hidden_pair_perturbation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.TwoSureAffineSpike.finite_rec_pair_retention' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathProofs.TwoSureAffineSpike.rare_probability_retention' depends on axioms: [propext, Classical.choice, Quot.sound]

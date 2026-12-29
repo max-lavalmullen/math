@@ -1,0 +1,10 @@
+import MathProofs.CorrelationGapTwoSureAffineSplitAt
+import MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf023
+import MathProofs.CorrelationGapTwoSureAffineStrongDataLeaf024
+namespace MathProofs.TwoSureAffineEnvelope
+noncomputable section
+set_option maxHeartbeats 0
+set_option maxRecDepth 100000
+theorem tree038:BoxBound ⟨(7/16:ℚ),(29/64:ℚ),(177/128:ℚ),(45/32:ℚ)⟩:=(split_v_at ⟨(7/16:ℚ),(29/64:ℚ),(177/128:ℚ),(45/32:ℚ)⟩ (357/256:ℚ) (by norm_num [Rectangle.vc]) (split_d_at ⟨(7/16:ℚ),(29/64:ℚ),(177/128:ℚ),(357/256:ℚ)⟩ (57/128:ℚ) (by norm_num [Rectangle.dc]) (split_v_at ⟨(7/16:ℚ),(57/128:ℚ),(177/128:ℚ),(357/256:ℚ)⟩ (711/512:ℚ) (by norm_num [Rectangle.vc]) (split_d_at ⟨(7/16:ℚ),(57/128:ℚ),(177/128:ℚ),(711/512:ℚ)⟩ (113/256:ℚ) (by norm_num [Rectangle.dc]) box0376 box0377) (split_d_at ⟨(7/16:ℚ),(57/128:ℚ),(711/512:ℚ),(357/256:ℚ)⟩ (113/256:ℚ) (by norm_num [Rectangle.dc]) box0378 box0379)) (split_v_at ⟨(57/128:ℚ),(29/64:ℚ),(177/128:ℚ),(357/256:ℚ)⟩ (711/512:ℚ) (by norm_num [Rectangle.vc]) (split_d_at ⟨(57/128:ℚ),(29/64:ℚ),(177/128:ℚ),(711/512:ℚ)⟩ (115/256:ℚ) (by norm_num [Rectangle.dc]) (split_v_at ⟨(57/128:ℚ),(115/256:ℚ),(177/128:ℚ),(711/512:ℚ)⟩ (1419/1024:ℚ) (by norm_num [Rectangle.vc]) box0380 box0381) (split_v_at ⟨(115/256:ℚ),(29/64:ℚ),(177/128:ℚ),(711/512:ℚ)⟩ (1419/1024:ℚ) (by norm_num [Rectangle.vc]) box0382 box0383)) (split_d_at ⟨(57/128:ℚ),(29/64:ℚ),(711/512:ℚ),(357/256:ℚ)⟩ (115/256:ℚ) (by norm_num [Rectangle.dc]) box0384 (split_v_at ⟨(115/256:ℚ),(29/64:ℚ),(711/512:ℚ),(357/256:ℚ)⟩ (1425/1024:ℚ) (by norm_num [Rectangle.vc]) box0385 box0386)))) (split_d_at ⟨(7/16:ℚ),(29/64:ℚ),(357/256:ℚ),(45/32:ℚ)⟩ (57/128:ℚ) (by norm_num [Rectangle.dc]) (split_v_at ⟨(7/16:ℚ),(57/128:ℚ),(357/256:ℚ),(45/32:ℚ)⟩ (717/512:ℚ) (by norm_num [Rectangle.vc]) box0387 box0388) (split_v_at ⟨(57/128:ℚ),(29/64:ℚ),(357/256:ℚ),(45/32:ℚ)⟩ (717/512:ℚ) (by norm_num [Rectangle.vc]) (split_d_at ⟨(57/128:ℚ),(29/64:ℚ),(357/256:ℚ),(717/512:ℚ)⟩ (115/256:ℚ) (by norm_num [Rectangle.dc]) box0389 box0390) (split_d_at ⟨(57/128:ℚ),(29/64:ℚ),(717/512:ℚ),(45/32:ℚ)⟩ (115/256:ℚ) (by norm_num [Rectangle.dc]) box0391 box0392))))
+end
+end MathProofs.TwoSureAffineEnvelope
