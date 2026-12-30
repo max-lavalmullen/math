@@ -1,0 +1,97 @@
+{
+  "mathlib_revision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+  "final_module": "MathProofs.DecisionStoppingTimingDynamicConflictMeasureFinal",
+  "final_theorems": [
+    "DecisionStoppingTiming.DynamicConflict.gen_bellman",
+    "DecisionStoppingTiming.DynamicConflict.gen_receiver_active",
+    "DecisionStoppingTiming.DynamicConflict.gen_donor_decline",
+    "DecisionStoppingTiming.DynamicConflict.transferStats_spec",
+    "DecisionStoppingTiming.DynamicConflict.aggregate_algebra",
+    "DecisionStoppingTiming.DynamicConflict.transport_upper",
+    "DecisionStoppingTiming.DynamicConflict.project_upper",
+    "DecisionStoppingTiming.DynamicConflict.project_lower",
+    "DecisionStoppingTiming.DynamicConflict.static_overlap",
+    "DecisionStoppingTiming.DynamicConflict.static_project_with_bound",
+    "DecisionStoppingTiming.DynamicConflict.sharp_gap_value",
+    "DecisionStoppingTiming.DynamicConflict.sharp_parameters",
+    "DecisionStoppingTiming.DynamicConflict.sharp_zero_offprefix",
+    "DecisionStoppingTiming.DynamicConflict.genRow_measurable",
+    "DecisionStoppingTiming.DynamicConflict.genRow_integrable",
+    "DecisionStoppingTiming.DynamicConflict.stat_integrable",
+    "DecisionStoppingTiming.DynamicConflict.integral_transport_upper",
+    "DecisionStoppingTiming.DynamicConflict.integral_project_upper",
+    "DecisionStoppingTiming.DynamicConflict.integral_project_lower",
+    "DecisionStoppingTiming.DynamicConflict.integral_static_project"
+  ],
+  "modules": {
+    "MathProofs.DecisionStoppingTimingDynamicConflict": {
+      "path": "MathProofs/DecisionStoppingTimingDynamicConflict.lean",
+      "sha256": "5b05e28dafaf22648f653fa526513d61585fe785b31affd5b3393c3b28674394",
+      "imports": []
+    },
+    "MathProofs.DecisionStoppingTimingDynamicConflictSharp": {
+      "path": "MathProofs/DecisionStoppingTimingDynamicConflictSharp.lean",
+      "sha256": "e0ad8342868754d82b6c4261d0cfdd4c67e31725ec1ca572bbc56bbb3f619ffb",
+      "imports": [
+        "MathProofs.DecisionStoppingTimingDynamicConflict"
+      ]
+    },
+    "MathProofs.DecisionStoppingTimingDynamicConflictTransport": {
+      "path": "MathProofs/DecisionStoppingTimingDynamicConflictTransport.lean",
+      "sha256": "19048753ffaf39d106e5a7f39d0755f88f2c779984ea16352ae8f48f62d3c067",
+      "imports": [
+        "MathProofs.DecisionStoppingTimingDynamicConflictSharp"
+      ]
+    },
+    "MathProofs.DecisionStoppingTimingDynamicConflictAggregate": {
+      "path": "MathProofs/DecisionStoppingTimingDynamicConflictAggregate.lean",
+      "sha256": "e9e8517b5722bb130e0c34bf746249a0ff05c6b556f5e636eb8ac2ea45bda02e",
+      "imports": [
+        "MathProofs.DecisionStoppingTimingDynamicConflictTransport"
+      ]
+    },
+    "MathProofs.DecisionStoppingTimingDynamicConflictFinite": {
+      "path": "MathProofs/DecisionStoppingTimingDynamicConflictFinite.lean",
+      "sha256": "4e94601f39b2b67e9bda6fbcfdef53635b4beca67d89511b9f5f8bfd5faa0bce",
+      "imports": [
+        "MathProofs.DecisionStoppingTimingDynamicConflictAggregate"
+      ]
+    },
+    "MathProofs.DecisionStoppingTimingDynamicConflictProject": {
+      "path": "MathProofs/DecisionStoppingTimingDynamicConflictProject.lean",
+      "sha256": "9b3f0dfb9c8319ace6b7c95a607c30ee10faf1f64eb0061618936201af8490da",
+      "imports": [
+        "MathProofs.DecisionStoppingTimingDynamicConflictFinite"
+      ]
+    },
+    "MathProofs.DecisionStoppingTimingDynamicConflictTransportFinal": {
+      "path": "MathProofs/DecisionStoppingTimingDynamicConflictTransportFinal.lean",
+      "sha256": "4bbf5e7aa06ba60c0437d999a8fe81c1821d36bd23385bf427cbd661560f526f",
+      "imports": [
+        "MathProofs.DecisionStoppingTimingDynamicConflictProject"
+      ]
+    },
+    "MathProofs.DecisionStoppingTimingDynamicConflictIntegral": {
+      "path": "MathProofs/DecisionStoppingTimingDynamicConflictIntegral.lean",
+      "sha256": "f75d9592c0f890a6bd70f6c7c8e757a36b28dd2aa1fef2d99c7c97ad033463eb",
+      "imports": [
+        "MathProofs.DecisionStoppingTimingDynamicConflictProject"
+      ]
+    },
+    "MathProofs.DecisionStoppingTimingDynamicConflictIntegralProject": {
+      "path": "MathProofs/DecisionStoppingTimingDynamicConflictIntegralProject.lean",
+      "sha256": "c21ad1199143d8fd89ca760b477abaa37f42d510c7475232636e54999c22090a",
+      "imports": [
+        "MathProofs.DecisionStoppingTimingDynamicConflictIntegral"
+      ]
+    },
+    "MathProofs.DecisionStoppingTimingDynamicConflictMeasureFinal": {
+      "path": "MathProofs/DecisionStoppingTimingDynamicConflictMeasureFinal.lean",
+      "sha256": "1605df444f1f3ac7b97da21117a831da905d19c279c0f6fc7f76a8f3239cb0f8",
+      "imports": [
+        "MathProofs.DecisionStoppingTimingDynamicConflictTransportFinal",
+        "MathProofs.DecisionStoppingTimingDynamicConflictIntegralProject"
+      ]
+    }
+  }
+}

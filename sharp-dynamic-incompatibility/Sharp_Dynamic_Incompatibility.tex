@@ -1,0 +1,115 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\title{The Sharp Cost of Restricting Adversarial Dependence to Static Least-Favorable Laws}
+\author{Maximilien Laval-Mullen (project lead)\\AI-assisted research and formalization by Dotshund}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Marginal experiments can admit a single joint law minimizing Bayes classification accuracy at every fixed date, yet every such law can fail to minimize the value of adaptive stopping. We quantify this distinction for three-date binary classification: arbitrary measurable first experiment, a one-sided second experiment, and a perfectly revealing final experiment, under nondecreasing deterministic acquisition costs. The largest overestimate of the robust stopping value from restricting nature to static least-favorable laws is exactly $(3-2\sqrt2)/8\approx0.0214466$. A two-row example attains the bound, while the proof applies to arbitrary measurable row spaces, both initial action recommendations, and arbitrary admissible marginal probabilities. The key is a mass-conserving projection onto the static-minimum face and an accounting inequality that trades off gains and losses from the transported state mass. All central Bellman, transport, projection and sharpness identities are independently checked in Lean~4.
+\end{abstract}
+
+\section{Static and dynamic least-favorable laws}
+Robust aggregation under unknown correlation is a comparison among admissible joint experiments having fixed marginal experiments; in the binary-state binary-action static problem the best source is optimal \cite{OIL}. A static Blackwell supremum exists for binary states \cite{BR,OIL}. Our earlier work \cite{Profile} established simultaneous minimization of fixed-date Bayes accuracies and sharp upper envelopes for adaptive stopping. It did not establish that a joint law minimizing fixed-date accuracies also minimizes adaptive stopping. We show that these optimizations are not equivalent, even for binary classification where simultaneous prefix minimization is possible.
+
+We use correct classification as the unit reward, with costs for waiting to acquire information. Let $J$ range over all admissible joint laws, let $v_i(J)$ be the Bayes classification accuracy at prefix $i$, and let $V(J)$ be the optimal net stopping payoff when the law is known. Define
+\[
+ R=\min_J V(J),\qquad
+ R_{\mathrm{stat}}=\min_{J:\forall i,\ v_i(J)=\min_{J'}v_i(J')} V(J).
+\]
+In finite models, $R$ is also the policy-committed robust value: the simplex of randomized complete contingent policies and the compact polytope of joint laws form a finite-dimensional bilinear zero-sum game. The minimax theorem interchanges their extrema. Nature is committed to one law ex ante; this is not a rectangular, history-by-history adversary. The restriction in $R_{\rm stat}$ is on nature rather than on the policy.
+
+Neither the static maximal accuracy nor the individual marginal posterior law fixes the distribution of conditional stopping value. The reward-marginal problems of M\"uller and R\"uschendorf \cite{MR} and dynamic information acquisition with specified correlated processes \cite{LLS} are distinct; here nature varies the correlations of signals, not merely the joint dependence of a specified reward process.
+
+\section{Model and result}
+The state is $0$ or $1$. First observe a row $i\in I$, a finite set, free of charge. Unconditional masses are $a_i=\Pr(S=0,X=i)$ and $x_i=\Pr(S=1,X=i)$, nonnegative with $\sum_i(a_i+x_i)=1$. At a cost $c\ge0$, observe a second experiment $Y\in\{0,1\}$ in which state one always emits one, and state zero emits one with total unconditional mass $q\in[0,\sum a_i]$. At further cost $h\ge0$, observe the true state. The law is completely specified by the vector $z_i=\Pr(S=0,X=i,Y=1)$ subject to $0\le z_i\le a_i$, $\sum z_i=q$. State labels and the revealing symbol may be exchanged without changing the model. No first-row majority assumption is imposed.
+
+\begin{theorem}[Sharp dynamic incompatibility]\label{sharp}
+For every such family and cost schedule,
+\[
+ 0\le R_{\mathrm{stat}}-R\le \frac{3-2\sqrt2}{8}.
+\]
+The upper bound is attained with two first-signal rows. The bound also holds, and remains sharp, for arbitrary measurable first-signal spaces.
+\end{theorem}
+
+\section{Bellman reduction and static projection}
+Write $m_i=a_i+x_i$, $k_i=\min(a_i,x_i)$ and $B=\sum\max(a_i,x_i)$. At the second date, the $Y=0$ cell reveals state zero and the $Y=1$ cell has masses $(z_i,x_i)$. Its optimal net reward, excluding the already paid first cost, is $\max\{z_i,x_i,(1-h)(z_i+x_i)\}$. Hence $V(z)=B+\sum_i r_i(z_i)$ where
+\[
+ r_i(u)=\max\{0,k_i-u-cm_i,k_i-h(x_i+u)-cm_i\}.
+\]
+This follows by taking the maximum of the immediate row reward $\max(a_i,x_i)$ and the continuation $a_i-z_i+\max\{z_i,x_i,(1-h)(z_i+x_i)\}-cm_i$. This expression remains valid even when the first preferred action is state one.
+
+The middle-date Bayes accuracy is $1-\sum_i\min(z_i,x_i)$. To minimize it, maximize overlap; the upper bound on overlap is $\min(q,K)$ where $K=\sum_i k_i$. We construct a static-minimizing $w$ starting from \emph{any} admissible $z$. If $q\ge K$, put $p_i=(z_i-k_i)_+$, $P=\sum p_i$ and $t=(q-K)/P$ for $P>0$, zero otherwise. Define $w_i=k_i+t p_i$. If $q\le K$, use $p_i=(k_i-z_i)_+$, $t=(K-q)/P$ (same zero convention) and $w_i=k_i-t p_i$. In either case $0\le t\le1$ because $|q-K|\le P$ in its respective case. Thus $w_i$ lies between $z_i$ and $k_i$, has the same total mass $q$, and is feasible. In the upper case all $w_i\ge k_i$ so $\min(w_i,x_i)=k_i$; in the lower all $w_i\le k_i$ so the overlap is $q$. Both attain the required static minimum. First and last accuracy do not depend on $z$.
+
+Call $i$ a donor if $w_i<z_i$, receiver if $z_i<w_i$. In either case construction implies
+\[
+ \text{donor: } x_i\le w_i<z_i\le a_i;\qquad
+ \text{receiver: }z_i<w_i\le k_i .
+\]
+For donors observe that $w_i\ge k_i$ and $w_i<z_i\le a_i$ forces $k_i=x_i$ (in the lower case donor $w_i=k_i$). Likewise receivers have $w_i\le k_i$. The transported masses $\delta_i=|z_i-w_i|$ sum equally on the two groups.
+
+\section{Transport inequality}
+Fix $h\le1/2$ and put $k=1-2h$. A donor's row has $k_i=x_i$, so on $u\ge x_i$ its gain is $\max(0,(1-h)x_i-hu-cm_i)$. Reducing $u$ from $z_i$ to $w_i$ increases this by at most $h\delta_i$. If the projected gain $r_i(w_i)$ is positive, its increase is also bounded by $kx_i-cm_i$. Otherwise the change is nonpositive. Call a donor active if the projected gain is positive. On a receiver the row gain is nonincreasing in $u$. If $r_i(w_i)>0$, an affine branch of slope $-1$ or $-h$ attains the positive value; evaluating that same branch at $z_i$ proves a decrease of at least $h\delta_i$. If $r_i(w_i)=0$, the old gain was at least $k_i-z_i-cm_i\ge\delta_i-cm_i$. Call these latter receivers zero receivers.
+
+Let the active donors have total row mass $M$, total state-one mass $X$, and transported mass $D$. Let the zero receivers have transported mass $T$ and row mass $N$, and active receivers have transported mass $U$. Total donor transport $P=T+U$, $D\le P$, and
+\[
+ 0\le M,N,\quad M+N\le1,\quad 2X+D\le M
+\]
+by $x_i+\delta_i\le z_i\le a_i$ for donors. For $g=V(w)-V(z)$, the preceding pointwise inequalities give
+\begin{align*}
+ g&\le hD-hU\le hD,\\
+ g&\le hP-hU=hT,\\
+ g&\le kX-cM,\\
+ g&\le hP-hU-T+cN=-(1-h)T+cN .
+\end{align*}
+The third bound uses nonpositivity of receiver changes. The fourth bound charges the lost stopping gain to the zero receivers, retaining the active-receiver loss.
+
+Set $d=\min(D,T)$ and use $N\le1-M$. Then
+\[
+ g\le hd,\quad g\le kX-cM,\quad (1-h)d+g\le c(1-M),
+ \quad 2X+d\le M .
+\]
+Multiply the second inequality by $1-M$ and the third by $M$, and add to eliminate $c$. With the capacity bound this yields
+\[
+ 2g+d\,[k(1-M)+2M(1-h)]\le kM(1-M).
+\]
+Multiply by $h$ and use $hd\ge g$ and nonnegativity of the bracket; simplifying gives
+\[
+ (1+M)g\le h(1-2h)M(1-M).
+\]
+The identities $h(1-2h)\le1/8$ and
+\[
+ M(1-M)\le(3-2\sqrt2)(1+M)
+\]
+follow from the squares $(h-1/4)^2$ and $(M-(\sqrt2-1))^2$, respectively. Thus $g\le (3-2\sqrt2)/8$. If $h>1/2$, every donor's projected row gain is zero and receiver gains cannot increase; hence $g\le0$. Choose $z$ minimizing $V$ over the compact feasible polytope; its projection $w$ lies on the static-minimum face. This proves the upper bound in Theorem~\ref{sharp}.
+
+\section{Attainment}
+Take $M=\sqrt2-1$, $d=M(1-M)/(2(1+M))$, $x=(M-d)/2$, $y=d$, and two rows with masses $(a,x)=(x+d,x)$ and $(b,y)=(1-M-d,d)$. All masses are nonnegative, $a\ge x$, $b\ge y$. Let $q=x+y$, $c=d/(1-M)$, $h=1/4$. Since $q=K$, the static minimum requires uniquely $w=(x,y)$. At this vector the first row gain is $x/2-cM=d/4>0$, and the second gain is zero because $c(1-M)=d$. But the admissible joint law $z=(x+d,0)$ makes both gains zero. Thus $R=B$, already guaranteed by stopping immediately at the first date; $R_{\rm stat}=B+d/4$. Simple algebra gives $d/4=(3-2\sqrt2)/8$. For a rational illustration, set $M=1/3$, $d=y=1/12$, $x=1/8$, $c=1/8$ and $h=1/4$; the difference is exactly $1/48$.
+
+The example proves a structural obstruction: even with compatible static prefix minimizers, a dynamically least-favorable law can \emph{increase} fixed-date accuracy. Adverse timing and adverse information are distinct. The sharp amount above applies to the model specified, not to all binary experiments or arbitrary horizons.
+
+\section{Arbitrary measurable first experiments}
+Let $(\Omega,\mathcal F)$ be any measurable first-signal space. Write $A$ and $X$ for the two state-split finite measures with total mass one, let $\mu=A+X$, and choose measurable Radon--Nikodym densities $a,x$ with respect to $\mu$. Then $a,x\ge0$ and $a+x=1$ almost everywhere. The state-zero, middle-signal-one submeasure has measurable density $z$ with $0\le z\le a$ and $\int z\,d\mu=q$; conversely each such density determines the complete joint law because state one always emits one and the final signal reveals the state.
+
+All Bellman expressions are measurable, and the pointwise maximum over finitely many row plans is attained by a measurable tie-breaking rule. Thus $V(z)=\int (\max(a,x)+r(z))\,d\mu$. Replacing the finite sums in the projection by integrals gives measurable $w$ with the same integral, $0\le w\le a$, and maximal overlap $\int\min(w,x)\,d\mu=\min(q,\int\min(a,x)\,d\mu)$. The donor and receiver conditions hold almost everywhere. The transport proof then integrates the same pointwise inequalities; all masses and gains are integrable, since their absolute values are bounded by a fixed multiple of $a+x$. It yields the identical constant. In particular for any feasible $z$ there exists a static-minimizing $w$ with $V(w)-V(z)\le(3-2\sqrt2)/8$; take the infimum over $z$. The finite example proves sharpness in the larger class.
+
+For completeness, the value interpretation extends beyond finite signals. A local deterministic plan chooses a first action or waits and gives an action at each second outcome, including waiting to observe the state. There are finitely many such plans. A randomized measurable policy is a measurable simplex-valued vector of plan probabilities, chosen before nature selects its law. The set of density choices $z$ is a convex weak-* closed bounded subset of $L^\infty(\mu)$, hence compact by Banach--Alaoglu; positivity, domination and the integral constraint are weak-* closed by testing against nonnegative $L^1(\mu)$ functions. The static-minimum face has the same compactness: it is specified by the additional pointwise inequality $z\ge\min(a,x)$ or $z\le\min(a,x)$ according to the comparison of $q$ with $K=\int\min(a,x)\,d\mu$. The payoff is affine in $z$ for each policy and affine in the measurable policy probabilities for each $z$. For fixed policy the coefficient of $z$ is bounded and therefore in $L^1(\mu)$; for fixed $z$, policy coefficients are integrable as well. Sion's minimax theorem \cite{Sion} gives the same robust value equality for both law classes (the policy simplex-valued $L^\infty$ functions are also convex and weak-* compact). No regular conditional distribution is needed for this argument.
+
+\clearpage
+\section*{Verification and scope}
+The Lean~4.22.0 project gives the generalized Bellman identity, exact local transfer inequalities, their summed consequences, explicit construction of the equal-mass projection in both cases, the overlap bound, and exact sharp witness. The final verification entrypoint audits 20 statements over ten source modules, all checked with standard axioms only. The 20,000 rational finite transport tests and the earlier 100,000 structured comparisons are supplementary. The arbitrary-measurable integral projection and transport bounds are also kernel-checked for measurable integrable densities. The Radon--Nikodym model representation and minimax interpretations are mathematical arguments, not separately defined minimax operators in the Lean project. Research direction: Maximilien Laval-Mullen; mathematical research, drafting and formalization: Dotshund. No exhaustive priority claim or external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{OIL} H. de Oliveira, Y. Ishii and X. Lin. Robust aggregation of correlated information. \emph{Review of Economic Studies}, 2026. doi:10.1093/restud/rdag117.
+\bibitem{BR} N. Bertschinger and J. Rauh. The Blackwell relation defines no lattice. arXiv:1401.3146, 2014.
+\bibitem{Profile} M. Laval-Mullen (project lead), AI-assisted research by Dotshund. Sharp mean-profile inequalities for stopping and robust information acquisition. Independent working paper, 2026.
+\bibitem{MR} A. M\"uller and L. R\"uschendorf. On the optimal stopping values induced by general dependence structures. \emph{Journal of Applied Probability}, 38(3), 2001.
+\bibitem{Sion} M. Sion. On general minimax theorems. \emph{Pacific Journal of Mathematics}, 8(1), 171--176, 1958.
+\bibitem{LLS} A. Liang, X. Mu and V. Syrgkanis. Optimal and myopic information acquisition. arXiv:1703.06367.
+\end{thebibliography}
+\end{document}

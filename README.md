@@ -106,6 +106,7 @@ Welcome to my collection of mathematical proofs and research notes. Each problem
 
 ### Economics, learning and decision theory
 
+- **[Sharp dynamic incompatibility of static least-favorable laws](./sharp-dynamic-incompatibility/)** — [PDF](./sharp-dynamic-incompatibility/Sharp_Dynamic_Incompatibility.pdf) · [LaTeX](./sharp-dynamic-incompatibility/Sharp_Dynamic_Incompatibility.tex) · [Lean](./sharp-dynamic-incompatibility/Lean/)
 - **[Sharp mean-profile stopping and prefix compatibility](./sharp-mean-profile-stopping-and-prefix-compatibility/)** — [PDF](./sharp-mean-profile-stopping-and-prefix-compatibility/Sharp_Mean_Profile_Stopping.pdf) · [LaTeX](./sharp-mean-profile-stopping-and-prefix-compatibility/Sharp_Mean_Profile_Stopping.tex) · [Lean](./sharp-mean-profile-stopping-and-prefix-compatibility/Lean/)
 - **[Sharp sequential information acquisition: the entire cost schedule](./sharp-sequential-information-cost-schedule/)** — [PDF](./sharp-sequential-information-cost-schedule/Sharp_Sequential_Information_Cost_Schedule.pdf) · [LaTeX](./sharp-sequential-information-cost-schedule/Sharp_Sequential_Information_Cost_Schedule.tex) · [Lean](./sharp-sequential-information-cost-schedule/Lean/)
 - **[Sharp price of precommitting to an information source](./sharp-price-of-information-precommitment/)** — [PDF](./sharp-price-of-information-precommitment/Sharp_Price_of_Precommitment.pdf) · [LaTeX](./sharp-price-of-information-precommitment/Sharp_Price_of_Precommitment.tex) · [Lean](./sharp-price-of-information-precommitment/Lean/)

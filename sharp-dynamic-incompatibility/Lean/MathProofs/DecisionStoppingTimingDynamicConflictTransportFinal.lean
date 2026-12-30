@@ -1,0 +1,14 @@
+import MathProofs.DecisionStoppingTimingDynamicConflictProject
+#print axioms DecisionStoppingTiming.DynamicConflict.gen_bellman
+#print axioms DecisionStoppingTiming.DynamicConflict.gen_receiver_active
+#print axioms DecisionStoppingTiming.DynamicConflict.gen_donor_decline
+#print axioms DecisionStoppingTiming.DynamicConflict.transferStats_spec
+#print axioms DecisionStoppingTiming.DynamicConflict.aggregate_algebra
+#print axioms DecisionStoppingTiming.DynamicConflict.transport_upper
+#print axioms DecisionStoppingTiming.DynamicConflict.project_upper
+#print axioms DecisionStoppingTiming.DynamicConflict.project_lower
+#print axioms DecisionStoppingTiming.DynamicConflict.static_overlap
+#print axioms DecisionStoppingTiming.DynamicConflict.static_project_with_bound
+#print axioms DecisionStoppingTiming.DynamicConflict.sharp_gap_value
+#print axioms DecisionStoppingTiming.DynamicConflict.sharp_parameters
+#print axioms DecisionStoppingTiming.DynamicConflict.sharp_zero_offprefix
