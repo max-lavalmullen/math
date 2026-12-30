@@ -1,0 +1,46 @@
+Lean 4.22.0 / Mathlib pinned manifest. Exact public source dependency closure: 34 kernel-checked modules (24 new canonical sources); 114 named axiom reports, within propext, Classical.choice, Quot.sound. All 22 final statements verified. Independent source replay; unchanged dependency receipts from prior fresh exact build reused, all new modules freshly kernel-checked.
+
+'DecisionStoppingTiming.MeasureCoupling.least_favorable_measurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DecisionStoppingTiming.MeasureCoupling.classifier_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionStoppingTiming.MeasureCoupling.overlap_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionStoppingTiming.MeasureCoupling.coherent_measurable_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DecisionStoppingTiming.MeasureCoupling.project_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionStoppingTiming.MeasureCoupling.prefixFiltration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionStoppingTiming.MeasureCoupling.posteriorCertainty_mean' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DecisionStoppingTiming.MeasureCoupling.posteriorSign_projection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DecisionStoppingTiming.MeasureCoupling.posterior_process' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionStoppingTiming.MeasureCoupling.stage_reward_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionStoppingTiming.MeasureCoupling.actual_policy_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionStoppingTiming.MeasureCoupling.measurable_robust_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DecisionStoppingTiming.MeasureCoupling.classifier_source_attained' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DecisionStoppingTiming.MeasureCoupling.actual_stage_marginal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DecisionStoppingTiming.Measure.measure_stopping_cost_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionStoppingTiming.Measure.measure_fixed_baseline_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionStoppingTiming.Measure.measure_stopping_mean_profile_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DecisionStoppingTiming.Horizon.mean_profile_measure_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionStoppingTiming.Horizon.mean_baseline_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionStoppingTiming.MeasureCoupling.actual_policy_fixed_baseline_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DecisionStoppingTiming.MeasureCoupling.measurable_robust_fixed_baseline_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DecisionStoppingTiming.PrefixIncompatibility.exact_prefix_incompatibility' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

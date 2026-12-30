@@ -1,0 +1,228 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\F}{\mathcal F}
+\newcommand{\R}{\mathbb R}
+\title{Sharp Mean-Profile Inequalities for Stopping\\and Robust Information Acquisition}
+\author{Maximilien Laval-Mullen (project lead)\\AI-assisted research and formalization by Dotshund}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a bounded nonnegative submartingale observed at finitely many dates, the entire deterministic mean profile gives a sharp upper envelope for the value of stopping with increasing costs. If $0\le Z_i\le1$, $v_i=\E Z_i$, $v_{-1}=0$ and $0=d_0\le\cdots\le d_n$, the largest possible net stopping value over all processes with these means is exactly $\sum_{i=0}^n(1-d_i)_+(v_i-v_{i-1})$. A finite hitting-time model realizes the envelope. We also derive the exact envelope at a prescribed best fixed-date value. The core inequality is a transport constraint on stopped reward and follows from conditional expectation on arbitrary probability spaces. In a distinct robust decision problem, where the state-conditional marginal experiments are known but their joint dependence is unknown, a measure-lattice coupling simultaneously minimizes binary classification accuracy at every prefix. Combining these results extends the sharp sequential information-cost bound to arbitrary measurable signal alphabets. An explicit four-state counterexample proves that the prefix minima cannot generally be realized by a common law; a two-date robust decision has a strictly positive compatibility premium. The core measure-theoretic upper bounds, sharp stopping witnesses and operational policy comparison are independently verified in Lean~4.
+\end{abstract}
+
+\section{Two axes of constrained decisions}
+A convenient way to distinguish different kinds of information constraints is to separate the law of observations from the admissible decision policies. Under a fixed law, a decision maker may be allowed to stop adaptively rather than commit to a date. Under dependence ambiguity, she may know the marginal laws of signals and still be unable to specify their joint distribution. These are different optimizations: the first is over timing policies, the second is over distributions as well.
+
+This paper connects the two through a sharp probabilistic bound, with explicit scope. It does not assert a new complete ordering of experiments or a general equilibrium theorem. Blackwell comparison \cite{Blackwell} concerns all decision problems for a given experiment; here the payoff class and costs are specified. The literature on stopping under dependence \cite{MR} studies prescribed reward marginals, whereas we first prescribe only reward means and then apply the result to posterior values induced by signal marginals. Robust aggregation of correlated information \cite{OIL} gives the terminal best-source result for two states and two actions, as well as richer static characterizations for more actions or states. Our earlier finite cost-schedule result \cite{Finite} treated sequential binary classification. The present work isolates a general submartingale inequality, sharp at every mean profile, and removes finiteness of signal alphabets from the binary sequential result.
+
+\section{The sharp mean-profile envelope}
+Let $(\Omega,\F,\Pp)$ be a probability space and $(\F_i)_{i=0}^n$ a filtration. Let $Z$ be an adapted submartingale with $0\le Z_i\le1$ almost surely, and write $v_i=\E Z_i$, so $0\le v_0\le\cdots\le v_n\le1$. Costs $d_i$ are deterministic, nonnegative and nondecreasing, with $d_0=0$. A stopping time $\tau$ takes values in $\{0,\ldots,n\}$. Write $x_+=\max(x,0)$.
+
+\begin{theorem}[Mean-profile envelope]\label{mean}
+Every such process and stopping time satisfies
+\[
+ \E[Z_\tau-d_\tau]\le \Phi_d(v):=
+ \sum_{i=0}^n(1-d_i)_+(v_i-v_{i-1}),\qquad v_{-1}=0.
+\]
+For every nondecreasing profile $v\in[0,1]^{n+1}$ and admissible cost vector $d$, equality is attained on a probability space with at most $n+2$ atoms. Thus $\Phi_d$ is exactly the largest stopping value over all processes having that mean profile.
+\end{theorem}
+
+The upper bound also holds for nonnegative adapted integrable stopping weights $w_i\le1$ with $\sum_{j\le i}w_j\le1$ almost surely, replacing the stopped payoff by $\E\sum_i w_i(Z_i-d_i)$. With total weight one this describes randomized stopping; subprobability weights are permitted for the upper bound.
+
+\begin{proof}
+Set $h_i=\E[w_iZ_i]$, $p_i=\E[w_i]$, and $H_k=\sum_{i=0}^k h_i$, with $H_{-1}=0$. We have $0\le h_i\le p_i$. For $i\le k$, conditional expectation and adaptedness imply
+\[
+ h_i\le \E[w_i\E(Z_k\mid\F_i)]=\E[w_iZ_k].
+\]
+Sum over $i\le k$ and use $Z_k\ge0$ and the weight constraint to obtain $H_k\le v_k$. In particular, $h$ is a nonnegative mass vector whose cumulative masses are dominated by the cumulative increments of $v$.
+
+Now put $a_i=(1-d_i)_+$. The net value is at most
+\[
+ \sum_{i=0}^n(h_i-d_i p_i)\le\sum_{i=0}^n a_i h_i.
+\]
+Since $a$ is nonnegative and nonincreasing, discrete summation by parts gives
+\[
+ \sum_{i=0}^n a_ih_i
+ =a_nH_n+\sum_{i=0}^{n-1}(a_i-a_{i+1})H_i
+ \le a_nv_n+\sum_{i=0}^{n-1}(a_i-a_{i+1})v_i
+ =\Phi_d(v).
+\]
+For an ordinary stopping time, use $w_i=\mathbf1_{\{\tau=i\}}$.
+
+To achieve equality, let a random rank $T$ take values $0,\ldots,n,\infty$ with masses $v_i-v_{i-1}$ and $1-v_n$. Put $Z_i=\mathbf1_{\{T\le i\}}$ and reveal the rank at time zero, so every $\F_i=\sigma(T)$. This process is an adapted, pathwise nondecreasing submartingale with the required means. On $T=i\le n$ with $d_i\le1$, stop at $i$; otherwise stop at zero. The payoff on the latter paths is zero because $d_0=0$ and they have $T>0$. On the former paths it is $1-d_i$. The expectation is exactly $\Phi_d(v)$.
+\end{proof}
+
+The full information about $T$ in this witness matters. This is an extremum over processes and filtrations with given means, not an assertion that monitoring an arbitrary unknown process achieves the envelope. No temporal independence or martingale representation is required. The envelope also has the useful linear form
+\[
+ \Phi_d(v)=\sum_{i=0}^{n-1}(a_i-a_{i+1})v_i+a_nv_n.
+\]
+Thus a componentwise upper bound on the mean profile immediately bounds the adaptive value. Only the changes of the cost weights matter. If all costs are zero, this reduces to the optional-sampling bound $v_n$.
+
+\begin{corollary}[Fixed-date benchmark]\label{baseline}
+Fix $b\in[0,1]$ and a cost schedule. Over all processes with $\max_i(v_i-d_i)=b$, the largest stopping premium over $b$ is exactly
+\[
+ \Psi_d(b)=\sum_{i=1}^n(1-d_i)_+
+ \bigl[\min(d_i,1-b)-\min(d_{i-1},1-b)\bigr].
+\]
+\end{corollary}
+\begin{proof}
+The benchmark constraint gives $v_i\le b+\min(d_i,1-b)=:v_i^*$. The nonnegative coefficients in the linear representation of $\Phi_d$ give $\Phi_d(v)\le\Phi_d(v^*)=b+\Psi_d(b)$. The profile $v^*$ is admissible and has benchmark exactly $b$ (already attained at zero). The finite witness in Theorem~\ref{mean} realizes it and the asserted premium.
+\end{proof}
+
+For example, if $d=(0,1/4,1/2)$ and $b=3/4$, then $\Psi_d(b)=3/16$: there is no room for further mean growth after the first paid date. If $b=1/4$, the premium can instead reach $5/16$. The ceiling $1-b$ cannot be omitted when conditioning on the benchmark. The profile theorem thus provides a strictly more tailored bound than a cost-only worst case.
+
+\section{Measure-lattice coupling of experiments}
+We now change from a fixed probability law to a family of possible laws. Let a binary state have prior masses $p_0,p_1$ with sum one. At date $i$, let $(A_i,\mathcal A_i)$ be an arbitrary measurable space. The specification is two finite measures $a_{s,i}$ on $A_i$, each having total mass $p_s$. They encode unconditional state-signal probabilities, including prior-zero states. A joint law consists of finite state-split measures $J_s$ on the finite product of the signal spaces with the specified coordinate marginals. Write $\mathcal J$ for this family. The policy is selected before nature chooses $J\in\mathcal J$. The family is nonempty by statewise normalized product measures.
+
+For finite measures $a,b$ on a common space, let $O(a,b)=(a\wedge b)(A)$, the total mass of their infimum in the lattice of measures. Write $\mu=a+b$, and let $f=da/d\mu$, $g=db/d\mu$ be Radon--Nikodym derivatives. Both derivatives can be chosen measurable, with $f+g=1$ $\mu$-almost everywhere; they are nonnegative. The overlap measure has density $\min(f,g)$ relative to $\mu$: it is dominated by both, and any measure dominated by both has density bounded by their minimum. In particular if the total mass is one, the maximum correct-classification probability is
+\[
+ V(a,b)=\int\max(f,g)\,d\mu=1-O(a,b).
+\]
+The measurable classifier choosing state zero on $\{f\ge g\}$ attains it. This argument does not assume a regular conditional probability on the signal space.
+
+\begin{lemma}[Exact common overlap]\label{coupling}
+Suppose two experiments $(a_0,a_1)$ on $A$ and $(b_0,b_1)$ on $B$ have equal state totals $p_s$. There exist finite measures $J_0,J_1$ on $A\times B$ with these marginals and
+\[
+ O(J_0,J_1)=\min\{O(a_0,a_1),O(b_0,b_1)\}.
+\]
+\end{lemma}
+\begin{proof}
+Assume $D=O(a_0,a_1)\le O(b_0,b_1)=E$; the other case is symmetric. Let $\alpha=a_0\wedge a_1$; let $\beta=(D/E)(b_0\wedge b_1)$ when $E>0$, and the zero measure otherwise. These are nonnegative common submeasures of mass $D$. Couple them by $K=(\alpha\otimes\beta)/D$ if $D>0$ and zero otherwise. For each $s$, couple the residuals by
+\[
+ L_s=\frac{(a_s-\alpha)\otimes(b_s-\beta)}{p_s-D}
+\]
+when $p_s>D$, and zero otherwise. Here differences are nonnegative finite measures; when the denominator is zero the residuals vanish. The pair $J_s=K+L_s$ has the required marginals and overlap at least $D$. Every common submeasure of $J_0,J_1$ pushes forward under each projection to a common submeasure of the two corresponding marginals; its total mass is preserved. Hence overlap is at most $\min(D,E)=D$.
+\end{proof}
+
+\begin{corollary}[Simultaneous prefix minimization]\label{prefix}
+Let $V_i=V(a_{0,i},a_{1,i})$. There exists a single admissible law $J^*$ such that for every $i$, Bayes classification accuracy using the full prefix through $i$ equals $\max_{j\le i}V_j$.
+\end{corollary}
+\begin{proof}
+Induct on dates, starting at the first marginal. Regard the entire previous prefix as one measurable signal and apply Lemma~\ref{coupling} to it and the next marginal. Both state-split previous prefix laws are preserved by projection; the new overlap is the minimum of the previous overlap and the next marginal overlap. The final law therefore has all earlier prefix accuracies as asserted. Conversely, every law permits ignoring preceding or following signals in the prefix, so its accuracy is at least the largest marginal accuracy.
+\end{proof}
+
+The construction addresses a subtle issue: choosing the worst law separately at each date does not in general produce a feasible single law. In the binary classification case the measures exhibit exact simultaneous compatibility.
+
+\section{Sharp sequential robust classification}
+Let $c_i$ be nondecreasing cumulative acquisition costs, $c_0=0$. The payoff is correct classification (one or zero) less cost at the stopping date. A common policy consists of nonnegative measurable prefix weights $u_i,v_i$: conditional probabilities of stopping at $i$ and choosing state zero or state one, respectively, given the full history and integrating out independent private randomness. Require that the cumulative sum of $u_i+v_i$ be at most one along histories, with total one by the horizon. These are the usual randomized stopping probabilities, not conditional probabilities given survival. Define the robust value $R$ as the supremum over such policies of the infimum of expected net payoff over $\mathcal J$. The fixed-source benchmark is $B=\max_i(V_i-c_i)$, attainable by using only source $i$ at its prescribed date. Thus $B\le R$.
+ 
+\begin{theorem}[Arbitrary measurable signals]\label{robust}
+In this setting
+\[
+ 0\le R-B\le \Gamma(c)=\sum_{i=1}^n(1-2c_i)_+(c_i-c_{i-1}).
+\]
+For every cost schedule, equality on the right holds for some finite experiments, hence this is the sharp envelope over arbitrary measurable experiments. A benchmark-specific refinement is $R-B\le\Psi_{2c}(2B-1)/2$.
+\end{theorem}
+\begin{proof}
+Use the single law $J^*$ from Corollary~\ref{prefix}. On the final product space let $\mu=J_0^*+J_1^*$, a probability measure, and let $L=dJ_0^*/d\mu-dJ_1^*/d\mu$. Then $|L|\le1$ almost surely. Set $Z_i=|\E_\mu[L\mid\F_i]|$ with $\F_i$ the prefix sigma field. This is a $[0,1]$-valued submartingale by the conditional Jensen inequality (or the conditional absolute-value inequality). For clarity, the conditional expectation of $L$ is the pullback under projection of the difference of the two prefix densities relative to their sum. Indeed the integrals over all preimages of measurable prefix sets agree, and this pullback is prefix measurable. Hence
+\[
+ \E_\mu Z_i=2\max_{j\le i}V_j-1.
+\]
+Writing $w_i=u_i+v_i$, actual expected correct probability at date $i$ is $\int u_i\,dJ_0^*+\int v_i\,dJ_1^*$. Its doubled value is $\E_\mu[w_i+(u_i-v_i)L]$. The factor $u_i-v_i$ is adapted, so the latter signed term equals its product with the conditional expectation of $L$, in expectation, and is bounded above by $\E_\mu[w_iZ_i]$. Summing the total weights and subtracting cost gives
+\[
+ 2\,\text{net payoff}-1\le\E_\mu\sum_i w_i(Z_i-2c_i).
+\]
+Since costs increase, $\E_\mu Z_i\le 2B-1+2c_i$. Also $B\in[1/2,1]$. Theorem~\ref{mean} and its proof of Corollary~\ref{baseline}, with the weaker constraint $v_i-d_i\le b$, now bound this expression by $2B-1+\Psi_{2c}(2B-1)$. The latter premium divided by two is no larger than $\Gamma(c)$ since truncation can only reduce each cost increment. No minimax exchange, regular conditional law, compact signal space, or topological structure was needed.
+
+For sharpness let $m$ be the last date with $d_m=2c_m\le1$. Use a uniform binary state and at date $i$ reveal it with probability $r_i=1-d_m+d_{\min(i,m)}$, giving the erasure symbol otherwise. The best fixed-source value is $1-d_m/2$. Under \emph{every} admissible joint law, stopping at the first reveal (forced by $m$) classifies correctly almost surely, and $\Pp(\tau\le i)\ge r_i$. The inequalities on stopping costs give
+\[
+ d_m-\E d_\tau\ge
+ \sum_{i=1}^m(d_i-d_{i-1})(1-d_m+d_{i-1})
+ =\sum_{i=1}^m(d_i-d_{i-1})(1-d_i).
+\]
+For the last identity subtract the sums and telescope $d_i^2-d_{i-1}^2$. A genuine joint law is obtained by drawing an independent reveal rank with cumulative probabilities $r_i$ and revealing forever thereafter. The upper bound already proved yields exact equality. This is the finite witness of \cite{Finite}; the new arbitrary-measurable upper bound does not rely on approximations to the signal spaces.
+\end{proof}
+
+\section{A four-state obstruction to simultaneous compatibility}
+The coupling step, unlike the stopping inequality, depends on the reward structure. We show that even with three binary experiments, the pointwise lower envelope of attainable prefix values need not itself be an attainable profile.
+
+For four equiprobable states $s=0,1,2,3$, take binary experiments with state-conditional probabilities of observing one given by the rows of
+\[
+ M=\frac1{10}\begin{pmatrix}
+ 6&6&2\\6&2&6\\2&5&4\\6&7&5
+ \end{pmatrix}.
+\]
+Let $q_{s,h}$ be the unconditional masses of state $s$ and full history $h\in\{0,1\}^3$. The admissibility equations are $q\ge0$, $\sum_hq_{s,h}=1/4$ and $\sum_{h:h_j=1}q_{s,h}=M_{sj}/4$. Let $V_k(q)$ be the sum, over histories of length $k$, of the maximum over states of that prefix's unconditional mass (correct-classification reward). 
+
+\begin{theorem}[Incompatible prefix minima]\label{incompat}
+In the above example,
+\[
+ \min_q V_2(q)=\frac38,\qquad
+ \min_q V_3(q)=\frac{23}{60},\qquad
+ \min_q(V_2(q)+V_3(q))=\frac{23}{30}.
+\]
+The difference between the last minimum and the sum of the separate minima is $1/120>0$. In particular no admissible law simultaneously minimizes both prefixes.
+\end{theorem}
+\begin{proof}
+The deterministic two-date classifier choosing state one when the second bit is zero and state three otherwise guarantees
+$\tfrac14(1-M_{12}+M_{32})=3/8$, giving the first lower bound. For the other two, this table gives integer numerators (denominator three) for three randomized classifiers: $P$ at date two, and $Q,R$ at date three. Each row is a probability vector over states; $P$ is used together with $R$ in the sum objective.
+\[
+\begin{array}{c|c@{\qquad}c|c|c}
+h_{1:2}&3P&h&3Q&3R\\\hline
+00&(0,0,3,0)&000&(0,1,2,0)&(0,2,1,0)\\
+01&(0,0,3,0)&001&(0,1,2,0)&(0,2,1,0)\\
+10&(0,3,0,0)&010&(1,0,2,0)&(2,0,1,0)\\
+11&(2,0,0,1)&011&(0,0,2,1)&(0,0,1,2)\\
+&&100&(1,2,0,0)&(2,1,0,0)\\
+&&101&(0,2,0,1)&(0,1,0,2)\\
+&&110&(2,0,0,1)&(2,0,0,1)\\
+&&111&(1,0,0,2)&(0,0,0,3)
+\end{array}
+\]
+Define $D_s(h)=\alpha_s+\sum_j\beta_{sj}h_j$, with rows $(\alpha_s,\beta_{s1},\beta_{s2},\beta_{s3})$ given by
+\[
+ \frac13\begin{pmatrix}0&1&1&-1\\1&1&-2&0\\2&-2&0&0\\-1&1&1&1\end{pmatrix}.
+\]
+Entrywise comparison of the table shows $Q_s(h)\ge D_s(h)$ and $P_s(h_{1:2})+R_s(h)\ge2D_s(h)$ for every state and history. Because $q$ is nonnegative and has the specified marginals,
+\[
+ V_3(q)\ge\sum_{s,h}q_{s,h}Q_s(h)
+ \ge\sum_s\tfrac14\left(\alpha_s+\sum_j\beta_{sj}M_{sj}\right)=\frac{23}{60},
+\]
+and the same argument with the two-date sum gives $V_2(q)+V_3(q)\ge23/30$.
+
+For attainment the following two admissible joint arrays (columns in lexicographic history order) have entries in units of $1/120$:
+\[
+ q^{(0)}=\frac1{120}\begin{pmatrix}
+ 0&0&6&6&12&0&6&0\\0&12&0&0&12&0&0&6\\6&6&12&0&0&3&0&3\\0&0&12&0&3&6&0&9
+ \end{pmatrix},
+\]
+\[
+ q^{(1)}=\frac1{120}\begin{pmatrix}
+ 4&0&8&0&8&0&4&6\\4&8&0&0&8&4&0&6\\4&8&8&4&3&0&3&0\\0&1&7&4&4&4&4&6
+ \end{pmatrix}.
+\]
+Direct summation gives $V_2(q^{(0)})=3/8$, and $V_3(q^{(1)})=23/60$, $V_2(q^{(1)})+V_3(q^{(1)})=23/30$. Subtracting the minima proves the claim.
+\end{proof}
+
+This yields an operational two-date comparison: if both decisions must be made, with one reward for each correct classification, the common policy $(P,R)$ guarantees $23/30$ under every admissible law, and the law $q^{(1)}$ bounds every policy by that same number. If the dates are assessed separately under potentially different adverse couplings, their robust values sum to only $91/120$. The strict gap is caused by the requirement of one common joint distribution, not by information aggregation alone. The two-date additive decision problem is distinct from single stopping. In particular this example does not establish a four-state analogue of the binary stopping premium. It establishes that a theorem based on optimizing each prefix independently and then selecting a common minimizer requires a genuinely new argument beyond the binary case.
+
+\section{Interpretation and limits}
+The mean profile determines sharp value envelopes, but does not determine the value of a given process. Likewise the least-favorable coupling above minimizes terminal Bayes values, but is not an assertion of a universal Blackwell-minimum experiment across every utility. The robust timing result solves an optimization over fixed state-signal marginals and a specified payoff function. It separates an exact reward-transport step from the much stronger requirement of joint-law compatibility. This distinction is fundamental for extensions to many actions, strategic incentives or equilibrium outcome comparisons.
+
+For $n$ paid dates, the unconstrained maximal premium is $n/[4(n+1)]$ as in \cite{Finite}. Indeed, writing $u=2c_m$ and $\delta_i=2(c_i-c_{i-1})$, the doubled bound equals $u-(u^2+\sum\delta_i^2)/2$, maximized by equal increments with $u=m/(m+1)$. Taking $m=n$ gives the result. In contrast, fixing the benchmark can make the upper bound smaller, and the mean-profile theorem applies even when no ambiguity about dependence is present.
+
+We found no identical mean-profile envelope in the targeted literature search, not an exhaustive priority claim. Optional sampling, measure infima, Radon--Nikodym derivatives and the summation-by-parts argument are standard. The claimed contribution is their sharp combination, with an actual universal extremal law and an operational arbitrary-measurable extension of the finite robust timing theorem.
+
+\section*{Formal verification}
+The accompanying Lean~4.22.0 project with pinned Mathlib verifies the main measure-theoretic upper bound for actual bounded stopping times and adapted weights, the prescribed-mean finite probability witness, the fixed-baseline upper and profile equality, the measurable overlap and coherent-prefix coupling, posterior process and actual policy reward inequalities. The final entrypoint audits 22 statements over a 34-module source closure; independent replay reports only standard Lean axioms. The sharp finite robust lower witness and horizon optimization were checked in the companion project \cite{Finite}. The benchmark-specific robust refinement is checked directly, as is the four-state incompatibility theorem with admissible witnesses and exact rational lower certificates. The passage from universal certificates to suprema is a mathematical interpretation; no separately defined minimax operator is needed. Infinite sequences in the implementation are extended constantly for the finite horizon (costs also can be extended constantly). The 1000-case rational mean-profile audit is supplemental, not a substitute for the kernel proofs. Research direction was set by Maximilien Laval-Mullen; the mathematical research, drafting and formalization were AI-assisted by Dotshund. No external peer review is claimed.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{Blackwell} D. Blackwell. Equivalent comparisons of experiments.
+\emph{Annals of Mathematical Statistics} 24(2), 265--272, 1953.
+\bibitem{OIL} H. de Oliveira, Y. Ishii, X. Lin. Robust aggregation of correlated information.
+\emph{Review of Economic Studies}, advance article, 2026. doi:10.1093/restud/rdag117.
+\bibitem{MR} A. M\"uller and L. R\"uschendorf. On the optimal stopping values induced by general dependence structures.
+\emph{Journal of Applied Probability} 38(3), 2001.
+\bibitem{Finite} M. Laval-Mullen (project lead), AI-assisted research by Dotshund.
+Sharp sequential information acquisition under unknown dependence: the entire cost schedule.
+Independent working paper, December 2026. \texttt{github.com/max-lavalmullen/math}.
+\end{thebibliography}
+\end{document}

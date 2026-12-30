@@ -1,0 +1,18 @@
+import MathProofs.DecisionStoppingTimingMeanProfileBaseline
+#print axioms DecisionStoppingTiming.Measure.weighted_submartingale
+#print axioms DecisionStoppingTiming.Measure.cumulative_submartingale_transport
+#print axioms DecisionStoppingTiming.Measure.measure_cost_vector_upper
+#print axioms DecisionStoppingTiming.Measure.measure_stopping_cost_bound
+#print axioms DecisionStoppingTiming.Horizon.fixed_baseline_cost_vector_upper
+#print axioms DecisionStoppingTiming.Measure.measure_fixed_baseline_upper
+#print axioms DecisionStoppingTiming.Horizon.mean_profile_upper
+#print axioms DecisionStoppingTiming.Measure.measure_mean_profile_upper
+#print axioms DecisionStoppingTiming.Measure.measure_stopping_mean_profile_upper
+#print axioms DecisionStoppingTiming.Horizon.profileAtom_total
+#print axioms DecisionStoppingTiming.Horizon.profileReward_mean
+#print axioms DecisionStoppingTiming.Horizon.profileReward_mono
+#print axioms DecisionStoppingTiming.Horizon.profileStop_exact
+#print axioms DecisionStoppingTiming.Horizon.atomLaw_probability
+#print axioms DecisionStoppingTiming.Horizon.mean_profile_measure_sharp
+#print axioms DecisionStoppingTiming.Horizon.baselineProfile_spec
+#print axioms DecisionStoppingTiming.Horizon.mean_baseline_equality
