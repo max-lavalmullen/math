@@ -1,0 +1,28 @@
+Lean 4.22.0 / Mathlib pinned manifest. Exact public source dependency closure: 18 kernel-checked modules (17 new canonical sources); 67 named axiom reports, within propext, Classical.choice, Quot.sound. All 20 final statements verified. Independent source replay; unchanged dependency receipts from prior fresh exact build reused, all new modules freshly kernel-checked.
+
+'DecisionStoppingTiming.Horizon.actual_robust_payoff_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionStoppingTiming.Horizon.grid_joint_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionStoppingTiming.Horizon.first_reveal_nonanticipation' depends on axioms: [propext, Quot.sound]
+'DecisionStoppingTiming.Horizon.cost_vector_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionStoppingTiming.Horizon.actual_robust_cost_vector_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DecisionStoppingTiming.Horizon.reveal_vector_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionStoppingTiming.Horizon.cost_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionStoppingTiming.Horizon.vector_truncate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionStoppingTiming.Horizon.erasure_vector_benchmark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionStoppingTiming.Horizon.erasure_vector_benchmark_at_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DecisionStoppingTiming.Horizon.erasure_vector_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionStoppingTiming.Horizon.nested_erasure_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionStoppingTiming.Horizon.nested_erasure_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionStoppingTiming.Horizon.nested_erasure_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionStoppingTiming.Horizon.positive_support_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionStoppingTiming.Horizon.erasure_restrict_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionStoppingTiming.Horizon.erasure_vector_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionStoppingTiming.Horizon.erasure_vector_sharp_all_laws' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DecisionStoppingTiming.Horizon.fixedStop_cumulative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionStoppingTiming.Horizon.fixedStop_actual' depends on axioms: [propext, Classical.choice, Quot.sound]

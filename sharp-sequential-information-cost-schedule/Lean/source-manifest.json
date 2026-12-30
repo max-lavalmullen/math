@@ -1,0 +1,162 @@
+{
+  "mathlib_revision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+  "final_module": "MathProofs.DecisionStoppingTimingHorizonCompleteFinal",
+  "final_theorems": [
+    "DecisionStoppingTiming.Horizon.actual_robust_payoff_bound",
+    "DecisionStoppingTiming.Horizon.grid_joint_sharp",
+    "DecisionStoppingTiming.Horizon.first_reveal_nonanticipation",
+    "DecisionStoppingTiming.Horizon.cost_vector_upper",
+    "DecisionStoppingTiming.Horizon.actual_robust_cost_vector_bound",
+    "DecisionStoppingTiming.Horizon.reveal_vector_cost",
+    "DecisionStoppingTiming.Horizon.cost_cutoff",
+    "DecisionStoppingTiming.Horizon.vector_truncate",
+    "DecisionStoppingTiming.Horizon.erasure_vector_benchmark",
+    "DecisionStoppingTiming.Horizon.erasure_vector_benchmark_at_zero",
+    "DecisionStoppingTiming.Horizon.erasure_vector_sharp",
+    "DecisionStoppingTiming.Horizon.nested_erasure_joint",
+    "DecisionStoppingTiming.Horizon.nested_erasure_total",
+    "DecisionStoppingTiming.Horizon.nested_erasure_nonneg",
+    "DecisionStoppingTiming.Horizon.positive_support_sum",
+    "DecisionStoppingTiming.Horizon.erasure_restrict_support",
+    "DecisionStoppingTiming.Horizon.erasure_vector_nonempty",
+    "DecisionStoppingTiming.Horizon.erasure_vector_sharp_all_laws",
+    "DecisionStoppingTiming.Horizon.fixedStop_cumulative",
+    "DecisionStoppingTiming.Horizon.fixedStop_actual"
+  ],
+  "modules": {
+    "MathProofs.DecisionStoppingTimingHorizon": {
+      "path": "MathProofs/DecisionStoppingTimingHorizon.lean",
+      "sha256": "7dde038c6adfe1660115b1d8acdf0a44f1b9c44d6aa1be198c42325d7d6d2295",
+      "imports": []
+    },
+    "MathProofs.DecisionStoppingTimingHorizonSharp": {
+      "path": "MathProofs/DecisionStoppingTimingHorizonSharp.lean",
+      "sha256": "f7f79188d68d1eb4e354a61dda27057ae8cb94f0c35914f3ded16753ce0754b9",
+      "imports": [
+        "MathProofs.DecisionStoppingTimingHorizon"
+      ]
+    },
+    "MathProofs.DecisionStoppingTimingGeneralCoupling": {
+      "path": "MathProofs/DecisionStoppingTimingGeneralCoupling.lean",
+      "sha256": "f32ea5922eafd94f05e8cc3b613177e6b179e5d9aff8a2e5e7fe9e5e20202c63",
+      "imports": []
+    },
+    "MathProofs.DecisionStoppingTimingPrefix": {
+      "path": "MathProofs/DecisionStoppingTimingPrefix.lean",
+      "sha256": "c3a7caa781bd758dc4e97f009c5544940815d159b25a9757bcb4b0351548828a",
+      "imports": [
+        "MathProofs.DecisionStoppingTimingGeneralCoupling"
+      ]
+    },
+    "MathProofs.DecisionStoppingTimingHorizonWitness": {
+      "path": "MathProofs/DecisionStoppingTimingHorizonWitness.lean",
+      "sha256": "54d391dda8e289c3f40d890ad94fe9329ebb63249ab06791ac2af9193bb8a1bc",
+      "imports": [
+        "MathProofs.DecisionStoppingTimingHorizonSharp",
+        "MathProofs.DecisionStoppingTimingPrefix"
+      ]
+    },
+    "MathProofs.DecisionStoppingTimingHorizonGridJoint": {
+      "path": "MathProofs/DecisionStoppingTimingHorizonGridJoint.lean",
+      "sha256": "9893fb8c3801842f35b99e5d0df62ea3b8e1387d2dac481c7d20cf48e73b7223",
+      "imports": [
+        "MathProofs.DecisionStoppingTimingHorizonWitness"
+      ]
+    },
+    "MathProofs.DecisionStoppingTimingHorizonVector": {
+      "path": "MathProofs/DecisionStoppingTimingHorizonVector.lean",
+      "sha256": "5c712adb6404d36ce91bbe42e554231323db70e483a686f61898ddac212be99b",
+      "imports": [
+        "MathProofs.DecisionStoppingTimingHorizon"
+      ]
+    },
+    "MathProofs.DecisionStoppingTimingHorizonVectorSharp": {
+      "path": "MathProofs/DecisionStoppingTimingHorizonVectorSharp.lean",
+      "sha256": "1ec5a119be6c1c5dd7a6c0fc95d3c23cec53e5d7b378350e7e0f993b8b73c41f",
+      "imports": [
+        "MathProofs.DecisionStoppingTimingHorizonVector",
+        "MathProofs.DecisionStoppingTimingHorizonSharp"
+      ]
+    },
+    "MathProofs.DecisionStoppingTimingHorizonErasure": {
+      "path": "MathProofs/DecisionStoppingTimingHorizonErasure.lean",
+      "sha256": "6d3ce69ac87518e979b4e7a1b61fa73dbfaecf4b6418c6b35a6ca7828f56b2f7",
+      "imports": [
+        "MathProofs.DecisionStoppingTimingHorizonGridJoint",
+        "MathProofs.DecisionStoppingTimingHorizonVectorSharp"
+      ]
+    },
+    "MathProofs.DecisionStoppingTimingHorizonErasureLaw": {
+      "path": "MathProofs/DecisionStoppingTimingHorizonErasureLaw.lean",
+      "sha256": "5c222db7d9092cc5e070001c84d869495bd8c6f12272ea13f4d109f8dac891ae",
+      "imports": [
+        "MathProofs.DecisionStoppingTimingHorizonErasure"
+      ]
+    },
+    "MathProofs.DecisionStoppingTimingHorizonErasureClosure": {
+      "path": "MathProofs/DecisionStoppingTimingHorizonErasureClosure.lean",
+      "sha256": "b5d8d183e8ffefcc538957f12c61dc764f628096851627d942f6672968c9b9fc",
+      "imports": [
+        "MathProofs.DecisionStoppingTimingHorizonErasureLaw"
+      ]
+    },
+    "MathProofs.DecisionStoppingTimingHorizonModel": {
+      "path": "MathProofs/DecisionStoppingTimingHorizonModel.lean",
+      "sha256": "598c0f17047af89deb343088ff179a0c0589ce0add583a4fc1d9c5ad23624626",
+      "imports": [
+        "MathProofs.DecisionStoppingTimingPrefix",
+        "MathProofs.DecisionStoppingTimingHorizon"
+      ]
+    },
+    "MathProofs.DecisionStoppingTimingHorizonFamily": {
+      "path": "MathProofs/DecisionStoppingTimingHorizonFamily.lean",
+      "sha256": "eec2212daa618e56d0987c7189286b69661995a37289d402cc151c4762df9d19",
+      "imports": [
+        "MathProofs.DecisionStoppingTimingHorizonModel"
+      ]
+    },
+    "MathProofs.DecisionStoppingTimingHorizonPayoff": {
+      "path": "MathProofs/DecisionStoppingTimingHorizonPayoff.lean",
+      "sha256": "14baa2f67255d296b485ee23d789136220b832b0c1b8fb7f61d7ced43b4dcb56",
+      "imports": [
+        "MathProofs.DecisionStoppingTimingHorizonFamily"
+      ]
+    },
+    "MathProofs.DecisionStoppingTimingHorizonBenchmark": {
+      "path": "MathProofs/DecisionStoppingTimingHorizonBenchmark.lean",
+      "sha256": "fc6a60958220acbaa4568730c17c21b67f44de3efec0fd8d6ded20df4b708dc1",
+      "imports": [
+        "MathProofs.DecisionStoppingTimingHorizonPayoff"
+      ]
+    },
+    "MathProofs.DecisionStoppingTimingHorizonFinal": {
+      "path": "MathProofs/DecisionStoppingTimingHorizonFinal.lean",
+      "sha256": "38f745b16ae63edb8086b43add36a8f6d8965141ede1c753bb1148e93a79c1a6",
+      "imports": [
+        "MathProofs.DecisionStoppingTimingHorizonPayoff",
+        "MathProofs.DecisionStoppingTimingHorizonWitness"
+      ]
+    },
+    "MathProofs.DecisionStoppingTimingHorizonVectorModel": {
+      "path": "MathProofs/DecisionStoppingTimingHorizonVectorModel.lean",
+      "sha256": "cf092793159eb61ba996f25d1f746c04a32510f659badc493ee449a693891022",
+      "imports": [
+        "MathProofs.DecisionStoppingTimingHorizonPayoff",
+        "MathProofs.DecisionStoppingTimingHorizonVector"
+      ]
+    },
+    "MathProofs.DecisionStoppingTimingHorizonCompleteFinal": {
+      "path": "MathProofs/DecisionStoppingTimingHorizonCompleteFinal.lean",
+      "sha256": "b4255f4d135396c2040360aee5717fad1b5dcf22a2f457dbb4891ea06dfe0dd9",
+      "imports": [
+        "MathProofs.DecisionStoppingTimingHorizonErasureClosure",
+        "MathProofs.DecisionStoppingTimingHorizonBenchmark",
+        "MathProofs.DecisionStoppingTimingHorizonErasureLaw",
+        "MathProofs.DecisionStoppingTimingHorizonFinal",
+        "MathProofs.DecisionStoppingTimingHorizonGridJoint",
+        "MathProofs.DecisionStoppingTimingHorizonVectorModel",
+        "MathProofs.DecisionStoppingTimingHorizonErasure"
+      ]
+    }
+  }
+}

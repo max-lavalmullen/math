@@ -106,6 +106,7 @@ Welcome to my collection of mathematical proofs and research notes. Each problem
 
 ### Economics, learning and decision theory
 
+- **[Sharp sequential information acquisition: the entire cost schedule](./sharp-sequential-information-cost-schedule/)** — [PDF](./sharp-sequential-information-cost-schedule/Sharp_Sequential_Information_Cost_Schedule.pdf) · [LaTeX](./sharp-sequential-information-cost-schedule/Sharp_Sequential_Information_Cost_Schedule.tex) · [Lean](./sharp-sequential-information-cost-schedule/Lean/)
 - **[Sharp price of precommitting to an information source](./sharp-price-of-information-precommitment/)** — [PDF](./sharp-price-of-information-precommitment/Sharp_Price_of_Precommitment.pdf) · [LaTeX](./sharp-price-of-information-precommitment/Sharp_Price_of_Precommitment.tex) · [Lean](./sharp-price-of-information-precommitment/Lean/)
 - **[Exact Finite-Market Guarantees for Expected-Demand Thresholds](./expected-demand-thresholds/)** — [PDF](./expected-demand-thresholds/Expected_Demand_Thresholds.pdf) · [LaTeX](./expected-demand-thresholds/Expected_Demand_Thresholds.tex) · [Lean](./expected-demand-thresholds/Lean/)
 - **[Pointwise and Worst-Case Regret in Persuasion with an Unknown Prior and Receiver Bias](./joint-prior-bias-persuasion/)** — [PDF](./joint-prior-bias-persuasion/Joint_Prior_Bias_Persuasion.pdf) · [LaTeX](./joint-prior-bias-persuasion/Joint_Prior_Bias_Persuasion.tex) · [Lean](./joint-prior-bias-persuasion/Lean/)

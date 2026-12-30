@@ -1,0 +1,223 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\renewcommand{\labelitemi}{$\bullet$}
+\title{Sharp Sequential Information Acquisition under Unknown Dependence: The Entire Cost Schedule}
+\author{Maximilien Laval-Mullen (project lead)\\AI-assisted research and formalization by Dotshund}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A binary decision maker knows the state-conditional marginals of each experiment, but not their joint dependence. Experiments arrive sequentially with deterministic nondecreasing cumulative costs. We characterize the exact maximum benefit, over all finite marginal experiments, of adaptive acquisition relative to the best precommitted source at its actual arrival cost. If $c_0=0\le c_1\le\cdots\le c_n$ and correct classification pays one, the sharp premium is
+\[
+ \sum_{i=1}^{n}(1-2c_i)_+(c_i-c_{i-1}).
+\]
+Three-symbol erasure experiments attain it for every schedule. A single adversarial joint law simultaneously minimizes the Bayes accuracy of every prefix, allowing an upper bound using cumulative stopped certainty and a discrete Abel inequality. Optimizing over schedules gives the sharp horizon-dependent bound $n/[4(n+1)]$, increasing to $1/4$. The result extends the two-stage cost curve to an arbitrary number of acquisitions without a rectangular ambiguity assumption. The core finite-distribution theorems, policy comparison and explicit witnesses are independently checked in Lean~4.
+\end{abstract}
+
+\section{Sequential decisions and dependence ambiguity}
+In a static binary-state, binary-action problem, the best individual experiment is robustly optimal when the state-conditional marginal experiments are known but all joint correlations are possible \cite{OIL}. When observations arrive at different times, a decision maker has an additional choice: when to stop acquiring information. This changes the comparison of information sources rather than their intrinsic informativeness.
+
+The two-stage model of \cite{Earlier} gave a sharp premium $c(1-2c)_+$ for one paid observation. Here we characterize the entire cost schedule. The key distinction is between timing flexibility and information aggregation: the former may be valuable even on a single coupling where aggregation itself never improves the accuracy of a fixed-time decision over the best source already available. The proof uses an additive comparison and does not assume independent signals, a Markov process, or a law chosen anew after each observation.
+
+Related work includes optimal stopping with fixed payoff marginals \cite{MR}, sequential acquisition and pricing \cite{LehrerWang}, and competitive algorithms for buying information \cite{MaT}. The ambiguity set here fixes the state-conditional marginals of \emph{signals}, not the marginal law of a given reward process; posterior accuracy is endogenous to the coupling. Our comparison is against a fixed source and time, not a competitive ratio relative to a law-specific adaptive oracle. The static result of \cite{OIL} is credited as a starting point, not a novelty claim.
+
+\section{Model}
+Let $S\in\{0,1\}$ have prior $p_s$. For $i=0,\ldots,n$, experiment $X_i$ has a finite alphabet and prescribed unconditional state masses
+\[
+ a_{s,i}(x)=\Pr(S=s,X_i=x),\qquad \sum_x a_{s,i}(x)=p_s,
+ \qquad p_0+p_1=1.
+\]
+All masses are nonnegative. Nature chooses one joint law of $(S,X_0,\ldots,X_n)$ satisfying these marginals. Call the resulting compact, nonempty family $\mathcal J$. A product coupling conditional on each positive-mass state establishes nonemptiness.
+
+The first signal is free; stopping at stage $i$ costs $c_i$ in total, where $0=c_0\le c_1\le\cdots\le c_n$. A randomized policy waits or stops based only on the observed prefix and private randomization independent of the state and signals. It must stop by $n$ and choose an action in $\{0,1\}$. Its payoff is expected correct classification minus the expected cumulative cost. It is committed before nature selects the joint law. Denote the maximal worst-case expected payoff by $R$.
+
+The precommitted comparison chooses a single stage $i$ before seeing any signals, waits until that stage, and uses only $X_i$. Define
+\[
+ V_i=\sum_x\max(a_{0,i}(x),a_{1,i}(x)),\qquad
+ B=\max_{0\le i\le n}(V_i-c_i).
+\]
+The optimal such policy realizes $B$ under every admissible law, so $R\ge B$. Randomizing the stage cannot improve this benchmark. The maximum over randomized policies is well-defined by compactness of the finite behavioral-policy space and continuity of the worst-case payoff. No minimax interchange is needed for our proofs.
+
+\begin{theorem}[Entire cost schedule]\label{thm:main}
+For every family of finite binary-state experiments as above,
+\[
+ 0\le R-B\le \Gamma(c):=\sum_{i=1}^{n}(1-2c_i)_+(c_i-c_{i-1}),
+ \qquad x_+:=\max(0,x).
+\]
+For every fixed cost schedule the upper bound is attained by a family of experiments with three-symbol alphabets and prior $p_0=p_1=1/2$. The attaining policy is deterministic, and its guarantee holds against every admissible joint law.
+\end{theorem}
+
+\begin{corollary}[Universal horizon bound]\label{cor:horizon}
+For $n\ge1$ paid stages, the maximum of $R-B$ over all nondecreasing cost schedules and finite marginal experiments is exactly
+\[
+ \frac{n}{4(n+1)}.
+\]
+It is attained for $c_i=i/[2(n+1)]$. The optimal premium approaches $1/4$ as the number of stages grows. For $n=1$, Theorem~\ref{thm:main} reduces to the two-stage curve.
+\end{corollary}
+
+\section{One least-favorable coupling for all prefixes}
+For nonnegative arrays $a_0,a_1$ with total mass one, define overlap $O(a_0,a_1)=\sum_x\min(a_0(x),a_1(x))$. Their Bayes accuracy is $1-O(a_0,a_1)$. We first recall the overlap construction, which proves the binary terminal comparison needed here (cf. \cite{OIL,Earlier}).
+
+\begin{lemma}[Two-marginal overlap]
+Given any two finite marginal experiments with equal state totals, there is an admissible coupling whose joint Bayes accuracy is the maximum of the two marginal Bayes accuracies.
+\end{lemma}
+\begin{proof}
+Write the experiments as $a_s(x)$ and $b_s(y)$, and let $D=O(a_0,a_1)$, $E=O(b_0,b_1)$. Suppose $D\le E$, interchanging the experiments otherwise. Set $d(x)=\min(a_0(x),a_1(x))$ and take $e(y)\le\min(b_0(y),b_1(y))$ with mass $D$ by scaling, including the case $D=0$. Couple the common masses by $k(x,y)=d(x)e(y)/D$ if $D>0$, and by zero if $D=0$. For each state add a product coupling of the residual nonnegative marginals $a_s-d$, $b_s-e$, dividing by their total mass $p_s-D$ when positive and using zero otherwise. The joint state arrays share common mass at least $D$, and cannot share more than $D$ by the row-sum constraint. Their Bayes accuracy is thus $1-D$.
+\end{proof}
+\begin{lemma}[Simultaneous prefix comparison]\label{lem:prefix}
+There exists one joint law $J^*\in\mathcal J$ such that the Bayes accuracy using the complete prefix $(X_0,\ldots,X_i)$ is $\max_{j\le i}V_j$ for every $i$.
+\end{lemma}
+\begin{proof}
+Start with the prescribed first marginal. Given a joint law of the state and the prefix through $i$, regard the entire prefix as a single new finite signal, and couple it to marginal experiment $i+1$ by the preceding lemma. This preserves the state-conditional law of the previous prefix exactly, and makes the new joint accuracy the maximum of the former prefix accuracy and $V_{i+1}$. Induction up to $n$ proves the claim. Each earlier prefix remains a marginal of the final law; nothing is selected afresh conditional on realized history.
+\end{proof}
+
+\section{A cumulative stopped-information inequality}
+We fix the joint law $J^*$ of Lemma~\ref{lem:prefix}. For a prefix $x$ at stage $i$, let $j_{s,i}(x)$ be its unconditional state-$s$ mass. The normalized posterior certainty is
+\[
+ Z_i(x)=\frac{|j_{0,i}(x)-j_{1,i}(x)|}{j_{0,i}(x)+j_{1,i}(x)}
+\]
+when the denominator is positive; set it to zero otherwise. It lies in $[0,1]$. Its expectation is twice the Bayes accuracy minus one. Under $J^*$,
+\[
+ \E Z_i=2\max_{j\le i}V_j-1.
+\]
+
+Any common randomized policy may be described by nonnegative conditional-on-history stopping weights $w_i(x)$, with the sum of the weights along every final trajectory equal to one. In this representation a weight includes the probability that the private randomization has not already stopped the policy. Let $\tau$ be the resulting stopping time (including private randomness in the filtration). Define
+\[
+ q_i=\Pr(\tau=i),\quad h_i=\E[Z_i\mathbf1_{\{\tau=i\}}],\quad H_i=\sum_{j=0}^i h_j.
+\]
+We have $0\le h_i\le q_i$ and $\sum_i q_i=1$. Since no action can perform better than the Bayes action at its stopping prefix, normalized expected net reward is at most $H_n-\sum_i d_i q_i$, where $d_i=2c_i$ and normalization means multiplying the original payoff by two and subtracting one.
+
+\begin{lemma}[Stopped certainty transport]\label{lem:mass}
+For every $i$, $H_i\le\E Z_i$.
+\end{lemma}
+\begin{proof}
+One probabilistic argument is that $Z_i$ is the absolute value of the posterior expectation of a sign-valued state variable, hence is a nonnegative submartingale. For $j\le i$, the event of stopping at $j$ is measurable at $j$ in the filtration enlarged by independent private randomness, so the submartingale inequality gives
+\[
+ \E[Z_j\mathbf1_{\{\tau=j\}}]\le\E[Z_i\mathbf1_{\{\tau=j\}}].
+\]
+Summing over $j\le i$ and using nonnegativity proves the lemma.
+
+The finite-array formalization uses the same inequality without conditional expectations: when a prefix splits into children, the absolute difference of its two state masses is no larger than the sum of the children's absolute differences. Multiplying by the nonnegative accumulated stopping weight preserves this inequality; adding the newly stopped certainty inductively bounds $H_i$ by the certainty weighted by the total fraction stopped through stage $i$, which is at most one.
+\end{proof}
+
+Let $b=2B-1$. Monotonicity of the costs and Lemma~\ref{lem:prefix} give
+\[
+ \E Z_i=2\max_{j\le i}V_j-1\le b+d_i.
+\]
+Consequently $H_i\le b+d_i$ for every stage. Introduce
+\[
+ G_i=(H_i-b)_+,quad e_i=G_i-G_{i-1}\quad(i\ge1).
+\]
+Then $G_0=0$, $0\le G_i\le d_i$, and $0\le e_i\le h_i\le q_i$. The last relation follows because the positive-part function is increasing and has Lipschitz constant one.
+
+\begin{lemma}[Abel comparison]\label{lem:abel}
+If $G_0=d_0=0$, $G_i\le d_i$, and $a_1\ge\cdots\ge a_n\ge0$, then
+\[
+ \sum_{i=1}^n a_i(G_i-G_{i-1})
+ \le\sum_{i=1}^n a_i(d_i-d_{i-1}).
+\]
+\end{lemma}
+\begin{proof}
+Put $U_i=d_i-G_i\ge0$. The difference between the right and left sides is $a_nU_n+\sum_{i=1}^{n-1}(a_i-a_{i+1})U_i\ge0$ by summation by parts.
+\end{proof}
+
+\begin{proof}[Upper bound in Theorem~\ref{thm:main}]
+The normalized premium of any policy under $J^*$ is at most
+\begin{align*}
+ H_n-\sum_{i=0}^n d_i q_i-b
+ &\le G_n-\sum_{i=1}^n d_i e_i\\
+ &=\sum_{i=1}^n(1-d_i)e_i
+ \le\sum_{i=1}^n(1-d_i)_+e_i.
+\end{align*}
+The first inequality uses $H_n-b\le G_n$, $d_0=0$, and the inequalities $e_i\le q_i$. Apply Lemma~\ref{lem:abel} with $a_i=(1-d_i)_+$, nonnegative and decreasing because the cost schedule is nondecreasing. Dividing by two gives exactly $\Gamma(c)$. This one joint law bounds every common policy's payoff, so it bounds the robust value as well. Lower bound zero follows from the feasible best-source policy.
+\end{proof}
+
+\section{A sharp witness for every schedule}
+Choose the last stage $m\in\{0,\ldots,n\}$ with $d_m\le1$. This exists since $d_0=0$. All terms in $\Gamma$ after $m$ vanish. Set
+\[
+ r_i=1-d_m+d_{\min(i,m)}.
+\]
+These are nondecreasing numbers in $[0,1]$ with $r_m=1$. Give the two states equal probability. Conditional on either state, experiment $i$ reveals the true state with probability $r_i$ and displays the erasure symbol $?$ with probability $1-r_i$. Thus its marginal Bayes accuracy is $(1+r_i)/2$ and
+\[
+ V_i-c_i=1-\frac{d_m}{2}
+          +\frac{d_{\min(i,m)}-d_i}{2}.
+\]
+Every stage up to $m$ has exactly the same precommitted value $B=1-d_m/2$; subsequent stages cannot improve it.
+
+Such marginals are compatible: choose the state uniformly and independently a reveal time $T\in\{0,\ldots,m\}$ with masses $r_0$ and $r_i-r_{i-1}$ for $i\ge1$. Output the state at stage $i$ if $T\le i$ and otherwise output $?$.
+
+Consider now \emph{every} coupling with these marginals. Stop on the first non-erased observation, and classify according to it. Marginal zero masses ensure that no positive-probability trajectory can display an incorrect state. At stage $m$ all paths of positive mass reveal. To define the policy on every history, force a stop at $m$ even if all observations are erasures, using an arbitrary action on that null event. The policy is therefore always correct, and the cumulative distribution $F_i=\Pr(\tau\le i)$ of its stopping time satisfies
+\[
+ F_i\ge\Pr(X_i\ne ?)=r_i.
+\]
+This is a common nonanticipating policy, independent of which coupling nature chooses.
+
+By summation by parts and nondecreasing costs,
+\[
+ \E[d_\tau]=d_m-\sum_{i=1}^m(d_i-d_{i-1})F_{i-1}
+ \le d_m-\sum_{i=1}^m(d_i-d_{i-1})(1-d_m+d_{i-1}).
+\]
+The resulting normalized premium is at least
+\begin{align*}
+ d_m-\E[d_\tau]&\ge\sum_{i=1}^m(d_i-d_{i-1})(1-d_m+d_{i-1})\\
+ &=\sum_{i=1}^m(d_i-d_{i-1})(1-d_i).
+\end{align*}
+To see the equality, subtract the last sum from the preceding one. The difference telescopes to
+\[
+ \sum_{i=1}^m(d_i^2-d_{i-1}^2)-d_m\sum_{i=1}^m(d_i-d_{i-1})=0.
+\]
+Dividing by two gives $\Gamma(c)$, matching the upper bound. This also covers $m=0$: the first signal reveals the state and the premium is zero. In the nested reveal-time coupling constructed above, $F_i=r_i$ through $m$, so each inequality in the witness calculation is exact. This completes the proof of Theorem~\ref{thm:main}.
+
+\section{Horizon optimization and schedule shape}
+\begin{proof}[Proof of Corollary~\ref{cor:horizon}]
+Let $u=d_m$ and $\delta_i=d_i-d_{i-1}$ for $1\le i\le m$. If $m=0$ the premium vanishes. Otherwise
+\[
+ 2\Gamma
+ =\sum_{i=1}^m(1-d_i)\delta_i
+ =u-\frac{u^2+\sum_{i=1}^m\delta_i^2}{2}
+ \le u-\frac{m+1}{2m}u^2\le\frac{m}{2(m+1)}.
+\]
+The first inequality is Cauchy--Schwarz using $\sum\delta_i=u$. The quadratic reaches its maximum at $u=m/(m+1)$. Since $m\le n$, division by two gives the bound $n/[4(n+1)]$. Take $d_i=i/(n+1)$ and the sharp erasure witness. All $n$ increments are equal, and the quadratic is maximized, so equality holds. The limit and the $n=1$ case follow immediately.
+\end{proof}
+
+The schedule formula is more informative than the length bound. For example, if cumulative costs are $(0,0.05,0.20,0.55)$, the first two terms contribute $0.045$ and $0.09$ and the final term contributes zero, giving an exact worst-case premium of $0.135$. The maximum at three paid stages is instead $3/16=0.1875$, attained with evenly spaced cumulative costs $(0,1/8,1/4,3/8)$.
+
+\section{Scope and connection to decision comparison}
+The proof separates two distinct issues. The simultaneous prefix coupling is a probability construction under fixed marginal experiments. The stopped-certainty inequality and Abel comparison concern the feasible timing decisions under that single law. Their combination gives a sharp comparison between dynamic policies and a restricted decision class, despite arbitrary dependence. The submartingale argument in Lemma~\ref{lem:mass} also explains why the cumulative comparison is useful beyond this finite-array setting; it does not require a Markov posterior. Extensions to general measurable signal alphabets, nonbinary utilities, alternative timing structures, and strategic incentives require separate analysis. We make no claim that this theorem already supplies a general theory of information or equilibrium.
+
+The terminal best-source theorem of \cite{OIL} and the two-stage result of \cite{Earlier} are precursors. The proposed contribution is the exact multistage cost-schedule formula with matching witnesses for every schedule, plus its horizon optimization. No identical statement was found in the consulted literature; this is not an exhaustive priority claim or external peer review. Research direction was set by Maximilien Laval-Mullen; the mathematical work, drafting and formalization were carried out by Dotshund, an AI assistant.
+
+\section*{Formal verification and reproducibility}
+The Lean~4.22.0 project accompanying the manuscript uses pinned Mathlib. It proves inequalities and existence of actual finite probability arrays and policies; it does not rely on an unformalized optimum operator. The finite signal alphabets can be embedded in one finite common alphabet by zero padding, and a finite schedule can be extended constantly beyond its horizon. The Lean prefix family uses this common-alphabet formulation. The private-randomization representation, compactness of the finite policy space, and elementary passage from feasible upper/lower certificates to the maximum robust value are mathematical interpretations of the checked statements.
+
+The 18-module source closure includes the coherent prefix family, cumulative-mass inequality, Abel comparison, actual randomized policy payoff, the feasible fixed-source benchmark, and nonempty sharp erasure witnesses, including restriction to positive-mass trajectories. The final entrypoint audits 20 named statements using only standard Lean axioms. Independently, 200 robust finite-tree linear programs and 1000 exact rational cost schedules passed supplemental checks. These tests do not replace the kernel proof.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{OIL} H. de Oliveira, Y. Ishii and X. Lin.
+Robust aggregation of correlated information.
+\emph{Review of Economic Studies}, advance article, 2026.
+doi:10.1093/restud/rdag117.
+\bibitem{Earlier} M. Laval-Mullen (project lead), AI-assisted research by Dotshund.
+The sharp price of precommitting to an information source under unknown dependence.
+Independent working paper, December 30, 2026.
+\texttt{github.com/max-lavalmullen/math}.
+\bibitem{MR} A. M\"uller and L. R\"uschendorf.
+On the optimal stopping values induced by general dependence structures.
+\emph{Journal of Applied Probability}, 38(3), 2001.
+\bibitem{LehrerWang} E. Lehrer and T. Wang.
+The value of information in stopping problems.
+\emph{Economic Theory}, 78(2), 2024.
+doi:10.1007/s00199-023-01543-8.
+\bibitem{MaT} M. Ma and C. Tzamos.
+Buying information for stochastic optimization.
+\emph{Proceedings of the 40th International Conference on Machine Learning},
+PMLR 202:23388--23411, 2023.
+\end{thebibliography}
+\end{document}
