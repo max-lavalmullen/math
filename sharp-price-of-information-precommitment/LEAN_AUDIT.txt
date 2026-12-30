@@ -1,0 +1,26 @@
+Lean 4.22.0 / Mathlib pinned manifest. Exact public source dependency closure: 15 kernel-checked modules (15 new canonical sources); 42 named axiom reports, within propext, Classical.choice, Quot.sound. All 22 final statements verified. Independent source replay; unchanged dependency receipts from prior fresh exact build reused, all new modules freshly kernel-checked.
+
+'DecisionStoppingTiming.distance_sum_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionStoppingTiming.pure_robust_saddle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionStoppingTiming.coupling_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionStoppingTiming.difference_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionStoppingTiming.timing_robust_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionStoppingTiming.timing_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionStoppingTiming.mixed_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionStoppingTiming.eighth_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionStoppingTiming.selective_waiting_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionStoppingTiming.selective_waiting_cost_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionStoppingTiming.General.least_favorable_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionStoppingTiming.General.payoff_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionStoppingTiming.General.universal_eighth_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionStoppingTiming.General.universal_cost_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionStoppingTiming.General.benchmark_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionStoppingTiming.General.selective_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionStoppingTiming.General.sharp_eighth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionStoppingTiming.General.cost_sharp_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionStoppingTiming.General.lift_weighted_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionStoppingTiming.General.weighted_least_favorable_joint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DecisionStoppingTiming.General.weighted_cost_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionStoppingTiming.General.weighted_benchmark_attained' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,218 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\title{The Sharp Price of Precommitting to an Information Source under Unknown Dependence}
+\author{Maximilien Laval-Mullen (project lead)\\AI-assisted research and formalization by Dotshund}
+\date{December 30, 2026}
+\renewcommand{\labelitemi}{$\bullet$}
+\begin{document}
+\maketitle
+\begin{abstract}
+When the joint law of several signals is unknown but their state-conditional marginals are fixed, a single best source suffices for a static binary-state, binary-action robust decision. Does this conclusion survive when information arrives at different times? We prove that the maximum advantage of a contingent stop-or-wait policy over the best precommitted source is exactly $\max\{0,c(1-2c)\}$ for delay cost $c\geq0$ and unit correct-classification rewards. The bound holds for arbitrary finite signal alphabets and randomized policies; binary witnesses attain it at every cost up to $1/2$. It is also valid for unequal normalized statewise stakes. The peak advantage $1/8$ can be approached with all marginal masses positive. For two binary signals we additionally solve the entire robust decision problem by a nine-term piecewise-affine formula, with a pure saddle point. The proof combines a constructive least-favorable joint law with a sharp bound for the option to acquire information selectively. The core inequalities, witnesses and binary saddle are verified in Lean~4.
+\end{abstract}
+
+\section{Timing as a decision constraint}
+De Oliveira, Ishii and Lin \cite{OIL} establish that, with binary states and terminal actions, a robust decision maker who knows the individual experiments but not their joint dependence cannot outperform the best single experiment. Their result concerns a fixed terminal decision class. Here the early observation is free, while acquiring the later observation requires an irreversible decision to wait and a real cost. The dependence remains unknown even conditional on the early observation: an admissible joint law is selected once, before any signals are realized.
+
+This distinction is important. A decision maker can use early information not only to choose an action, but also to choose when information is worth purchasing. Our result isolates the largest possible gain from this second use, including when nature can choose the worst admissible dependence. The zero-cost case recovers the static theorem for this decision class; the positive-cost case is not a contradiction to it.
+
+Sequential sampling and costly acquisition are longstanding subjects \cite{Wald,LehrerWang,Pomatto}. The question here is specifically the sharp cost-dependent gap between two classes of policies under fixed marginal experiments and unrestricted joint dependence. In contrast to Bayesian sequential sampling, no joint experiment is assumed known. In contrast to a rectangular ambiguity model, nature does not choose a new joint experiment after each observation.
+
+\section{Model and notation}
+Let $S\in\{0,1\}$ be a state, and let $X,Y$ take values in nonempty finite sets $\mathcal X,\mathcal Y$. Write the unconditional state masses
+\[
+ a_s(x)=\Pr(S=s,X=x),\qquad b_s(y)=\Pr(S=s,Y=y).
+\]
+The arrays are nonnegative, have matching state totals $p_s=\sum_x a_s(x)=\sum_y b_s(y)$, and $p_0+p_1=1$. Nature chooses $j=(j_0,j_1)$, where $j_s(x,y)\geq0$ has the corresponding row and column sums. Write $\mathcal J$ for this nonempty compact set. Product couplings within each positive-mass state show nonemptiness; zero-mass states use zero arrays.
+
+A policy chooses stopping with action 0, stopping with action 1, or waiting with respective probabilities $r_0(x),r_1(x),w(x)\geq0$ summing to 1. If it waits, it takes action 1 with probability $h(x,y)\in[0,1]$. These choices define one common policy $\pi$, not a policy depending on nature's hidden coupling. The payoff is
+\begin{align*}
+ P_j(\pi;c)=\sum_x\bigg[&r_0(x)a_0(x)+r_1(x)a_1(x)\\
+ &+w(x)\left(\sum_y[(1-h(x,y))j_0(x,y)+h(x,y)j_1(x,y)]
+ -c[a_0(x)+a_1(x)]\right)\bigg].
+\end{align*}
+This parameterization permits all behavioral policies in the two-stage perfect-recall problem: private randomization is independent of the state and signals; a downstream conditional action distribution absorbs any dependence on the private randomization used to decide to wait.
+
+Define the marginal Bayes accuracies and the two values
+\begin{align*}
+ V_X&=\sum_x\max(a_0(x),a_1(x)),&
+ V_Y&=\sum_y\max(b_0(y),b_1(y)),\\
+ B(c)&=\max(V_X,V_Y-c),&
+ R(c)&=\max_\pi\min_{j\in\mathcal J}P_j(\pi;c).
+\end{align*}
+The benchmark precommits to either use $X$ immediately, or wait unconditionally and use $Y$ only. It is attainable under every joint law; mixing the two choices cannot improve it. Compactness and continuity ensure the stated extrema exist. In particular $R(c)\ge B(c)$.
+
+\section{The sharp universal cost curve}
+\begin{theorem}[Sharp selective-acquisition premium]\label{thm:price}
+For every admissible pair of finite marginal experiments and every $c\geq0$,
+\[
+ 0\leq R(c)-B(c)\leq \max\{0,c(1-2c)\}.
+\]
+For each $c\in[0,1/2]$ equality in the upper bound is realized by a pair of binary experiments. For $c\geq1/2$ the premium is always zero. Consequently the greatest possible premium over all costs and experiments is $1/8$, at $c=1/4$.
+\end{theorem}
+
+\begin{lemma}[Terminal least-favorable coupling]\label{lem:coupling}
+There is one admissible pair of joint masses satisfying
+\[
+ \sum_{x,y}\max(j_0(x,y),j_1(x,y))=\max(V_X,V_Y).
+\]
+\end{lemma}
+This is the binary terminal best-source conclusion of \cite{OIL}. We give a direct overlap construction sufficient for our timing proof.
+\begin{proof}
+Let $D=\sum_x\min(a_0(x),a_1(x))=1-V_X$ and $E=\sum_y\min(b_0(y),b_1(y))=1-V_Y$. By interchanging the two signals if necessary, suppose $D\leq E$. Put $d(x)=\min(a_0(x),a_1(x))$. Choose $0\leq e(y)\leq\min(b_0(y),b_1(y))$ with total $D$ (scale by $D/E$ if $E>0$, otherwise take zero). If $D>0$ let $k(x,y)=d(x)e(y)/D$; if $D=0$ put $k=0$. Its two marginals are $d,e$.
+
+For each state, couple the residual row and column arrays $a_s-d,b_s-e$ by their product divided by the common mass $p_s-D$ when positive, and zero otherwise. Add $k$ to each residual coupling. The resulting $j_s$ has exactly the required marginals. Their joint overlap is at least $D$ since both dominate $k$. It is at most $D$ by summing the smaller mass in each row. Thus the joint Bayes accuracy is $1-D=V_X$, as required. The construction also covers zero state probabilities.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:price}]
+Use the coupling in Lemma~\ref{lem:coupling} against every policy. For $m(x)=a_0(x)+a_1(x)>0$ define
+\[
+ g(x)=\frac{\sum_y\max(j_0(x,y),j_1(x,y))-\max(a_0(x),a_1(x))}{m(x)}.
+\]
+Take $g=0$ in zero-mass cells. The numerator is nonnegative by the row sums, and the joint accuracy in a cell is at most $m(x)$ while the early accuracy is at least $m(x)/2$. Hence $g\in[0,1/2]$. Under the probability weights $m$,
+\[
+ \mu:=\E g=\max(V_X,V_Y)-V_X.
+\]
+Even a policy optimized for this one coupling cannot improve on choosing the better of stopping immediately or paying $c$ for the conditional joint Bayes action. Consequently, for every common policy
+\[
+ P_j(\pi;c)\le V_X+\E[(g-c)_+],
+ \qquad B(c)=V_X+(\mu-c)_+,
+\]
+where $z_+=\max(0,z)$. For $0\leq c\leq1/2$, the secant of the convex function $g\mapsto(g-c)_+$ over $[0,1/2]$ gives
+\[
+ \E[(g-c)_+]-(\mu-c)_+
+ \le (1-2c)\mu-(\mu-c)_+\le c(1-2c).
+\]
+The last expression is increasing up to $\mu=c$ and decreasing thereafter (with possibly zero slopes at the endpoints). If $c\geq1/2$, both positive parts vanish. The common-policy lower bound is the benchmark itself.
+
+For sharpness, use signal labels 0 and 1 and the following state masses:
+\[
+\begin{array}{c|cc|cc}
+ &a_s(0)&a_s(1)&b_s(0)&b_s(1)\\ \hline
+ s=0&c&1-2c&1-c&0\\
+ s=1&c&0&0&c
+\end{array}
+\]
+The late signal reveals the state perfectly. The early signal is uninformative when it takes value 0 (mass $2c$), and reveals state 0 otherwise. Thus $V_X=1-c$, $V_Y=1$, and $B=1-c$. Wait exactly in the ambiguous cell and follow $Y$ there. This deterministic policy is always correct, at expected cost $2c^2$. Its premium is $c(1-2c)$, matching the bound. For $c\geq1/2$ the universal zero bound is already attained by the benchmark. Maximizing the quadratic gives the advertised $1/8$.
+\end{proof}
+
+\paragraph{Strictly positive marginal masses.}
+The extremal construction does not require large alphabets. Moreover, its use of perfect revelation can be removed to approximate the peak. Let $0<\epsilon<1/8$, and take
+\[
+\begin{array}{c|cc|cc}
+ &a_s(0)&a_s(1)&b_s(0)&b_s(1)\\ \hline
+ s=0&1/4+\epsilon&1/2-\epsilon&3/4-\epsilon&\epsilon\\
+ s=1&1/4-\epsilon&\epsilon&\epsilon&1/4-\epsilon
+\end{array}
+\]
+at cost $c=1/4-2\epsilon$. Then $V_X=3/4$, $V_Y=1-2\epsilon$, hence $B=3/4$. The same selective policy has error at most $3\epsilon$: early stopping can err only in the state-1 mass at $X=1$, and delayed prediction errs only within the two wrong late marginal cells. Waiting occurs with probability $1/2$, giving payoff at least $7/8-2\epsilon$. The premium therefore approaches $1/8$ as $\epsilon\downarrow0$, even with every marginal mass positive. No claim of full joint support is needed.
+
+\section{Unequal statewise stakes}
+\begin{theorem}[Normalized binary utilities]\label{thm:weighted}
+Suppose that the statewise utility gains from taking the preferred rather than the other action are $d_0,d_1\in[0,1]$ with opposite preferred actions in the two states. With the lower utility in each state subtracted, the payoffs are $d_s$ for the correct action and zero otherwise. Let $V_X^d,V_Y^d$ be the corresponding weighted marginal Bayes values. Then
+\[
+ 0\le R_d(c)-\max(V_X^d,V_Y^d-c)\le\max\{0,c(1-2c)\}.
+\]
+The bound is sharp over this normalized class.
+\end{theorem}
+\begin{proof}
+Apply the overlap construction to the weighted marginals $d_sa_s,d_sb_s$ (the proof does not require their total mass to equal one). Lift the resulting weighted coupling to the true joint law by division by $d_s$ when positive; when $d_s=0$, use any valid original coupling in that state. This gives a joint law whose weighted terminal Bayes value is $\max(V_X^d,V_Y^d)$. In each row the weighted additional gain is at most $\min(d_0a_0(x),d_1a_1(x))\le m(x)/2$. Divide by the original mass $m(x)$, not the weighted mass, since delay cost is incurred per actual observation. The same chord proof applies. The weighted best-source policies achieve the benchmark under all couplings. The unit-stakes examples establish sharpness.
+\end{proof}
+Subtracting state-dependent constants from a general utility matrix does not change the premium, since the prior remains fixed. If the same action is optimal in both states, information cannot improve the payoff and waiting is unnecessary. The nontrivial opposite-preference case can be relabeled as in the theorem. Costs and utility gaps must be measured on the same scale.
+
+\section{Exact formula for two binary signals}
+The universal curve bounds the improvement across all marginal experiments. For a specified binary pair we can do more: compute the robust value exactly, including the optimal pure strategy.
+
+Write $p=p_0$, and
+\[
+ a=a_0(1),\quad b=a_1(1),\quad s=b_0(1),\quad t=b_1(1).
+\]
+Here $0\le a,s\le p$ and $0\le b,t\le1-p$. If $v_s$ is the joint mass in the $(X,Y)=(1,1)$ cell of state $s$, its interval is
+\[
+ v_0\in[\max(0,a+s-p),\min(a,s)],\quad
+ v_1\in[\max(0,b+t-(1-p)),\min(b,t)].
+\]
+Only the signed difference $z=v_1-v_0$ matters for the two nonconstant late rules. Its possible interval is $[L,U]$ with
+\begin{align*}
+ L&=\max(0,b+t-(1-p))-\min(a,s),\\
+ U&=\min(b,t)-\max(0,a+s-p).
+\end{align*}
+For a cell with state masses $\alpha,\beta$ define
+\[
+ \ell(\alpha,\beta)=\min(0,\beta-\alpha)-c(\alpha+\beta),\quad
+ u(\alpha,\beta)=\max(0,\beta-\alpha)+c(\alpha+\beta).
+\]
+Put $k=t-s$ and set
+\begin{align*}
+ [\ell_1,u_1]&=[\ell(a,b),u(a,b)],\\
+ [\ell_0,u_0]&=[k-u(p-a,1-p-b),k-\ell(p-a,1-p-b)].
+\end{align*}
+
+\begin{theorem}[Exact binary saddle]\label{thm:binary}
+For correct-classification rewards and any $c\ge0$, define
+\begin{align*}
+ M=\max\{&0,\ell_0-u_1,\ell_1-u_0,\ell_0-U,\ell_1-U,\\
+          &\ell_0+\ell_1-2U,L-u_0,L-u_1,2L-u_0-u_1\}.
+\end{align*}
+Then $R(c)=V_X+M$. A deterministic contingent policy attains this value against all admissible couplings, and one admissible coupling bounds the payoff of every randomized policy above by this same value.
+\end{theorem}
+\begin{proof}
+For a fixed row, let $q$ be the state-1 minus state-0 joint mass with $Y=1$. Stopping yields at most $\max(\alpha,\beta)$. Waiting and predicting $Y$ yields $\alpha+q-c(\alpha+\beta)$, while waiting and predicting $1-Y$ yields $\beta-q-c(\alpha+\beta)$. The two constant late rules are dominated by stopping. So the best cell payoff is its early baseline plus
+\[
+ \operatorname{dist}(q,[\ell,u])=\max(0,\ell-q,q-u).
+\]
+For $X=1$ we have $q=z$, and for $X=0$, $q=k-z$. The maximum payoff with the joint law revealed is therefore $V_X+D(z)$, where
+\[
+ D(z)=\operatorname{dist}(z,[\ell_0,u_0])+\operatorname{dist}(z,[\ell_1,u_1]).
+\]
+Each of the nine terms defining $M$ is a lower bound on $D(z)$ for all $z\in[L,U]$. Conversely set
+\[
+ z_* =\max\{L,\ell_0-M,\ell_1-M,(\ell_0+\ell_1-M)/2\}.
+\]
+The defining inequalities for $M$ imply $z_*\le U$ and
+\[
+ z_*\le\min\{u_0+M,u_1+M,(u_0+u_1+M)/2\}.
+\]
+The nine sums obtained by selecting a branch from each distance (zero, lower-end deficit, upper-end excess) are all at most $M$ at $z_*$. The mixed-sign sums are exactly $\ell_0-u_1$ and $\ell_1-u_0$. Thus $D(z_*)=M$. Every difference in $[L,U]$ is realized by two feasible $v_s$, yielding an admissible coupling with the required upper bound. A randomized policy is an average of deterministic contingent policies, so the same upper bound holds.
+
+For the converse, choose a maximizing term in the formula for $M$. The nine terms are precisely the minima over $[L,U]$ of the nine affine sums of branches (a negative slope minimizes at $U$, a positive slope at $L$, and a constant is unchanged). Each branch is a feasible deterministic rule in its row: stop at the better action, wait and follow $Y$, or wait and reverse $Y$ with the indicated row-dependent sign. The selected pair of rules guarantees $V_X+M$ for all $z$. This proves the pure saddle without invoking a general minimax theorem.
+\end{proof}
+
+\paragraph{An interior example.}
+Take $p=1/2$, $a=s=1/40$, $b=9/40$, $t=19/40$, $c=1/4$. The feasible difference interval is $[7/40,9/40]$, the early and late accuracies are $7/10$ and $19/20$, and the benchmark is $7/10$. The formula gives $M=3/80$ and $R=59/80$. Stop and take action 1 when $X=1$; otherwise wait and follow $Y$. All marginal cells in this example are positive, and nature can select a coupling that attains the policy's guaranteed payoff.
+
+\section{Implications and scope}
+The terminal overlap bound does not constrain contingent acquisition to a single source. The same least-favorable law that makes static aggregation useless leaves a distribution of conditional gains. Their dispersion determines the selective-acquisition premium through a Jensen gap, while their mean is fixed by the marginal terminal values. The sharp curve is attained when the conditional gain takes the extreme values 0 and $1/2$ and its mean equals the cost. This identifies exactly the kind of heterogeneity that can defeat an ex ante source restriction.
+
+There are two separate constraints here: the policy's temporal decision class, and the ambiguity of the underlying joint experiment. Treating them as interchangeable would miss the premium. The binary interval solution also shows how an apparent dynamic minimax problem can collapse to an explicit saddle when the coupling ambiguity affects payoffs in one signed dimension. This is a concrete benchmark for more general comparisons of decision classes under constrained information and dependence. It does not prove a general information order, nor an extension to more than two states, more than two acquisition stages, or strategic equilibrium.
+
+The closest static comparison is \cite[Theorem 1]{OIL}; the result above adds conditional delay, not a new proof of their general theorem. The sequential stopping problem in \cite{LehrerWang} addresses the value and quality of information with fee schemes in a specified information environment, rather than our fixed-marginal coupling ambiguity and sharp precommitment premium. We found no identical cost curve or binary formula in the literature consulted; this is not a claim of exhaustive priority or independent peer review. The project direction was set by Maximilien Laval-Mullen; the mathematical research, drafting, and formalization were carried out by Dotshund, an AI assistant.
+
+\section*{Formal verification}
+The accompanying Lean~4.22.0 project pins Mathlib and contains the exact source closure (15 modules). The final entrypoint audits 22 named statements, using only standard Lean axioms. In particular:
+\begin{itemize}
+\item The actual finite-array coupling constraints and terminal least-favorable joint law appear in \texttt{GeneralCoupling}; the randomized policy payoff and uniform cost bound in \texttt{GeneralBound}. See \texttt{Benchmark} for the feasible baseline and \texttt{CostSharp}, \texttt{GeneralSharp} for sharpness.
+\item \texttt{Weighted} and \texttt{WeightedCost} prove the lifting and cost bound. The attained benchmark is in \texttt{WeightedBenchmark}.
+\item The binary coupling interval, nine-term minimum and pure saddle appear in \texttt{Interval}, \texttt{Game} and \texttt{Actual}; \texttt{Mixed} bounds all mixtures of deterministic rules and \texttt{Example} verifies the interior example.
+\end{itemize}
+Module names have prefix \texttt{DecisionStoppingTiming}. The upper and lower bounds are expressed by explicit feasible policies and joint laws, rather than by a separately formalized supremum operator. The compactness and the reduction from private randomization to a mixture of the six deterministic row rules are elementary mathematical interpretations of these statements. Exact independent rational and linear-programming checks complement, but do not replace, the kernel proof.
+
+\begin{thebibliography}{9}
+\bibitem{OIL} H. de Oliveira, Y. Ishii and X. Lin.
+Robust aggregation of correlated information.
+\emph{Review of Economic Studies}, advance article, 2026.
+doi:10.1093/restud/rdag117.
+\bibitem{Wald} A. Wald. \emph{Sequential Analysis}. Wiley, 1947.
+\bibitem{LehrerWang} E. Lehrer and T. Wang.
+The value of information in stopping problems.
+\emph{Economic Theory}, 78(2), 2024.
+doi:10.1007/s00199-023-01543-8.
+\bibitem{Pomatto} L. Pomatto, P. Strack and O. Tamuz.
+The cost of information: the case of constant marginal costs.
+\emph{American Economic Review}, 113(5):1360--1393, 2023. doi:10.1257/aer.20190185.
+\end{thebibliography}
+\end{document}

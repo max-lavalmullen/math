@@ -1,0 +1,28 @@
+import MathProofs.DecisionStoppingTimingExample
+import MathProofs.DecisionStoppingTimingMixed
+import MathProofs.DecisionStoppingTimingJensen
+import MathProofs.DecisionStoppingTimingCostSharp
+import MathProofs.DecisionStoppingTimingBenchmark
+import MathProofs.DecisionStoppingTimingWeightedBenchmark
+#print axioms DecisionStoppingTiming.distance_sum_min
+#print axioms DecisionStoppingTiming.pure_robust_saddle
+#print axioms DecisionStoppingTiming.coupling_iff
+#print axioms DecisionStoppingTiming.difference_interval
+#print axioms DecisionStoppingTiming.timing_robust_exact
+#print axioms DecisionStoppingTiming.timing_separation
+#print axioms DecisionStoppingTiming.mixed_upper
+#print axioms DecisionStoppingTiming.eighth_witness
+#print axioms DecisionStoppingTiming.selective_waiting_bound
+#print axioms DecisionStoppingTiming.selective_waiting_cost_bound
+#print axioms DecisionStoppingTiming.General.least_favorable_joint
+#print axioms DecisionStoppingTiming.General.payoff_upper
+#print axioms DecisionStoppingTiming.General.universal_eighth_upper
+#print axioms DecisionStoppingTiming.General.universal_cost_upper
+#print axioms DecisionStoppingTiming.General.benchmark_attained
+#print axioms DecisionStoppingTiming.General.selective_lower
+#print axioms DecisionStoppingTiming.General.sharp_eighth
+#print axioms DecisionStoppingTiming.General.cost_sharp_witness
+#print axioms DecisionStoppingTiming.General.lift_weighted_joint
+#print axioms DecisionStoppingTiming.General.weighted_least_favorable_joint
+#print axioms DecisionStoppingTiming.General.weighted_cost_upper
+#print axioms DecisionStoppingTiming.General.weighted_benchmark_attained

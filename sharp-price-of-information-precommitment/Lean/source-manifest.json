@@ -1,0 +1,136 @@
+{
+  "mathlib_revision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+  "final_module": "MathProofs.DecisionStoppingTimingFinal",
+  "final_theorems": [
+    "DecisionStoppingTiming.distance_sum_min",
+    "DecisionStoppingTiming.pure_robust_saddle",
+    "DecisionStoppingTiming.coupling_iff",
+    "DecisionStoppingTiming.difference_interval",
+    "DecisionStoppingTiming.timing_robust_exact",
+    "DecisionStoppingTiming.timing_separation",
+    "DecisionStoppingTiming.mixed_upper",
+    "DecisionStoppingTiming.eighth_witness",
+    "DecisionStoppingTiming.selective_waiting_bound",
+    "DecisionStoppingTiming.selective_waiting_cost_bound",
+    "DecisionStoppingTiming.General.least_favorable_joint",
+    "DecisionStoppingTiming.General.payoff_upper",
+    "DecisionStoppingTiming.General.universal_eighth_upper",
+    "DecisionStoppingTiming.General.universal_cost_upper",
+    "DecisionStoppingTiming.General.benchmark_attained",
+    "DecisionStoppingTiming.General.selective_lower",
+    "DecisionStoppingTiming.General.sharp_eighth",
+    "DecisionStoppingTiming.General.cost_sharp_witness",
+    "DecisionStoppingTiming.General.lift_weighted_joint",
+    "DecisionStoppingTiming.General.weighted_least_favorable_joint",
+    "DecisionStoppingTiming.General.weighted_cost_upper",
+    "DecisionStoppingTiming.General.weighted_benchmark_attained"
+  ],
+  "modules": {
+    "MathProofs.DecisionStoppingTimingInterval": {
+      "path": "MathProofs/DecisionStoppingTimingInterval.lean",
+      "sha256": "9676ec3e4c45f820f647249468468ec01f6a9c272e5a113327b23816fea67727",
+      "imports": []
+    },
+    "MathProofs.DecisionStoppingTimingGame": {
+      "path": "MathProofs/DecisionStoppingTimingGame.lean",
+      "sha256": "ba176f3d17cd36988293ef5e82698c47d32439af7f0722f336bcdefddb31920c",
+      "imports": [
+        "MathProofs.DecisionStoppingTimingInterval"
+      ]
+    },
+    "MathProofs.DecisionStoppingTimingActual": {
+      "path": "MathProofs/DecisionStoppingTimingActual.lean",
+      "sha256": "b29c5513cea76991cc018e6460124dcf2ce8838f21ccaed92a8d94ab8da2eb51",
+      "imports": [
+        "MathProofs.DecisionStoppingTimingGame"
+      ]
+    },
+    "MathProofs.DecisionStoppingTimingExample": {
+      "path": "MathProofs/DecisionStoppingTimingExample.lean",
+      "sha256": "b87fda7fa8024c90d734911e424ff1b1966311ecda4f172a1d9d4111fbad33a1",
+      "imports": [
+        "MathProofs.DecisionStoppingTimingActual"
+      ]
+    },
+    "MathProofs.DecisionStoppingTimingMixed": {
+      "path": "MathProofs/DecisionStoppingTimingMixed.lean",
+      "sha256": "ae00784db4808382e677da18ac8d5f8cf69b4ecc638b0d9f319d07d5d77b764d",
+      "imports": [
+        "MathProofs.DecisionStoppingTimingActual"
+      ]
+    },
+    "MathProofs.DecisionStoppingTimingJensen": {
+      "path": "MathProofs/DecisionStoppingTimingJensen.lean",
+      "sha256": "fa86725c8a4525c8814be5285da6bee1fda67d8da512f454aa025f321c6061f7",
+      "imports": []
+    },
+    "MathProofs.DecisionStoppingTimingGeneralCoupling": {
+      "path": "MathProofs/DecisionStoppingTimingGeneralCoupling.lean",
+      "sha256": "f32ea5922eafd94f05e8cc3b613177e6b179e5d9aff8a2e5e7fe9e5e20202c63",
+      "imports": []
+    },
+    "MathProofs.DecisionStoppingTimingGeneralBound": {
+      "path": "MathProofs/DecisionStoppingTimingGeneralBound.lean",
+      "sha256": "f479afd5c751d78603435bf2c42e9bc13b5e2d834ef4ec6873d809143c5faa10",
+      "imports": [
+        "MathProofs.DecisionStoppingTimingGeneralCoupling",
+        "MathProofs.DecisionStoppingTimingJensen"
+      ]
+    },
+    "MathProofs.DecisionStoppingTimingGeneralSharp": {
+      "path": "MathProofs/DecisionStoppingTimingGeneralSharp.lean",
+      "sha256": "86ae3e1c7121b860c035714ed8777cd54fe620331f4a580bc9a30735eb495b31",
+      "imports": [
+        "MathProofs.DecisionStoppingTimingGeneralBound"
+      ]
+    },
+    "MathProofs.DecisionStoppingTimingCostSharp": {
+      "path": "MathProofs/DecisionStoppingTimingCostSharp.lean",
+      "sha256": "7a4dae6bd5ab5b7a2f0b04f4b8f0da8681d1c3bd643b8e2bd2794904e4021bc5",
+      "imports": [
+        "MathProofs.DecisionStoppingTimingGeneralSharp"
+      ]
+    },
+    "MathProofs.DecisionStoppingTimingBenchmark": {
+      "path": "MathProofs/DecisionStoppingTimingBenchmark.lean",
+      "sha256": "999850e033bbf9df19941924a9773c8688aa816d476cd160b4027884669046a5",
+      "imports": [
+        "MathProofs.DecisionStoppingTimingGeneralBound"
+      ]
+    },
+    "MathProofs.DecisionStoppingTimingWeighted": {
+      "path": "MathProofs/DecisionStoppingTimingWeighted.lean",
+      "sha256": "81d9e0ef234f24a833a2ad740a884b11c819874c9d707f72fd02fad60946163a",
+      "imports": [
+        "MathProofs.DecisionStoppingTimingGeneralBound"
+      ]
+    },
+    "MathProofs.DecisionStoppingTimingWeightedCost": {
+      "path": "MathProofs/DecisionStoppingTimingWeightedCost.lean",
+      "sha256": "6d5ef78e886ad07195249b1acaa1e01c312bd4ea139def93cfa801eda1b3d837",
+      "imports": [
+        "MathProofs.DecisionStoppingTimingWeighted"
+      ]
+    },
+    "MathProofs.DecisionStoppingTimingWeightedBenchmark": {
+      "path": "MathProofs/DecisionStoppingTimingWeightedBenchmark.lean",
+      "sha256": "b6df65ace844ded4fe2b6250e3ff77577077d13a46c37d8d71702fbfa3ab9872",
+      "imports": [
+        "MathProofs.DecisionStoppingTimingWeightedCost",
+        "MathProofs.DecisionStoppingTimingBenchmark"
+      ]
+    },
+    "MathProofs.DecisionStoppingTimingFinal": {
+      "path": "MathProofs/DecisionStoppingTimingFinal.lean",
+      "sha256": "cd039a57840c0d9d5623ee78e5d56e5a533344c6b43013cf08f996239abae4f8",
+      "imports": [
+        "MathProofs.DecisionStoppingTimingExample",
+        "MathProofs.DecisionStoppingTimingMixed",
+        "MathProofs.DecisionStoppingTimingJensen",
+        "MathProofs.DecisionStoppingTimingCostSharp",
+        "MathProofs.DecisionStoppingTimingBenchmark",
+        "MathProofs.DecisionStoppingTimingWeightedBenchmark"
+      ]
+    }
+  }
+}
