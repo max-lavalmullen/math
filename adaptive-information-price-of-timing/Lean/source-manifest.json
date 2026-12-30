@@ -1,0 +1,605 @@
+{
+  "mathlib_revision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+  "final_module": "MathProofs.DecisionStoppingGrandSynthesisFinal",
+  "final_theorems": [
+    "DecisionStoppingBlackwell.coherent_global_least",
+    "DecisionStoppingBlackwell.common_upper_prefix",
+    "DecisionStoppingBlackwell.bayes_upper",
+    "DecisionStoppingBlackwell.bayes_attained",
+    "DecisionStoppingBlackwell.bayes_monotone",
+    "DecisionStoppingBlackwell.static_least_bayes",
+    "DecisionStoppingGeneralPayoff.compatibility_premium_inf",
+    "DecisionStoppingGeneralPayoff.compatibility_premium_common",
+    "DecisionStoppingGeneralPayoff.multi_nested_joint",
+    "DecisionStoppingGeneralPayoff.multi_nested_total",
+    "DecisionStoppingGeneralPayoff.nested_prefix_accuracy_upper",
+    "DecisionStoppingGeneralPayoff.erase_guess_valid",
+    "DecisionStoppingGeneralPayoff.erase_guess_accuracy_all_laws",
+    "DecisionStoppingGeneralPayoff.scaled_erasure_benchmark",
+    "DecisionStoppingGeneralPayoff.scaled_cutoff",
+    "DecisionStoppingGeneralPayoff.scaled_nested_valid",
+    "DecisionStoppingGeneralPayoff.scaled_nested_fixed_date_upper",
+    "DecisionStoppingGeneralPayoff.scaled_fixed_zero_attainment",
+    "DecisionStoppingGeneralPayoff.scaled_erasure_sharp_all_laws",
+    "DecisionStoppingGeneralPayoff.date_weight_prefix",
+    "DecisionStoppingGeneralPayoff.prefix_envelope_bound",
+    "DecisionStoppingGeneralPayoff.randomized_date_sandwich",
+    "DecisionStoppingGeneralPayoff.randomized_date_cost_shift",
+    "DecisionStoppingGeneralPayoff.adaptive_vs_random_date",
+    "DecisionStoppingMinimax.coordinate_expansion",
+    "DecisionStoppingMinimax.robust_mixture_threshold",
+    "DecisionStoppingMinimax.gross_convex_image",
+    "DecisionStoppingMinimax.gross_attained",
+    "DecisionStoppingMinimax.transfer_to_random_date",
+    "DecisionStoppingMinimax.date_plan_marginal",
+    "DecisionStoppingMinimax.transfer_net",
+    "DecisionStoppingGeneralPayoff.stage_menu_reward_signed",
+    "DecisionStoppingGeneralPayoff.affine_net_weighted_upper_signed",
+    "DecisionStoppingGeneralPayoff.cap_menu_attained",
+    "DecisionStoppingGeneralPayoff.cap_state_net_weighted_upper",
+    "DecisionStoppingGeneralPayoff.cap_state_prefix_real_max",
+    "DecisionStoppingGeneralPayoff.posterior_cap_iff_blind",
+    "DecisionStoppingGeneralPayoff.zero_cap_iff_universal_action",
+    "DecisionStoppingGeneralPayoff.cap_erasure_premium",
+    "DecisionStoppingGeneralPayoff.prior_erasure_support",
+    "DecisionStoppingGeneralPayoff.prior_erasure_reveal",
+    "DecisionStoppingGeneralPayoff.prior_erasure_first_reveal",
+    "DecisionStoppingGeneralPayoff.prior_nested_nonneg",
+    "DecisionStoppingGeneralPayoff.prior_nested_total",
+    "DecisionStoppingGeneralPayoff.prior_nested_joint",
+    "DecisionStoppingGeneralPayoff.prior_nested_payoff_upper",
+    "DecisionStoppingGeneralPayoff.prior_erasure_expectation",
+    "DecisionStoppingGeneralPayoff.prior_erasure_guess_payoff",
+    "DecisionStoppingGeneralPayoff.prior_erasure_restrict",
+    "DecisionStoppingGeneralPayoff.prior_erasure_oracle_expectation",
+    "DecisionStoppingGeneralPayoff.posterior_cap_attained",
+    "DecisionStoppingGeneralPayoff.cap_cutoff",
+    "DecisionStoppingGeneralPayoff.cap_curve_net",
+    "DecisionStoppingGeneralPayoff.cap_nested_valid",
+    "DecisionStoppingGeneralPayoff.cap_nested_date_upper",
+    "DecisionStoppingGeneralPayoff.cap_fixed_date_zero",
+    "DecisionStoppingGeneralPayoff.cap_erasure_sharp_all_laws",
+    "DecisionStoppingGeneralPayoff.cost_lottery_transfer",
+    "DecisionStoppingGeneralPayoff.independent_date_upper",
+    "DecisionStoppingGeneralPayoff.payoff_cap_witness",
+    "DecisionStoppingGeneralPayoff.fiber_constant",
+    "DecisionStoppingGeneralPayoff.finite_history_choice",
+    "DecisionStoppingGeneralPayoff.finite_history_integral",
+    "DecisionStoppingGeneralPayoff.finiteLaw_integral",
+    "DecisionStoppingGeneralPayoff.stateBasis_reward",
+    "DecisionStoppingGeneralPayoff.finite_cap_prefix",
+    "DecisionStoppingGeneralPayoff.finitePolicyNet_integral",
+    "DecisionStoppingGeneralPayoff.finiteLawValue_spec",
+    "DecisionStoppingGeneralPayoff.finite_adaptive_to_independent_date",
+    "DecisionStoppingGeneralPayoff.finitePush_nonneg",
+    "DecisionStoppingGeneralPayoff.finitePush_expectation",
+    "DecisionStoppingGeneralPayoff.finitePush_total",
+    "DecisionStoppingGeneralPayoff.nestedPath_signal",
+    "DecisionStoppingGeneralPayoff.canonical_nested_joint",
+    "DecisionStoppingGeneralPayoff.canonical_nested_date_upper",
+    "DecisionStoppingGeneralPayoff.deadlineReveal_adapted",
+    "DecisionStoppingGeneralPayoff.deadlineReveal_eq_adapted",
+    "DecisionStoppingGeneralPayoff.erasure_positive_points",
+    "DecisionStoppingGeneralPayoff.erasure_reveal_all",
+    "DecisionStoppingGeneralPayoff.deadlineReveal_cost",
+    "DecisionStoppingGeneralPayoff.common_reveal_guarantee",
+    "DecisionStoppingGeneralPayoff.erasureAmbiguity_convex",
+    "DecisionStoppingGeneralPayoff.erasureAmbiguity_nonempty",
+    "DecisionStoppingGeneralPayoff.prefixHistory_eq",
+    "DecisionStoppingGeneralPayoff.prefixHistory_nested",
+    "DecisionStoppingGeneralPayoff.reveal_action_adapted",
+    "DecisionStoppingGeneralPayoff.nested_pure_date_upper",
+    "DecisionStoppingGeneralPayoff.erasure_date_zero",
+    "DecisionStoppingGeneralPayoff.sharp_erasure_witness",
+    "DecisionStoppingGeneralPayoff.measurable_of_fibers",
+    "DecisionStoppingGeneralPayoff.revealW_sum",
+    "DecisionStoppingGeneralPayoff.revealw_partial",
+    "DecisionStoppingGeneralPayoff.revealw_full",
+    "DecisionStoppingGeneralPayoff.revealW_measurable",
+    "DecisionStoppingGeneralPayoff.revealw_measurable",
+    "DecisionStoppingGeneralPayoff.reveal_policy_net",
+    "DecisionStoppingGeneralPayoff.exact_erasure_adaptive_upper",
+    "DecisionStoppingGeneralPayoff.exact_erasure_adaptive_lower",
+    "DecisionStoppingGeneralPayoff.revealW_bounds",
+    "DecisionStoppingGeneralPayoff.revealw_bounds",
+    "DecisionStoppingGeneralPayoff.oracle_exists",
+    "DecisionStoppingGeneralPayoff.oracle_policy_upper"
+  ],
+  "modules": {
+    "MathProofs.DecisionStoppingBlackwellJoin": {
+      "path": "MathProofs/DecisionStoppingBlackwellJoin.lean",
+      "sha256": "2ab658a34f153f1762b54622721a53f4bf1c3c79cbf0901a3bdf38aa5adc9350",
+      "imports": []
+    },
+    "MathProofs.DecisionStoppingBlackwellCoherent": {
+      "path": "MathProofs/DecisionStoppingBlackwellCoherent.lean",
+      "sha256": "ee2a94037e244365fa4bf43d83c92515225e544d859b611adf2988834add94f2",
+      "imports": [
+        "MathProofs.DecisionStoppingBlackwellJoin"
+      ]
+    },
+    "MathProofs.DecisionStoppingBlackwellValue": {
+      "path": "MathProofs/DecisionStoppingBlackwellValue.lean",
+      "sha256": "6b2d3f386a13f86759b94e54b1ee5dbb8f18fdc0ab5e60e3aec96998d07eaf0b",
+      "imports": [
+        "MathProofs.DecisionStoppingBlackwellCoherent"
+      ]
+    },
+    "MathProofs.DecisionStoppingDefectMeasureDensity": {
+      "path": "MathProofs/DecisionStoppingDefectMeasureDensity.lean",
+      "sha256": "2c6671e2f400b841bec71f4b64bfd942c55d3c888a5bb2115aa0784fac5abcae",
+      "imports": []
+    },
+    "MathProofs.DecisionStoppingTimingHorizon": {
+      "path": "MathProofs/DecisionStoppingTimingHorizon.lean",
+      "sha256": "7dde038c6adfe1660115b1d8acdf0a44f1b9c44d6aa1be198c42325d7d6d2295",
+      "imports": []
+    },
+    "MathProofs.DecisionStoppingTimingHorizonVector": {
+      "path": "MathProofs/DecisionStoppingTimingHorizonVector.lean",
+      "sha256": "5c712adb6404d36ce91bbe42e554231323db70e483a686f61898ddac212be99b",
+      "imports": [
+        "MathProofs.DecisionStoppingTimingHorizon"
+      ]
+    },
+    "MathProofs.DecisionStoppingTimingMeasure": {
+      "path": "MathProofs/DecisionStoppingTimingMeasure.lean",
+      "sha256": "801ec545bdb9500749fe2db5952f8f0185569672bd26d9dffef34bf8cd06280e",
+      "imports": [
+        "MathProofs.DecisionStoppingDefectMeasureDensity",
+        "MathProofs.DecisionStoppingTimingHorizonVector"
+      ]
+    },
+    "MathProofs.DecisionStoppingTimingFixedBaseline": {
+      "path": "MathProofs/DecisionStoppingTimingFixedBaseline.lean",
+      "sha256": "6c2f866d4bcd88573602bf447fe15fd7cb38db4ea73b97b7827bdd41f43a1a2d",
+      "imports": [
+        "MathProofs.DecisionStoppingTimingHorizonVector"
+      ]
+    },
+    "MathProofs.DecisionStoppingTimingMeasureStopping": {
+      "path": "MathProofs/DecisionStoppingTimingMeasureStopping.lean",
+      "sha256": "6fb0869c439973880a8058b4cded21713659ef847464710755c221b354c43d1f",
+      "imports": [
+        "MathProofs.DecisionStoppingTimingMeasure",
+        "MathProofs.DecisionStoppingTimingFixedBaseline"
+      ]
+    },
+    "MathProofs.DecisionStoppingTimingHorizonSharp": {
+      "path": "MathProofs/DecisionStoppingTimingHorizonSharp.lean",
+      "sha256": "f7f79188d68d1eb4e354a61dda27057ae8cb94f0c35914f3ded16753ce0754b9",
+      "imports": [
+        "MathProofs.DecisionStoppingTimingHorizon"
+      ]
+    },
+    "MathProofs.DecisionStoppingTimingGeneralCoupling": {
+      "path": "MathProofs/DecisionStoppingTimingGeneralCoupling.lean",
+      "sha256": "f32ea5922eafd94f05e8cc3b613177e6b179e5d9aff8a2e5e7fe9e5e20202c63",
+      "imports": []
+    },
+    "MathProofs.DecisionStoppingTimingPrefix": {
+      "path": "MathProofs/DecisionStoppingTimingPrefix.lean",
+      "sha256": "c3a7caa781bd758dc4e97f009c5544940815d159b25a9757bcb4b0351548828a",
+      "imports": [
+        "MathProofs.DecisionStoppingTimingGeneralCoupling"
+      ]
+    },
+    "MathProofs.DecisionStoppingTimingHorizonWitness": {
+      "path": "MathProofs/DecisionStoppingTimingHorizonWitness.lean",
+      "sha256": "54d391dda8e289c3f40d890ad94fe9329ebb63249ab06791ac2af9193bb8a1bc",
+      "imports": [
+        "MathProofs.DecisionStoppingTimingHorizonSharp",
+        "MathProofs.DecisionStoppingTimingPrefix"
+      ]
+    },
+    "MathProofs.DecisionStoppingTimingHorizonGridJoint": {
+      "path": "MathProofs/DecisionStoppingTimingHorizonGridJoint.lean",
+      "sha256": "9893fb8c3801842f35b99e5d0df62ea3b8e1387d2dac481c7d20cf48e73b7223",
+      "imports": [
+        "MathProofs.DecisionStoppingTimingHorizonWitness"
+      ]
+    },
+    "MathProofs.DecisionStoppingTimingHorizonVectorSharp": {
+      "path": "MathProofs/DecisionStoppingTimingHorizonVectorSharp.lean",
+      "sha256": "1ec5a119be6c1c5dd7a6c0fc95d3c23cec53e5d7b378350e7e0f993b8b73c41f",
+      "imports": [
+        "MathProofs.DecisionStoppingTimingHorizonVector",
+        "MathProofs.DecisionStoppingTimingHorizonSharp"
+      ]
+    },
+    "MathProofs.DecisionStoppingTimingHorizonErasure": {
+      "path": "MathProofs/DecisionStoppingTimingHorizonErasure.lean",
+      "sha256": "6d3ce69ac87518e979b4e7a1b61fa73dbfaecf4b6418c6b35a6ca7828f56b2f7",
+      "imports": [
+        "MathProofs.DecisionStoppingTimingHorizonGridJoint",
+        "MathProofs.DecisionStoppingTimingHorizonVectorSharp"
+      ]
+    },
+    "MathProofs.DecisionStoppingTimingHorizonErasureLaw": {
+      "path": "MathProofs/DecisionStoppingTimingHorizonErasureLaw.lean",
+      "sha256": "5c222db7d9092cc5e070001c84d869495bd8c6f12272ea13f4d109f8dac891ae",
+      "imports": [
+        "MathProofs.DecisionStoppingTimingHorizonErasure"
+      ]
+    },
+    "MathProofs.DecisionStoppingTimingMeanProfile": {
+      "path": "MathProofs/DecisionStoppingTimingMeanProfile.lean",
+      "sha256": "6319d2dfd4351366b8b06be76cc6d5e4b5d1d7212a5e0f12723b5fa3aabc0eac",
+      "imports": [
+        "MathProofs.DecisionStoppingTimingHorizonVector",
+        "MathProofs.DecisionStoppingTimingHorizonErasureLaw"
+      ]
+    },
+    "MathProofs.DecisionStoppingTimingMeasureMean": {
+      "path": "MathProofs/DecisionStoppingTimingMeasureMean.lean",
+      "sha256": "1beccb88c1454dbf8ab6b0182e5bcbf5f7abbf7e1268a881f132d6df045fec75",
+      "imports": [
+        "MathProofs.DecisionStoppingTimingMeasureStopping",
+        "MathProofs.DecisionStoppingTimingMeanProfile"
+      ]
+    },
+    "MathProofs.DecisionStoppingGeneralPayoff": {
+      "path": "MathProofs/DecisionStoppingGeneralPayoff.lean",
+      "sha256": "e42df6d4c9dab7edbec709870a1763ded1b069325d63805632f3a678f3128179",
+      "imports": [
+        "MathProofs.DecisionStoppingTimingMeasureMean"
+      ]
+    },
+    "MathProofs.DecisionStoppingGeneralPayoffBound": {
+      "path": "MathProofs/DecisionStoppingGeneralPayoffBound.lean",
+      "sha256": "dee472f8aa5688c9de8b20c09b6d0161136a334713c724d9796e2eb00c0f17bb",
+      "imports": [
+        "MathProofs.DecisionStoppingGeneralPayoff"
+      ]
+    },
+    "MathProofs.DecisionStoppingGeneralPayoffRegret": {
+      "path": "MathProofs/DecisionStoppingGeneralPayoffRegret.lean",
+      "sha256": "326de5b639c9c11dd0f89cc004157ad7e9aefd610c8c9d48a4daa76d33a25bb2",
+      "imports": []
+    },
+    "MathProofs.DecisionStoppingGeneralPayoffFinal": {
+      "path": "MathProofs/DecisionStoppingGeneralPayoffFinal.lean",
+      "sha256": "b599ec17f3c8bfe6c449df7aa6691608cb31730b157e51d08ed9d6578bf2658b",
+      "imports": [
+        "MathProofs.DecisionStoppingBlackwellValue",
+        "MathProofs.DecisionStoppingGeneralPayoffBound",
+        "MathProofs.DecisionStoppingGeneralPayoffRegret"
+      ]
+    },
+    "MathProofs.DecisionStoppingGeneralPayoffPosterior": {
+      "path": "MathProofs/DecisionStoppingGeneralPayoffPosterior.lean",
+      "sha256": "b4abc135f13d6e78eaa5408f7b742d030369f9accd6372ca5976154a6b904578",
+      "imports": [
+        "MathProofs.DecisionStoppingGeneralPayoffBound",
+        "MathProofs.DecisionStoppingGeneralPayoffRegret"
+      ]
+    },
+    "MathProofs.DecisionStoppingCompatibility": {
+      "path": "MathProofs/DecisionStoppingCompatibility.lean",
+      "sha256": "cd9b564253654fc86d51aab5f8b0bc4cf7e7d70416f22cc787b852fcc3462462",
+      "imports": [
+        "MathProofs.DecisionStoppingGeneralPayoffBound"
+      ]
+    },
+    "MathProofs.DecisionStoppingGeneralPayoffAffine": {
+      "path": "MathProofs/DecisionStoppingGeneralPayoffAffine.lean",
+      "sha256": "fe0147319e4136f603d4c6141de88bff01da023d95d1160e2f394fe3d53f74bf",
+      "imports": [
+        "MathProofs.DecisionStoppingGeneralPayoffPosterior",
+        "MathProofs.DecisionStoppingCompatibility"
+      ]
+    },
+    "MathProofs.DecisionStoppingCompatibilityStructure": {
+      "path": "MathProofs/DecisionStoppingCompatibilityStructure.lean",
+      "sha256": "1045d5d0b384a0002ee2a8f112769a6b703898fc68c950a69337fec78159eb5e",
+      "imports": [
+        "MathProofs.DecisionStoppingCompatibility"
+      ]
+    },
+    "MathProofs.DecisionStoppingGeneralPayoffActual": {
+      "path": "MathProofs/DecisionStoppingGeneralPayoffActual.lean",
+      "sha256": "3c9c5b6ce8ff15ff44708af38ffc7effca2f7f91dcdac1725034cb14e46596b6",
+      "imports": [
+        "MathProofs.DecisionStoppingGeneralPayoffAffine",
+        "MathProofs.DecisionStoppingCompatibilityStructure"
+      ]
+    },
+    "MathProofs.DecisionStoppingGeneralPayoffState": {
+      "path": "MathProofs/DecisionStoppingGeneralPayoffState.lean",
+      "sha256": "bc4583ca82b0fc3db02df4be512f350c01c619e8f9b5c3643d439443bf82a428",
+      "imports": [
+        "MathProofs.DecisionStoppingGeneralPayoffActual"
+      ]
+    },
+    "MathProofs.DecisionStoppingCompatibilityErasure": {
+      "path": "MathProofs/DecisionStoppingCompatibilityErasure.lean",
+      "sha256": "b541b0d682439ff740d26852f04fdffccec55516e81074920414bea11d57fd9f",
+      "imports": [
+        "MathProofs.DecisionStoppingGeneralPayoffState",
+        "MathProofs.DecisionStoppingBlackwellCoherent",
+        "MathProofs.DecisionStoppingTimingHorizonErasure"
+      ]
+    },
+    "MathProofs.DecisionStoppingCompatibilityErasureLaw": {
+      "path": "MathProofs/DecisionStoppingCompatibilityErasureLaw.lean",
+      "sha256": "1540afa075a19657012a45ada185a123fca1296faad88acaf3ab7d6602af3805",
+      "imports": [
+        "MathProofs.DecisionStoppingCompatibilityErasure"
+      ]
+    },
+    "MathProofs.DecisionStoppingCompatibilityFinal": {
+      "path": "MathProofs/DecisionStoppingCompatibilityFinal.lean",
+      "sha256": "3d35dd73671f0b43653b14978b71b781a95aa896a0074c83fa123bf2c4f18f1a",
+      "imports": [
+        "MathProofs.DecisionStoppingGeneralPayoffFinal",
+        "MathProofs.DecisionStoppingCompatibilityErasure",
+        "MathProofs.DecisionStoppingCompatibilityErasureLaw"
+      ]
+    },
+    "MathProofs.DecisionStoppingCompatibilityNested": {
+      "path": "MathProofs/DecisionStoppingCompatibilityNested.lean",
+      "sha256": "0f8cff70e6849b63e26b338c2960c2a6fa73be39f8a787564c5ea29f095b3524",
+      "imports": [
+        "MathProofs.DecisionStoppingCompatibilityErasureLaw",
+        "MathProofs.DecisionStoppingTimingHorizonErasureLaw"
+      ]
+    },
+    "MathProofs.DecisionStoppingCompatibilityBenchmark": {
+      "path": "MathProofs/DecisionStoppingCompatibilityBenchmark.lean",
+      "sha256": "5ad4faf2a2b7709cfdaf9a2f9aac0ba089f03c0d3f610a84a75e66b3fca53866",
+      "imports": [
+        "MathProofs.DecisionStoppingCompatibilityNested"
+      ]
+    },
+    "MathProofs.DecisionStoppingCompatibilitySharp": {
+      "path": "MathProofs/DecisionStoppingCompatibilitySharp.lean",
+      "sha256": "20647b4383f164d3211311166befc7f8d0432a700d00e0f4608b8c7f2c183958",
+      "imports": [
+        "MathProofs.DecisionStoppingCompatibilityBenchmark"
+      ]
+    },
+    "MathProofs.DecisionStoppingBlackwellPrefix": {
+      "path": "MathProofs/DecisionStoppingBlackwellPrefix.lean",
+      "sha256": "1170c09af7ae7a8853541b129589b7932d50256e56a189af42415120b81b749e",
+      "imports": [
+        "MathProofs.DecisionStoppingBlackwellValue"
+      ]
+    },
+    "MathProofs.DecisionStoppingBlackwellBayes": {
+      "path": "MathProofs/DecisionStoppingBlackwellBayes.lean",
+      "sha256": "dae4f1dad51d3d74071e9bb9b1dc5168b96538c04685569123ffea242af055e4",
+      "imports": [
+        "MathProofs.DecisionStoppingBlackwellPrefix"
+      ]
+    },
+    "MathProofs.DecisionStoppingCompatibilityInf": {
+      "path": "MathProofs/DecisionStoppingCompatibilityInf.lean",
+      "sha256": "3a5921e2cd11770941719f9ee443753ed01c84ae9ba22fc7bded254dfa23e38c",
+      "imports": [
+        "MathProofs.DecisionStoppingCompatibilityStructure"
+      ]
+    },
+    "MathProofs.DecisionStoppingCompatibilityEnvelope": {
+      "path": "MathProofs/DecisionStoppingCompatibilityEnvelope.lean",
+      "sha256": "e3d1a02b021756d570b20be89bc08ab567fc94fbd90a2c5d6e5bf149a6cadb5d",
+      "imports": [
+        "MathProofs.DecisionStoppingCompatibilityInf"
+      ]
+    },
+    "MathProofs.DecisionStoppingCompatibilitySandwich": {
+      "path": "MathProofs/DecisionStoppingCompatibilitySandwich.lean",
+      "sha256": "fb7b6179fa78950106e29066334b09d7cca86bc4d0b48c5bacaf999ab7b6237b",
+      "imports": [
+        "MathProofs.DecisionStoppingCompatibilityInf"
+      ]
+    },
+    "MathProofs.DecisionStoppingGrandCompatibilityFinal": {
+      "path": "MathProofs/DecisionStoppingGrandCompatibilityFinal.lean",
+      "sha256": "8eb84a9d7391d0e93dd0e78ea987333706aef3917a1605f54705d8fb9e30f05e",
+      "imports": [
+        "MathProofs.DecisionStoppingCompatibilityFinal",
+        "MathProofs.DecisionStoppingCompatibilitySharp",
+        "MathProofs.DecisionStoppingBlackwellBayes",
+        "MathProofs.DecisionStoppingCompatibilityEnvelope",
+        "MathProofs.DecisionStoppingCompatibilitySandwich"
+      ]
+    },
+    "MathProofs.DecisionStoppingFiniteMinimax": {
+      "path": "MathProofs/DecisionStoppingFiniteMinimax.lean",
+      "sha256": "b1a74d0f452f0bc3d220dd367ceb4c58e197053d1d2d39f9055037e9db34c438",
+      "imports": []
+    },
+    "MathProofs.DecisionStoppingRandomDateOperational": {
+      "path": "MathProofs/DecisionStoppingRandomDateOperational.lean",
+      "sha256": "c4c985a992571f8c4eca31c6c4b47e5d9869f6df9f01200a7f81cdd2b8460eaa",
+      "imports": [
+        "MathProofs.DecisionStoppingFiniteMinimax",
+        "MathProofs.DecisionStoppingCompatibilitySandwich"
+      ]
+    },
+    "MathProofs.DecisionStoppingPayoffSigned": {
+      "path": "MathProofs/DecisionStoppingPayoffSigned.lean",
+      "sha256": "1557454c572ea3f5701366bcd1a3a125904fb8628523b1101ec5d6e8d3ed2c9b",
+      "imports": [
+        "MathProofs.DecisionStoppingGeneralPayoffActual"
+      ]
+    },
+    "MathProofs.DecisionStoppingPayoffSpecificCap": {
+      "path": "MathProofs/DecisionStoppingPayoffSpecificCap.lean",
+      "sha256": "6ed7b2d8e41b4715d1d7b908647dcde6c37c24c5dc8788427701e1d3f57cc3e4",
+      "imports": [
+        "MathProofs.DecisionStoppingPayoffSigned",
+        "MathProofs.DecisionStoppingGeneralPayoffState"
+      ]
+    },
+    "MathProofs.DecisionStoppingPayoffCapDual": {
+      "path": "MathProofs/DecisionStoppingPayoffCapDual.lean",
+      "sha256": "3b714759ef932af7b1ebe5c5fa49d00d3dd510b161f09f4ca3feb1add30fbd0f",
+      "imports": [
+        "MathProofs.DecisionStoppingPayoffSpecificCap",
+        "MathProofs.DecisionStoppingFiniteMinimax"
+      ]
+    },
+    "MathProofs.DecisionStoppingPayoffCapPrefix": {
+      "path": "MathProofs/DecisionStoppingPayoffCapPrefix.lean",
+      "sha256": "fd0b23a73e1ef1154c404ec5bc47ab099fa708b876624f5223ecfad87ce80b76",
+      "imports": [
+        "MathProofs.DecisionStoppingPayoffSpecificCap"
+      ]
+    },
+    "MathProofs.DecisionStoppingGrandMinimaxFinal": {
+      "path": "MathProofs/DecisionStoppingGrandMinimaxFinal.lean",
+      "sha256": "8fbd4a293cd47d7b90a0a146dbe1278013d0f8d3ab7345c2a8147e3621ce3be2",
+      "imports": [
+        "MathProofs.DecisionStoppingGrandCompatibilityFinal",
+        "MathProofs.DecisionStoppingRandomDateOperational",
+        "MathProofs.DecisionStoppingPayoffCapDual",
+        "MathProofs.DecisionStoppingPayoffCapPrefix"
+      ]
+    },
+    "MathProofs.DecisionStoppingPriorErasureLaw": {
+      "path": "MathProofs/DecisionStoppingPriorErasureLaw.lean",
+      "sha256": "601fc5472ac6bbcf16d2ccd465f3ceb195157365bb3d47e224dacc19f7ced3d1",
+      "imports": [
+        "MathProofs.DecisionStoppingCompatibilitySharp"
+      ]
+    },
+    "MathProofs.DecisionStoppingPriorErasureNested": {
+      "path": "MathProofs/DecisionStoppingPriorErasureNested.lean",
+      "sha256": "14dbb514de3e9bac3dd7edc38e73de1b3dcfc6b8508f9dc0bbe049745f83853b",
+      "imports": [
+        "MathProofs.DecisionStoppingPriorErasureLaw"
+      ]
+    },
+    "MathProofs.DecisionStoppingPriorErasurePayoff": {
+      "path": "MathProofs/DecisionStoppingPriorErasurePayoff.lean",
+      "sha256": "0e226198f17ce0880e75709a0f03a8ab3cf0a707f123f153963004fc1eba452f",
+      "imports": [
+        "MathProofs.DecisionStoppingPriorErasureNested"
+      ]
+    },
+    "MathProofs.DecisionStoppingPayoffCapAttainment": {
+      "path": "MathProofs/DecisionStoppingPayoffCapAttainment.lean",
+      "sha256": "6ca7117a979c747aa7e11769b740fb8e718165fd750941d9d8dc84cb6514e50f",
+      "imports": [
+        "MathProofs.DecisionStoppingPayoffCapDual"
+      ]
+    },
+    "MathProofs.DecisionStoppingPriorErasureSharp": {
+      "path": "MathProofs/DecisionStoppingPriorErasureSharp.lean",
+      "sha256": "d15db1c05f6c8622fd7d06e699496f6423e3510cf535ea5199b306646829423d",
+      "imports": [
+        "MathProofs.DecisionStoppingPriorErasurePayoff",
+        "MathProofs.DecisionStoppingPayoffCapAttainment"
+      ]
+    },
+    "MathProofs.DecisionStoppingCostLottery": {
+      "path": "MathProofs/DecisionStoppingCostLottery.lean",
+      "sha256": "0cd876d078b2e5ad71a6ccaa9691ce1832e1e65946fc54f93901ee502ac5123a",
+      "imports": [
+        "MathProofs.DecisionStoppingRandomDateOperational"
+      ]
+    },
+    "MathProofs.DecisionStoppingPayoffCapWitness": {
+      "path": "MathProofs/DecisionStoppingPayoffCapWitness.lean",
+      "sha256": "abab82a664a75e97de53070c1da125f841fd7813a6e3258a153d53165646ee40",
+      "imports": [
+        "MathProofs.DecisionStoppingPriorErasureSharp"
+      ]
+    },
+    "MathProofs.DecisionStoppingGrandSharpCapFinal": {
+      "path": "MathProofs/DecisionStoppingGrandSharpCapFinal.lean",
+      "sha256": "84332e2c2f5775bdbbcf6eabc8fad46e26dc821006a4cf4c3748dc38994a72e7",
+      "imports": [
+        "MathProofs.DecisionStoppingGrandMinimaxFinal",
+        "MathProofs.DecisionStoppingPriorErasureSharp",
+        "MathProofs.DecisionStoppingCostLottery",
+        "MathProofs.DecisionStoppingPayoffCapWitness"
+      ]
+    },
+    "MathProofs.DecisionStoppingFiniteHistory": {
+      "path": "MathProofs/DecisionStoppingFiniteHistory.lean",
+      "sha256": "8d1f6ff8365844e9656f90d922ebafd6c639b72d2a8817271906bc950cffe74e",
+      "imports": [
+        "MathProofs.DecisionStoppingGrandSharpCapFinal"
+      ]
+    },
+    "MathProofs.DecisionStoppingFinitePrefix": {
+      "path": "MathProofs/DecisionStoppingFinitePrefix.lean",
+      "sha256": "d9eda5fe880db440a261de68c5c1eb97ed83e4d02bfa2a06759d53b00ec7a6df",
+      "imports": [
+        "MathProofs.DecisionStoppingFiniteHistory"
+      ]
+    },
+    "MathProofs.DecisionStoppingFiniteOperational": {
+      "path": "MathProofs/DecisionStoppingFiniteOperational.lean",
+      "sha256": "404f4496b9e5ba7ab2bab60f4fbc58233bd57f424b2047560577101fd98b23b9",
+      "imports": [
+        "MathProofs.DecisionStoppingFinitePrefix"
+      ]
+    },
+    "MathProofs.DecisionStoppingFinitePush": {
+      "path": "MathProofs/DecisionStoppingFinitePush.lean",
+      "sha256": "d84dc3e4d634458fe42fadc9fb6b820bc953650136d50ae1672ae4d517f40b08",
+      "imports": [
+        "MathProofs.DecisionStoppingFiniteOperational"
+      ]
+    },
+    "MathProofs.DecisionStoppingGrandFiniteOperationalFinal": {
+      "path": "MathProofs/DecisionStoppingGrandFiniteOperationalFinal.lean",
+      "sha256": "b5fb122e6a9ef17cff83d544ea97deab522b251706e29eafe7473c60b7c2e0f2",
+      "imports": [
+        "MathProofs.DecisionStoppingFinitePush"
+      ]
+    },
+    "MathProofs.DecisionStoppingCommonReveal": {
+      "path": "MathProofs/DecisionStoppingCommonReveal.lean",
+      "sha256": "d571a9b38e581486ed2e73921901901e76e2038680de3148c41705a4a449aa70",
+      "imports": [
+        "MathProofs.DecisionStoppingGrandFiniteOperationalFinal"
+      ]
+    },
+    "MathProofs.DecisionStoppingErasureAmbiguity": {
+      "path": "MathProofs/DecisionStoppingErasureAmbiguity.lean",
+      "sha256": "673b3a22a71c7ddd2664c0e2361db135341d2c2f6fcd33192fcfeeb6297af2b0",
+      "imports": [
+        "MathProofs.DecisionStoppingCommonReveal"
+      ]
+    },
+    "MathProofs.DecisionStoppingErasureSharpWitness": {
+      "path": "MathProofs/DecisionStoppingErasureSharpWitness.lean",
+      "sha256": "e185b0f0b5ea45b1971bf534ab3b657ebab9e6889d72e76bb3953d9cb280ef9d",
+      "imports": [
+        "MathProofs.DecisionStoppingErasureAmbiguity"
+      ]
+    },
+    "MathProofs.DecisionStoppingErasurePolicy": {
+      "path": "MathProofs/DecisionStoppingErasurePolicy.lean",
+      "sha256": "2fa7c4be4d5ef22dc44e7e1e10763e4d7558143bd7acc202126c26f167cdaa43",
+      "imports": [
+        "MathProofs.DecisionStoppingErasureSharpWitness"
+      ]
+    },
+    "MathProofs.DecisionStoppingErasureExact": {
+      "path": "MathProofs/DecisionStoppingErasureExact.lean",
+      "sha256": "54f80a869d6590d10e784ba4cfa188652605695b9dbadc84c5a7966305521cc1",
+      "imports": [
+        "MathProofs.DecisionStoppingErasurePolicy"
+      ]
+    },
+    "MathProofs.DecisionStoppingSynthesisCompletion": {
+      "path": "MathProofs/DecisionStoppingSynthesisCompletion.lean",
+      "sha256": "9a00f45b1d1e9f520fafbb20318112bb32d4dbaf62819e9fe0e3a6e8c9692eb3",
+      "imports": [
+        "MathProofs.DecisionStoppingErasureExact"
+      ]
+    },
+    "MathProofs.DecisionStoppingGrandSynthesisFinal": {
+      "path": "MathProofs/DecisionStoppingGrandSynthesisFinal.lean",
+      "sha256": "7f574afc22bd0c95b1848056aa46ac3a1255b6fe38dcbd2301f33aff6300bc60",
+      "imports": [
+        "MathProofs.DecisionStoppingSynthesisCompletion"
+      ]
+    }
+  }
+}

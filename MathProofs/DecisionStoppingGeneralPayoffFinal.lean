@@ -1,0 +1,18 @@
+import MathProofs.DecisionStoppingBlackwellValue
+import MathProofs.DecisionStoppingGeneralPayoffBound
+import MathProofs.DecisionStoppingGeneralPayoffRegret
+#print axioms DecisionStoppingBlackwell.common_joint
+#print axioms DecisionStoppingBlackwell.coherent_prefix_joins
+#print axioms DecisionStoppingBlackwell.joint_least_iff_join
+#print axioms DecisionStoppingBlackwell.garbling_payoff
+#print axioms DecisionStoppingBlackwell.equivalent_action_sets
+#print axioms DecisionStoppingGeneralPayoff.menu_submartingale
+#print axioms DecisionStoppingGeneralPayoff.menu_unit_bounds
+#print axioms DecisionStoppingGeneralPayoff.stage_menu_reward
+#print axioms DecisionStoppingGeneralPayoff.menu_net_upper
+#print axioms DecisionStoppingGeneralPayoff.weighted_profile
+#print axioms DecisionStoppingGeneralPayoff.dateWeight_nonneg
+#print axioms DecisionStoppingGeneralPayoff.dateWeight_sum
+#print axioms DecisionStoppingGeneralPayoff.menu_net_weighted_upper
+#print axioms DecisionStoppingGeneralPayoff.finite_posterior_regret
+#print axioms DecisionStoppingGeneralPayoff.posterior_normalized_menu

@@ -1,0 +1,176 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.82in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\calK}{\mathcal K}
+\title{Adaptive Information and the Price of Timing\\\large A Sharp Decision-Specific Comparison under Ambiguous Dependence}
+\author{Maximilien Laval-Mullen (project lead)\\AI-assisted research and formalization by Dotshund}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an exact universal comparison between adaptive stopping and an independently randomized observation date, when information arrives through a finite filtration, the terminal decision has an arbitrary finite payoff table, and the joint law is unknown in a convex ambiguity set. The relevant scale is neither the number of states nor the payoff range alone, but the minimax regret $L$ of the best blind mixed action against the oracle. For a deterministic cumulative fee schedule $0=c_0\le\cdots\le c_n$, the adaptive premium over the best independently randomized date is at most $\sum_{i=1}^n(1-c_i/L)_+(c_i-c_{i-1})$. A single independent date distribution achieves the guarantee for all admissible laws, even when prefix least-favorable laws disagree. The bound is attained for every fixed payoff table and schedule with positive $L$ by staggered erasure experiments and a common first-revelation stopping rule. A separate compatibility defect controls the gap against deterministic precommitment. This gives a quantitative separation of two distinct constraints on decision value: the timing of information acquisition and the consistency of adverse dependence. We establish the finite operational comparison and its sharpness using bounded submartingale transport and finite minimax; the central proof components are formalized in Lean 4.
+\end{abstract}
+
+\section{Decision-specific information}
+Blackwell's comparison of experiments \cite{Blackwell} orders information structures through all decision problems. The present question is more restricted: given a particular terminal payoff table, what can an agent lose by committing to an observation date before observing information? The date is costly, and the same policy must work under any one of several coherent laws. Neither a comparison of static experiments nor a comparison of law-by-law optimal stopping values alone supplies that common policy.
+
+This distinction is relevant to a consumer who must decide when to stop collecting assessments, a firm awaiting demand information, or a statistician terminating a sequential investigation. It is a normative result about feasible policies, not a claim about actual human behavior. We consider one irreversible terminal action, exogenous observation arrival and deterministic costs. Experiment selection, endogenous reporting, strategic incentives and repeated terminal actions are outside the theorem.
+
+\section{Model}
+Let $S,A$ be nonempty finite state and action sets, $u:S\times A\to\R$ a terminal payoff table, and $M(s)=\max_a u(s,a)$. In the audited normalization $0\le M(s)\le1$ and $0\le M(s)-u(s,a)\le1$. Let $X$ be a finite trajectory space with state map $s:X\to S$ and nested history maps $h_i:X\to H_i$ for dates $i=0,\ldots,n$. Nesting means $h_i$ is determined by $h_j$ whenever $i\le j$. A single joint probability vector $P$ is chosen in a nonempty convex set $\calK$ of probability vectors on $X$. A known prior or known signal marginals may be imposed as additional linear constraints; convexity and common observable histories are all the comparison requires. Nature does not select a different law on different histories.
+
+An adaptive policy is described by nonnegative history-measurable weights $W_{i,a}(x)$, the probability over private randomization of terminating at date $i$ with action $a$ along trajectory $x$. Write $w_i=\sum_a W_{i,a}$; require $\sum_{i=0}^n w_i(x)=1$ for every $x$. This automatically implies each partial sum lies in $[0,1]$. Equivalently one may implement the weights by a conditional stop hazard $w_i/(1-\sum_{j<i}w_j)$ whenever the denominator is positive, followed by action probabilities $W_{i,a}/w_i$ at a stop of positive probability. Zero denominators may use arbitrary conventions. The weights are not posterior-conditional on a secretly selected law.
+
+The expected net payoff and robust value are
+\[
+ J(P,W)=\sum_{i,a,x}P(x)W_{i,a}(x)u(s(x),a)
+          -\sum_{i,x}P(x)c_iw_i(x),\qquad
+ R=\sup_W\inf_{P\in\calK}J(P,W).
+\]
+For a known law, write $v_i(P)=\E_P[\max_a\E_P(u(s,a)\mid h_i)]$. Define
+\[
+ B=\max_i\left(\inf_{P\in\calK} v_i(P)-c_i\right),
+ \qquad C=\sup_{\alpha,q}\inf_{P\in\calK}
+ \E_{P,\alpha,q}[u(s,a_{h_i})-c_i],
+\]
+where $\alpha$ is a distribution on dates independent of $x$ and the action rules $q$ are selected before nature's law, with arbitrary private randomization and full history at the selected date. The maximum defining $B$ is taken over the complete expressions $\inf_P v_i(P)-c_i$. Finite minimax proves each is the actual common-rule robust payoff at that date, not a law-dependent rule. Consequently $B\le C\le R$. For every chosen $\alpha$, the optimal robust payoff is exactly
+\begin{equation}\label{randomvalue}
+ C_\alpha=\inf_{P\in\calK}\sum_i\alpha_i v_i(P)-\sum_i\alpha_i c_i,
+\end{equation}
+by the same minimax argument below. A date lottery can thus obtain diversification across adverse laws even without adapting its date to the observed history.
+
+\section{The payoff-specific scale}
+Put $\ell(s,a)=M(s)-u(s,a)$ and
+\begin{equation}\label{cap}
+ L=\max_{p\in\Delta(S)}\min_a\sum_s p(s)\ell(s,a)
+   =\min_{q\in\Delta(A)}\max_s\sum_a q(a)\ell(s,a).
+\end{equation}
+The maximizing prior exists because a finite minimum of continuous affine functions is continuous on a compact simplex. The equality is the finite zero-sum minimax theorem, with action minimizing regret. A blind mixed action achieves this worst-state regret. In particular $L=0$ iff some single action attains $M(s)$ in every state: at the full-support uniform prior the minimizing action must have zero nonnegative loss at each state. In that case an immediate common oracle is optimal against every law, so $R=C=B$.
+
+For $L>0$, define
+\begin{align}
+ b_i&=(1-c_i/L)_+,\quad b_{n+1}=0,\quad\alpha_i^*=b_i-b_{i+1},\label{alpha}\\
+ \Gamma_L(c)&=\sum_{i=1}^n b_i(c_i-c_{i-1}).\label{Gamma}
+\end{align}
+Here $(z)_+=\max(z,0)$; $\alpha^*$ is nonnegative with sum one. Telescoping yields $\sum_i\alpha_i^*c_i=\Gamma_L(c)$.
+
+\begin{theorem}[Sharp adaptive versus independent-date comparison]\label{main}
+For every model above with $L>0$,
+\[
+ 0\le R-C\le\Gamma_L(c).
+\]
+More precisely, if $W$ guarantees $r$ under all laws, the date law $\alpha^*$ together with a single common randomized contingent-action plan guarantees at least $r-\Gamma_L(c)$. Also $R\le\inf_{P\in\calK}\sum_i\alpha_i^*v_i(P)$. The constant is exact: for each payoff table and each cost schedule, there is a finite trajectory model with a fixed prior and fixed state-conditional experiment marginals for which $R-C=\Gamma_L(c)$. In that model even $B=C$.
+\end{theorem}
+
+\section{Submartingale transport and the comparison}
+The law-wise core does not require finite trajectory spaces. Let $Z_i$ be a $[0,1]$-valued submartingale on a probability space with filtration $\mathcal F_i$, and $w_i$ adapted nonnegative weights with partial sums at most one. Define $h_i'=\E[w_i Z_i]$, $p_i'=\E[w_i]$, $z_i=\E Z_i$, and $H_k=\sum_{i\le k}h_i'$. Then
+\[
+ H_k\le\sum_{i\le k}\E[w_iZ_k]\le z_k,
+ \qquad 0\le h_i'\le p_i'.
+\]
+The first inequality uses the submartingale conditional expectation inequality multiplied by each nonnegative adapted weight, and the second uses $Z_k\ge0$ and the partial-sum bound. For $d_i=c_i/L$,
+\begin{align*}
+ \sum_i(h_i'-d_ip_i')&\le\sum_i(1-d_i)_+ h_i'\\
+ &=\sum_i\alpha_i^* H_i\le\sum_i\alpha_i^*z_i.
+\end{align*}
+This is the transported stopped-reward mass bound. It uses cumulative constraints, not independence of increments or a coupling optimized after stopping.
+
+For a fixed $P$, let $Z_i=1-\min_a\E_P[\ell(s,a)\mid h_i]/L$. Every posterior is a distribution on $S$, so $0\le Z_i\le1$ by \eqref{cap}. Conditional Jensen's inequality for the maximum of finitely many conditional expectations gives the submartingale property (equivalently use the tower property with the maximizing action at date $i$). Note that the individual normalized rewards $1-\ell(s,a)/L$ may be negative. Only their maximum conditional mean is confined to $[0,1]$; discarding negative individual rewards would change the problem.
+
+At each date, condition on its history. The gross reward under any randomized action is at most $\E_P[M(s)\mid h_i]-L+LZ_i$. Because the adapted stopping weights sum to one, the expected contribution of the oracle term over all stops is exactly $\E_PM(s)-L$. Thus
+\begin{align*}
+ J(P,W)
+ &\le\E_PM(s)-L+L\E_P\sum_iw_i(Z_i-c_i/L)\\
+ &\le\E_PM(s)-L+L\sum_i\alpha_i^*\E_P Z_i
+ =\sum_i\alpha_i^* v_i(P).
+\end{align*}
+The conclusion holds law by law for the \emph{same} policy. It does not transfer optimizing actions between laws.
+
+\subsection{Common-policy transfer}
+For fixed $\alpha$, a pure plan $q$ assigns an action to every possible history at every date. Its gross payoff vector indexed by nature's trajectories is finite. Under each law $P$, the maximum over plans equals $\sum_i\alpha_i v_i(P)$: the history-wise action maxima can be selected separately at every date. We recall the elementary finite threshold minimax statement.
+
+\begin{lemma}[Common mixture]
+Let $K\subset\R^D$ be nonempty convex with finite coordinate set $D$. If $\max_{d\in D}y_d\ge r$ for every $y\in K$, there exists $\lambda\in\Delta(D)$ with $\sum_d\lambda_d y_d\ge r$ for all $y\in K$.
+\end{lemma}
+\begin{proof}
+Separate $K$ from the disjoint open convex orthant $\{z:z_d<r\ \forall d\}$. Orient the nonzero separating functional so it is bounded above on the orthant and below on $K$. Each coefficient is nonnegative because the orthant is unbounded in every negative coordinate direction. Normalize coefficients to sum one; orthant points approaching $(r,\ldots,r)$ then give the desired threshold. No compactness of $K$ is needed.
+\end{proof}
+
+Apply the lemma to the convex image of $\calK$ under the linear map taking a law to its vector of gross plan payoffs. A mixture of plans chosen independently of $P$ and of the observation date attains the common gross threshold $\inf_P\sum_i\alpha_i v_i(P)$. Conversely every mixed plan is bounded by this infimum. Subtract the fixed date fee to obtain \eqref{randomvalue}. Using $\alpha=\alpha^*$ and the law-wise bound yields Theorem~\ref{main}'s upper bound. In particular the robust fixed-date identity used for $B$ follows by taking a point-mass $\alpha$.
+
+\section{Exact attainment}
+Choose a prior $p^*$ maximizing \eqref{cap}. Let $F=\sum_s p^*(s)M(s)$ and let $a_0$ be a best blind action under $p^*$, so its payoff is $F-L$. Write $m=\max\{i:c_i\le L\}$, which is defined because $c_0=0$. Set
+\[
+ r_i=1-c_m/L+c_{\min(i,m)}/L.
+\]
+The date-$i$ signal takes value $s$ with probability $r_i$ conditional on state $s$, otherwise an erasure symbol. This curve is nondecreasing and $r_m=1$. Fix the conditional signal marginals, but allow arbitrary dependence of the signals conditional on the state. In particular $\calK$ is a nonempty convex polytope of laws on $S\times(S\cup\{*\})^{n+1}$. Every admissible law is supported on paths with only correct revelations or erasures and with revelation at $m$.
+
+One adverse law draws a revelation rank $T$ independently of the state with $\Pr(T\le i)=r_i$ and presents a perfectly nested stream of erasures followed by true-state signals. At date $i$, a revealed state gives reward $M(s)$ and an all-erasure history leaves the prior $p^*$ unchanged. Thus $v_i=F-L(1-r_i)$ and $v_i-c_i=F-c_m$ for $i\le m$, while $v_i-c_i\le F-c_m$ later. This one law bounds every random-date policy by $F-c_m$. At date zero, the policy using $a_0$ on erasure and an oracle action on revelation attains exactly $F-c_m$ under every law, since its payoff depends only on the first marginal. Therefore $B=C=F-c_m$.
+
+Now use the same adaptive rule under all laws: stop at first revelation, capped at $m$, and choose an oracle action if revealed. The fall-back $a_0$ at deadline on an all-erasure path makes the rule defined even on impossible paths. On every admissible law the gross payoff is $F$. First-revelation time $\tau$ satisfies $\Pr(\tau\le i)\ge r_i$ for $i<m$ so
+\begin{align*}
+ \E c_\tau
+ &\le\sum_{i=1}^m (c_i-c_{i-1})(1-r_{i-1})\\
+ &=\frac{1}{L}\sum_{i=1}^m(c_i-c_{i-1})(c_m-c_{i-1})\\
+ &=\frac{1}{L}\sum_{i=1}^m(c_i-c_{i-1})c_i
+ =c_m-\Gamma_L(c).
+\end{align*}
+The middle equality rewrites the products as sums over all pairs of increments, with diagonal terms retained. Under the nested law equality holds. The common rule is history-measurable with indicator stopping-action weights, and obtains $R\ge F-c_m+\Gamma_L(c)$. The upper bound gives equality. This verifies sharpness in actual experiments, not merely in abstract reward-process marginals.
+
+\section{A separate dependence compatibility defect}
+Denote by $\beta_i=\inf_{P\in\calK}v_i(P)$ and put
+\[
+ D_\alpha=\inf_{P\in\calK}\sum_i\alpha_i v_i(P)-\sum_i\alpha_i\beta_i.
+\]
+This is nonnegative. When $\calK$ is compact, each finite $v_i$ is continuous (maximum of finitely many affine plan values), and $D_\alpha=0$ precisely when some law simultaneously minimizes every positively weighted prefix. Without compactness only the infimum assertion is made. The preceding comparison gives
+\begin{equation}\label{defect}
+ R-B\le\Gamma_L(c)+D_{\alpha^*},
+\end{equation}
+because $\sum\alpha_i^*\beta_i\le B+\sum\alpha_i^*c_i$. Equation \eqref{randomvalue} also identifies $D_\alpha$ as the difference between the mixed-date value and the weighted average of its deterministic-date robust values. There is no presumption that an adversary minimizing all static prefix values minimizes the adaptive stopping value. The two effects quantify restrictions on different feasible sets.
+
+In the binary-state static robust information setting of de Oliveira, Ishii and Lin \cite{OIL}, the join of prescribed experiments supplies a universal static least-informative feasible aggregation. Recursive joins can be implemented as coherent prefixes when they exist: take each new join, garble it to the preceding join and to the arriving marginal, then connect successive join kernels. Earlier marginal signals are produced by the earlier garblings. The full observed prefix is a garbling of the latest join, and dominates every constituent, hence is equivalent to that join. This is a sufficient condition for $D_\alpha=0$, not a claim that joins exist for arbitrary finite state spaces (see \cite{BR}). The sharp erasure construction is a direct simultaneous-prefix example not relying on general joins.
+
+\section{Interpretation and limitations}
+For symmetric binary classification $L=1/2$; with one paid date at cost $c$ the largest possible premium is $c(1-2c)_+$, maximized at $c=1/4$ with value $1/8$. More generally the schedule determines the premium by the right-endpoint sum of the descending ramp $(1-x/L)_+$. Hence splitting an increment across intermediate dates cannot decrease the bound, and its limiting integral is $L/2$. The difference between a single cost and many smaller payments is structural rather than a consequence of a particular statistical test. The universal guarantee does not assert that every experiment achieves that premium: identical or already revealing histories can give zero.
+
+Known information-acquisition models include costly sequential stopping with endogenous pricing \cite{LW}, choice among correlated Gaussian sources \cite{LMS}, and equivalence between some sequential sampling and static information costs \cite{Wald}. Our comparison is instead over a fixed exogenous arrival and fee schedule, arbitrary finite payoff tables, and coherent but incompletely specified laws, with a common operational date lottery. Robust multiple-prior stopping \cite{Riedel} studies optimal stopping and alternative assumptions about uncertainty; adapted transport \cite{AW} quantifies stability under changes of process law. Observation-cost prophet inequalities such as Jones \cite{Jones} compare a clairvoyant choice with adapted stopping of independent rewards; our direction of comparison is adapted stopping versus a precommitted date with a history-dependent terminal action. The bound here compares policy constraints within the same ambiguity set and is attained for every payoff table. It does not replace these wider comparison theories. In particular static aggregation results do not by themselves give a payoff-specific fee-dependent common stopping transfer. We make no exhaustive priority claim. This generalizes our earlier binary classification cost-schedule result and isolates the timing/dependence separation suggested by our previous prefix-compatibility and dynamic-incompatibility studies \cite{Prior}.
+
+Important open directions include replacing the global cap with the range of reachable posteriors under all credible laws; pricing explicit constraints on the choice of experiments; extension from one terminal action to strategic interactions, with obedience and equilibrium feasibility separately modeled; and appropriate continuous-time operational comparison theorems. The fixed-law submartingale inequality is already measure-theoretic, but our robust common-policy transfer and sharp examples are finite. None of these open extensions is claimed here.
+
+\section{Formal verification}
+The supplied Lean project uses Lean 4.22.0 and pinned Mathlib. The exact dependency replay checked 68 source modules and 102 final statements, using only the standard axioms of propositional extensionality, classical choice and quotient soundness. The central namespace is \texttt{DecisionStoppingGeneralPayoff}. The following map specifies the formal scope rather than treating a numerical example as a proof.
+\begin{center}\small
+\begin{tabular}{p{.31\linewidth}p{.60\linewidth}}
+\toprule
+Mathematical step & Lean statement (namespace omitted)\\
+\midrule
+Blind regret and maximizing prior & \texttt{payoff\_cap\_witness}, \texttt{posterior\_cap\_iff\_blind}, \texttt{zero\_cap\_iff\_universal\_action}\\
+Conditional Bayes values & \texttt{finite\_cap\_prefix}, \texttt{cap\_state\_prefix\_real\_max}\\
+Measure upper bound & \texttt{cap\_state\_net\_weighted\_upper}\\
+Common operational transfer & \texttt{finite\_adaptive\_to\_independent\_date}\\
+Erasure model and common witness & \texttt{sharp\_erasure\_witness}, \texttt{exact\_erasure\_adaptive\_upper}, \texttt{exact\_erasure\_adaptive\_lower}\\
+Compatibility accounting & \texttt{compatibility\_premium\_inf}, \texttt{compatibility\_premium\_common}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The finite threshold lemma is \texttt{DecisionStoppingMinimax.robust\_mixture\_threshold}. The project includes the actual finite law, full-history filtration, adapted stopping-action indicators and common law ambiguity set, not only inequalities conditional on a hypothetical extremizer. The probability-vector domain and normalized payoff bounds are explicit. Audit the root\newline\texttt{DecisionStoppingGrandSynthesisFinal} and the exact source manifest. The prose argument supplies the connection between the separately quantified guarantee statements and their suprema; auxiliary interpretive observations are not represented as separate formalized theorems.
+
+\begin{thebibliography}{99}\small
+\bibitem{Blackwell} D. Blackwell, Equivalent comparisons of experiments, \emph{Annals of Mathematical Statistics} 24 (1953), 265--272. \href{https://doi.org/10.1214/aoms/1177729032}{doi:10.1214/aoms/1177729032}.
+\bibitem{OIL} H. de Oliveira, Y. Ishii and X. Lin, Robust aggregation of correlated information, \emph{Review of Economic Studies} (2026), rdag117. \href{https://doi.org/10.1093/restud/rdag117}{doi:10.1093/restud/rdag117}.
+\bibitem{BR} N. Bertschinger and J. Rauh, The Blackwell relation defines no lattice, IEEE ISIT (2014). \href{https://arxiv.org/abs/1401.3146}{arXiv:1401.3146}.
+\bibitem{LW} E. Lehrer and T. Wang, The value of information in stopping problems, \emph{Economic Theory} 78 (2024), 619--648. \href{https://doi.org/10.1007/s00199-023-01543-8}{doi:10.1007/s00199-023-01543-8}.
+\bibitem{LMS} A. Liang, X. Mu, V. Syrgkanis, Dynamically aggregating diverse information, \emph{Econometrica} 90 (2022), 47--80. \href{https://doi.org/10.3982/ECTA18324}{doi:10.3982/ECTA18324}.
+\bibitem{Wald} S. Morris and P. Strack, The Wald problem and the relation of sequential sampling and ex-ante information costs, working paper (2019). \href{https://economics.mit.edu/sites/default/files/inline-files/the%20wald%20problem.pdf}{Author manuscript}.
+\bibitem{Riedel} F. Riedel, Optimal stopping with multiple priors, \emph{Econometrica} 77 (2009), 857--908. \href{https://doi.org/10.3982/ECTA7594}{doi:10.3982/ECTA7594}.
+\bibitem{AW} J. Backhoff-Veraguas et al., Adapted Wasserstein distances and stability in mathematical finance, \emph{Finance and Stochastics} (2020). \href{https://doi.org/10.1007/s00780-020-00426-3}{doi:10.1007/s00780-020-00426-3}.
+\bibitem{Jones} M. Jones, Prophet inequalities for cost of observation stopping problems, \emph{Journal of Multivariate Analysis} 34 (1990), 238--253. \href{https://doi.org/10.1016/0047-259X(90)90038-J}{doi:10.1016/0047-259X(90)90038-J}.
+\bibitem{Prior} M. Laval-Mullen, AI-assisted research with Dotshund (2026), related working papers: \href{https://github.com/max-lavalmullen/math/tree/main/sharp-sequential-information-cost-schedule}{Sharp sequential information acquisition under unknown dependence}; \href{https://github.com/max-lavalmullen/math/tree/main/sharp-mean-profile-stopping-and-prefix-compatibility}{Sharp mean-profile inequalities for stopping and robust information acquisition}; \href{https://github.com/max-lavalmullen/math/tree/main/sharp-dynamic-incompatibility}{The sharp cost of restricting adversarial dependence to static least-favorable laws}.
+\end{thebibliography}
+\end{document}
