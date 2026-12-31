@@ -1,0 +1,32 @@
+import MathProofs.DecisionNoisyFeedbackWeightedPair
+import MathProofs.DecisionNoisyFeedbackContextMap
+import MathProofs.DecisionNoisyFeedbackWheelRobust
+import MathProofs.DecisionNoisyFeedbackAttainment
+import MathProofs.DecisionNoisyFeedbackWheelReadout
+
+#print axioms DecisionNoisyFeedback.weighted_pair_peak
+#print axioms DecisionNoisyFeedback.weighted_pair_branch_formula
+#print axioms DecisionNoisyFeedback.shared_family_threshold
+#print axioms DecisionNoisyFeedback.attained_family_value
+#print axioms DecisionNoisyFeedback.context_map_transfer
+#print axioms DecisionNoisyFeedback.reverse_edges_suffice
+#print axioms DecisionNoisyFeedback.family_channel_transfer
+#print axioms DecisionNoisyFeedback.edge_channel_transfer
+#print axioms NoisyWheel.pure_wheel_upper
+#print axioms NoisyWheel.pure_balanced_upper
+#print axioms NoisyWheel.seed_incidence_value
+#print axioms NoisyWheel.seed_balanced_value
+#print axioms NoisyWheel.wheel_incidence_upper
+#print axioms NoisyWheel.wheel_edge_upper
+#print axioms NoisyWheel.wheel_incidence_lower
+#print axioms NoisyWheel.wheel_edge_lower
+#print axioms NoisyWheel.exact_wheel_incidence
+#print axioms NoisyWheel.exact_wheel_edge
+#print axioms NoisyWheel.wheel_family_eq
+#print axioms NoisyWheel.strict_pair_family_gap
+#print axioms NoisyWheel.strict_gap_open_neighborhood
+#print axioms NoisyWheel.path_step_attains
+#print axioms NoisyWheel.path_five_attains
+#print axioms NoisyWheel.displayed_path_table
+#print axioms NoisyWheel.displayed_balance_table
+#print axioms NoisyWheel.displayed_template_profiles

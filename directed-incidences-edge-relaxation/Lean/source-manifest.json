@@ -1,0 +1,213 @@
+{
+  "final_module": "MathProofs.DecisionNoisyFeedbackDirectedAudit",
+  "final_theorems": [
+    "DecisionNoisyFeedback.weighted_pair_peak",
+    "DecisionNoisyFeedback.weighted_pair_branch_formula",
+    "DecisionNoisyFeedback.shared_family_threshold",
+    "DecisionNoisyFeedback.attained_family_value",
+    "DecisionNoisyFeedback.context_map_transfer",
+    "DecisionNoisyFeedback.reverse_edges_suffice",
+    "DecisionNoisyFeedback.family_channel_transfer",
+    "DecisionNoisyFeedback.edge_channel_transfer",
+    "NoisyWheel.pure_wheel_upper",
+    "NoisyWheel.pure_balanced_upper",
+    "NoisyWheel.seed_incidence_value",
+    "NoisyWheel.seed_balanced_value",
+    "NoisyWheel.wheel_incidence_upper",
+    "NoisyWheel.wheel_edge_upper",
+    "NoisyWheel.wheel_incidence_lower",
+    "NoisyWheel.wheel_edge_lower",
+    "NoisyWheel.exact_wheel_incidence",
+    "NoisyWheel.exact_wheel_edge",
+    "NoisyWheel.wheel_family_eq",
+    "NoisyWheel.strict_pair_family_gap",
+    "NoisyWheel.strict_gap_open_neighborhood",
+    "NoisyWheel.path_step_attains",
+    "NoisyWheel.path_five_attains",
+    "NoisyWheel.displayed_path_table",
+    "NoisyWheel.displayed_balance_table",
+    "NoisyWheel.displayed_template_profiles"
+  ],
+  "mathlib_revision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+  "modules": {
+    "MathProofs.DecisionNoisyFeedbackDirectedAudit": {
+      "path": "MathProofs/DecisionNoisyFeedbackDirectedAudit.lean",
+      "sha256": "453dec5fe195370ffca898f6179af90337f886915da1ed93109f0fd10669727a",
+      "imports": [
+        "MathProofs.DecisionNoisyFeedbackWeightedPair",
+        "MathProofs.DecisionNoisyFeedbackContextMap",
+        "MathProofs.DecisionNoisyFeedbackWheelRobust",
+        "MathProofs.DecisionNoisyFeedbackAttainment",
+        "MathProofs.DecisionNoisyFeedbackWheelReadout"
+      ]
+    },
+    "MathProofs.DecisionNoisyFeedbackWeightedPair": {
+      "path": "MathProofs/DecisionNoisyFeedbackWeightedPair.lean",
+      "sha256": "594ca076ad46c77dba90b67a7ba617b9cb76880b43b60d8d3b26413e73359428",
+      "imports": [
+        "MathProofs.DecisionNoisyFeedbackWeighted"
+      ]
+    },
+    "MathProofs.DecisionNoisyFeedbackWeighted": {
+      "path": "MathProofs/DecisionNoisyFeedbackWeighted.lean",
+      "sha256": "f6d804573a192631716326b9123223add8b78d08c47dd4952b671acac9a1f869",
+      "imports": [
+        "MathProofs.DecisionNoisyFeedbackOperational",
+        "MathProofs.DecisionStoppingFiniteMinimax"
+      ]
+    },
+    "MathProofs.DecisionNoisyFeedbackOperational": {
+      "path": "MathProofs/DecisionNoisyFeedbackOperational.lean",
+      "sha256": "73ceeb95f88eb44bc9a4a768d1a72923534a5d23ff7bb1a8cc55cf7a5e19a9d3",
+      "imports": [
+        "MathProofs.DecisionNoisyFeedbackSymmetry",
+        "MathProofs.DecisionFeedbackRandomRows"
+      ]
+    },
+    "MathProofs.DecisionNoisyFeedbackSymmetry": {
+      "path": "MathProofs/DecisionNoisyFeedbackSymmetry.lean",
+      "sha256": "b308742e44d82e342baa4fdca700ec6f3a0c978a3845e394354dfa27ac0f70d7",
+      "imports": [
+        "MathProofs.DecisionNoisyFeedbackCore",
+        "MathProofs.DecisionFeedbackSymmetry"
+      ]
+    },
+    "MathProofs.DecisionNoisyFeedbackCore": {
+      "path": "MathProofs/DecisionNoisyFeedbackCore.lean",
+      "sha256": "0d6404db9d666bb9eb578f1d46ff1a15b72b266c569568077ff553c66c4ccd0e",
+      "imports": [
+        "MathProofs.DecisionFeedbackCore"
+      ]
+    },
+    "MathProofs.DecisionFeedbackCore": {
+      "path": "MathProofs/DecisionFeedbackCore.lean",
+      "sha256": "4f9de7332b94ea2453207db5c0bcc9abbdb4a30992553e15fff09ee83a9c3bee",
+      "imports": []
+    },
+    "MathProofs.DecisionFeedbackSymmetry": {
+      "path": "MathProofs/DecisionFeedbackSymmetry.lean",
+      "sha256": "6667090cb74ac68b3de9ddb38485aee4ef21e8bef536b15ed13980ddbd9aa5da",
+      "imports": [
+        "MathProofs.DecisionFeedbackCore"
+      ]
+    },
+    "MathProofs.DecisionFeedbackRandomRows": {
+      "path": "MathProofs/DecisionFeedbackRandomRows.lean",
+      "sha256": "53baf5a5ea8d84e1c572f47450538839ae6f87192fe064bbe14775251ea0fbbe",
+      "imports": []
+    },
+    "MathProofs.DecisionStoppingFiniteMinimax": {
+      "path": "MathProofs/DecisionStoppingFiniteMinimax.lean",
+      "sha256": "b1a74d0f452f0bc3d220dd367ceb4c58e197053d1d2d39f9055037e9db34c438",
+      "imports": []
+    },
+    "MathProofs.DecisionNoisyFeedbackContextMap": {
+      "path": "MathProofs/DecisionNoisyFeedbackContextMap.lean",
+      "sha256": "e0a2954f7b614cfd1a1b4f7294f76f27eb9edbdf6069c88db327f193c899a0ff",
+      "imports": [
+        "MathProofs.DecisionNoisyFeedbackWeighted"
+      ]
+    },
+    "MathProofs.DecisionNoisyFeedbackWheelRobust": {
+      "path": "MathProofs/DecisionNoisyFeedbackWheelRobust.lean",
+      "sha256": "515a7fb7fc68b0e362bf2d7d924e5a528fba35ac07e1501ec34f191c69d2a646",
+      "imports": [
+        "MathProofs.DecisionNoisyFeedbackWheelFinal",
+        "MathProofs.DecisionNoisyFeedbackContinuity"
+      ]
+    },
+    "MathProofs.DecisionNoisyFeedbackWheelFinal": {
+      "path": "MathProofs/DecisionNoisyFeedbackWheelFinal.lean",
+      "sha256": "7ec8bf81373dd1a8c0bfbb7da0ef128c7b907ad36a9f9ec9f0d31a1fcc0418c2",
+      "imports": [
+        "MathProofs.DecisionNoisyFeedbackWheelOperational",
+        "MathProofs.DecisionNoisyFeedbackGraphSymmetry"
+      ]
+    },
+    "MathProofs.DecisionNoisyFeedbackWheelOperational": {
+      "path": "MathProofs/DecisionNoisyFeedbackWheelOperational.lean",
+      "sha256": "6cf181e3f787405efac3f5f6716297f3cde3a1d53af1e82adce859b2c971a17d",
+      "imports": [
+        "MathProofs.DecisionNoisyFeedbackWheelUpper",
+        "MathProofs.DecisionNoisyFeedbackWheelPlan"
+      ]
+    },
+    "MathProofs.DecisionNoisyFeedbackWheelUpper": {
+      "path": "MathProofs/DecisionNoisyFeedbackWheelUpper.lean",
+      "sha256": "f1331dcc771fd95b50fb831d7f8c84cad35b79498db1581a4cf8d936571dbe28",
+      "imports": [
+        "MathProofs.DecisionNoisyFeedbackWheelLocal"
+      ]
+    },
+    "MathProofs.DecisionNoisyFeedbackWheelLocal": {
+      "path": "MathProofs/DecisionNoisyFeedbackWheelLocal.lean",
+      "sha256": "018d8a26ec7a1e3a387e1f8043fce3cc3d558ac27815e50fc38824c0104eaa25",
+      "imports": [
+        "MathProofs.DecisionNoisyFeedbackWheelCertificate",
+        "MathProofs.DecisionNoisyFeedbackWeighted"
+      ]
+    },
+    "MathProofs.DecisionNoisyFeedbackWheelCertificate": {
+      "path": "MathProofs/DecisionNoisyFeedbackWheelCertificate.lean",
+      "sha256": "06f1f8e8834621a9cbfe607ace4ab42d22b0db98f674a2d60a8eba20b0ba19a0",
+      "imports": [
+        "MathProofs.DecisionNoisyFeedbackWheelDP",
+        "MathProofs.DecisionNoisyFeedbackWheelSeed"
+      ]
+    },
+    "MathProofs.DecisionNoisyFeedbackWheelDP": {
+      "path": "MathProofs/DecisionNoisyFeedbackWheelDP.lean",
+      "sha256": "8bf983787d0289c2499bb982e7bb5250f8cef4437adbbcd542417d4adce8e6eb",
+      "imports": [
+        "MathProofs.DecisionNoisyFeedbackWheelBasic"
+      ]
+    },
+    "MathProofs.DecisionNoisyFeedbackWheelBasic": {
+      "path": "MathProofs/DecisionNoisyFeedbackWheelBasic.lean",
+      "sha256": "ba6ed9572f38747924c1562217fd6aa0427732ac9395242a8e261256544a087e",
+      "imports": []
+    },
+    "MathProofs.DecisionNoisyFeedbackWheelSeed": {
+      "path": "MathProofs/DecisionNoisyFeedbackWheelSeed.lean",
+      "sha256": "08acd8e98ed1eed9fe30790026a62bf01043960e7dcb6e691d63ab0cf31c5628",
+      "imports": [
+        "MathProofs.DecisionNoisyFeedbackWheelBasic"
+      ]
+    },
+    "MathProofs.DecisionNoisyFeedbackWheelPlan": {
+      "path": "MathProofs/DecisionNoisyFeedbackWheelPlan.lean",
+      "sha256": "419a94c2e30e2b5aed13a1518f6a0aa11672b6919d5db4f85496a89bb99eeb55",
+      "imports": [
+        "MathProofs.DecisionNoisyFeedbackWheelLocal"
+      ]
+    },
+    "MathProofs.DecisionNoisyFeedbackGraphSymmetry": {
+      "path": "MathProofs/DecisionNoisyFeedbackGraphSymmetry.lean",
+      "sha256": "90cd6799be9910572aadadf0f80cc6f9b106f900fba8abf79037fdd51ba73adb",
+      "imports": [
+        "MathProofs.DecisionNoisyFeedbackWeighted"
+      ]
+    },
+    "MathProofs.DecisionNoisyFeedbackContinuity": {
+      "path": "MathProofs/DecisionNoisyFeedbackContinuity.lean",
+      "sha256": "9cc9498ddef9eb8f682a27015e6bd045b2591dc760cc1397c8a6a2b5efa056bd",
+      "imports": [
+        "MathProofs.DecisionNoisyFeedbackGraphSymmetry"
+      ]
+    },
+    "MathProofs.DecisionNoisyFeedbackAttainment": {
+      "path": "MathProofs/DecisionNoisyFeedbackAttainment.lean",
+      "sha256": "e7bf64a335707e385ef322904a30383a9b04c64ee3939a2f5902ac49682960b5",
+      "imports": [
+        "MathProofs.DecisionNoisyFeedbackWeighted"
+      ]
+    },
+    "MathProofs.DecisionNoisyFeedbackWheelReadout": {
+      "path": "MathProofs/DecisionNoisyFeedbackWheelReadout.lean",
+      "sha256": "034bf2e30b51ad1aae6a03201d6835ac6f80785d4f907603e810c32bdf97397c",
+      "imports": [
+        "MathProofs.DecisionNoisyFeedbackWheelCertificate"
+      ]
+    }
+  }
+}

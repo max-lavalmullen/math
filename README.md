@@ -106,6 +106,7 @@ Welcome to my collection of mathematical proofs and research notes. Each problem
 
 ### Economics, learning and decision theory
 
+- **[Directed incidences and limits of edge-averaged information value (exact wheel separation)](./directed-incidences-edge-relaxation/)** — [PDF](./directed-incidences-edge-relaxation/Graph_Contextual_Decisions.pdf) · [LaTeX](./directed-incidences-edge-relaxation/Graph_Contextual_Decisions.tex) · [Lean](./directed-incidences-edge-relaxation/Lean/)
 - **[Decision value under noisy contextual feedback (exact binary-channel comparison)](./noisy-contextual-feedback/)** — [PDF](./noisy-contextual-feedback/Noisy_Contextual_Feedback.pdf) · [LaTeX](./noisy-contextual-feedback/Noisy_Contextual_Feedback.tex) · [Lean](./noisy-contextual-feedback/Lean/)
 - **[The value of contextual feedback (sharp finite decision laws)](./value-of-contextual-feedback/)** — [PDF](./value-of-contextual-feedback/Value_of_Contextual_Feedback.pdf) · [LaTeX](./value-of-contextual-feedback/Value_of_Contextual_Feedback.tex) · [Lean](./value-of-contextual-feedback/Lean/)
 - **[Decision value under communication budgets (exact finite architecture envelope)](./decision-value-under-communication-budgets/)** — [PDF](./decision-value-under-communication-budgets/Decision_Value_under_Communication_Budgets.pdf) · [LaTeX](./decision-value-under-communication-budgets/Decision_Value_under_Communication_Budgets.tex) · [Lean](./decision-value-under-communication-budgets/Lean/)

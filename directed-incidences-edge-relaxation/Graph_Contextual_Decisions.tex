@@ -1,0 +1,155 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.78in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\TV}{\operatorname{TV}}
+\title{Directed Incidences and the Limits of Edge-Averaged Information Value\\\large A Finite Decision Comparison with Noisy Contextual Feedback}
+\author{Maximilien Laval-Mullen (project lead)\\AI-assisted research and formalization by Dotshund}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A decoder knows a candidate context containing an unknown target, while an encoder knows the target but receives context-dependent advice through a fixed noisy channel. With a finite error-free forward alphabet and independent shared randomization, we derive a weighted finite decision representation for arbitrary context families. For pair contexts the adversary's conditional weights on the two endpoints matter: the familiar edge-total-variation formula is exact only for balanced conditional priors. Context-injective maps transfer every attainable threshold, and graph automorphisms that reverse each edge suffice to remove this distinction, without requiring edge transitivity or a symmetric feedback channel. We give a strict counterexample on a six-vertex wheel with an asymmetric binary channel: the optimal worst-incidence success is $2903/3200$, strictly below the optimal worst conditional-uniform edge success $91/100$. Both values have explicit exact rational primal and dual certificates. The gap persists under sufficiently small perturbations of the feedback channel. This exposes a limitation of symmetric graph-based abstractions of decision value, rather than claiming a general new information theory.
+\end{abstract}
+
+\section{The experiment and its decision class}
+Let $X,B,Y,M$ be finite nonempty alphabets and $\mathcal C\subseteq\{(H,x):H\subseteq X,\ x\in H\}$ be a nonempty family of valid incidences. Nature chooses $(H,x)\in\mathcal C$. The decoder knows $H$, the encoder knows $x$, and the decoder sends $b\in B$ through a fixed reverse channel $Q(y\mid b)$. Only the encoder observes $y$. It sends $a\in M$ noiselessly. The decoder observes $H,b,a$, but not $y$, and wins if it outputs $x$.
+
+The parties may share a finite seed with law $w$ independent of nature. Given the seed $s$, arbitrary normalized nonnegative local stochastic rows $F_s(b\mid H),E_s(a\mid y,x),D_s(z\mid H,b,a)$ yield conditional payoff
+\[
+ U_s(H,x)=\sum_{b,y,a}F_s(b\mid H)Q(y\mid b)E_s(a\mid y,x)D_s(x\mid H,b,a).
+\]
+Write $V_Q(\mathcal C)$ for the maximum guarantee over all incidences, and, when $\mathcal C$ consists of both endpoints of each graph edge $H=\{x,z\}$, write $W_Q(G)$ for the analogous guarantee on the conditional average $(U(H,x)+U(H,z))/2$. Always $V_Q(G)\le W_Q(G)$. The question is when equality holds. Nature's choice of edge and conditional distribution is distinct from the random channel law, and neither depends on the shared seed.
+
+Receiver side information and graph coloring go back at least to Witsenhausen \cite{Witsenhausen}; modern work analyzes asymmetric knowledge of source support and side-information design in zero-error message-length/rate problems \cite{asymmetric,design}. Fractional cut covering \cite{cuts} formulates probabilistic edge coverage: for a noiseless binary forward message with no informative feedback, the edge score is $1$ on a cut and $1/2$ elsewhere. The optimal cut distribution therefore gives the edge value $\tfrac12+\tfrac{1}{2\chi_{\rm cut}(G)}$, where $\chi_{\rm cut}$ is the fractional cut-cover number. Our fixed noisy reverse channel, one forward use, and worst-incidence success criterion are different from these settings. We build on the complete-context comparison in \cite{previous}. Binary experiment comparisons and Bayes testing themselves are classical \cite{Blackwell,Birnbaum}; the contribution here concerns combining local tests with a shared encoder across contexts.
+
+\section{Directed weighted envelope}
+For deterministic encoder $e:Y\times X\to M$, define the forward-symbol law
+\[
+ p_{e,b}(a\mid x)=\sum_y Q(y\mid b)\mathbf 1_{\{e(y,x)=a\}} .
+\]
+Let $q$ be any probability mass function on $\mathcal C$, extended by zero to all pairs $(H,x)$. Define
+\[
+ L_q(e,H,b)=\sum_a\max_{x\in X}q(H,x)p_{e,b}(a\mid x),
+ \qquad L_q(e)=\sum_{H\subseteq X}\max_b L_q(e,H,b).
+\]
+The decoder can maximize independently for each context, intended feedback input and forward symbol. Maximizing over $x\in X$ is harmless because the weights outside the allowed incidences vanish.
+
+\begin{theorem}[Weighted representation]\label{rep}
+For each $v\in\mathbb R$, a stochastic shared-seed guarantee $v$ on every incidence is attainable if and only if, for every probability mass $q$ on $\mathcal C$, some deterministic encoder $e$ satisfies $L_q(e)\ge v$. Equivalently,
+\[
+ V_Q(\mathcal C)=\min_{q\in\Delta(\mathcal C)}\max_e L_q(e).
+\]
+For pair contexts with $q(H,x)=r,q(H,z)=t$ and $x\ne z$,
+\[
+ L_q(e,H,b)=\tfrac12\left(r+t+\sum_a|r p_{e,b}(a\mid x)-t p_{e,b}(a\mid z)|\right).
+\]
+\end{theorem}
+\begin{proof}
+Every stochastic table is a finite mixture of deterministic tables: sample each of its rows independently before play. Multiplication of the three row probabilities and the channel law gives exactly the same conditional payoff at every incidence. Thus the set of attainable payoff vectors is the convex hull of finitely many deterministic payoff vectors. A distribution over deterministic tables realizes precisely this hull by an independent finite seed. For fixed $q$ the maximum weighted linear payoff can be achieved by a deterministic table. For a fixed encoder $e$ choose for each $H$ the $b$ maximizing $L_q(e,H,b)$ and for each resulting symbol $a$ choose the maximizing $x$. Conversely no table can exceed these independent maxima. Finite minimax (or separating the convex payoff hull from the orthant of payoffs below a proposed threshold) gives the threshold equivalence and the stated minimum. The minimum and maximum are attained by compactness. In a pair, every other term in the endpoint maximum is zero; apply $\max(u,v)=(u+v+|u-v|)/2$ and sum each normalized forward law.
+\end{proof}
+For $r=t=q(H)/2$ the formula is $q(H)(1+\max_b\TV(p_{e,b}(\cdot\mid x),p_{e,b}(\cdot\mid z)))/2$ after optimizing $b$. The edge value $W_Q$ restricts nature in Theorem~\ref{rep} to these balanced conditional priors. Weighted graph metrics describe precisely this relaxation, but they do not visibly retain endpoint allocations of success.
+
+\section{Comparison by context maps}
+\begin{theorem}[Context-injective pullback]\label{map}
+Suppose $f:X\to X'$ is injective on each allowed context $H$, and $(f(H),f(x))\in\mathcal C'$ whenever $(H,x)\in\mathcal C$. For identical channel and forward alphabets, every attainable threshold on $\mathcal C'$ is attainable on $\mathcal C$. In particular $V_Q(\mathcal C)\ge V_Q(\mathcal C')$.
+\end{theorem}
+\begin{proof}
+For each fixed seed run the target protocol with feedback row at $f(H)$ and encoder input $f(x)$. After decoding $z'$, output its unique preimage in $H$ if it exists, and otherwise output an arbitrary element of $X$. This deterministic lift of the original decoder row preserves normalization. Whenever the target protocol succeeds, the lifted protocol outputs $x$, since $f$ is injective on $H$. Thus its incidence payoffs weakly dominate the mapped payoffs, with the same shared seed distribution.
+\end{proof}
+A graph homomorphism is one such map for simple pair-context graphs. Unlike an injective embedding of the entire vertex set, the map may merge targets that never share a context. This gives an operational comparison across different context families, even when the channel is asymmetric.
+
+\section{When symmetry is enough}
+\begin{theorem}[Edge reversal]\label{sym}
+Let $G$ be a finite pair-context graph and $\Gamma$ a subgroup of its vertex automorphisms. If for every edge $\{x,z\}$ some $\tau\in\Gamma$ satisfies $\tau x=z,\tau z=x$, then $V_Q(G)=W_Q(G)$ for any feedback channel and any forward alphabet.
+\end{theorem}
+\begin{proof}
+Transport an arbitrary protocol along $\sigma\in\Gamma$: run its original feedback row on $\sigma H$, encode $\sigma x$, and map its decoded target back by $\sigma^{-1}$. All stochastic rows stay normalized and the new incidence payoff is exactly the original payoff on $(\sigma H,\sigma x)$. Add to the shared seed a uniform independent $\sigma$. Fix an edge, and let $\tau$ be its reverser. Right multiplication by $\tau$ permutes $\Gamma$, hence the two averaged endpoint payoffs equal one another. Their average is at least the original worst-edge guarantee because every transported edge is still in $G$. They individually attain that guarantee, establishing the reverse inequality.
+\end{proof}
+No graph edge transitivity or channel symmetry is needed; it is the ability to exchange the endpoints of each individual edge that permits equalization.
+
+\section{A strict gap on the five-rim wheel}
+Let the vertices be $0,1,2,3,4$ on a cycle (indices modulo five) and hub $5$. Contexts are all five rim edges $(i,i+1)$ and five spokes $(i,5)$. The order used here is for specifying the endpoint weights only. Let $B=Y=M=\{0,1\}$ and
+\[
+ Q=\begin{pmatrix}9/10&1/10\\4/10&6/10\end{pmatrix}.
+\]
+\begin{theorem}[Exact gap]\label{wheel}
+For this graph and channel,
+\[
+ V_Q(G)=\frac{2903}{3200},\qquad W_Q(G)=\frac{91}{100},\qquad
+ W_Q(G)-V_Q(G)=\frac9{3200}>0.
+\]
+\end{theorem}
+\begin{proof}
+A deterministic encoder at each vertex is one of four fingerprints $c=0,1,2,3$: respectively $(0,0),(1,0),(0,1),(1,1)$ for output at feedback observations $0,1$. The probability of symbol $1$, in tenths, is
+\[
+ p_0=(0,9,1,10),\qquad p_1=(0,4,6,10).
+\]
+Fix labels $c,d$ at the left and right endpoints. Any decoder output outside those endpoints can be replaced by the right endpoint without decreasing either success probability. For feedback input $b$, all four deterministic decoders have integer payoff pairs
+\[
+ (10,0),\quad(0,10),\quad(10-p_b(c),p_b(d)),\quad(p_b(c),10-p_b(d)).
+\]
+Call them $D=0,1,2,3$ in that order. Write $P_{w,z}(c,d)$ for the maximum of $wu+zv$ over both rows and the four pairs $(u,v)$. For an incidence upper bound assign weight in units of $1/320$: $11$ to each rim endpoint, $22$ to the rim endpoint of each spoke and $20$ to its hub endpoint. The weights sum to $320$. The optimal payoff against this prior is at most
+\[
+ \frac{1}{3200}\max_{c_0,\dots,c_5}\sum_{i=0}^4
+ \big(P_{11,11}(c_i,c_{i+1})+P_{22,20}(c_i,c_5)\big).
+\]
+For the balanced edge bound use edge weights $3/35$ for rim, $4/35$ for spoke, with equal endpoints. The upper bound is the analogous integer maximum with terms $3P_{1,1}$ and $4P_{1,1}$, divided by $700$.
+
+Both finite maxima are certified by the same max-plus recurrence: for fixed hub $h$, set $T_h(c,d)$ equal to the corresponding rim term plus spoke term at $c$. For fixed initial label $a$, let $b_0(x)=T_h(x,a)$ and $b_{\ell+1}(x)=\max_y(T_h(x,y)+b_\ell(y))$. Then $b_4(a)$ bounds all five-step closed walks starting at $a$; in fact each recurrence maximum is attained. The two $4\times4$ tables, rows $h$ and columns $a$, are
+\[
+\begin{pmatrix}2813&2903&2903&2903\\2903&2761&2903&2903\\2903&2903&2761&2903\\2903&2903&2903&2813\end{pmatrix}
+\quad
+\begin{pmatrix}619&637&637&637\\637&607&637&637\\637&637&607&637\\637&637&637&619\end{pmatrix}.
+\]
+These integers follow solely from the displayed $p_b$ and pair outcomes. Their maxima give the upper bounds claimed, for arbitrary finite shared seeds and stochastic rows by Theorem~\ref{rep}'s table reduction.
+
+For matching lower bounds use three deterministic templates. In the table below the five rim actions are followed by the five spoke actions, each entry $(b,D)$.
+\begin{center}\small
+\begin{tabular}{c l l}
+\toprule
+labels $(c_0,\ldots,c_5)$ & rim $(b,D)$ & spoke $(b,D)$\\\midrule
+$(0,1,0,1,2,3)$ & $02,03,02,03,13$ & $02,12,02,12,02$\\
+$(0,1,2,0,2,3)$ & $02,03,13,12,13$ & $02,12,02,02,02$\\
+$(0,1,3,0,3,2)$ & $02,12,03,02,03$ & $12,03,03,12,03$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Choose the templates with probabilities $16/64,21/64,27/64$ and independently choose a uniform member of the ten rim dihedral symmetries fixing the hub. Transport the actual encoder and decoder tables as in Theorem~\ref{sym}; on a reflected rim edge, exchanging endpoints sends $D$ to $1,0,3,2$ respectively. The following table records total rim incidence success counts (out of 100), rim-endpoint spoke counts (out of 50), and hub spoke counts (out of 50), in tenths before averaging.
+\[
+\begin{array}{c|rrr}
+ & \text{rim total}&\text{spoke rim}&\text{spoke hub}\\\hline
+1&91&41&50\\
+2&85&44&50\\
+3&95&49&39
+\end{array}
+\]
+Rim dihedral averaging equalizes all ten rim incidences, all five rim spoke incidences, and all five hub spoke incidences, separately. Weighting these three columns by the template probabilities and dividing by their denominators gives $2903/3200$ in each class. For the edge-average guarantee choose only template 1 and the same uniform dihedral seed: the rim total $91/100$ and spoke total $(41+50)/100$ are both $91/100$. This realizes the two matching lower bounds.
+\end{proof}
+
+\section{Stability under channel perturbations}
+\begin{proposition}
+For normalized finite channels $Q,R$ on identical alphabets, put $\epsilon=\max_b\TV(Q(\cdot\mid b),R(\cdot\mid b))$. A guarantee $v$ for either decision criterion under $Q$ implies the guarantee $v-\epsilon$ under $R$, and vice versa.
+\end{proposition}
+\begin{proof}
+Under a deterministic local table each fixed incidence succeeds on an event of feedback outputs for its intended $b$. The probability difference is at most row total variation. Conditional stochastic rows are mixtures of deterministic tables; the same estimate passes through both local mixture and shared seed, since their weights are nonnegative and sum to one. The edge average preserves the same bound.
+\end{proof}
+In particular the strict wheel gap survives for every normalized channel within row total variation $9/6400$ (strictly) of the displayed channel. This is not a tie at a special rational channel.
+
+The edge relaxation ignores conditional endpoint imbalance; its failure is therefore a reminder that a policy-restricted information value cannot always be replaced by a scalar metric of distinguishability. Further work should test which asymmetric graph families have balanced least-favorable priors for every channel and whether directed threshold comparisons compose in sequential or incentive-constrained decision classes. This result is finite and specific to the communication architecture, not a claim about general equilibrium welfare.
+
+\section*{Reproducibility and attribution}
+The numerical certificates above specify integer arithmetic, table entries and symmetries. The project repository contains the pinned Lean 4/Mathlib sources, a replay script, and the independent kernel audit. In particular, the proof covers the stochastic shared-seed model, not just the integer search over encoder labels; the exact incidence and edge thresholds, least-favorable prior, context-map comparison, and perturbation result are named theorems. Maximilien Laval-Mullen set the research direction and requested a unified decision-theoretic program and formal certification; Dotshund contributed AI-assisted mathematical derivation, computation, formalization and drafting. No external peer review or priority claim is made.
+\begin{thebibliography}{9}
+\bibitem{Witsenhausen} H.~S. Witsenhausen, The zero-error side information problem and chromatic numbers, IEEE Trans. Inform. Theory 22 (1976), 592--593. \href{https://doi.org/10.1109/TIT.1976.1055607}{DOI}.
+\bibitem{asymmetric} B. Guler, A. Yener, P. Basu and A. Swami, Two-Party Zero-Error Function Computation with Asymmetric Priors, Entropy 19 (2017), 635. \href{https://doi.org/10.3390/e19120635}{DOI}.
+\bibitem{design} N. Charpenay, M. Le Treust and A. Roumy, Side Information Design in Zero-Error Coding for Computing, Entropy 26 (2024), 338. \href{https://doi.org/10.3390/e26040338}{DOI}.
+\bibitem{cuts} J. Neto and W. Ben-Ameur, On fractional cut covers, Discrete Applied Mathematics (2019). \href{https://www.sciencedirect.com/science/article/pii/S0166218X19301945}{Publisher}.
+\bibitem{Blackwell} D. Blackwell, Equivalent comparisons of experiments, Ann. Math. Statist. 24 (1953), 265--272.
+\bibitem{Birnbaum} A. Birnbaum, On the foundations of statistical inference: binary experiments, Ann. Math. Statist. 32 (1961), 414--435.
+\bibitem{previous} M. Laval-Mullen (project lead), AI-assisted research by Dotshund, Decision Value under Noisy Contextual Feedback, 2026. \href{https://github.com/max-lavalmullen/math/tree/main/noisy-contextual-feedback}{Repository}.
+\end{thebibliography}
+\end{document}
