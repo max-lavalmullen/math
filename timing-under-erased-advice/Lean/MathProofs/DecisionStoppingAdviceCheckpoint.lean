@@ -1,0 +1,44 @@
+import MathProofs.DecisionStoppingAdviceSharedOperational
+import MathProofs.DecisionStoppingAdviceAsymPrior
+import MathProofs.DecisionStoppingAdviceMaxWeights
+import MathProofs.DecisionStoppingAdviceBookEqualizer
+#print axioms DecisionStoppingAdvice.derandomize_encoder
+#print axioms DecisionStoppingAdvice.large_fiber
+#print axioms DecisionStoppingAdvice.projected_row
+#print axioms DecisionStoppingAdvice.subset_prior_lower
+#print axioms DecisionStoppingAdvice.private_lower
+#print axioms DecisionStoppingAdvice.blockDate_loss
+#print axioms DecisionStoppingAdvice.blockDecoder_sum
+#print axioms DecisionStoppingAdvice.blockDecoder_risk
+#print axioms DecisionStoppingAdvice.private_exact
+#print axioms DecisionStoppingAdvice.symmetric_risk
+#print axioms DecisionStoppingAdvice.correct_sum_bound
+#print axioms DecisionStoppingAdvice.shared_symmetric_lower
+#print axioms DecisionStoppingAdvice.hit_probability
+#print axioms DecisionStoppingAdvice.bookEncode_hit
+#print axioms DecisionStoppingAdvice.shared_symmetric_upper
+#print axioms DecisionStoppingAdvice.advised_reward_exact
+#print axioms DecisionStoppingAdvice.advisedBest_observable
+#print axioms DecisionStoppingAdvice.adaptive_type_exact
+#print axioms DecisionStoppingAdvice.advice_private_operational
+#print axioms DecisionStoppingAdvice.shared_advised_reward_exact
+#print axioms DecisionStoppingAdvice.shared_advice_operational_lower
+#print axioms DecisionStoppingAdvice.shared_advice_operational_upper
+#print axioms DecisionStoppingAdvice.three_date_two_message_gap
+#print axioms DecisionStoppingAdvice.pure_book_gain_bound
+#print axioms DecisionStoppingAdvice.bayes_derandomize
+#print axioms DecisionStoppingAdvice.shared_asym_dual
+#print axioms DecisionStoppingAdvice.plateau_gain_properties
+#print axioms DecisionStoppingAdvice.plateau_exists
+#print axioms DecisionStoppingAdvice.capped_sum_split
+#print axioms DecisionStoppingAdvice.capped_prefix_dual
+#print axioms DecisionStoppingAdvice.capped_prior_cert
+#print axioms DecisionStoppingAdvice.plateau_dual_exact
+#print axioms DecisionStoppingAdvice.maxWeight_sum
+#print axioms DecisionStoppingAdvice.plateau_max_distribution
+#print axioms DecisionStoppingAdvice.maxWeight_equalizer
+#print axioms DecisionStoppingAdvice.plateau_inclusion_algebra
+#print axioms DecisionStoppingAdvice.bestBook_loss
+#print axioms DecisionStoppingAdvice.book_mixture_loss
+#print axioms DecisionStoppingAdvice.book_mixture_equalizer
+#print axioms DecisionStoppingAdvice.book_mixture_implements

@@ -1,0 +1,253 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.74in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prb}{\mathbb{P}}
+\title{Timing under Erased Advice\\\large Exact Decision Value with a Noisy Observation and a Finite Message Budget}
+\author{Maximilien Laval-Mullen (project lead)\\AI-assisted research and formalization by Dotshund}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A decision maker must commit to a date from an ordered finite set. The adviser observes the correct date with probability $p$ and otherwise receives an erasure; the decision maker sees only one of $M$ messages and, where allowed, a shared random seed. Early and late commitments have different losses. We give the exact minimax expected loss with shared randomness for every positive pair of penalties and every $p\in[0,1]$. Two different saddle constructions meet at an explicit information threshold: a full geometric prior and a codebook with a randomized erased default, and a capped geometric prior with a maximum-default codebook. In the symmetric private-randomness case an exact integer cell-overload law gives the complete value and quantifies the shared-seed advantage. The shared value is a lower envelope of affine gain curves, exposing the distinction between improving an exogenous observation and increasing a message budget. The model has an exact interpretation in a finite public-obedience timing problem. The principal claims and constructions are formally verified in Lean~4.
+\end{abstract}
+
+\section{The information architecture}
+Let $K=\{0,\ldots,N-1\}$, with $N\ge1$ and $1\le M\le N$. A type $k\in K$ is fixed adversarially after the coding scheme is specified. The costly decision is a commitment to a date $j\in K$, with loss
+\[
+ \ell(j,k)=a\ind_{j<k}+b\ind_{j>k},\qquad a,b>0.
+\]
+An exogenous experiment $X$ satisfies
+\[
+ \Prb(X=k\mid k)=p,\qquad \Prb(X=\bot\mid k)=1-p.
+\]
+The adviser observes $X$, not $k$ in the erased branch. It sends a single symbol in $[M]=\{1,\ldots,M\}$. The decoder does not receive the erasure flag separately. In the private model its kernels are $E(z\mid k)$ on a revealed type, $B(z)$ on an erasure, and $D(j\mid z)$ for the date. The common $B$ and the common $D$ are essential: an erased adviser cannot condition on the true type, and the receiver cannot distinguish branches except through the received message.
+
+The type-specific risk is
+\begin{equation}\label{risk}
+ R_k(p,E,B,D)=\sum_{z,j}\bigl[pE(z\mid k)+(1-p)B(z)\bigr]D(j\mid z)\ell(j,k).
+\end{equation}
+We minimize $\max_k R_k$ over all stochastic kernels. In the shared model the participants also observe a finite random seed $U$ of law $\pi$, independent of the type and the experiment's realization given the type. All three kernels may depend on $U$. The adversary chooses $k$ before learning the seed. The shared loss is
+\[
+ V_{\rm sh}(p)=\inf_{\pi,E_U,B_U,D_U}\max_{k\in K}\sum_u\pi(u)R_k(p,E_u,B_u,D_u).
+\]
+The private loss $V_{\rm priv}$ uses a singleton seed. All probabilities here are ordinary finite distributions, and all optimal constructions below attain their stated bounds. In particular this is an expected-loss, fixed-alphabet, worst-type problem, rather than average-rate coding.
+
+\paragraph{Relation to decision comparison and coding.}
+Blackwell's comparison of experiments \cite{blackwell} concerns the full family of decision problems. Here the experiment is fixed, the ordered loss is specified, and the architecture of the decision rule is constrained by an additional communication bottleneck. Le Cam's approximate sufficiency \cite{lecam} controls risk across experiments; our goal is an exact decision-specific loss, not a new general comparison theorem. Remote lossy source coding studies compressed noisy observations: Kostina and Verd\'u \cite{kv} derive nonasymptotic excess-distortion bounds, including a binary erasure example, and Li et al.\ \cite{li} study minimax remote prediction using one-shot variable-length coding. This paper isolates a fixed-alphabet worst-type expected-loss problem, requiring the same decoder in both branches. Its contribution is the explicit finite saddle and private symmetric cell law for this ordered loss, not a claim of priority over noisy source coding in general. The perfect-advice case $p=1$ has been studied in our earlier note \cite{oracle}; the missing-data branch here is a different constraint.
+
+\section{Symmetric loss and an integer obstruction}
+Assume $a=b=c>0$. The normalized loss is one minus the probability of selecting the correct date. Put
+\[
+ N=Mq+\rho,\qquad q=\lfloor N/M\rfloor,\qquad 0\le\rho<M.
+\]
+\begin{theorem}[Symmetric private and shared values]\label{sym}
+Write $V_{\rm priv}=c(1-g_{\rm priv})$ and $V_{\rm sh}=c(1-g_{\rm sh})$. Then
+\[
+ g_{\rm sh}=\frac{pM+1-p}{N},
+ \quad
+ g_{\rm priv}=\begin{cases}
+ g_{\rm sh},&\rho=0,\\[2pt]
+ \min\left\{g_{\rm sh},\dfrac{p+(1-p)/\rho}{q+1}\right\},&\rho>0.
+ \end{cases}
+\]
+\end{theorem}
+
+\begin{proof}[Private upper bound on gain]
+For fixed $B,D$, select for each revealed type a message $z$ maximizing $D(k\mid z)$. This cannot reduce correctness, and partitions the types into cells $C_z$ of sizes $s_z$ (empty cells allowed). Write $w(k)=\sum_z B(z)D(k\mid z)$. This is a probability distribution on $K$. If the worst-type correctness is at least $g\ge0$, summing within a cell yields
+\[
+ gs_z\le p\sum_{k\in C_z}D(k\mid z)+(1-p)w(C_z)
+ \le p+(1-p)w(C_z).
+\]
+Write $x_+=\max(x,0)$. Since the cells partition $K$,
+\begin{equation}\label{overload}
+ \sum_z(gs_z-p)_+\le1-p.
+\end{equation}
+Summing the untruncated inequalities proves $gN\le pM+1-p$. We also show $\rho(g(q+1)-p)\le1-p$. If $gq\ge p$, the first inequality implies it, since
+\[
+ gN-pM=\rho(g(q+1)-p)+(M-\rho)(gq-p).
+\]
+If $gq<p$ and $g(q+1)>p$, then for every integer $s\ge q+1$,
+\[
+ (gs-p)_+\ge(s-q)(g(q+1)-p).
+\]
+The sum of $(s_z-q)_+$ is at least $\rho$ by $\sum_zs_z=N$. Apply \eqref{overload}. The remaining case $g(q+1)\le p$ is automatic. These are exactly the two gain constraints of the theorem.
+\end{proof}
+
+\begin{proof}[Private construction]
+Choose balanced cells, $M-\rho$ of size $q$ and $\rho$ of size $q+1$, and use a uniform decoder within each cell. On revelation send the cell containing $k$. If $p<1$, choose erased-message weights $\beta_z$ satisfying
+\[
+ \beta_z\ge\frac{(gs_z-p)_+}{1-p},\qquad \sum_z\beta_z=1.
+\]
+For the displayed $g$, such weights exist. If $gq\ge p$, their minimal total is $(gN-pM)/(1-p)\le1$. If $gq<p$, only the larger cells can have positive overload and the total is at most one by the second constraint. Allocate any remaining mass arbitrarily. Thus correctness on cell $z$ is $(p+(1-p)\beta_z)/s_z\ge g$. If $p=1$, the erased weights do not matter, and correctness is $1/s_z$; the same formula reduces to $1/\lceil N/M\rceil$.
+\end{proof}
+
+\begin{proof}[Shared construction and converse]
+For any fixed kernels, the sum of correctness across all types is at most $pM+1-p$: the revealed contribution is at most $M$ because each decoder column is a probability distribution, and the erased contribution sums to one. This bound survives averaging over seeds and bounds the minimum by $(pM+1-p)/N$. To attain it, use a uniformly random permutation of all $N$ dates as the shared seed. The first $M$ form the codebook; on revelation send the exact index if present, otherwise an arbitrary book index. On erasure always send the first index. Each type has probability $M/N$ to be present and probability $1/N$ to be the erased default. The same decoder is used throughout. This proves equality.
+\end{proof}
+
+The second private constraint is active only when the large cells cannot be compensated by the fixed erased-message distribution. For $N=3,M=2$, for instance, $g_{\rm priv}=\min((1+p)/3,1/2)$ while $g_{\rm sh}=(1+p)/3$. Thus no common seed is needed to attain the shared value up to $p=1/2$, but above that reveal probability the private architecture cannot exploit additional revelation beyond correctness $1/2$. This is not a Shannon rate assertion; the gap is an integer feasibility constraint under worst-type rather than average-type performance.
+
+\section{Asymmetric shared law}
+Reverse dates if necessary and scale the loss by $c=\min(a,b)$, so that the normalized early penalty is $r=\max(a,b)/c\ge1$ and the late penalty is one. Set
+\[
+ S_i=\sum_{j=0}^{i-1}r^j,\quad S_0=0,\quad m=M-1,\quad L=N-M+1.
+\]
+\begin{theorem}[Exact asymmetric shared law]\label{asym}
+For $M=1$, the normalized gain is $g=1/S_N$; for $M=N$, it is $g=p+(1-p)/S_N$. If $1<M<N$,
+\[
+ \boxed{V_{\rm sh}(p)=c(1-g)},\qquad
+ g=\begin{cases}
+ \dfrac{1+p r^L S_m}{S_N}, & pS_L\le1,\\[6pt]
+ \displaystyle\min_{0\le d\le N-M}
+ \frac{p m r^d+1}{(N-d)r^d+S_d}, & pS_L\ge1.
+ \end{cases}
+\]
+The expressions coincide at $pS_L=1$. In every case a finite shared seed attains the bound simultaneously at every type.
+\end{theorem}
+
+\subsection{A general dual for marked books}
+For a fixed seed, a pure decoder selects one date for each message. Its range $C$ has at most $M$ dates. In the revealed branch it may select the best available date; in the erased branch it selects a single marked date $j\in C$. Set $l=\max C$. For a revealed type the best normalized loss is
+\[
+ 1-\ind_{k\in C}+(r-1)\ind_{l<k}.
+\]
+For an erased choice $j$ the loss is $1-\ind_{j=k}+(r-1)\ind_{j<k}$. Let $q_k$ be a prior and $T_j=\sum_{k>j}q_k$. The prior-averaged normalized gain (one minus normalized loss) of this marked book is
+\begin{equation}\label{dualbook}
+ p\left(q(C\setminus\{l\})+q_l-(r-1)T_l\right)
+ +(1-p)\left(q_j-(r-1)T_j\right).
+\end{equation}
+This bounds arbitrary randomized kernels at the same $q$. Indeed, hold $E,B$ fixed and replace each decoder row by a pure minimizer of its prior-weighted loss; then optimize each revealed message and the single erased message. Neither replacement increases the prior-averaged loss. A marked book of at most $M$ dates suffices. The argument applies conditional on every seed using the same prior, so any upper bound on \eqref{dualbook} bounds the guaranteed gain of every shared scheme.
+
+For $0\le d\le N-M$ put $t=N-d$, $Z=tr^d+S_d$, and consider the capped reverse geometric prior
+\[
+ q_k=r^{\min(d,N-1-k)}/Z.
+\]
+For every $j$, $q_j\le r^d/Z$ and $q_j-(r-1)T_j\le1/Z$. To see the second assertion, write $w_i=r^{\min(d,i)}$ in reverse order. Since $w_0=1$ and $w_{i+1}\le rw_i$, induction gives $w_i-(r-1)\sum_{v<i}w_v\le1$. Equation~\eqref{dualbook} now gives the bound
+\begin{equation}\label{weighteddual}
+ g\le H_d(p):=\frac{p m r^d+1}{(N-d)r^d+S_d}\quad(0\le d\le N-M).
+\end{equation}
+
+A second dual, for the full reverse geometric prior $q_k=r^{N-1-k}/S_N$, has equality $q_j-(r-1)T_j=1/S_N$ for every $j$. This prior is decreasing, so the mass of any at most $m$ dates is at most the mass of the earliest $m$ dates, $r^L S_m/S_N$. Hence \eqref{dualbook} gives
+\begin{equation}\label{lowdual}
+ g\le H_*(p):=\frac{1+p r^L S_m}{S_N}.
+\end{equation}
+These two duals hold for all $p\in[0,1]$, not only in their respective optimizing regimes.
+
+\subsection{Low-reveal construction: randomized default}
+Assume $1<M<N$ and $pS_L\le1$. Write $g=H_*(p)$ and $e=1-p>0$. Define early effective masses and their sum by
+\[
+ u_i=(g-p)r^i\quad(0\le i<m),\qquad
+ A=(g-p)S_m.
+\]
+Since $S_N=S_L+r^L S_m$, we have $g-p=(1-pS_L)/S_N\ge0$, and
+\[
+ 0\le A\le (1-p)S_m/S_N\le e,\qquad r^L A+gS_L=1.
+\]
+The last identity and $g>0$ imply $A<1$. For tail positions, define
+\[
+ C_i=r^i A+gS_i,\qquad \alpha_i=g+(r-1)C_i,\quad 0\le i<L.
+\]
+They are nonnegative and $C_{i+1}=C_i+\alpha_i$, so $\sum_{i=0}^{L-1}\alpha_i=1-A$.
+
+The book consists of the first $m$ dates and a last date $m+i$, drawn with probability $\alpha_i/(1-A)$. Independently, the marked erased default is early date $j$ with probability $u_j/e$, or the last book date with probability $1-A/e$. These are valid finite seed probabilities. In the revealed branch send the best date of the book, while on erasure send the marked date. The decoder always maps the symbol to its book date.
+
+For early type $k<m$, the effective correct mass is $p+u_k$, and the effective earlier-choice penalty contribution is $(r-1)\sum_{j<k}u_j$. Its gain is
+\[
+ p+u_k-(r-1)\sum_{j<k}u_j=g,
+\]
+using $r^k-(r-1)S_k=1$. For tail type $m+i$, the effective chance of matching the last book date is
+\[
+ [p+(e-A)]\frac{\alpha_i}{1-A}=\alpha_i.
+\]
+The effective earlier-error mass is $A+\sum_{j<i}\alpha_j=C_i$. Hence its normalized gain is $\alpha_i-(r-1)C_i=g$. This is a simultaneous equalizer matching \eqref{lowdual}. The independent mark and last-date draws implement actual finite encoder/decoder kernels, not an adviser allowed to recover the type on erasure.
+
+\subsection{High-reveal construction: mark the maximum}
+Assume $1<M<N$ and $pS_L\ge1$. Select the largest integer $d\in[0,N-M]$ satisfying $p m S_d\le N-d$. The set contains zero. Put
+\[
+ t=N-d,\qquad g=H_d(p),\qquad z=tg-pm.
+\]
+Direct subtraction with $Z=tr^d+S_d$ yields
+\[
+ z=\frac{t-pmS_d}{Z},\qquad z-g=\frac{t-1-pmS_{d+1}}Z.
+\]
+By choice $z\ge0$. If $d<N-M$, the next integer is infeasible, thus $p m S_{d+1}>t-1\ge m$, and $z\le g$, $pS_{d+1}\ge1$. If $d=N-M$, $t=M$ and the assumed $pS_L\ge1$ gives both inequalities. Moreover
+\[
+ pZ-(pmr^d+1)=p[(t-m)r^d+S_d]-1\ge pS_{d+1}-1\ge0.
+\]
+Therefore $0\le z\le g\le p$. Since $M<N$ and $r\ge1$, $g<1$, and the following probabilities are well defined.
+
+Take $F_i=r^i z+gS_i$ for $0\le i\le d$. Define a probability distribution for the maximum book date $t-1+i$ by
+\[
+ W_0=z,\qquad W_{i+1}=g+(r-1)F_i\quad(0\le i<d).
+\]
+All weights are nonnegative, $\sum_{j\le i}W_j=F_i$, and $F_d=1$ follows by substitution. Let
+\[
+ f=\frac{g-z}{p(1-z)}\in[0,1].
+\]
+The upper inequality follows from $g\le p$ and $z\ge0$. If the maximum is $t-1$, choose $m$ earlier dates uniformly without replacement from $\{0,\ldots,t-2\}$. Otherwise include $t-1$ with probability $f$, choosing $m-1$ earlier dates in that case and $m$ earlier dates otherwise. Always mark the sampled maximum as the erased default. A finite shared seed consisting of the maximum, a binary flag and a uniform permutation realizes the construction.
+
+For earlier plateau dates, the effective correct mass is
+\[
+ \frac{p\{zm+(1-z)(m-f)\}}{t-1}=g
+\]
+using $tg=pm+z$ and $p(1-z)f=g-z$. At date $t-1$ it is $p(z+(1-z)f)+(1-p)z=g$. No book maximum precedes any plateau type. At tail type $t-1+i$ ($i>0$), the effective correctness is $W_i$ because the type appears only as the maximum. The effective earlier-error mass is $\sum_{j<i}W_j=F_{i-1}$. Thus its gain is $W_i-(r-1)F_{i-1}=g$. All types achieve the same gain, matching \eqref{weighteddual} for the chosen $d$. Since every candidate $H_d$ was a converse, the optimizing value is their minimum. The two regimes agree at $pS_L=1$: the low expression equals $p$ and taking $d=L-1$ yields $H_d(p)=p$.
+
+\subsection{Boundary cases}
+For $M=1$, the date is independent of the observation, regardless of $p$. The full geometric prior supplies gain at most $1/S_N$; the decoder distribution with date probabilities $r^k/S_N$ equalizes all types at that gain, by the same geometric identity. For $M=N$, use the full book and send the exact revealed date; on erasure choose the same geometric date lottery using the seed. The gain is $p+(1-p)/S_N$, which matches \eqref{lowdual} with $L=1$. This includes $p=1$ and $N=1$. Scaling by $c$ and reversing dates back proves Theorem~\ref{asym}.
+
+\section{The information-value envelope}
+\begin{corollary}[Affine envelope and diminishing marginal revelation]\label{env}
+For $1<M<N$, the normalized shared gain is the lower envelope
+\[
+ g(p)=\min\bigl\{H_*(p),H_0(p),\ldots,H_{N-M}(p)\bigr\}.
+\]
+In particular $g$ is continuous, nondecreasing and concave on $[0,1]$.
+\end{corollary}
+\begin{proof}
+All the affine functions on the right are global upper bounds by \eqref{weighteddual} and \eqref{lowdual}. In either region, the primal equalizer attains one of those bounds. Thus the entire envelope is exact, and the minimum of affine functions with nonnegative slopes is continuous, nondecreasing and concave. This also shows why the relevant phase is selected by an adversarial prior, not by a predetermined symbol allocation.
+\end{proof}
+
+For illustration, take $N=5,M=2,r=2$ and normalized costs. The exact common-seed gain is
+\[
+ g(p)=\begin{cases}
+ (1+16p)/31,&0\le p\le 1/15,\\
+ (1+8p)/23,&1/15\le p\le 2/7,\\
+ (1+4p)/15,&2/7\le p\le1 .
+ \end{cases}
+\]
+The early marginal increase in gain is larger than the later increase. By contrast, in the symmetric private law the integer constraint can produce an actual flat portion. Thus a signal's informativeness and a bound on the messages through which it is consumed are distinct variables even for an identical order and loss. Adding the erasure flag to the decoder would change this architecture: it could then use unrelated decoder rows on the two branches. We do not identify that different problem with the one solved here.
+
+\paragraph{Strategic realization.}
+There is an exact finite public-obedience interpretation, adapting the prior timing game \cite{oracle}. Draw independent fair bits $X_1,X_2$ independently of type, erasure, and the common seed. The adviser sees the erased or revealed type, sends its symbol, and the sender commits to a date using only that symbol and any seed. After commitment disclose the type publicly. Before date $k$ no bit is disclosed, at $k$ disclose $X_1$, after $k$ disclose both. The receiver has seven actions: an outside option paying $.8$, two guesses of $X_1$ paying $.9$ if correct and zero otherwise, and four guesses of the pair paying one if correct and zero otherwise. In each phase the unique public best response is respectively the outside option, the correct single guess, and the correct pair. Give the sender payoff $1-a$, $1$, and $1-b$ in these phases, independent of bit values. For nonnegative payoffs take $a,b\le1$. Because bits are independent of commitment conditional on type, the receiver's obedient payoff consequence for the sender is exactly $1-\ell(j,k)$. Conditional averaging over reveal and erasure yields \eqref{risk}; the sender able to commit after public type disclosure obtains one. Thus the optimal worst-type welfare loss equals the coding loss in a concrete public terminal-response model. It is not a result about unrestricted Bayes correlated equilibria \cite{bm} or arbitrary endogenous timing games.
+
+\section{Verification and remaining questions}
+The accompanying self-contained Lean project has the pinned Lean~4.22.0 toolchain and Mathlib manifest, with standard axioms only. All principal theorem entrypoints below are in the namespace\\
+\texttt{DecisionStoppingErasedAdvice}.
+\begin{enumerate}
+\item \texttt{erased\_private\_exact}: private symmetric bounds.\\
+\texttt{erased\_shared\_upper\_bound}, \texttt{erased\_shared\_permutation\_achieve}: symmetric shared kernels and bounds.
+\item \texttt{noisy\_low\_dual}, \texttt{noisy\_low\_achieves}: low regime.\\
+\texttt{weighted\_high\_exact}, \texttt{noisy\_weighted\_dual}: high regime.
+\item \texttt{exact\_erased\_timing}: the complete shared law, both penalties arbitrary positive, all reveal probabilities and all $1\le M\le N$; \texttt{erased\_phase\_agreement} and \texttt{erased\_phase\_minimum} verify the phase boundary and minimizing characterization.
+\item \texttt{erased\_envelope}, \texttt{erased\_gain\_concave}: the exact envelope and concavity of the shared gain; monotonicity and continuity are immediate from its finite affine expression.
+\item \texttt{noisy\_advised\_reward}: operational conditional welfare identity, with the unique best responses verified in the dependency closure.
+\end{enumerate}
+In the Lean statements valid stochastic kernels are explicit, $N=n+1$, $M=m+1$, $1-g$ is normalized risk, and shared seed spaces are finite types. We verified the exact dependency closure by kernel replay, including transitive axiom checks. The source manifest and audit record exact modules and statement names. An additional rational test independently enumerates marked books and verifies both saddle inequalities for 2,160 parameter tuples, including endpoints and phase thresholds. A separate exhaustive integer-partition check verifies 140 private parameter tuples; finite tests are supporting checks, not substitutes for the proof. There is no external peer review claimed.
+
+Private asymmetric erasure coding is not solved here. The receiver's stochastic decoder must divide types into cells while using a common erased mixture, so the asymmetric problem does not reduce immediately to the symmetric cell-overload inequalities or to the shared codebook saddle. More broadly, this result supplies an explicit test case for decision-specific information comparison under a bottleneck: a fixed experiment followed by a constrained action architecture. It does not establish a general representation for strategic or dependence-constrained decisions. A useful next step is to determine when analogous decision-specific envelopes survive genuinely non-erasure observation kernels and more general decision losses.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{blackwell} D. Blackwell. Equivalent comparisons of experiments. \emph{Ann. Math. Statist.} 24 (1953), 265--272. \href{https://doi.org/10.1214/aoms/1177729032}{doi:10.1214/aoms/1177729032}.
+\bibitem{lecam} L. Le Cam. Sufficiency and approximate sufficiency. \emph{Ann. Math. Statist.} 35 (1964), 1419--1455. \href{https://doi.org/10.1214/aoms/1177700372}{doi:10.1214/aoms/1177700372}.
+\bibitem{kv} V. Kostina and S. Verd\'u. Nonasymptotic noisy lossy source coding. \emph{IEEE Trans. Inf. Theory} 62 (2016), 6111--6123. \href{https://arxiv.org/abs/1401.5125}{arXiv:1401.5125}.
+\bibitem{li} C. T. Li, X. Wu, A. Ozgur and A. El Gamal. Minimax learning for distributed inference. \emph{IEEE Trans. Inf. Theory} 66 (2020), 7929--7939. \href{https://arxiv.org/abs/1806.00071}{Earlier preprint: Minimax learning for remote prediction}.
+\bibitem{oracle} M. Laval-Mullen (project lead), with Dotshund. Timing advice and shared randomness. (2026). \href{https://github.com/max-lavalmullen/math/tree/a6c60721a82b3e6351e26ebaed147ac4280a5986/timing-advice-and-shared-randomness}{Research repository}.
+\bibitem{bm} D. Bergemann and S. Morris. Bayes correlated equilibrium and the comparison of information structures in games. \emph{Theoretical Economics} 11 (2016), 487--522. \href{https://doi.org/10.3982/TE1808}{doi:10.3982/TE1808}.
+\end{thebibliography}
+\end{document}
