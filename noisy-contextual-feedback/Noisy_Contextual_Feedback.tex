@@ -1,0 +1,238 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.70in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\ctx}{\mathcal H}
+\newcommand{\ind}{\mathbf 1}
+\title{Decision Value under Noisy Contextual Feedback\\\large An Exact Binary-Channel Comparison with Finite Alphabets}
+\author{Maximilien Laval-Mullen (project lead)\\AI-assisted research and formalization by Dotshund}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+An informed encoder knows a target item, while a decoder knows a candidate set containing it. Before the encoder sends a bounded message, the decoder can send context-dependent advice through a fixed noisy channel. We derive an exact finite worst-incidence value for arbitrary finite feedback channels and complete families of candidate sets by optimizing a deterministic table and then symmetrizing the incidence. For pair contexts, binary feedback and a noiseless binary forward message, the optimization reduces to four integer counts. We solve it by a parity-sensitive balancing theorem for every binary feedback channel. At fixed total variation between the channel rows, a symmetric channel gives the least value and a one-sided deterministic row gives the most, for every universe size. The limiting success probability and a uniform finite-size error bound are explicit; channels with the same row total variation can have different decision value. Output garbling of feedback cannot increase the value. The finite comparison is nevertheless strictly weaker than Blackwell dominance; the three-item value and the large-universe limit jointly identify nontrivial binary channels up to relabeling. This is a finite decision-specific comparison, not a general channel capacity or an equilibrium theorem.
+\end{abstract}
+
+\section{Model and scope}
+Let $X$ be a universe of size $n$ and let $\ctx_k$ be the collection of all $k$-element subsets of $X$, where $1\le k\le n$. Nature chooses an incidence $(H,x)$, $H\in\ctx_k$, $x\in H$. The decoder sees $H$ and the encoder sees $x$. The decoder sends $b$ through a fixed channel $Q(y\mid b)$; the encoder observes $y$ but not $b$ or $H$. The encoder then transmits an error-free symbol $a$ in a finite alphabet $M$. The decoder knows its intended $b$, its context and the forward symbol, but not the noisy output $y$. It selects an element of $X$, receiving unit payoff exactly when it selects $x$.
+
+A finite public seed $s$ with law $w$ is independent of the incidence. Conditional on it, the parties use stochastic rows $F_s(b\mid H)$, $E_s(a\mid y,x)$ and $D_s(z\mid H,b,a)$. The conditional success probability is
+\[
+ U_s(H,x)=\sum_{b,y,a}F_s(b\mid H)Q(y\mid b)E_s(a\mid y,x)D_s(x\mid H,b,a).
+\]
+The value $V_Q(n,k;M)$ is the supremum over these protocols of
+$\min_{H,x\in H}\sum_s w_s U_s(H,x)$. Nature does not see the seed before selecting its incidence. All alphabets are finite and nonempty (the channel rows are nonnegative and sum to one).
+
+Receiver side information and zero-error coding are classical topics \cite{Witsenhausen,Koulgi}; limited feedback in asymptotic zero-error source coding is studied in \cite{Bakshi}. The restricted feedback rounds in \cite{Braverman} concern adversarial errors on repeated forward transmissions, and noiseless access to receiver histories: neither is the noisy context advice in this model. We study one use of a specified reverse channel, no blocks or variable-length coding, and worst-incidence probability of correct selection, not channel capacity. The noiseless context-feedback model in \cite{previous} provides a special case. In Blackwell's comparison of experiments \cite{Blackwell}, full decision comparisons are invariant under the relevant garbling order. Here the permitted encoder and decoder policies have different observations; the relevant question is the exact value within that specified architecture.
+
+\section{Deterministic table reduction and channel comparison}
+For an encoder table $e:Y\times X\to M$, let
+\[
+ P_b(a\mid x)=\sum_y Q(y\mid b)\ind_{\{e(y,x)=a\}},
+ \qquad c_e(H)=\max_b\sum_{a\in M}\max_{x\in H}P_b(a\mid x).
+\]
+For fixed $e$ and $b$, the best decoder chooses at each $a$ an element maximizing $P_b(a\mid x)$ over $x\in H$. Thus $c_e(H)$ is the maximal sum of success probabilities across $x\in H$; the same table can implement the optimizing separate choices for every $H$. The channel noise is not a shared observation. In particular the decoder cannot separately optimize its decision for each hidden $y$.
+
+\begin{theorem}[Exact representation]\label{thm:representation}
+For the complete family,
+\[
+ V_Q(n,k;M)=\frac{\max_e\sum_{H\in\ctx_k}c_e(H)}{k\binom nk}.
+\]
+The value is attained by deterministic local tables and a finite uniform-permutation public seed. The same protocol guarantees this value on any subfamily of $\ctx_k$.
+\end{theorem}
+\begin{proof}
+For any stochastic row family $K$, sample entire pure tables independently with table probability $\prod_rK(f(r)\mid r)$. The marginal at each row $r$ is $K$. Sample the three local tables independently, also independently of the channel noise. Summing in the order decoder table, encoder table, feedback table shows that the expected payoff at each incidence equals $U_s(H,x)$ exactly. This converts any stochastic protocol and seed into a mixture of pure protocols without changing the conditional channel law. The uniform-incidence prior gives the upper bound, since the sum within each context is bounded by $c_e(H)$.
+
+Choose a maximizing encoder, its greedy feedback and decoder. Independently draw a uniform permutation $\sigma$ of $X$; apply the protocol to $(\sigma H,\sigma x)$ and map the final choice back by $\sigma^{-1}$. The permutation group acts transitively on the complete set of incidences. Hence the average payoff at every fixed incidence equals the same uniform-incidence mean. The actual seed protocol attains the upper bound, and restricting the possible incidences cannot invalidate the guarantee.
+\end{proof}
+
+\begin{theorem}[Garbling stability]\label{thm:garble}
+If $G(z\mid y)$ is a stochastic matrix and $Q'=QG$, then
+$V_{Q'}(n,k;M)\le V_Q(n,k;M)$. Relabeling the feedback input alphabet by a permutation preserves value.
+\end{theorem}
+\begin{proof}
+For a protocol under $Q'$, define the encoder under $Q$ to use
+$E'_s(a\mid y,x)=\sum_z G(z\mid y)E_s(a\mid z,x)$, leaving the feedback and decoder rows unchanged. The new row is stochastic. Finite summation gives exactly the same conditional payoff for every incidence and seed, proving the inequality. Input relabeling is invertible: reindex the feedback selection and the decoder's intended-message argument by the corresponding inverse permutations.
+\end{proof}
+
+For pairs $H=\{x,z\}$, binary hypothesis testing gives
+\[
+ \sum_a\max(P_b(a\mid x),P_b(a\mid z))
+ =1+\tfrac12\sum_a|P_b(a\mid x)-P_b(a\mid z)|.
+\]
+The architecture chooses the best branch $b$ for the pair. Thus for general finite alphabets the value is an average pair-distance optimization over possible encoder fingerprints: the distance is the maximum total variation between the induced forward laws over feedback inputs. It is a pseudometric on the finite table labels. This is a consequence of Theorem~\ref{thm:representation}; the proof of the binary solution below uses the actual payoff, not a surrogate graph score.
+
+\section{Exact binary-channel formula}
+Take both feedback channel alphabets and the forward alphabet to be binary, and take $k=2$, $n\ge2$. By interchanging the feedback rows if necessary, every channel can be written
+\[
+ Q=\begin{pmatrix}a&1-a\\1-b&b\end{pmatrix},
+ \quad 0\le a,b\le1,\qquad a+b\ge1.
+\]
+For any original binary channel, $a$ is the largest entry in its first column and $b$ the largest in its second column. Define $D=2\max(a,b)-1$. Each item has one of four encoder labels, indexed $00,11,10,01$, the outputs for the two possible received advice symbols. The two probabilities of a forward 1 are respectively
+\[
+ (0,0),\quad(1,1),\quad(a,1-b),\quad(1-a,b).
+\]
+The branchwise total variation between Bernoulli forward laws is the absolute difference of these probabilities; maximizing across the two feedback choices is the $\ell_\infty$ distance between the fingerprints. Its upper triangle is
+\[
+\begin{array}{c|rrrr}
+ &00&11&10&01\\\hline
+00&0&1&a&b\\
+11&&0&b&a\\
+10&&&0&D\\
+01&&&&0
+\end{array}
+\]
+The diagonal vanishes and the matrix is symmetric. For example, the last distance is $\max(|2a-1|,|2b-1|)=D$ because $a+b\ge1$.
+
+Let $u,v,w,z$ be the four label counts with sum $n$. Every such nonnegative integer quadruple is realizable by partitioning $X$. The sum of distances over unordered pairs is
+\begin{equation}\label{eq:S}
+ S(a,b;u,v,w,z)=uv+D wz+a(uw+vz)+b(uz+vw).
+\end{equation}
+In Theorem~\ref{thm:representation}, the base contribution 1 for every pair is $\binom n2$, and the sum of the distance contribution is $S$. Hence maximizing $S$ is exactly the operational objective.
+
+Define for $0\le t\le n$ integer,
+\[
+ u_t=\lceil t/2\rceil,\quad v_t=\lfloor t/2\rfloor,\qquad
+ (w_t,z_t)=
+ \begin{cases}
+ (\lceil(n-t)/2\rceil,\lfloor(n-t)/2\rfloor),&a\ge b,\\
+ (\lfloor(n-t)/2\rfloor,\lceil(n-t)/2\rceil),&a<b .
+ \end{cases}
+\]
+Put $L_t=S(a,b;u_t,v_t,w_t,z_t)$ and $L_n^*(a,b)=\max_{0\le t\le n} L_t$.
+
+\begin{theorem}[Exact binary value]\label{thm:binary}
+For every $n\ge2$ and every binary feedback channel as above,
+\begin{equation}\label{eq:value}
+ V_Q(n,2;2)=\frac12+\frac{L_n^*(a,b)}{n(n-1)}.
+\end{equation}
+In particular only $n+1$ scalar candidates need be compared; the prescribed counts attain the best score for each $t=u+v$.
+\end{theorem}
+\begin{proof}
+Exchange $a,b$ and $w,z$ if needed, so suppose $a\ge b$. Set $\delta=a-b$, $p=u-v$, $q=w-z$ and $t=u+v$. By expanding \eqref{eq:S},
+\begin{align}
+4S={}&t^2+D(n-t)^2+2(a+b)t(n-t)\nonumber\\
+&-\{\delta(p-q)^2+(1-\delta)p^2+(D-\delta)q^2\}.\label{eq:parity}
+\end{align}
+Each coefficient in braces is nonnegative: $D-\delta=a+b-1$, $0\le\delta\le1$. For a fixed $t$, $p^2$ is at least $(t\bmod2)^2$, $q^2$ is at least $((n-t)\bmod2)^2$, and $(p-q)^2$ is at least $(n\bmod2)^2$. Taking $p=t\bmod2$ and $q=(n-t)\bmod2$ attains all three lower bounds at once. Reversing $w,z$ handles the other ordering. These are legitimate nonnegative counts by construction and all counts are realizable. Divide the maximal context-sum by $2\binom n2=n(n-1)$ and use the attainment part of Theorem~\ref{thm:representation}.
+\end{proof}
+
+For a binary symmetric channel $a=b=r\ge1/2$, the score specializes to
+\[
+ uv+(2r-1)wz+r(u+v)(w+z).
+\]
+At $r=1$, all four inter-label distances equal one, so this specializes to balanced four-class separation, as in the noiseless feedback result. At $r=1/2$ the two row laws are the same, and the best value is that of one binary forward symbol without context advice.
+
+\section{A channel comparison that row total variation cannot determine}
+Let $\Delta=a+b-1$; this is precisely the total variation between the two feedback rows after orientation. Holding $\Delta$ fixed does not hold the decision value fixed.
+
+\begin{theorem}[Finite asymmetric-channel comparison]\label{thm:spread}
+For fixed $0\le\Delta\le1$ and any $a+b=1+\Delta$,
+\[
+ V_{\mathrm{sym}(\Delta)}(n,2;2)\le V_Q(n,2;2)
+ \le V_{\mathrm{one}(\Delta)}(n,2;2),\qquad n\ge2,
+\]
+where $(a,b)=((1+\Delta)/2,(1+\Delta)/2)$ for the first channel and $(1,\Delta)$ for the last. The value is nondecreasing in $\max(a,b)$ at fixed $\Delta$.
+\end{theorem}
+\begin{proof}
+By the interchange symmetry take $a\ge b$. When $(a,b)$ is changed to $(c,d)$ with $c+d=a+b$, $c\ge a$ and $c\ge d$, the score at any fixed counts changes by
+\[
+ S(c,d;u,v,w,z)-S(a,b;u,v,w,z)
+ =(c-a)\{2wz+(u-v)(w-z)\}.
+\]
+For the balanced counts at each $t$, $u\ge v$, $w\ge z$ and $w,z\ge0$. The change is nonnegative. Maximize over $t$ and apply \eqref{eq:value}. The smallest and largest possible $a$ in this ordered half of the parameter space are $(1+\Delta)/2$ and 1.
+\end{proof}
+
+\section{Sharp large-universe law with uniform finite error}
+Let $m=\min(a,b)$, and set
+\[
+ K(a,b)=\frac14+\frac{\Delta^2}{8m},
+\]
+with the second term interpreted as zero if $m=0$. In that boundary case $\Delta=0$ and the rows are identical and deterministic.
+
+\begin{theorem}[Continuum law]\label{thm:limit}
+For every such channel and $n\ge2$,
+\[
+ n^2K(a,b)-1\le L_n^*(a,b)\le n^2K(a,b).
+\]
+Consequently,
+\[
+ \lim_{n\to\infty}V_Q(n,2;2)=\frac34+\frac{\Delta^2}{8m}.
+\]
+The convention at $m=0$ is as above.
+\end{theorem}
+\begin{proof}
+Assume $a\ge b>0$, so $m=b$, and allow the four counts to be real in the algebra. Completing the square in \eqref{eq:parity} gives
+\[
+ S=n^2K-\frac b2(t-t_*)^2-
+ \frac{\delta(p-q)^2+(1-\delta)p^2+(D-\delta)q^2}{4},
+ \qquad t_* = \frac{n(1-a+b)}{2b}.
+\]
+Since $a\le1$ and $a+b\ge1$, $0\le t_*\le n$. All three coefficients in the numerator of the last term are nonnegative. The upper bound follows. Choose $t=\lfloor t_*\rfloor$ and the balanced counts of Theorem~\ref{thm:binary}. Then $|t-t_*|\le1$, $p,q\in\{0,1\}$ and $|p-q|\le1$. The two losses are at most $b/2+(1+D-\delta)/4\le1$. For $b=0$ we have $a=1$, and $S=(u+z)(v+w)\le n^2/4$; choosing $w=z=0$ and balanced $u,v$ attains at least $n^2/4-1$. Swapping roles covers $a<b$. Finally divide the two bounds by $n^2$ to see $L_n^*/n^2\to K$. Since $n(n-1)/n^2=1-1/n\to1$, \eqref{eq:value} gives the stated limit.
+\end{proof}
+
+At fixed $0<\Delta<1$, $\Delta\le m\le(1+\Delta)/2$. Thus the limiting extreme values are
+\[
+ \frac34+\frac{\Delta^2}{4(1+\Delta)}
+ \quad\text{and}\quad
+ \frac34+\frac{\Delta}{8}.
+\]
+They are strictly different for every interior $\Delta$. At $\Delta=1/2$, for example, the symmetric channel $(a,b)=(3/4,3/4)$ has limit $19/24\approx79.17\%$ and the one-sided channel $(1,1/2)$ has limit $13/16=81.25\%$. Both channels have row total variation $1/2$. For the BSC with correctness probability $r\in[1/2,1]$ the limit is $1/4+r/2+1/(8r)$.
+
+\section{Identification and a strict comparison of orders}
+The preceding inequalities concern a constrained decision, not a contradiction of Blackwell's theorem. In fact they separate the task-specific order from the garbling order, even when comparing every universe size.
+
+\begin{theorem}[Strict weakening of garbling comparison]\label{thm:strictorder}
+Fix $0<\Delta<1$. The channel $(1,\Delta)$ has at least the value of $((1+\Delta)/2,(1+\Delta)/2)$ for every $n\ge2$, with strictly higher large-universe limit. Neither channel is an output garbling of the other (with the feedback inputs identified).
+\end{theorem}
+\begin{proof}
+The first two assertions are Theorems~\ref{thm:spread} and \ref{thm:limit}. For any binary channel $Q$ and binary postprocessor $G$, normalization gives
+\[
+ (QG)_{00}-(QG)_{10}=(Q_{00}-Q_{10})(G_{00}-G_{10}).
+\]
+Row total variation is the absolute value of this difference. When it is positive and unchanged, $|G_{00}-G_{10}|=1$. Since both entries are in $[0,1]$, the first column is either $(1,0)$ or $(0,1)$, so $G$ is an output permutation. An output permutation cannot change a deterministic row into a strictly interior row, or vice versa. The two channels of this theorem have the same positive row total variation and exactly this deterministic/interior distinction. Hence neither is a garbling of the other.
+\end{proof}
+
+The value sequence also provides a simple inverse result. In the case $n=3$, the exact score reduces to $1+a+b$. For $a\ge b$, the four possible totals $t=0,1,2,3$ give the balanced scores $2D$, $D+a+b$, $1+a+b$, and $2$. The third is largest because $D\le1$ and $a+b\ge1$. The case $a<b$ follows by exchanging the parameters. Thus
+\begin{equation}\label{eq:three}
+ V_Q(3,2;2)=\frac{4+a+b}{6}=\frac{5+\Delta}{6}.
+\end{equation}
+
+\begin{theorem}[Identification of nontrivial binary experiments]\label{thm:id}
+For ordered-row channels with $a+b>1$, the two statistics $V_Q(3,2;2)$ and $\lim_{n\to\infty}V_Q(n,2;2)$ determine the unordered pair $\{a,b\}$ exactly.
+\end{theorem}
+\begin{proof}
+The first statistic determines $\Delta$ by \eqref{eq:three}. The second is $3/4+\Delta^2/(8m)$ with $m=\min(a,b)>0$. Since $\Delta>0$, it determines $m$; the other parameter is $1+\Delta-m$. Interchanging $a,b$ is achieved by simultaneous input and output relabeling. When $\Delta=0$ the channels have identical rows and all convey no information about the intended feedback symbol; this is the excluded degenerate case.
+\end{proof}
+This yields both a positive identification theorem and a negative comparison theorem. Equality of a small collection of constrained decision values identifies the nontrivial binary experiment up to relabeling. But ordering even the entire pair-context value sequence need not imply Blackwell dominance. The distinction matters when constructing any decision-specific information order: scalar informativeness, identifiability and order completeness are separate notions.
+
+\section{Verification, limitations and research direction}
+The accompanying source project pins Lean~4.22.0 and Mathlib. It includes the actual stochastic row-table reduction, the incidence transitivity and equalizing seed, the channel output-garbling simulation, the ordered-pair equivalence and exact four-count realizability, both the symmetric and arbitrary binary channel identification formulae, parity balancing, the finite fixed-total-variation comparison and the continuum law. The reproducibility manifest specifies 25 project-local source modules and 97 named final audit statements. The independent replay checks the exact closure and transitive axioms, admitting only the standard Lean axioms. The primary entrypoint is \texttt{DecisionNoisyFeedbackPaper.lean}; its 97 final statements include the exact operational upper and lower guarantees, garbling monotonicity, the finite comparison at fixed total variation, the limiting law, strict non-garbling separation, and the inverse identification theorem. The Lean project README maps the paper's theorems to specific declarations. The included exact rational Python tests separately check 261,206 symmetric count splits and 700,986 general binary count splits, including optimizing over each fixed total, and the continuum error. These tests are not proofs and do not substitute for formal verification.
+
+The model assumes cooperative participants, a single feedback and forward message, and an independent common seed. It does not solve equilibrium selection, asymptotic channel coding, arbitrary payoff matrices or arbitrary incomplete context families. The pair-distance formula suggests a broader program: characterize which distances can arise from a causal communication architecture, and how they interact with timing and strategic constraints. The present exact binary law gives a benchmark and an operational comparison that cannot be compressed to an alphabet count or a single row-distance statistic. It is not a claim of priority for hypothesis testing, garbling, or graph-based coding, nor an externally reviewed result.
+
+\begingroup\small
+\begin{thebibliography}{10}\setlength{\itemsep}{0pt}
+\bibitem{previous}
+M. Laval-Mullen (project lead), with Dotshund. \emph{The Value of Contextual Feedback}. 2026.
+\href{https://github.com/max-lavalmullen/math/tree/7ca030b63ced342b38ef79137aedc08a91f46583/value-of-contextual-feedback}{Research repository}.
+\bibitem{Blackwell}
+D. Blackwell. Equivalent comparisons of experiments. \emph{Ann. Math. Statist.} 24 (1953), 265--272.
+\href{https://doi.org/10.1214/aoms/1177729032}{doi:10.1214/aoms/1177729032}.
+\bibitem{Witsenhausen}
+H. S. Witsenhausen. The zero-error side information problem and chromatic numbers. \emph{IEEE Trans. Inf. Theory} 22 (1976), 592--593.
+\href{https://doi.org/10.1109/TIT.1976.1055607}{doi:10.1109/TIT.1976.1055607}.
+\bibitem{Koulgi}
+P. Koulgi, E. Tuncel, S. L. Regunathan, K. Rose. On zero-error source coding with decoder side information. \emph{IEEE Trans. Inf. Theory} 49 (2003), 99--111.
+\href{https://ieeexplore.ieee.org/document/1159765}{IEEE}.
+\bibitem{Bakshi}
+M. Bakshi and M. Effros. On zero-error source coding with feedback. 2010.
+\href{https://arxiv.org/abs/1001.2547}{arXiv:1001.2547}.
+\bibitem{Braverman}
+M. Braverman, K. Efremenko, G. Kol, R. R. Saxena, Z. Zhang. Round-vs-resilience tradeoffs for binary feedback channels. ITCS 2025, article 22.
+\href{https://doi.org/10.4230/LIPIcs.ITCS.2025.22}{doi:10.4230/LIPIcs.ITCS.2025.22}.
+\end{thebibliography}\endgroup
+\end{document}

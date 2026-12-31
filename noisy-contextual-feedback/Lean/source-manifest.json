@@ -1,0 +1,290 @@
+{
+  "final_module": "MathProofs.DecisionNoisyFeedbackPaper",
+  "final_theorems": [
+    "DecisionNoisyFeedback.orientedTV",
+    "DecisionNoisyFeedback.strict_limit_gap",
+    "DecisionNoisyFeedback.arbitrary_binary_limit",
+    "DecisionNoisyFeedback.bsc_continuum_formula",
+    "DecisionNoisyFeedback.binary_orientation",
+    "DecisionNoisyFeedback.arbitrary_binary_value",
+    "DecisionNoisyFeedback.arbitrary_binary_upper",
+    "DecisionNoisyFeedback.arbitrary_binary_attained",
+    "DecisionNoisyFeedback.generalDist_02",
+    "DecisionNoisyFeedback.generalDist_03",
+    "DecisionNoisyFeedback.generalDist_12",
+    "DecisionNoisyFeedback.generalDist_13",
+    "DecisionNoisyFeedback.generalDist_23",
+    "DecisionNoisyFeedback.channel_mass_fingerprint",
+    "DecisionNoisyFeedback.general_pair_best",
+    "DecisionNoisyFeedback.bsc_square_identity",
+    "DecisionNoisyFeedback.bsc_score_upper",
+    "DecisionNoisyFeedback.bsc_relaxed_optimizer",
+    "DecisionNoisyFeedback.balanced_product",
+    "DecisionNoisyFeedback.bsc_balanced_bound",
+    "DecisionNoisyFeedback.bsc_balanced_attained",
+    "DecisionNoisyFeedback.bsc_mass_fingerprint",
+    "DecisionNoisyFeedback.binary_branch",
+    "DecisionNoisyFeedback.binary_pair_best",
+    "DecisionNoisyFeedback.pair_peak",
+    "DecisionNoisyFeedback.pair_branch_tv",
+    "DecisionNoisyFeedback.mass_sum",
+    "DecisionNoisyFeedback.payoff_rearrange",
+    "DecisionNoisyFeedback.context_total_upper",
+    "DecisionNoisyFeedback.context_total_attained",
+    "DecisionNoisyFeedback.pair_peak_formula",
+    "DecisionNoisyFeedback.group_pair_sum",
+    "DecisionNoisyFeedback.ordered_dist_score",
+    "DecisionNoisyFeedback.context_count_sum",
+    "DecisionNoisyFeedback.bscDist_sym",
+    "DecisionNoisyFeedback.bscDist_01",
+    "DecisionNoisyFeedback.bscDist_02",
+    "DecisionNoisyFeedback.bscDist_03",
+    "DecisionNoisyFeedback.bscDist_12",
+    "DecisionNoisyFeedback.bscDist_13",
+    "DecisionNoisyFeedback.bscDist_23",
+    "DecisionNoisyFeedback.bsc_bestValue",
+    "DecisionNoisyFeedback.actual_bsc_upper",
+    "DecisionNoisyFeedback.actual_bsc_attained",
+    "DecisionNoisyFeedback.greedy_exact_counts",
+    "DecisionNoisyFeedback.greedy_bsc_upper",
+    "DecisionNoisyFeedback.greedy_bsc_attained",
+    "DecisionNoisyFeedback.ordered_score_spread",
+    "DecisionNoisyFeedback.generalValue_sym",
+    "DecisionNoisyFeedback.fixedTV_finite",
+    "DecisionNoisyFeedback.garble_payoff_exact",
+    "DecisionNoisyFeedback.garble_value_monotone",
+    "DecisionNoisyFeedback.continuous_square",
+    "DecisionNoisyFeedback.continuous_upper",
+    "DecisionNoisyFeedback.ordered_rounding_witness",
+    "DecisionNoisyFeedback.continuous_rounding_witness",
+    "DecisionNoisyFeedback.maxGeneralScore_approx",
+    "DecisionNoisyFeedback.parity_square_lower",
+    "DecisionNoisyFeedback.parity_four_square_lower",
+    "DecisionNoisyFeedback.ordered_balance_bound",
+    "DecisionNoisyFeedback.general_balanced_bound",
+    "DecisionNoisyFeedback.general_balanced_attained",
+    "DecisionNoisyFeedback.general_group_pair_sum",
+    "DecisionNoisyFeedback.general_ordered_dist_score",
+    "DecisionNoisyFeedback.general_context_count_sum",
+    "DecisionNoisyFeedback.general_bestValue",
+    "DecisionNoisyFeedback.actual_general_upper",
+    "DecisionNoisyFeedback.actual_general_attained",
+    "DecisionNoisyFeedback.general_greedy_counts",
+    "DecisionNoisyFeedback.general_greedy_upper",
+    "DecisionNoisyFeedback.general_greedy_attained",
+    "DecisionNoisyFeedback.two_choose_cast",
+    "DecisionNoisyFeedback.general_limit",
+    "DecisionNoisyFeedback.fixedTV_limits",
+    "DecisionNoisyFeedback.fixedTV_attainment",
+    "DecisionNoisyFeedback.pureStochastic_pay",
+    "DecisionNoisyFeedback.stochastic_attained",
+    "DecisionNoisyFeedback.shared_upper",
+    "DecisionNoisyFeedback.pure_mixture_exact",
+    "DecisionNoisyFeedback.stochastic_uniform_mixture",
+    "DecisionNoisyFeedback.stochastic_upper",
+    "DecisionNoisyFeedback.encode_label_inverse",
+    "DecisionNoisyFeedback.realize_label_count",
+    "DecisionNoisyFeedback.counts_realized",
+    "DecisionNoisyFeedback.relabel_payoff",
+    "DecisionNoisyFeedback.relabel_value",
+    "DecisionNoisyFeedback.actual_uniform_seed",
+    "DecisionNoisyFeedback.greedy_uniform_upper",
+    "DecisionNoisyFeedback.pure_noisy_upper",
+    "DecisionNoisyFeedback.pure_noisy_attained",
+    "DecisionNoisyFeedback.three_score",
+    "DecisionNoisyFeedback.three_value",
+    "DecisionNoisyFeedback.value_identification",
+    "DecisionNoisyFeedback.binary_feedback_row_difference",
+    "DecisionNoisyFeedback.equal_binary_difference_garbling",
+    "DecisionNoisyFeedback.sameTV_non_garbling",
+    "DecisionNoisyFeedback.sameTV_non_garbling_reverse"
+  ],
+  "mathlib_revision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+  "modules": {
+    "MathProofs.DecisionFeedbackCore": {
+      "imports": [],
+      "path": "MathProofs/DecisionFeedbackCore.lean",
+      "sha256": "4f9de7332b94ea2453207db5c0bcc9abbdb4a30992553e15fff09ee83a9c3bee"
+    },
+    "MathProofs.DecisionFeedbackRandomRows": {
+      "imports": [],
+      "path": "MathProofs/DecisionFeedbackRandomRows.lean",
+      "sha256": "53baf5a5ea8d84e1c572f47450538839ae6f87192fe064bbe14775251ea0fbbe"
+    },
+    "MathProofs.DecisionFeedbackSymmetry": {
+      "imports": [
+        "MathProofs.DecisionFeedbackCore"
+      ],
+      "path": "MathProofs/DecisionFeedbackSymmetry.lean",
+      "sha256": "6667090cb74ac68b3de9ddb38485aee4ef21e8bef536b15ed13980ddbd9aa5da"
+    },
+    "MathProofs.DecisionNoisyFeedbackAllBinary": {
+      "imports": [
+        "MathProofs.DecisionNoisyFeedbackGeneralExact",
+        "MathProofs.DecisionNoisyFeedbackRelabel"
+      ],
+      "path": "MathProofs/DecisionNoisyFeedbackAllBinary.lean",
+      "sha256": "05081e4eb1b2015c49a382c5d9440ca5bcd35d94602a3b90a0f9fd416b1cae46"
+    },
+    "MathProofs.DecisionNoisyFeedbackAsymmetric": {
+      "imports": [
+        "MathProofs.DecisionNoisyFeedbackBinary"
+      ],
+      "path": "MathProofs/DecisionNoisyFeedbackAsymmetric.lean",
+      "sha256": "627b23e79c68e4ca3e7bc6e0a5ce67076141e553e3f8159d552c3da34fa4d962"
+    },
+    "MathProofs.DecisionNoisyFeedbackBSC": {
+      "imports": [],
+      "path": "MathProofs/DecisionNoisyFeedbackBSC.lean",
+      "sha256": "6619865fe5cb1710f0f9160045ca23560407ba237c9652cec636d9afe818020a"
+    },
+    "MathProofs.DecisionNoisyFeedbackBinary": {
+      "imports": [
+        "MathProofs.DecisionNoisyFeedbackCore",
+        "MathProofs.DecisionNoisyFeedbackDistance"
+      ],
+      "path": "MathProofs/DecisionNoisyFeedbackBinary.lean",
+      "sha256": "b6a33acba5fd23f32fad0eb5f223db1650e120e2b6e2c5110c3de774d84abd36"
+    },
+    "MathProofs.DecisionNoisyFeedbackCore": {
+      "imports": [
+        "MathProofs.DecisionFeedbackCore"
+      ],
+      "path": "MathProofs/DecisionNoisyFeedbackCore.lean",
+      "sha256": "0d6404db9d666bb9eb578f1d46ff1a15b72b266c569568077ff553c66c4ccd0e"
+    },
+    "MathProofs.DecisionNoisyFeedbackCounts": {
+      "imports": [
+        "MathProofs.DecisionNoisyFeedbackBinary",
+        "MathProofs.DecisionNoisyFeedbackBSC",
+        "MathProofs.DecisionNoisyFeedbackSymmetry"
+      ],
+      "path": "MathProofs/DecisionNoisyFeedbackCounts.lean",
+      "sha256": "5a5404f6103c80f204c9c358aa1b486c59d2e86ad3d5551841ef9b92998cc1e4"
+    },
+    "MathProofs.DecisionNoisyFeedbackDistance": {
+      "imports": [],
+      "path": "MathProofs/DecisionNoisyFeedbackDistance.lean",
+      "sha256": "af0407192da90356c63bfa49f1b9107bb7eab8753225823a38f33c0ae1f00cd4"
+    },
+    "MathProofs.DecisionNoisyFeedbackExact": {
+      "imports": [
+        "MathProofs.DecisionNoisyFeedbackRealize",
+        "MathProofs.DecisionNoisyFeedbackOperational"
+      ],
+      "path": "MathProofs/DecisionNoisyFeedbackExact.lean",
+      "sha256": "fca8388e152783ab1b8e4cd49065adc396236c79923c384683e2e30aa95b6f8c"
+    },
+    "MathProofs.DecisionNoisyFeedbackFiniteCompare": {
+      "imports": [
+        "MathProofs.DecisionNoisyFeedbackGeneralExact"
+      ],
+      "path": "MathProofs/DecisionNoisyFeedbackFiniteCompare.lean",
+      "sha256": "51be60c3c4d7cc19c36200dbf4015d8fb7913c663c4cc72e560a48f7c5cda327"
+    },
+    "MathProofs.DecisionNoisyFeedbackGarbling": {
+      "imports": [
+        "MathProofs.DecisionNoisyFeedbackOperational"
+      ],
+      "path": "MathProofs/DecisionNoisyFeedbackGarbling.lean",
+      "sha256": "f3d5c6db57546e386e09e8516c2b96b977ef5af8ed1d784ae115e56b814e0b30"
+    },
+    "MathProofs.DecisionNoisyFeedbackGeneralAsymptotic": {
+      "imports": [
+        "MathProofs.DecisionNoisyFeedbackGeneralExact"
+      ],
+      "path": "MathProofs/DecisionNoisyFeedbackGeneralAsymptotic.lean",
+      "sha256": "cded4186cda73d0817b6827ba57486e970dfdcaf5d41d66e70575eab941f5ced"
+    },
+    "MathProofs.DecisionNoisyFeedbackGeneralBalance": {
+      "imports": [
+        "MathProofs.DecisionNoisyFeedbackGeneralCounts"
+      ],
+      "path": "MathProofs/DecisionNoisyFeedbackGeneralBalance.lean",
+      "sha256": "0fe89a935debdbeeb7d9ddf0a69b731d2d419345d59c2f9bb262baa003b7f925"
+    },
+    "MathProofs.DecisionNoisyFeedbackGeneralCounts": {
+      "imports": [
+        "MathProofs.DecisionNoisyFeedbackAsymmetric",
+        "MathProofs.DecisionNoisyFeedbackCounts"
+      ],
+      "path": "MathProofs/DecisionNoisyFeedbackGeneralCounts.lean",
+      "sha256": "d1e0eb286b1b9c1bc0c7eadeb43250ad040694fd5cf5fcb09e0cbd77620fa9cb"
+    },
+    "MathProofs.DecisionNoisyFeedbackGeneralExact": {
+      "imports": [
+        "MathProofs.DecisionNoisyFeedbackRealize",
+        "MathProofs.DecisionNoisyFeedbackGeneralBalance",
+        "MathProofs.DecisionNoisyFeedbackOperational"
+      ],
+      "path": "MathProofs/DecisionNoisyFeedbackGeneralExact.lean",
+      "sha256": "ae06d362e7fa66a44f2213d9b0d42f4fd8885c35146e363793538262ac92eadb"
+    },
+    "MathProofs.DecisionNoisyFeedbackIdentification": {
+      "imports": [
+        "MathProofs.DecisionNoisyFeedbackFiniteCompare",
+        "MathProofs.DecisionNoisyFeedbackLimit"
+      ],
+      "path": "MathProofs/DecisionNoisyFeedbackIdentification.lean",
+      "sha256": "702bb16e23563904b415e4724b81fef942bad2dbc254a1fbba0e98cd9c0de6ca"
+    },
+    "MathProofs.DecisionNoisyFeedbackLimit": {
+      "imports": [
+        "MathProofs.DecisionNoisyFeedbackGeneralAsymptotic"
+      ],
+      "path": "MathProofs/DecisionNoisyFeedbackLimit.lean",
+      "sha256": "307211b7d4c87e0e2254cf372cb5e9cd4a241a18491d0e9e3df7cb743ec22838"
+    },
+    "MathProofs.DecisionNoisyFeedbackOperational": {
+      "imports": [
+        "MathProofs.DecisionNoisyFeedbackSymmetry",
+        "MathProofs.DecisionFeedbackRandomRows"
+      ],
+      "path": "MathProofs/DecisionNoisyFeedbackOperational.lean",
+      "sha256": "73ceeb95f88eb44bc9a4a768d1a72923534a5d23ff7bb1a8cc55cf7a5e19a9d3"
+    },
+    "MathProofs.DecisionNoisyFeedbackPaper": {
+      "imports": [
+        "MathProofs.DecisionNoisyFeedbackAllBinary",
+        "MathProofs.DecisionNoisyFeedbackExact",
+        "MathProofs.DecisionNoisyFeedbackLimit",
+        "MathProofs.DecisionNoisyFeedbackFiniteCompare",
+        "MathProofs.DecisionNoisyFeedbackGarbling",
+        "MathProofs.DecisionNoisyFeedbackIdentification",
+        "MathProofs.DecisionNoisyFeedbackStrictOrder"
+      ],
+      "path": "MathProofs/DecisionNoisyFeedbackPaper.lean",
+      "sha256": "54c489f651bad08b4675b17639c6a0a1ee9e46db29441c200936e1e46596ce3f"
+    },
+    "MathProofs.DecisionNoisyFeedbackRealize": {
+      "imports": [
+        "MathProofs.DecisionNoisyFeedbackCounts"
+      ],
+      "path": "MathProofs/DecisionNoisyFeedbackRealize.lean",
+      "sha256": "2811bb9a0fa0a19bcf28746030d56dc6fd580a85b144411160e6616304b0022c"
+    },
+    "MathProofs.DecisionNoisyFeedbackRelabel": {
+      "imports": [
+        "MathProofs.DecisionNoisyFeedbackSymmetry"
+      ],
+      "path": "MathProofs/DecisionNoisyFeedbackRelabel.lean",
+      "sha256": "131e7db6ff62d68c119f0ae25db79b7e1f3e6d2f15da72752ed91d88b9457ed4"
+    },
+    "MathProofs.DecisionNoisyFeedbackStrictOrder": {
+      "imports": [
+        "MathProofs.DecisionNoisyFeedbackAllBinary",
+        "MathProofs.DecisionNoisyFeedbackGarbling"
+      ],
+      "path": "MathProofs/DecisionNoisyFeedbackStrictOrder.lean",
+      "sha256": "3c8ee9e6b4e35305dd75bb2e599ff580af5b463bbda2a1ebf0fdb9e675184520"
+    },
+    "MathProofs.DecisionNoisyFeedbackSymmetry": {
+      "imports": [
+        "MathProofs.DecisionNoisyFeedbackCore",
+        "MathProofs.DecisionFeedbackSymmetry"
+      ],
+      "path": "MathProofs/DecisionNoisyFeedbackSymmetry.lean",
+      "sha256": "b308742e44d82e342baa4fdca700ec6f3a0c978a3845e394354dfa27ac0f70d7"
+    }
+  }
+}

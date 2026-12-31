@@ -106,6 +106,7 @@ Welcome to my collection of mathematical proofs and research notes. Each problem
 
 ### Economics, learning and decision theory
 
+- **[Decision value under noisy contextual feedback (exact binary-channel comparison)](./noisy-contextual-feedback/)** — [PDF](./noisy-contextual-feedback/Noisy_Contextual_Feedback.pdf) · [LaTeX](./noisy-contextual-feedback/Noisy_Contextual_Feedback.tex) · [Lean](./noisy-contextual-feedback/Lean/)
 - **[The value of contextual feedback (sharp finite decision laws)](./value-of-contextual-feedback/)** — [PDF](./value-of-contextual-feedback/Value_of_Contextual_Feedback.pdf) · [LaTeX](./value-of-contextual-feedback/Value_of_Contextual_Feedback.tex) · [Lean](./value-of-contextual-feedback/Lean/)
 - **[Decision value under communication budgets (exact finite architecture envelope)](./decision-value-under-communication-budgets/)** — [PDF](./decision-value-under-communication-budgets/Decision_Value_under_Communication_Budgets.pdf) · [LaTeX](./decision-value-under-communication-budgets/Decision_Value_under_Communication_Budgets.tex) · [Lean](./decision-value-under-communication-budgets/Lean/)
 - **[Timing under erased advice (sharp noisy-information value)](./timing-under-erased-advice/)** — [PDF](./timing-under-erased-advice/Timing_under_Erased_Advice.pdf) · [LaTeX](./timing-under-erased-advice/Timing_under_Erased_Advice.tex) · [Lean](./timing-under-erased-advice/Lean/)
