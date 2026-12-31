@@ -1,0 +1,237 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.65in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newcommand{\ind}{\mathbf 1}
+\title{Decision Value under Communication Budgets\\\large Exact Finite Envelopes, Covering Geometry, and the Price of Hard Constraints}
+\author{Maximilien Laval-Mullen (project lead)\\AI-assisted research and formalization by Dotshund}
+\date{December 31, 2026}
+\linespread{.96}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the worst-type expected utility of a decision maker who sees a fixed finite experiment only through a limited message alphabet and a common random seed independent of the unknown type. An exact priorwise codebook envelope characterizes feasible guarantees for arbitrary finite payoffs. Expected alphabet size has a different price dual, also valid for stochastic encoders and decoders with seed-dependent alphabets. In translation-invariant experiments, symmetrization reduces the problem to a weighted covering objective, and saturation of Hamming accuracy is exactly a translative covering problem for the maximum-likelihood level set. These representations yield several sharp distinctions: arbitrarily small positive perturbations of an uninformative channel can exhibit nonconcavity in message capacity and a strict hard-versus-expected budget gap; channels with the same noise histogram and the same full-observation value can have different capacity curves; independent channels may require fewer symbols under joint than separate compression. The finite envelopes, resource-price dual, exact examples, and constructions are formally verified in Lean~4.
+\end{abstract}
+
+\section{Model and motivation}
+Let $K,X,A$ be nonempty finite sets of types, observations, and actions. Nature chooses a type $k\in K$ before the common random seed and the observation are drawn. An experiment $Q(x\mid k)$ is fixed; utility is $u(k,a)$. We write $W(k,x,a)=Q(x\mid k)u(k,a)$. The proofs allow an arbitrary real table $W$, so a utility that depends on the observation is permitted as well. A message alphabet $Z$ has $M\ge1$ symbols. The decision rule is constrained to factor as an encoder $E(z\mid x)$ and decoder $D(a\mid z)$, both stochastic. Its expected utility at type $k$ is
+\[
+ U_k(E,D)=\sum_{x,z,a} E(z\mid x)D(a\mid z) W(k,x,a).
+\]
+In the shared model, both participants observe a finite seed $s$ with distribution $\pi$, independent of the type and the experiment conditional on type. Kernels may depend on $s$, but the adversary does not see $s$ before choosing $k$. The hard alphabet value is
+\begin{equation}\label{hard}
+ V_M(W)=\sup_{\pi,E_s,D_s}\min_k\sum_s\pi(s)U_k(E_s,D_s).
+\end{equation}
+The alphabet is fixed at $M$ for every seed. Repeating decoder actions or using only some symbols permits a smaller effective alphabet. The seed is common randomness, not an additional state-dependent message.
+
+In a variable architecture, allow the seed to select a public alphabet size $m_s\in\{1,\ldots,L\}$. The budget is $\sum_s\pi(s)m_s\le B$. This is an expected \emph{cardinality} cost; it is not the expected bit length of a variable-length binary prefix code. We denote the value by $V^{\mathrm{av}}_L(W;B)$.
+
+Blackwell's ordering \cite{Blackwell} and Le Cam's approximate sufficiency \cite{LeCam} address decision risks across experiments. Here the experiment is kept fixed and the feasible decision architecture itself changes. Remote prediction and noisy source coding already study compressed observations \cite{Li,Kostina}. Our finite results isolate exact consequences of a hard alphabet constraint versus a public lottery over alphabets, not a new general coding theorem. The minimax and finite group averaging ingredients are classical \cite{vN,Stein}. The contribution is a unified explicit finite envelope, the resource comparison, and concrete weighted geometric examples that resist reduction to usual unconstrained decision value.
+
+\section{The priorwise codebook envelope}
+For a prior $q\in\Delta(K)$ define a score for observation $x$ and action $a$:
+\[
+ b_q(x,a)=\sum_k q_kW(k,x,a).
+\]
+For a pure decoder book $d:Z\to A$, the best encoder is a pointwise maximizer of $b_q(x,d(z))$. Let
+\begin{equation}\label{envelope}
+ F_M(q)=\max_{d:Z\to A}\sum_x\max_{z\in Z} b_q(x,d(z)).
+\end{equation}
+Equivalently, maximize over nonempty subsets of $A$ of cardinality at most $M$. This is a finite optimization of the utility of a constrained decision class.
+\begin{theorem}[Exact hard-alphabet envelope]\label{thm:hard}
+For any real $v$, a shared architecture guarantees $U_k\ge v$ in expectation at every type if and only if $F_M(q)\ge v$ for every prior $q\in\Delta(K)$. In particular
+\[
+ V_M(W)=\min_q F_M(q).
+\]
+A shared lottery over pure encoder-decoder pairs suffices for all attainable guarantees.
+\end{theorem}
+\begin{proof}
+First fix a prior and any stochastic encoder and decoder. Its Bayes score is
+\[
+ \sum_{z,a}D(a\mid z)\sum_x E(z\mid x)b_q(x,a).
+\]
+For each $z$, choose the action maximizing the inner sum. This replaces the decoder row by a single action without lowering the score. With decoder $d$ fixed, the encoder can now select a maximizing message independently for each $x$. It follows that the largest Bayes score over either stochastic or pure designs is exactly $F_M(q)$, attained by a pure design.
+
+The same upper bound holds under every seed because the prior is independent of the seed. Hence a feasible worst-type guarantee implies the stated priorwise condition. Conversely, consider the finite matrix of type payoffs of all pure encoder-decoder pairs. Its mixed-strategy feasible payoff vectors form a compact convex polytope. Finite minimax says that a mixed design with every component at least $v$ exists exactly when every prior has a pure design with weighted payoff at least $v$. The priorwise condition gives precisely those inequalities. The finite pure-design distribution is a common seed, with the actual encoder and decoder selected by it. The finite-dimensional simplex is compact and the maxima and minima of continuous finite expressions exist.
+\end{proof}
+
+No information about the true type other than the experiment has been granted to the encoder. The score maximization uses the prior only in the dual characterization; the single actual scheme is independent of the adversarial prior.
+
+\begin{theorem}[Universal alphabet thinning]\label{thm:thin}
+If $W(k,x,a)\ge0$ and $1\le M\le L$, then
+\[
+ V_M(W)\ge \frac{M}{L}V_L(W).
+\]
+The same inequality transfers any guaranteed lower bound under $L$ symbols to a guaranteed lower bound under $M$ symbols, scaled by $M/L$.
+\end{theorem}
+\begin{proof}
+At a fixed prior, take an optimal $L$-indexed book. Draw a uniform subset of $M$ indices, retaining those decoder actions. For each observation choose one maximizing index of the original book. With probability $M/L$ it remains in the subset; on the complement the best retained score is nonnegative. The expected score of the thinned book is therefore at least $M/L$ times the old score. At least one thinned book reaches this average. Apply Theorem~\ref{thm:hard} to every prior, using the same threshold argument. The finite random subset is obtained by taking the first $M$ elements of a uniform permutation. The factor cannot be improved in general: with $L$ equipossible types observed noiselessly and Hamming utility, the exact success values are $M/L$ and $1$ respectively (a book of $M$ types has uniform-prior accuracy at most $M/L$, and its uniformly permuted version equalizes all types).
+\end{proof}
+The ratio bound says that capacity gain per symbol does not increase in the sense $V_M/M\ge V_L/L$. It does not prove that successive marginal gains decrease. We will exhibit a strict contrary example even when the noisy channel is positive and translation invariant.
+
+\section{Expected alphabet size and its price dual}
+A general finite menu of designs $p\in P$, with type payoffs $g(k,p)$ and real costs $c(p)$, has an expected-budget guarantee $R$ if some distribution $w$ on designs satisfies
+\[
+ \sum_p w_p c(p)\le B,\qquad
+ \sum_p w_p g(k,p)\ge R\quad\text{for all }k.
+\]
+\begin{theorem}[Exact resource-price test]\label{thm:budget}
+Such a guarantee exists if and only if some design has cost at most $B$ and, for every prior $q$ and every scalar $\lambda\ge0$, there is a design $p$ satisfying
+\[
+ \sum_k q_k g(k,p)-\lambda c(p)\ge R-\lambda B.
+\]
+\end{theorem}
+\begin{proof}
+Treat budget slack $B-c(p)$ as the payoff of one additional type, while the ordinary types receive $g(k,p)-R$. Finite minimax says that a distribution simultaneously giving nonnegative payoff to each ordinary and additional type exists if and only if every prior on this augmented type space has a pure design with nonnegative score. Let its budget-type mass be $t\in[0,1]$. If $t=1$, the condition is exactly the existence of an affordable design. Otherwise normalize its ordinary-type restriction to sum one, obtaining a prior $q$, and divide the score by $1-t>0$. The dual scalar is $\lambda=t/(1-t)$. This gives the displayed condition; the reverse transformation uses $t=\lambda/(1+\lambda)$. The augmented formulation includes boundary budgets without a strict-feasibility assumption.
+\end{proof}
+
+\begin{corollary}[Exact variable-alphabet guarantee]\label{thm:av}
+Suppose each seed reveals the chosen size $m\in[1,L]$ and the participants may use arbitrary stochastic kernels of that dimension. An expected-cardinality guarantee $R$ is feasible if and only if $B\ge1$ and
+\begin{equation}\label{av}
+ \forall q\in\Delta(K),\ \forall \lambda\ge0:\quad
+ R\le\lambda B+\max_{1\le m\le L}\bigl(F_m(q)-\lambda m\bigr).
+\end{equation}
+\end{corollary}
+\begin{proof}
+Take the finite menu of all pure encoder-decoder pairs at all sizes $1$ through $L$, with cost equal to that size. A mixture of these designs is an actual common-seed architecture and Theorem~\ref{thm:budget} applies. For fixed $(q,\lambda)$, maximizing weighted payoff minus the size cost first optimizes the pure book and encoder at that size, giving $F_m(q)-\lambda m$.
+
+For the converse even with arbitrary stochastic kernels and seed-dependent sizes, condition on each seed. The priorwise Bayes reduction bounds the conditional score by $F_m(q)$ for the same size, so its prior-averaged net score after subtraction of $\lambda m$ is at most the maximum on the right. If every type receives at least $R$, its prior-weighted expected score is at least $R$; the expected cost is at most $B$. Hence \eqref{av}. This proves equivalence with an operational finite-seed lottery rather than merely a formal resource constraint.
+\end{proof}
+The basis for a scalar resource price is convexification over the actual feasible menu. Applying a scalar price to a hard alphabet as though this convexification were already available can change the value. In particular it is not sufficient to compare separate hard-budget minimax values without checking that their optimal policies can be coupled or mixed in the required architecture.
+
+\section{Translation invariance and weighted covering}
+Let $G$ be a finite additive abelian group, and let types, observations, and actions range over $G$. Suppose that
+\[
+ W(k,x,a+s)=W(k-s,x-s,a)\qquad(k,x,a,s\in G).
+\]
+\begin{theorem}[Uniform prior is exact under invariant capacity]\label{thm:inv}
+For every hard alphabet size, the shared worst-type value equals the best uniform-prior value in \eqref{envelope}. Moreover an optimal pure design for that prior, translated by a common uniform $s\in G$, has equal payoff for all types.
+\end{theorem}
+\begin{proof}
+The uniform prior bounds the value from above. Given a pure encoder $e$ and decoder $d$ attaining that prior's book score, on seed $s$ encode $e(x-s)$ and decode $d(z)+s$. The type-$k$ payoff is the pure payoff at $k-s$ by the invariance assumption and the bijection $x\mapsto x-s$. Uniform $s$ averages over all types, making the payoff the original uniform-prior value for every $k$. The alphabet size is unchanged by the construction. This is finite invariant-decision symmetrization, with an actual constrained pair of kernels rather than merely a composite unrestricted decision rule.
+\end{proof}
+
+Consider the additive-noise experiment $x=k+Y$, with a probability mass function $\nu$ for $Y$, and Hamming utility $\ind_{a=k}$. With $N=|G|$, Theorem~\ref{thm:inv} becomes
+\begin{equation}\label{weighted}
+ V_M(\nu)=\frac1N\max_{\substack{C\subseteq G\\1\le |C|\le M}}
+                 \sum_{x\in G}\max_{a\in C}\nu(x-a).
+\end{equation}
+Indeed the uniform-prior score of action $a$ at observation $x$ is $\nu(x-a)/N$. This weighted maximum-coverage objective makes the geometry explicit.
+
+Let $r=\max_y\nu(y)$ and $S=\{y:\nu(y)=r\}$. The full-observation optimum is $r$: using output $x-s_0$ for any $s_0\in S$ attains it per type, while the uniform prior bounds it. For a given book $C$, every summand in \eqref{weighted} is at most $r$ and equality in the sum is equivalent to every summand equalling $r$. Thus:
+\begin{corollary}[Saturation is a covering problem]\label{thm:cover}
+The smallest hard alphabet preserving full-observation Hamming accuracy is
+\[
+ \tau(S,G)=\min\{|C|:C+S=G\}.
+\]
+For a two-level noise law $\nu(y)=t+\delta\ind_{y\in S}$, where $t,\delta\ge0$, $Nt+\delta|S|=1$, the exact value is
+\begin{equation}\label{level}
+ V_M=t+\frac{\delta}{N}h_S(M),\qquad
+ h_S(M)=\max_{1\le|C|\le M}|C+S|.
+\end{equation}
+In particular the uniform law on a nonempty support $S$ gives $V_M=h_S(M)/(N|S|)$.
+\end{corollary}
+For $\delta=0$ in \eqref{level}, the mode set is all of $G$; the value is independent of $M$, regardless of the set used to describe the two-level function. A unique maximizing noise mode instead requires $N$ symbols for exact saturation. An arbitrarily small positive spike on the uniform distribution therefore changes the minimum saturating alphabet from one to $N$, though all payoff values vary continuously. The Lean results verify both directions of saturation, and the exact budget count for the uniform and strictly peaked examples.
+
+This equivalence has a consequence from established covering theory. Bollob\'as, Janson and Riordan \cite[Theorem 4.1]{BJR} show that for large support size $s$ there are cyclic groups and $s$-element subsets with covering multiplicity $s\tau(S,G)/N$ asymptotically as large as $(1-o(1))\log s$. Hence the counting lower bound $N/s$ on the communication alphabet for full decision accuracy can be off by a logarithmic factor. We use their covering theorem as an external mathematical result, not as a new theorem of this paper. Our exact capacity characterization transfers its implication to a fixed noisy decision problem.
+
+\section{An exact failure of diminishing capacity returns}
+
+\subsection{A cyclic covering instance}
+Let $G=\mathbb Z/12\mathbb Z$ and $S=\{0,1,3\}$. We use the following exact covering profile:
+\[
+\begin{array}{c|rrrrr}
+ M&1&2&3&4&5\\ \hline
+ h_S(M)&3&6&9&10&12 .
+\end{array}
+\]
+For $M=1,2,3$ the upper bound $3M$ is attained by taking up to three of the shifts $0,4,8$; the translates are disjoint. The four shifts $5,6,10,11$ cover ten points, and adding shift $3$ covers all twelve.
+
+Here is a short converse for four shifts. With four distinct points on the cyclic group, the four positive circular gaps sum to twelve. At least two gaps are at most three: if three gaps were at least four, their sum plus the fourth would exceed twelve. Adjacent shifts separated by a gap $1,2$ or $3$ have intersecting translates, since these differences belong to $S-S$. Thus there are at least two distinct intersecting pairs of translates. The sum of their four cardinalities is twelve. A union of eleven or twelve would allow at most one repeated membership, and thus at most one intersecting pair. The union therefore has size at most ten. Books with fewer than four shifts cover at most nine. The same bound is independently checked by exact finite enumeration in Lean (after translation to a book containing zero).
+
+For the uniform support law $\nu=\ind_S/3$, the hard gain at budgets $3,4,5$ is respectively $9/36,10/36,12/36$. The marginal increase from four to five is twice that from three to four. This violates discrete concavity even though Theorem~\ref{thm:thin} holds.
+
+\subsection{The obstruction persists under strictly positive noise}
+For $0<\delta<1/3$, define
+\begin{equation}\label{positive}
+ t=(1-3\delta)/12,\qquad
+ \nu_\delta(y)=t+\delta\ind_{y\in S}.
+\end{equation}
+The law is strictly positive at every group element, is normalized, and is within $3\delta/4$ pointwise of the uninformative uniform noise. Equation~\eqref{level} gives exact values $t+9\delta/12$, $t+10\delta/12$, and $t+\delta$ at sizes $3,4,5$. Their strict nonconcavity gap is
+\[
+ \frac{V_3+V_5}{2}-V_4=\frac{\delta}{24}>0.
+\]
+Thus this feature is not an artifact of transition probabilities being zero or of the experiment being far from uninformative.
+
+\begin{theorem}[Exact hard versus expected alphabet gap]\label{thm:gap}
+For the channel \eqref{positive}, a hard alphabet of size four has value $t+5\delta/6$, but the expected-cardinality budget $B=4$, allowing alphabet sizes up to any $L\ge5$, has exact value $t+7\delta/8$. The gap is $\delta/24$.
+\end{theorem}
+\begin{proof}
+Choose with equal probability a size-three and size-five optimal invariant scheme as part of the public seed. Both schemes equalize all types. Their mixture has expected size four and payoff $(V_3+V_5)/2=t+7\delta/8$.
+
+For a matching upper bound, use the uniform prior and scalar price $\lambda=\delta/8$ in \eqref{av}. Every integer $m\ge1$ satisfies
+\[
+ h_S(m)\le \frac32(m+3).
+\]
+For $m\le3$ this follows from $h_S(m)\le3m$, for $m=4$ from $h_S(4)=10$, and for $m\ge5$ from $h_S(m)\le12$. Consequently
+\[
+ F_m(q_{\rm unif})=V_m\le t+\frac{\delta(m+3)}8.
+\]
+The expected-budget dual gives at $B=4$,
+\[
+ V^{\mathrm{av}}_L(W;4)\le 4\frac{\delta}{8}+t+3\frac{\delta}{8}=t+7\frac{\delta}{8}.
+\]
+This is attained with only sizes 3 and 5 as above. The exact price bound is verified for arbitrary available alphabet sizes; the matching feasible variable-size stochastic-kernel architecture is checked at cap five, and remains feasible at every larger cap by inclusion.
+\end{proof}
+The gap occurs because a public lottery over resource levels is a different feasible set from a resource cap enforced on every seed. The expected-size policy does not need extra knowledge about the type. It merely randomizes its public architecture. An economic analogue is a decision system whose number of published recommendations or available actions is a hard per-realization constraint, rather than a budget that can be pooled across realizations. Even for a fixed stochastic experiment, a scalar relaxation can overstate the hard-constrained value. No assertion about general market equilibria follows from this example.
+
+\section{Geometry is not summarized by an unconstrained value}
+Let $S'=\{0,4,8\}$ in the same cyclic group, using the two-level law with the same positive $t,\delta$ as \eqref{positive}. Both noise laws have exactly three masses $t+\delta$ and nine masses $t$. In particular every scalar statistic of their noise histograms agrees. Their full-observation Hamming values are identical, $t+\delta$. Nevertheless four translates of $S'$ cover the group (shifts $0,1,2,3$), so $V_4(S')=t+\delta$, whereas $V_4(S)=t+5\delta/6$. The exact constrained difference is $\delta/6$. The two experiments need not be Blackwell equivalent; this is a demonstration that the single unconstrained value, even when augmented by the noise histogram, does not determine the communication-constrained value.
+
+\paragraph{Independent experiments and joint communication.}
+Translative covering also exposes a nonmultiplicative structure. For the uniform noise on $S$, any scheme preserving full Hamming accuracy $1/3$ needs at least five messages. If there are two independent instances and the two messages are produced separately, preserving the full accuracy of each requires at least $5\cdot5=25$ combined symbol pairs. The joint experiment instead has group $G\times G$ and noise uniform on $S\times S$. A single book of 24 translates covers the product group:
+\[
+\begin{array}{rrrr}
+(0,2)&(0,9)&(1,0)&(1,7)\\
+(2,4)&(2,9)&(2,11)&(3,1)\\
+(3,5)&(4,8)&(5,3)&(5,10)\\
+(6,0)&(6,6)&(7,1)&(7,5)\\
+(7,9)&(8,7)&(8,11)&(9,4)\\
+(10,3)&(10,8)&(11,5)&(11,10)
+\end{array}
+\]
+The covering assertion for every one of the 144 target observation points is checked by finite computation in Lean, and the finite shared-seed construction of Theorem~\ref{thm:inv} attains full pair accuracy $1/9$ with this book. We claim only the explicit strict upper bound of 24, not its optimality. If separate designs share a seed and use conditionally independent local kernels, the product lower bound follows separately: given the seed, the uniform-prior pair success is the product of the component scores, each at most $1/3$. Saturation requires both scores to attain that upper bound on every positive-probability seed. The Lean statements check the component minimum and the joint construction.
+
+The larger combinatorial phenomenon is known: Bollob\'as, Janson and Riordan \cite[Example 4.8]{BJR} exhibit product sets whose covering multiplicity is strictly submultiplicative and, through their logarithmic estimates, can be much smaller than the product of their separate multiplicities. The exact operational reduction above carries this established covering phenomenon to noisy decisions. It is not a new theorem on covering numbers themselves.
+
+\section{Scope, verification, and next questions}
+The finite alphabet and expected-budget threshold characterizations above concern an adversarially fixed type, an exogenous experiment, real payoffs, and a shared seed independent of nature. The general representation is not asserted for private-only correlated encoder-decoder plans, arbitrary strategic equilibria, or endogenous experiments. A budget on actual uniquely decodable binary strings would be a different communication constraint. In the earlier timing setting \cite{Erasure}, the shared gain was concave in reveal probability. This paper instead studies the size of a fixed-message architecture and shows that even highly symmetric, strictly positive channels can have nonconcave capacity curves. The two claims are compatible: the changed parameter and feasible set are different.
+
+The self-contained Lean~4 project uses pinned Lean~4.22.0 and Mathlib. Its exact theorem entrypoints, all audited for permitted axioms, include:
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
+\item \small\texttt{shared\_pass\_iff\_prior}: general hard-alphabet threshold;\newline\texttt{prior\_book\_bound}: priorwise Bayes reduction;\newline\texttt{capacity\_thinning}: operational alphabet scaling bound.
+\item \small\texttt{resource\_price\_dual},\newline\texttt{expected\_alphabet\_price},\newline\texttt{variable\_operational\_iff}: exact finite resource price and actual variable-size stochastic schemes.
+\item \small\texttt{invariant\_capacity\_iff\_uniform},\newline\texttt{weighted\_mode\_capacity\_saturation},\newline\texttt{levelNoise\_capacity\_exact}: uniform-prior equality, weighted mode covering and two-level values.
+\item \small\texttt{positive\_channel\_nonconcavity},\newline\texttt{cyclic\_operational\_strict\_gap},\newline\texttt{cyc\_expected\_budget\_exact}: exact full-support example and matching relaxed upper bound.
+\item \small\texttt{same\_full\_value\_different\_capacity},\newline\texttt{levelNoise\_histogram},\newline\texttt{spike\_saturation\_requires\_full\_alphabet}: the full-value and saturation separations.
+\item \small\texttt{cyclic\_saturation\_needs\_five},\newline\texttt{product\_twentyfour\_saturates}: operational composition obstruction, with explicit finite book.
+\end{enumerate}
+The source manifests and replay script identify the 76-module repository-local dependency closure and 69 final axiom-audited statements; no unproved project axioms or external peer review are claimed. Our applications of standard finite minimax and uniform symmetrization, and our citation of established covering asymptotics, are distinguished from the formally checked constructions and exact budget examples.
+
+For future work, a central question is when decision-specific resource bounds remain sharp after imposing dependence uncertainty or incentive compatibility. The exact envelopes here describe one observation stage and one committed action. An extension to sequential constrained policies must track causal feasibility, rather than treating all histories as interchangeable observations; an extension to a game must preserve obedience and strategic reactions. A useful general theory should explain the information and feasibility losses jointly, not merely identify a sequence of unrelated optimal constants.
+
+\begin{thebibliography}{9}\small
+\setlength{\itemsep}{1pt}
+\bibitem{Blackwell} D. Blackwell. Equivalent comparisons of experiments. \emph{Ann. Math. Statist.} 24 (1953), 265--272. \href{https://doi.org/10.1214/aoms/1177729032}{doi:10.1214/aoms/1177729032}.
+\bibitem{LeCam} L. Le Cam. Sufficiency and approximate sufficiency. \emph{Ann. Math. Statist.} 35 (1964), 1419--1455. \href{https://doi.org/10.1214/aoms/1177700372}{doi:10.1214/aoms/1177700372}.
+\bibitem{vN} J. von Neumann. Zur Theorie der Gesellschaftsspiele. \emph{Math. Ann.} 100 (1928), 295--320.
+\bibitem{Stein} E. L. Lehmann and J. P. Romano. \emph{Testing Statistical Hypotheses}, 3rd ed., Springer (2005), chapter on invariance and the minimax principle. \href{https://doi.org/10.1007/0-387-27605-X}{doi:10.1007/0-387-27605-X}.
+\bibitem{Li} C. T. Li, X. Wu, A. Ozgur, A. El Gamal. Minimax learning for distributed inference. \emph{IEEE Trans. Inf. Theory} 66 (2020), 7929--7939. \href{https://arxiv.org/abs/1806.00071}{Earlier preprint, Minimax Learning for Remote Prediction}.
+\bibitem{Kostina} V. Kostina and S. Verd\'u. Nonasymptotic noisy lossy source coding. \emph{IEEE Trans. Inf. Theory} 62 (2016), 6111--6123. \href{https://arxiv.org/abs/1401.5125}{arXiv:1401.5125}.
+\bibitem{BJR} B. Bollob\'as, S. Janson, O. Riordan. On covering by translates of a set. \emph{Random Structures Algorithms} 38 (2011), 33--67. \href{https://arxiv.org/abs/0910.3815}{arXiv:0910.3815}.
+\bibitem{Erasure} M. Laval-Mullen (project lead), with Dotshund. Timing under erased advice (2026). \href{https://github.com/max-lavalmullen/math/tree/9b7678bf77fd8db87c3403944bd1857b6f6dfcd6/timing-under-erased-advice}{Research repository}.
+\end{thebibliography}
+\end{document}

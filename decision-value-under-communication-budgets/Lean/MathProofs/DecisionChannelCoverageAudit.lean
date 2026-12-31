@@ -1,0 +1,20 @@
+import MathProofs.DecisionChannelCoverageExact
+import MathProofs.DecisionChannelCoverageCounterexample
+#print axioms DecisionChannelCoverage.uniform_support_bound
+#print axioms DecisionChannelCoverage.pureMass_sum
+#print axioms DecisionChannelCoverage.pure_coverage_achieve
+#print axioms DecisionChannelCoverage.pureMass_kernel
+#print axioms DecisionChannelCoverage.group_support_rowsum
+#print axioms DecisionChannelCoverage.pure_translate
+#print axioms DecisionChannelCoverage.pure_seed_equalizes
+#print axioms DecisionChannelCoverage.group_shared_upper
+#print axioms DecisionChannelCoverage.group_shared_achieve
+#print axioms DecisionChannelCoverage.group_exact_coverage
+#print axioms DecisionChannelCoverage.cyclic_count_image
+#print axioms DecisionChannelCoverage.cyclic_union_le
+#print axioms DecisionChannelCoverage.cyclic_four_upper
+#print axioms DecisionChannelCoverage.cyclic_three_witness
+#print axioms DecisionChannelCoverage.cyclic_four_witness
+#print axioms DecisionChannelCoverage.cyclic_five_witness
+#print axioms DecisionChannelCoverage.cyc_exact_from_book
+#print axioms DecisionChannelCoverage.cyclic_capacity_nonconcave

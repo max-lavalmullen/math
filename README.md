@@ -106,6 +106,7 @@ Welcome to my collection of mathematical proofs and research notes. Each problem
 
 ### Economics, learning and decision theory
 
+- **[Decision value under communication budgets (exact finite architecture envelope)](./decision-value-under-communication-budgets/)** — [PDF](./decision-value-under-communication-budgets/Decision_Value_under_Communication_Budgets.pdf) · [LaTeX](./decision-value-under-communication-budgets/Decision_Value_under_Communication_Budgets.tex) · [Lean](./decision-value-under-communication-budgets/Lean/)
 - **[Timing under erased advice (sharp noisy-information value)](./timing-under-erased-advice/)** — [PDF](./timing-under-erased-advice/Timing_under_Erased_Advice.pdf) · [LaTeX](./timing-under-erased-advice/Timing_under_Erased_Advice.tex) · [Lean](./timing-under-erased-advice/Lean/)
 - **[Timing advice and shared randomness (exact finite-capacity law)](./timing-advice-and-shared-randomness/)** — [PDF](./timing-advice-and-shared-randomness/Timing_Advice_and_Shared_Randomness.pdf) · [LaTeX](./timing-advice-and-shared-randomness/Timing_Advice_and_Shared_Randomness.tex) · [Lean](./timing-advice-and-shared-randomness/Lean/)
 - **[Pathwise timing and the price of obedience (random fees and strategic feasibility)](./pathwise-timing-and-obedience/)** — [PDF](./pathwise-timing-and-obedience/Pathwise_Timing_and_Obedience.pdf) · [LaTeX](./pathwise-timing-and-obedience/Pathwise_Timing_and_Obedience.tex) · [Lean](./pathwise-timing-and-obedience/Lean/)
