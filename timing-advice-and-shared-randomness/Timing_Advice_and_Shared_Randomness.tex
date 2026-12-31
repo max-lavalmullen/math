@@ -1,0 +1,185 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.72in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\ind}{\mathbf1}
+\title{Timing Advice and Shared Randomness\\\large An Exact Finite-Capacity Law for Decision Commitment}
+\author{Maximilien Laval-Mullen (project lead)\\AI-assisted research and formalization by Dotshund}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A decision maker must commit to one of $N$ ordered dates, after receiving an advance message from an adviser who knows the optimal date. Being early costs $a$, being late costs $b$, and hitting the date costs zero. With $M$ messages and private randomization, the minimax worst-type loss is a geometric function of $\lceil N/M\rceil$. With shared randomness independent of the type and hidden from nature at its choice, a different exact law holds: the least favorable prior has a flat part and a truncated geometric tail, and an explicit randomized codebook equalizes every type's loss. In the symmetric case the shared loss is $c(1-M/N)$, while private loss is $c(1-1/\lceil N/M\rceil)$. We realize both bounds in a finite public-obedience timing game, where information changes permissible terminal actions even when the sender's unrestricted action regret is zero. The exact finite results and the codebook construction are formalized in Lean~4.
+\end{abstract}
+
+\section{Decision commitment as a finite information constraint}
+Let $K=\{0,\ldots,N-1\}$, $M\ge1$, and define
+\[
+ \ell(j,k)=a\ind_{j<k}+b\ind_{j>k},\qquad a,b>0.
+\]
+The type $k$ is chosen adversarially after the coding scheme is fixed. An adviser observes $k$ and sends a symbol $z\in\{1,\ldots,M\}$. A decoder commits to date $j$ using only that symbol. In the private model the encoder and decoder have independent private randomization, with stochastic kernels $E(z\mid k)$ and $D(j\mid z)$. Their risk at type $k$ is
+\[
+ R_k(E,D)=\sum_z E(z\mid k)\sum_j D(j\mid z)\ell(j,k).
+\]
+The minimax loss is $V_{\rm priv}=\inf_{E,D}\max_kR_k(E,D)$.
+
+In the shared model, the two participants observe the same finite random seed $U$ of law $\pi$, independent of $k$. Nature does not see its realization before choosing $k$. Kernels may depend on $U$. Write
+\[
+ V_{\rm sh}=\inf_{\pi,E_U,D_U}\max_k\sum_u\pi(u)R_k(E_u,D_u).
+\]
+The infimum is over arbitrary finite seed spaces. The constructions below attain it. These are designed advice channels, not an arbitrary existing experiment. In particular the adviser is allowed to know the target date before commitment.
+
+This is a one-shot fixed-alphabet, worst-type expected distortion problem, within the broader setting of information and decision comparison. Blackwell compares experiments for all decision problems \cite{blackwell}; the question here fixes a particular asymmetric timing loss and optimizes a restricted communication architecture. Finite-blocklength lossy coding \cite{kv}, one-shot common-randomness coding \cite{li}, and minimax distributed inference \cite{li2} establish related general frameworks. Their rate, source-law, or distortion criteria differ from the particular finite worst-type ordered loss considered here. We establish exact formulas and constructions for this special structure; we do not assert priority over all related coding theory.
+
+\section{The private-randomness law}
+Let $s=\lceil N/M\rceil$ and $Z_s(r)=\sum_{i=0}^{s-1}r^i$.
+\begin{theorem}[Private advice]\label{priv}
+For $a,b>0$,
+\[
+ \boxed{V_{\rm priv}=b\left(1-\frac1{Z_s(a/b)}\right).}
+\]
+If $M\ge N$ the loss is zero. If either penalty is zero, choosing the appropriate extreme date incurs no loss.
+\end{theorem}
+\begin{proof}
+On a cell of $h$ sorted types, the $h$ by $h$ loss matrix restricted to its own dates has a saddle point. Put $r=a/b$, and let the decoder choose rank $i$ with probability $r^i/Z_h(r)$, $0\le i<h$. For type rank $k$, the unnormalized weighted loss is
+\[
+ a\sum_{i<k}r^i+b\sum_{i>k}r^i=b(Z_h(r)-1).
+\]
+The reversed geometric prior on ranks equalizes all pure decoder dates with the same value (reverse both ranks and interchange summation). It follows that the saddle value is $b(1-1/Z_h(r))$.
+
+Fix any private decoder. Each type can choose a symbol with minimum conditional expected loss; randomizing over symbols cannot improve it pointwise. This gives a partition of the $N$ types into at most $M$ cells. Some cell has at least $s$ types. For any selected $s$ types in this cell, projecting a decoder date outside the subset onto the least subset date not earlier than it, or onto the last subset date if none exists, cannot increase any of these types' loss. Hence its worst-type loss is at least the restricted $s$-date saddle value. This proves the lower bound for every encoder and decoder.
+
+For the upper bound partition ordered types into consecutive cells of at most $s$ dates, use the cell as message, and within it use the geometric distribution on its ranks. A shorter final cell can instead use the $s$-date lottery with dates beyond the end clipped to the last date: clipping cannot worsen its loss. This yields the common bound. Equivalently use quotient and remainder of the type rank by $s$ to implement the message and rank.
+\end{proof}
+
+\section{The shared-randomness law}
+Set $C=\min(a,b)$ and $r=\max(a,b)/C\ge1$. Reversing the date order if necessary and dividing the losses by $C$, we work with early penalty $r$, late penalty $1$.
+For $d\ge0$ write $S_d=\sum_{i=0}^{d-1}r^i$, with $S_0=0$. Assume $1\le M\le N$, and choose the largest integer
+\[
+ d\in\{0,\ldots,N-M\}\quad\text{such that}\quad (M-1)S_d\le N-d.
+\]
+Write $t=N-d$ and
+\[
+ g=\frac{(M-1)r^d+1}{t r^d+S_d},\qquad z=tg-(M-1).
+\]
+\begin{theorem}[Shared advice]\label{shared}
+For $a,b>0$ and $M\le N$,
+\[
+ \boxed{V_{\rm sh}=C(1-g).}
+\]
+Equivalently $g=\min_{0\le e\le N-M}((M-1)r^e+1)/((N-e)r^e+S_e)$.
+The same value zero holds for $M\ge N$ or a zero penalty.
+For $a=b=c$, $g=M/N$.
+\end{theorem}
+
+\begin{lemma}[Plateau threshold]\label{threshold}
+The displayed choice of $d$ exists and satisfies $0\le z\le g\le1$.
+\end{lemma}
+\begin{proof}
+The denominator $t r^d+S_d$ is positive and $g\le1$ since $t\ge M$, $r^d\ge1$. Direct subtraction gives
+\[
+ z=\frac{t-(M-1)S_d}{t r^d+S_d},
+ \qquad
+ z-g=\frac{t-1-(M-1)S_{d+1}}{t r^d+S_d}.
+\]
+The first is nonnegative by choice. If $d<N-M$, the next integer was infeasible, hence $(M-1)S_{d+1}>t-1$. At $d=N-M$, $t=M$ and $S_{d+1}\ge1$. This proves the second inequality. The set of feasible integers contains zero.
+\end{proof}
+
+\subsection{A least favorable prior}
+For a given $d$ (whether or not it satisfies Lemma~\ref{threshold}), define $Z=t r^d+S_d$ and
+\[
+ q_k=\frac{r^{\min(d,N-1-k)}}Z,\quad k=0,\ldots,N-1.
+\]
+The prior is constant $c_0=r^d/Z$ on $t$ dates, with geometric decay on the remaining $d$. Let $T_l=\sum_{k>l}q_k$. Then
+\begin{equation}\label{dual}
+ q_l\le c_0,\qquad q_l-(r-1)T_l\le 1/Z.
+\end{equation}
+Indeed, with $w_i=r^{\min(d,i)}$, we have $w_0=1$ and $w_{i+1}\le r w_i$; by induction $w_i-(r-1)\sum_{j<i}w_j\le1$. Reverse the indices and divide by $Z$.
+
+For a fixed codebook $B$ of at most $M$ dates, let $l=\max B$. The best possible normalized loss at type $k$ is
+\begin{equation}\label{bookloss}
+ 1-\ind_{k\in B}+(r-1)\ind_{l<k}.
+\end{equation}
+When the type is in the book choose that date; otherwise choose its last date. This is optimal because $r\ge1$. Consequently its Bayes expected loss under $q$ is at least
+\[
+ 1-q(B)+(r-1)T_l\ge1-(M-1)c_0-1/Z=1-g.
+\]
+The bound applies also to arbitrary randomized kernels: at this fixed prior derandomize the encoder pointwise as before, then choose the best pure date for each message under its induced unnormalized conditional prior. This weakly reduces its Bayes cost. Conditional on each shared seed, the bound thus holds for its kernels, and averaging over seeds preserves it because the same $q$ is used throughout. The supremum of type risks is at least this average. This proves the shared lower bound for every eligible $d$.
+
+\subsection{A matching codebook distribution}
+The cases $M=1$ and $M=N$ follow immediately from the one-cell geometric saddle and perfect coding, respectively. Assume $1<M<N$ and use the threshold choice $d$.
+Since $g<1$, $z<1$. Define $F_i=r^i z+gS_i$ for $0\le i\le d$. Give the maximum codebook date $t-1+i$ mass
+\[
+ W_0=z,\qquad W_{i+1}=g+(r-1)F_i.
+\]
+These weights are nonnegative. The identity $F_{i+1}=rF_i+g$ shows that $\sum_{j=0}^i W_j=F_i$; $F_d=1$ by the definition of $g$ and $z$. Hence this is a probability distribution and
+\begin{equation}\label{maxlaw}
+ W_{i+1}-(r-1)\sum_{j=0}^iW_j=g.
+\end{equation}
+Let $p=(g-z)/(1-z)\in[0,1]$. The codebook consists of its sampled maximum plus $M-1$ dates chosen as follows:
+\begin{enumerate}
+\item If the maximum is $t-1$, choose $M-1$ dates uniformly without replacement from $\{0,\ldots,t-2\}$.
+\item Otherwise, with probability $p$ include $t-1$ and choose $M-2$ dates from the same earlier set uniformly without replacement; with probability $1-p$ choose $M-1$ earlier dates.
+\end{enumerate}
+The construction is feasible since $t\ge M$. A finite common seed consists of the maximum draw, a binary flag, and a uniform permutation of the $t-1$ earlier dates. The flag is ignored when the maximum is in the plateau. The adviser sends the index of the exact date if present, otherwise the maximum. The decoder selects that codebook date.
+
+Each earlier plateau index has inclusion probability
+\[
+ \frac{z(M-1)+(1-z)(M-1-p)}{t-1}=g,
+\]
+because $tg=M-1+z$ and $(1-z)p=g-z$. The last plateau index has inclusion probability $z+(1-z)p=g$. No maximum precedes a plateau date. Each tail index $t+i$ has inclusion probability $W_{i+1}$ and probability $\sum_{j\le i}W_j$ that the maximum precedes it. By \eqref{maxlaw}, for every type $k$,
+\[
+ \Pr(k\in B)-(r-1)\Pr(\max B<k)=g.
+\]
+Taking expectation of \eqref{bookloss} gives $1-g$ for every type, not just on average under the least favorable prior. This is a primal equalizer matching the dual. Multiplying by $C$ and reversing dates when necessary proves Theorem~\ref{shared}. All other choices of $d$ gave lower bounds, so their gains cannot be smaller than this one. When $r=1$, $S_d=d$ and $g=M/N$ for every $d$.
+
+\section{Consequences and the strategic timing interpretation}
+The exact finite-capacity functions distinguish the presence of a common seed from merely allowing both participants to randomize privately.
+For illustration:
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$N$ & $M$ & $a$ & $b$ & private & shared\\
+\midrule
+3&2&1&1&$1/2$&$1/3$\\
+3&2&2&1&$2/3$&$2/5$\\
+4&2&2&1&$2/3$&$4/7$\\
+5&2&2&1&$6/7$&$2/3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+An unobserved common seed can distribute the difficult types among different codebooks. Private encoder randomness cannot accomplish this, since for a fixed decoder choosing a best symbol is always at least as good. The timing loss is measured against an adaptive player who can choose the date after type disclosure. If nature observed the seed before choosing a type, the shared bound would not apply: it could choose a difficult type for each realized code, so mixing would not help the private minimax value.
+
+\paragraph{An exact obedience realization.}
+The order of information revelation is essential. Draw type $k$ and two independent fair bits $X,Y$, with both bits independent of type and common seed. The adviser sees $k$ and sends the bounded message. Commit to a date using only this message (and, in the shared model, the independent seed). Now reveal $k$ publicly, before the first date. Before $k$ no bit is revealed; at $k$ reveal $X$; after $k$ reveal both. The receiver has seven actions: one outside option worth $.8$, two guesses of $X$ worth $.9$ if correct and zero otherwise, and four guesses of $(X,Y)$ worth $1$ if correct and zero otherwise. At each phase the receiver's best response is unique. It switches from the outside option, to the correct first-bit guess, to the correct pair. Let the sender receive $1-a$, $1$, and $1-b$ respectively, independently of the actual bit values. (For nonnegative welfare take $a,b\le1$.)
+
+An obedient choice at date $j$ has sender payoff exactly $1-\ell(j,k)$. This holds for every permissible randomized receiver action, since its support must contain only the unique best response. The adaptive sender, who may choose immediately after public type disclosure, stops at $k$ for payoff one. The precommitted sender's welfare is exactly one minus the corresponding coding risk. Thus the worst-type welfare losses in Theorems~\ref{priv}--\ref{shared} are realized by a finite information-and-feasibility decision problem, not merely an abstract timing penalty.
+
+This model is intentionally restricted: type is disclosed after commitment, the subsequent public experiment is exogenous, and obedience is a unique terminal public best response, not a claim about the attainable outcomes of arbitrary Bayes correlated equilibria \cite{bm}. Both participants' kernels are fixed before nature chooses type; the model does not grant the adviser knowledge of either bit. The fact that the bits are independent of the advice and date given type is why the conditional receiver calculation is unchanged by commitment. A fixed noisy experiment that does not know the ideal date, an endogenous receiver timing decision, or an adversary who sees the seed would pose different questions.
+
+\section{Formal verification and scope}
+The accompanying Lean project verifies the exact statements for arbitrary finite date and message counts, real nonnegative private coefficients with positive late penalty, real positive shared coefficients, and finite shared seed distributions. Key entrypoints are:
+
+\begin{quote}
+\texttt{private\_exact}: private upper and lower bounds.\par
+\texttt{shared\_asymmetric\_exact}: shared upper and lower bounds, with the extremal plateau threshold.\par
+\texttt{plateau\_primal\_exact}: actual finite codebook construction.\par
+\texttt{shared\_advised\_general\_exact}: operational welfare identity.
+\end{quote}
+
+The public-history and obedience modules verify the receiver's best responses. The zero-penalty cases and more messages than dates are immediate by committing to an extreme or sending the date index; the positive-coefficient main shared result is stated for $M\le N$. The proofs use pinned Lean~4 and Mathlib with no unproved project axioms. See \texttt{LEAN\_AUDIT.txt} and the reproducible source project for the exact statements.
+
+The decision-specific lesson, extending the earlier timing comparison \cite{prior}, is that information capacity in a timing problem has both a combinatorial and a probabilistic dimension. An encoder with limited symbols induces a large type cell when no common randomness is available. When shared randomness is available, worst-type expected loss instead admits a saddle over codebooks, with a nonuniform least favorable prior. These are exact finite calculations and an operational bridge between communication and public strategic feasibility, rather than a general characterization of all information constraints.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{blackwell} D. Blackwell. Equivalent comparisons of experiments. \emph{Annals of Mathematical Statistics} 24 (1953), 265--272. \href{https://doi.org/10.1214/aoms/1177729032}{doi:10.1214/aoms/1177729032}.
+\bibitem{kv} V. Kostina and S. Verd\'u. Fixed-length lossy compression in the finite blocklength regime. \emph{IEEE Trans. Inf. Theory} 58 (2012), 3309--3338. \href{https://arxiv.org/abs/1102.3944}{arXiv:1102.3944}.
+\bibitem{li} C. T. Li and A. El Gamal. Strong functional representation lemma and applications to coding theorems. \emph{IEEE Trans. Inf. Theory} 64 (2018), 6967--6978. \href{https://arxiv.org/abs/1701.02827}{arXiv:1701.02827}.
+\bibitem{li2} C. T. Li, X. Wu, A. Ozgur and A. El Gamal. Minimax learning for distributed inference. \emph{IEEE Trans. Inf. Theory} 66 (2020), 7929--7939. \href{https://www-isl.stanford.edu/~abbas/papers/Minimax%20Learning%20for%20Distributed%20Inference.pdf}{Author manuscript}.
+\bibitem{bm} D. Bergemann and S. Morris. Bayes correlated equilibrium and the comparison of information structures in games. \emph{Theoretical Economics} 11 (2016), 487--522. \href{https://doi.org/10.3982/TE1808}{doi:10.3982/TE1808}.
+\bibitem{prior} M. Laval-Mullen (project lead), with Dotshund. Pathwise timing and the price of obedience. (2026). \href{https://github.com/max-lavalmullen/math/tree/37f8770674d210e889d8338c840354161c4519f6/pathwise-timing-and-obedience}{Research repository}.
+\end{thebibliography}
+\end{document}
