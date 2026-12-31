@@ -1,0 +1,226 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.72in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ctx}{\mathcal H}
+\newcommand{\E}{\mathbb E}
+\title{The Value of Contextual Feedback\\\large Exact Worst-Case Decision Laws and Perfect-Hash Obstructions}
+\author{Maximilien Laval-Mullen (project lead)\\AI-assisted research and formalization by Dotshund}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A decision maker knows a candidate set but not its correct element; an informed encoder knows the correct element but not the candidate set. We study the worst-incidence probability of correct selection with a feedback alphabet of size $B$, a subsequent forward alphabet of size $M$, and public randomness independent of the unknown incidence. A finite hypergraph optimization is an exact representation for the complete family of candidate sets of size $k$, and gives a sharp universal guarantee for every subfamily. When $k\le2$ or $M\le2$, balanced vector-label classes give a closed form for the value for every finite universe. We derive the sharp size-independent hashing bound, its asymptotic attainment, and exact context-knowledge saturation thresholds. For arbitrary pairs the value is a fractional separation problem on a graph. For larger sets, exact recovery instead requires a perfect hash family, demonstrating that the effective vector-label count does not generally determine decision feasibility; two feedback choices and triple contexts admit a sharp alphabet threshold and a quantified worst-case loss beyond it. The operational statements include stochastic local kernels and finite shared seeds, and are formally verified in Lean~4.
+\end{abstract}
+
+\section{Architecture, motivation, and scope}
+Let $X$ be a finite universe, $|X|=N\ge1$, and let $\ctx$ be a nonempty family of nonempty subsets of $X$. Nature chooses an incidence $(H,x)$ with $H\in\ctx$ and $x\in H$. The decision maker (decoder) observes $H$, and an encoder observes $x$. The decoder first sends a feedback symbol $b\in[B]$, then the encoder sends $a\in[M]$; the decoder chooses an element of $X$. The payoff is one if the choice equals $x$ and zero otherwise. Both $B$ and $M$ are positive integers. They are alphabet cardinalities, not lengths of variable-length bit strings.
+
+A finite public seed $s$ is sampled independently of the incidence. Conditional on $s$, allow arbitrary stochastic feedback, encoder, and decoder rows
+\[
+ F_s(b\mid H),\qquad E_s(a\mid b,x),\qquad D_s(z\mid H,b,a).
+\]
+Thus the success probability at incidence $(H,x)$ is
+\[
+ U_s(H,x)=\sum_{b,a} F_s(b\mid H)E_s(a\mid b,x)D_s(x\mid H,b,a).
+\]
+If $w$ is the seed law, the operational worst-incidence value is
+\begin{equation}\label{value}
+ V(\ctx;B,M)=\sup_{w,F_s,E_s,D_s}\min_{H\in\ctx,\ x\in H}
+              \sum_s w_s U_s(H,x).
+\end{equation}
+Nature chooses before observing the seed. A deterministic protocol consists of a feedback selection $b(H)$, encoder functions $e_b:X\to[M]$, and a final choice $d(H,b,a)$. The encoder cannot see $H$ apart from the feedback symbol. This causal restriction distinguishes the present problem from the single-observation codebook model studied in \cite{previous}: the encoder and decoder have different information, and feedback can change which encoding partition is used.
+
+The zero-error version of the receiver-side-information problem is classical \cite{Witsenhausen,Koulgi}, as are asymptotic coding with feedback \cite{Bakshi}, randomized binning \cite{Hayashi}, fractional cut covers \cite{Samal}, and perfect hash families \cite{Fredman}. We use these established ideas to study a particular finite worst-incidence decision value. We do not claim priority for the graph parameters, perfect hash constructions, or random coding ingredients, or a new asymptotic source-coding rate region. The exact finite value, uniform-family comparison, resource saturation and causal obstructions are the focus. The cooperation model does not impose strategic incentives or equilibrium obedience.
+
+\section{Pure protocols and the exact complete-family representation}
+For a fixed encoder table $e=(e_b)_{b\in[B]}$, define
+\begin{equation}\label{score}
+ c_e(H)=\max_{b\in[B]}|e_b(H)|,
+ \qquad
+ S_k(e)=\sum_{\substack{H\subseteq X\\ |H|=k}}c_e(H).
+\end{equation}
+A decoder cannot identify more than one element per forward symbol for a fixed feedback branch. Indeed, if two elements that receive the same symbol were both decoded correctly, the same decoder output would equal two different elements. Conversely choose a feedback branch attaining $c_e(H)$, and choose one representative in every nonempty forward-symbol cell of $H$. This gives a single deterministic protocol for every $H$ whose number of correctly decoded incidences in context $H$ is exactly $c_e(H)$.
+
+The stochastic model introduces no extra extreme points that could evade this counting argument. For a stochastic row family $K(a\mid r)$ on finite row and output sets, assign each pure table $f$ probability
+\[
+ \omega_K(f)=\prod_r K(f(r)\mid r).
+\]
+The weight sums to one by the product-of-sums identity, and its marginal at each row is precisely $K$. Independently sample complete pure tables for the feedback, encoder, and decoder. Conditional on the realized incidence and previously used table entries, the next independent table still has its prescribed row law. In particular, for every fixed $(H,x)$ the expected success of this sampled pure protocol equals $U_s(H,x)$. This enlarges the common seed, preserves its independence of nature, and establishes the exact row-mixture reduction; it does not allow the encoder to depend on the decoder's private context.
+
+Write $\ctx_k=\{H\subseteq X: |H|=k\}$, where $1\le k\le N$. There are $k\binom Nk$ incidences in this family.
+
+\begin{theorem}[Exact finite representation and universal comparison]\label{thm:general}
+For the complete family,
+\[
+ V(\ctx_k;B,M)=v(N,k,B,M):=
+ \frac{\max_e S_k(e)}{k\binom Nk}.
+\]
+The same number is a lower bound for $V(\ctx;B,M)$ for every nonempty $\ctx\subseteq\ctx_k$. The complete family attains the worst value among such families. A finite uniform-permutation public seed and deterministic local tables attain the complete-family value.
+\end{theorem}
+\begin{proof}
+Under the uniform distribution on the complete set of incidences, any deterministic protocol with table $e$ has average success at most $S_k(e)/(k\binom Nk)$. The row-mixture reduction shows that this upper bound, maximized over $e$, also bounds every stochastic shared-seed protocol's uniform-prior average and hence its worst incidence.
+
+Choose a table maximizing $S_k$, and the deterministic representative protocol described above. Independently draw a uniform permutation $\sigma$ of $X$. Run the representative protocol on the relabeled context $\sigma H$ and element $\sigma x$, and invert the final choice by $\sigma^{-1}$. This is operational: the feedback selection uses only the relabeled context, the encoder uses only the feedback and relabeled element, and the final decoder uses only the permitted information. The permutation group is transitive on all incidences of size $k$: a bijection of two marked sets sending the marked element to the marked element extends to a permutation of $X$. Averaging the success over uniform permutations therefore makes it constant over every incidence. Its value is the original average $S_k(e)/(k\binom Nk)$. The resulting guarantee applies without modification to every subfamily because the same bound holds pointwise.
+\end{proof}
+
+The theorem separates the feasible information architecture from the adversary's prior. It does not assert that the hypergraph optimization is easy: for general $k,B,M$, finding the table with greatest $S_k$ is a genuine combinatorial problem. Two important regimes, however, admit a closed form.
+
+\section{Exact finite value from balanced labels}
+Let $L=M^B$. Each $x$ has a vector label
+\[
+ C_e(x)=(e_1(x),\ldots,e_B(x))\in [M]^B,
+\]
+and every map from $X$ to this $L$-element set is a possible encoder table. If all elements of $H$ have the same label, $c_e(H)=1$. Otherwise some coordinate separates a pair in $H$ and $c_e(H)\ge2$. If either $k\le2$ or $M\le2$, the score cannot exceed two; in these regimes it equals
+\[
+ c_e(H)=2-\ind\{C_e\text{ is constant on }H\}.
+\]
+Let $n_j$ be the sizes of the $L$ label classes, including empty classes. For $k\ge1$, a constant-label context belongs to exactly one class, so its count is $\sum_{j=1}^L\binom{n_j}{k}$.
+
+\begin{theorem}[Exact finite feedback law]\label{thm:closed}
+Suppose $1\le k\le N$ and either $k\le2$ or $M\le2$. Put
+\[
+ q=\lfloor N/L\rfloor,\qquad r=N-Lq,\qquad L=M^B.
+\]
+Then
+\begin{equation}\label{closed}
+ v(N,k,B,M)=\frac{2\binom Nk-
+ \left[L\binom qk+r\binom q{k-1}\right]}{k\binom Nk}.
+\end{equation}
+A balanced encoder table, with $L-r$ classes of size $q$ and $r$ classes of size $q+1$, attains this value.
+\end{theorem}
+\begin{proof}
+We must minimize $\sum_j\binom{n_j}{k}$ over nonnegative integers summing to $N$. Pascal's identity gives the discrete slope
+\[
+ \binom{n+1}{k}-\binom nk=\binom n{k-1}.
+\]
+It is nondecreasing in $n$. Consequently, for every integer $n\ge0$,
+\[
+ \binom nk\ge\binom qk+(n-q)\binom q{k-1}.
+\]
+For $n\ge q$ telescope the slopes, all of which are at least the slope at $q$. For $n<q$ telescope backwards, where they are at most that slope. Equality holds at $n=q$ and $q+1$. Summing the support inequality gives the lower bound $L\binom qk+r\binom q{k-1}$; partitioning the finite universe into the two balanced sizes attains it. Combine this with the score identity and Theorem~\ref{thm:general}. The argument includes $k=1$ and $M=1$, with the usual convention $\binom nk=0$ for $n<k$.
+\end{proof}
+
+The full-context benchmark, in which the encoder also sees $H$, is $\min(k,M)/k$. For each context it may allocate separate forward symbols to any $\min(k,M)$ elements; uniform relabeling equalizes the incidences, and no protocol can recognize more elements with $M$ symbols. This comparison only removes the information restriction on the encoder; it does not change the forward alphabet.
+
+\begin{corollary}[Sharp saturation]\label{cor:saturation}
+For $k=2$, full correct selection on the complete family is possible exactly when $N\le M^B$. For $M=2$ and $k\ge2$, the full-context benchmark $2/k$ is attainable exactly when $N\le 2^B(k-1)$.
+\end{corollary}
+\begin{proof}
+In the stated regimes, equality with the respective benchmark requires and suffices for no monochromatic $k$-context under a balanced label map. This is possible precisely when every class has size at most $k-1$, equivalent to $N\le L(k-1)$. For $k=2$ this reduces to the first assertion when $M\ge2$; if $M=1$ and $N\ge2$, full recovery is impossible and the same condition is false. The binary assertion concerns $2/k$ and not full recovery when $k>2$.
+\end{proof}
+
+The effective vector-label count grows exponentially with the feedback alphabet size, but the feedback alphabet is a count of possible messages, not the number of bits. In the pair problem the encoder need only return the specified coordinate of a label vector, not transmit the whole vector.
+
+\section{A sharp size-independent guarantee}
+\begin{theorem}[Hashing guarantee and sharpness]\label{thm:hash}
+In the regimes of Theorem~\ref{thm:closed},
+\[
+ v(N,k,B,M)\ge
+ \frac{2-L^{1-k}}{k}.
+\]
+For fixed $k,B,M$ and $N=Lq\to\infty$ this lower bound is attained in the limit. In particular for $M=2$ and $k\ge2$ the sharp size-independent relative loss versus full context is $L^{1-k}/2$, and for $k=2$ the absolute loss versus full recovery is $1/(2L)$.
+\end{theorem}
+\begin{proof}
+Assign independent uniformly distributed labels in the $L$-element space to the elements of $X$. For any $k$-context, the probability of all labels agreeing is $L(1/L)^k=L^{1-k}$. By linearity of expectation, the expected number of monochromatic contexts is $\binom Nk L^{1-k}$. The minimum over tables cannot exceed this value; Theorem~\ref{thm:closed} gives the guarantee.
+
+When $N=Lq$ the monochromatic fraction of the balanced table is $L\binom qk/\binom{Lq}k$. For fixed $k$, cancel factorials and write the ratio as $L\prod_{i=0}^{k-1}(q-i)/(Lq-i)$. Each factor tends to $1/L$ as $q$ grows, proving the limit. Thus the numerical lower bound is not a loose random-hashing estimate for these worst-family regimes. The Lean limit proof uses the scaled binomial limit $\binom{Lq}{k}/q^k\to L^k/k!$, including the positive-denominator hypotheses.
+\end{proof}
+
+\section{Arbitrary pair families: fractional separation}
+Let $\ctx$ be the edge set of an undirected graph on $X$, with every context of cardinality two. For a law $\mu$ on labelings $C:X\to[L]$, write
+\[
+ s_\mu(H)=\Pr_{C\sim\mu}\{C(x)\ne C(y)\},\quad H=\{x,y\}.
+\]
+\begin{theorem}[Exact graph separation law]\label{thm:graph}
+For any nonempty pair family,
+\[
+ V(\ctx;B,M)=\frac12\left(1+\max_\mu\min_{H\in\ctx}s_\mu(H)\right),
+ \qquad L=M^B.
+\]
+\end{theorem}
+\begin{proof}
+For any deterministic protocol, the sum of the success indicators at the two incidences of an edge is at most one plus the indicator of differing vector labels. The pure-table mixture representation extends this bound to every stochastic protocol and seed law. If a protocol guarantees $v$ at both endpoints then $2v\le1+s_\mu(H)$ for each edge, yielding the upper bound.
+
+For a given randomized labeling, choose any feedback coordinate on which the two labels differ when they are distinct, and otherwise any coordinate. Decode the unique matching element when the symbols differ, and draw uniformly from the two elements when they agree. In either case the success probability is the same for the two endpoints conditional on the table. Its value is one half of one plus the separation indicator. Average over $\mu$. The finite probability simplex is compact, so the displayed optimization attains its maximum.
+\end{proof}
+
+For $L=2$ this is a probability form of the established fractional cut covering problem \cite{Samal}; the reciprocal of the best minimum separation is the fractionally covering weight of cuts. For general $L$, use partitions into at most $L$ label classes. The exact graph reduction explains why the full number of labels, rather than simply the number of forward actions, determines the pair problem. It also indicates where the reduction stops: a triple can have three distinct label vectors without any one coordinate distinguishing all three.
+
+\section{Beyond pairs: perfect hashing and a two-query obstruction}
+An encoder table is a perfect hash family on $\ctx$ if for every $H\in\ctx$ some coordinate is injective on $H$. The next result connects the operational decision problem to this established object.
+\begin{theorem}[Full-correctness criterion]\label{thm:perfect}
+A deterministic protocol succeeds on all incidences of $\ctx$ if and only if a perfect hash family of $B$ functions $X\to[M]$ exists for $\ctx$. In the complete size-$k$ family, a stochastic protocol with independent public randomness attains value one if and only if the same deterministic perfect hash family exists.
+\end{theorem}
+\begin{proof}
+If a deterministic protocol succeeds on every element of $H$, its chosen encoding coordinate is injective there. Conversely, an injective coordinate lets the feedback select that coordinate and the decoder invert it on $H$.
+
+For the stochastic assertion, use the pure-table reduction and Theorem~\ref{thm:general}. The maximum uniform-incidence score is attained by a deterministic table and its representative decoder. If the worst-incidence value is one, then this maximum average is one. A finite average of zero-one indicators equals one exactly when every indicator equals one. The first assertion now applies. The converse is immediate.
+\end{proof}
+
+For triples and two available feedback symbols, the perfect hash condition has a simple extremal characterization.
+\begin{theorem}[Sharp two-feedback triple threshold]\label{thm:triple}
+Let $N\ge3$, $M\ge2$, $B=2$ and $k=3$. Then
+\[
+ v(N,3,2,M)=1\quad\Longleftrightarrow\quad N\le 2(M-1).
+\]
+At $M=3$, for example, four elements are possible, whereas five are not, even though the vector-label space contains nine points.
+\end{theorem}
+\begin{proof}
+Let $f,g:X\to[M]$ be the two coordinates. If $x$ shares its $f$-value with some other $y$ and its $g$-value with another $z$, then either $x,y,z$ are distinct and neither coordinate separates the triple, or $y=z$ and any third element forms such a triple. Hence every element must be a singleton in at least one coordinate. Conversely, if every element is a singleton in at least one coordinate, any failure on a triple requires a pair collision in each coordinate. The two collision pairs must intersect, contradicting the singleton property of a common element.
+
+If one coordinate is injective on the universe, then $N\le M\le2(M-1)$. Otherwise each coordinate has at least one repeated value. Assign the elements singleton in $f$ to a first class and the remaining elements to a second class; the latter must be singleton in $g$. Each class injects into at most $M-1$ values of its respective coordinate (it omits at least one repeated value). This proves $N\le2(M-1)$.
+
+For sharpness, use the $2(M-1)$ distinct labels $(0,j)$ and $(i,0)$ for $1\le i,j<M$. Each point is a singleton in one coordinate; any subset preserves the triple property. Theorem~\ref{thm:perfect} transfers this characterization to the operational value, including randomization.
+\end{proof}
+
+\begin{corollary}[Quantified loss beyond saturation]\label{cor:gap}
+If $M\ge2$, $B=2$, $k=3$, and $N\ge 2M-1$, every protocol satisfies
+\[
+ v(N,3,2,M)\le 1-\frac{1}{3\binom{2M-1}{3}}.
+\]
+\end{corollary}
+\begin{proof}
+Fix any subset $S$ of $2M-1$ elements of the universe. Any deterministic protocol must fail on at least one incidence of a triple contained in $S$: otherwise its two encoding coordinates restricted to $S$ would form the impossible perfect hash family just excluded. Thus its sum of success indicators over the $3\binom{2M-1}{3}$ incidences of triples contained in $S$ is at least one below the full count. This integer gap is unchanged under mixtures. The worst-incidence guarantee is at most this uniform prior's average, yielding the stated loss. It is a uniform quantitative obstruction, not a claim that the bound is the optimal nonzero-error value for general triple families.
+\end{proof}
+
+The perfect hash literature gives much stronger asymptotic bounds than simple vector cardinality for larger candidate sets. For example, the recent preprint of Girardi, Della Fiore, Lami and Dalai \cite{Girardi} establishes an exponential growth factor below $3/2$ for ternary trifferent codes. Via Theorem~\ref{thm:perfect}, any upper bound on the size of such a code with length $B$ is exactly an upper bound on the universe size supporting error-free triple decisions under $B$ feedback choices and ternary forward messages. The cited asymptotic theorem is their result, not proved or formalized here. Our capped finite formula is an approximate-decision comparison for a different regime, not a proposed general solution of the trifference problem.
+
+\section{What the comparison says about decision architecture}
+This finite model shows that adding a return channel can do more than add a single action or observation. It changes which deterministic encoding rule is feasible conditional on the decoder's private context. Replacing the table by a single label space of size $M^B$ is exact for the pair separation law and for counting monochromatic contexts with a binary forward alphabet; in the binary case actual decoding is still capped at two correctly selected elements per context. This label-count reduction is not exact for arbitrary multi-element contexts. Full-context knowledge and feedback differ even with all parties sharing the same objective. Randomness removes some worst-pair asymmetry, not the underlying causal obstruction.
+
+An application is a cooperative selection procedure in which one participant knows the preferred item, another knows a shortlist, and only limited communication may depend on that shortlist. The exact finite bound applies when the uncertainty really is a candidate-set incidence and utility is correct selection. It would be a mistake to assume the same formula for an arbitrary payoff table, strategic misreporting, asymmetric objectives, or private rather than independent common randomness. The broader decision-theory program should examine how these representation and feedback effects behave under sequential choices, dependence ambiguity, and incentive compatibility. The present paper furnishes a sharp test case, not a claim of a general economic or strategic theory.
+
+\section{Verification and reproducibility}
+The companion Lean~4 source project, pinned to Lean~4.22.0 and Mathlib, checks the actual operational upper and lower guarantees, including the product distribution over all deterministic local row tables. The representative protocol, incidence transitivity, balanced label construction, closed formula, uniform seed, general stochastic bound, graph-pair reduction, and perfect-hash threshold are verified as mathematical statements, rather than only as examples. The isolated replay checked all 16 source modules and 61 named final statements, and all axiom reports were limited to the standard Lean axioms. For statement correspondence, the main entrypoints in \texttt{DecisionFeedbackPaper.lean} are:
+\begin{enumerate}\setlength{\itemsep}{1pt}\small
+\item General representation: \texttt{general\_shared\_upper},\newline\texttt{general\_stochastic\_attained}; fixed-table greedy optimum and pure-table mixture.
+\item Closed value: \texttt{uniform\_upper},\newline\texttt{uniform\_attained},\newline\texttt{general\_value\_closed}; the latter connects the general architecture and closed expression.
+\item Oracle, saturation, and limit: \texttt{context\_known\_oracle},\newline\texttt{sharp\_binary\_saturation},\newline\texttt{pair\_full\_feedback\_threshold},\newline\texttt{finite\_hash\_guarantee},\newline\texttt{exact\_value\_limit}.
+\item Pair and triple feasibility: \texttt{weighted\_pair\_fair},\newline\texttt{arbitrary\_pair\_family\_reduction},\newline\texttt{composed\_seed\_sum},\newline\texttt{value\_one\_iff\_perfect\_family},\newline\texttt{two\_feedback\_triples\_full},\newline\texttt{triple\_shared\_robust\_gap}.
+\end{enumerate} The finite-size limit uses Mathlib's filter topology and factorial-product identities. The included independent Python enumeration checks 32,652 finite table/context-class evaluations, eight triple threshold cases, and 52,130 actual incidence/seed evaluations without using the Lean proof machinery; these tests do not substitute for kernel verification. No external peer review or novelty priority is claimed.
+
+\begin{thebibliography}{10}
+\bibitem{previous}
+M. Laval-Mullen (project lead), with Dotshund. \emph{Decision Value under Communication Budgets}. 2026. \href{https://github.com/max-lavalmullen/math/tree/fcb5516d4c562ce88078ea738a3f6d925749eceb/decision-value-under-communication-budgets}{Research repository}.
+\bibitem{Witsenhausen}
+H. S. Witsenhausen. The zero-error side information problem and chromatic numbers. \emph{IEEE Trans. Inf. Theory} 22 (1976), 592--593. \href{https://doi.org/10.1109/TIT.1976.1055607}{doi:10.1109/TIT.1976.1055607}.
+\bibitem{Koulgi}
+P. Koulgi, E. Tuncel, S. L. Regunathan, K. Rose. On zero-error source coding with decoder side information. \emph{IEEE Trans. Inf. Theory} 49 (2003), 99--111. \href{https://ieeexplore.ieee.org/document/1159765}{IEEE}.
+\bibitem{Bakshi}
+M. Bakshi and M. Effros. On zero-error source coding with feedback. 2010. \href{https://arxiv.org/abs/1001.2547}{arXiv:1001.2547}.
+\bibitem{Hayashi}
+M. Hayashi and S. Watanabe. Finite-length analyses for source and channel coding on Markov chains. \emph{Entropy} 22 (2020), 460. \href{https://doi.org/10.3390/e22040460}{doi:10.3390/e22040460}.
+\bibitem{Samal}
+R. \v{S}ámal. Cubical coloring --- fractional covering by cuts and semidefinite programming. \emph{Discrete Math. Theor. Comput. Sci.} 17:2 (2015). \href{https://doi.org/10.46298/dmtcs.2134}{doi:10.46298/dmtcs.2134}.
+\bibitem{Fredman}
+M. L. Fredman and J. Komlós. On the size of separating systems and families of perfect hash functions. \emph{SIAM J. Algebraic Discrete Methods} 5 (1984), 61--68. \href{https://doi.org/10.1137/0605009}{doi:10.1137/0605009}.
+\bibitem{Girardi}
+F. Girardi, S. Della Fiore, L. Lami, M. Dalai. Trifferent codes have exponential growth strictly below $3/2$. Preprint, 2026. \href{https://arxiv.org/abs/2612.20309}{arXiv:2612.20309}.
+\end{thebibliography}
+\end{document}

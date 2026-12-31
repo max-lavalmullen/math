@@ -1,0 +1,186 @@
+{
+  "mathlib_revision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+  "final_module": "MathProofs.DecisionFeedbackPaper",
+  "final_theorems": [
+    "DecisionFeedback.choose_scaled_tendsto",
+    "DecisionFeedback.exact_value_limit",
+    "DecisionFeedback.choose_support",
+    "DecisionFeedback.min_choose_sum",
+    "DecisionFeedback.balanced_labels",
+    "DecisionFeedback.choose_sum_balanced",
+    "DecisionFeedback.greedy_count",
+    "DecisionFeedback.label_split_iff",
+    "DecisionFeedback.capped_count",
+    "DecisionFeedback.capped_upper",
+    "DecisionFeedback.payoff_sum",
+    "DecisionFeedback.mono_sum",
+    "DecisionFeedback.pure_total_upper",
+    "DecisionFeedback.pure_total_attained",
+    "DecisionFeedback.uniform_upper",
+    "DecisionFeedback.uniform_attained",
+    "DecisionFeedback.complete_family_upper",
+    "DecisionFeedback.complete_family_randomized_optimum",
+    "DecisionFeedback.perfect_hash_greedy",
+    "DecisionFeedback.family_zero_error",
+    "DecisionFeedback.all_same_probability",
+    "DecisionFeedback.mono_hash_expect",
+    "DecisionFeedback.minMono_hash_bound",
+    "DecisionFeedback.finite_hash_guarantee",
+    "DecisionFeedback.pure_mixture_exact",
+    "DecisionFeedback.stochastic_upper",
+    "DecisionFeedback.stochastic_attained",
+    "DecisionFeedback.shared_upper",
+    "DecisionFeedback.context_encoder_attained",
+    "DecisionFeedback.context_oracle_count",
+    "DecisionFeedback.general_context_count_upper",
+    "DecisionFeedback.context_known_oracle",
+    "DecisionFeedback.uniformDecode_sum",
+    "DecisionFeedback.pair_fair_exact",
+    "DecisionFeedback.arbitrary_pair_family_reduction",
+    "DecisionFeedback.composed_seed_sum",
+    "DecisionFeedback.table_weight_sum",
+    "DecisionFeedback.table_weight_marginal",
+    "DecisionFeedback.table_expect",
+    "DecisionFeedback.triple_subset_bad",
+    "DecisionFeedback.triple_stochastic_subset_gap",
+    "DecisionFeedback.triple_shared_robust_gap",
+    "DecisionFeedback.minMono_zero_iff",
+    "DecisionFeedback.sharp_binary_saturation",
+    "DecisionFeedback.pair_full_feedback_threshold",
+    "DecisionFeedback.incidence_transitive",
+    "DecisionFeedback.actual_uniform_seed",
+    "DecisionFeedback.inc_sum_context",
+    "DecisionFeedback.incidence_card",
+    "DecisionFeedback.triple_unique",
+    "DecisionFeedback.triple_capacity_upper",
+    "DecisionFeedback.triple_capacity_attained",
+    "DecisionFeedback.triple_context_iff",
+    "DecisionFeedback.general_shared_upper",
+    "DecisionFeedback.general_stochastic_attained",
+    "DecisionFeedback.general_value_closed",
+    "DecisionFeedback.value_one_iff_perfect_family",
+    "DecisionFeedback.two_feedback_triples_full",
+    "DecisionFeedback.weighted_pair_fair",
+    "DecisionFeedback.protocol_weight_sum",
+    "DecisionFeedback.stochastic_uniform_mixture"
+  ],
+  "modules": {
+    "MathProofs.DecisionFeedbackCore": {
+      "path": "MathProofs/DecisionFeedbackCore.lean",
+      "sha256": "4f9de7332b94ea2453207db5c0bcc9abbdb4a30992553e15fff09ee83a9c3bee",
+      "imports": []
+    },
+    "MathProofs.DecisionFeedbackSymmetry": {
+      "path": "MathProofs/DecisionFeedbackSymmetry.lean",
+      "sha256": "6667090cb74ac68b3de9ddb38485aee4ef21e8bef536b15ed13980ddbd9aa5da",
+      "imports": [
+        "MathProofs.DecisionFeedbackCore"
+      ]
+    },
+    "MathProofs.DecisionFeedbackBalance": {
+      "path": "MathProofs/DecisionFeedbackBalance.lean",
+      "sha256": "82dd86527490b3a75728115ec24ab5b4f9126284590238122b2b2582152485f3",
+      "imports": []
+    },
+    "MathProofs.DecisionFeedbackCoverage": {
+      "path": "MathProofs/DecisionFeedbackCoverage.lean",
+      "sha256": "9986a6ce7a8ff381326c1b2af800a57a65362a6b6cee286540494f39d3ef26f7",
+      "imports": [
+        "MathProofs.DecisionFeedbackSymmetry",
+        "MathProofs.DecisionFeedbackBalance"
+      ]
+    },
+    "MathProofs.DecisionFeedbackRandomRows": {
+      "path": "MathProofs/DecisionFeedbackRandomRows.lean",
+      "sha256": "53baf5a5ea8d84e1c572f47450538839ae6f87192fe064bbe14775251ea0fbbe",
+      "imports": []
+    },
+    "MathProofs.DecisionFeedbackOperational": {
+      "path": "MathProofs/DecisionFeedbackOperational.lean",
+      "sha256": "4ca15252a279568df3e1ea6bc0598aac3e5d8fa196376d0eca7466b494b85c1a",
+      "imports": [
+        "MathProofs.DecisionFeedbackCoverage",
+        "MathProofs.DecisionFeedbackRandomRows"
+      ]
+    },
+    "MathProofs.DecisionFeedbackGeneral": {
+      "path": "MathProofs/DecisionFeedbackGeneral.lean",
+      "sha256": "867e46203ca6603ac71f9642bacc52ad5437ae52c90cd9a32c03418da225e982",
+      "imports": [
+        "MathProofs.DecisionFeedbackCoverage"
+      ]
+    },
+    "MathProofs.DecisionFeedbackTriple": {
+      "path": "MathProofs/DecisionFeedbackTriple.lean",
+      "sha256": "b402a42b8e7929c59d692dddc2af8f96a6fd81278ac3d8163a64ef77ab7688a4",
+      "imports": [
+        "MathProofs.DecisionFeedbackCore"
+      ]
+    },
+    "MathProofs.DecisionFeedbackUnified": {
+      "path": "MathProofs/DecisionFeedbackUnified.lean",
+      "sha256": "c62201c04795389f53bb5ab45319d24be1c1e6ccdc84904fcd0ece3fbec971d1",
+      "imports": [
+        "MathProofs.DecisionFeedbackOperational",
+        "MathProofs.DecisionFeedbackGeneral",
+        "MathProofs.DecisionFeedbackTriple"
+      ]
+    },
+    "MathProofs.DecisionFeedbackPairs": {
+      "path": "MathProofs/DecisionFeedbackPairs.lean",
+      "sha256": "6751d5a2e54d47f55cb692b3863c6d4dd1bdb7cde4b80aceb5aa215952af98ee",
+      "imports": [
+        "MathProofs.DecisionFeedbackOperational"
+      ]
+    },
+    "MathProofs.DecisionFeedbackOracle": {
+      "path": "MathProofs/DecisionFeedbackOracle.lean",
+      "sha256": "99ed8588f69cc6957f287ab977a4d0e9865ce88eede93d4762188520f2284a84",
+      "imports": [
+        "MathProofs.DecisionFeedbackSymmetry"
+      ]
+    },
+    "MathProofs.DecisionFeedbackSaturation": {
+      "path": "MathProofs/DecisionFeedbackSaturation.lean",
+      "sha256": "b9f3ce2d40e712d59eae9f5097120eaba77bf5d77d9ed713878697d545b79e05",
+      "imports": [
+        "MathProofs.DecisionFeedbackUnified",
+        "MathProofs.DecisionFeedbackOracle"
+      ]
+    },
+    "MathProofs.DecisionFeedbackHashing": {
+      "path": "MathProofs/DecisionFeedbackHashing.lean",
+      "sha256": "aeea2ad6c4aaede6d12f80e7e391fe3c9dbac2a4bc3d2d9da524ea97b57ea6a2",
+      "imports": [
+        "MathProofs.DecisionFeedbackCoverage",
+        "MathProofs.DecisionFeedbackRandomRows"
+      ]
+    },
+    "MathProofs.DecisionFeedbackRobustGap": {
+      "path": "MathProofs/DecisionFeedbackRobustGap.lean",
+      "sha256": "985ba434098206fb1f50f16073937e3a8ae64de82ded01a5e283741da294f727",
+      "imports": [
+        "MathProofs.DecisionFeedbackUnified"
+      ]
+    },
+    "MathProofs.DecisionFeedbackAsymptotic": {
+      "path": "MathProofs/DecisionFeedbackAsymptotic.lean",
+      "sha256": "15279e5aa1b2c1075de6476907c7edf4456381a9a32003287e59db743bffa9a4",
+      "imports": [
+        "MathProofs.DecisionFeedbackCoverage"
+      ]
+    },
+    "MathProofs.DecisionFeedbackPaper": {
+      "path": "MathProofs/DecisionFeedbackPaper.lean",
+      "sha256": "f0d5f1e2f926b614d58bb5c44c67ae2b1b82f3b91410cac274f4d936d5475e6a",
+      "imports": [
+        "MathProofs.DecisionFeedbackUnified",
+        "MathProofs.DecisionFeedbackPairs",
+        "MathProofs.DecisionFeedbackSaturation",
+        "MathProofs.DecisionFeedbackHashing",
+        "MathProofs.DecisionFeedbackRobustGap",
+        "MathProofs.DecisionFeedbackAsymptotic"
+      ]
+    }
+  }
+}

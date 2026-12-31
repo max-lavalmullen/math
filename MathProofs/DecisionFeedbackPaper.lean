@@ -1,0 +1,68 @@
+import MathProofs.DecisionFeedbackUnified
+import MathProofs.DecisionFeedbackPairs
+import MathProofs.DecisionFeedbackSaturation
+import MathProofs.DecisionFeedbackHashing
+import MathProofs.DecisionFeedbackRobustGap
+import MathProofs.DecisionFeedbackAsymptotic
+
+#print axioms DecisionFeedback.choose_scaled_tendsto
+#print axioms DecisionFeedback.exact_value_limit
+#print axioms DecisionFeedback.choose_support
+#print axioms DecisionFeedback.min_choose_sum
+#print axioms DecisionFeedback.balanced_labels
+#print axioms DecisionFeedback.choose_sum_balanced
+#print axioms DecisionFeedback.greedy_count
+#print axioms DecisionFeedback.label_split_iff
+#print axioms DecisionFeedback.capped_count
+#print axioms DecisionFeedback.capped_upper
+#print axioms DecisionFeedback.payoff_sum
+#print axioms DecisionFeedback.mono_sum
+#print axioms DecisionFeedback.pure_total_upper
+#print axioms DecisionFeedback.pure_total_attained
+#print axioms DecisionFeedback.uniform_upper
+#print axioms DecisionFeedback.uniform_attained
+#print axioms DecisionFeedback.complete_family_upper
+#print axioms DecisionFeedback.complete_family_randomized_optimum
+#print axioms DecisionFeedback.perfect_hash_greedy
+#print axioms DecisionFeedback.family_zero_error
+#print axioms DecisionFeedback.all_same_probability
+#print axioms DecisionFeedback.mono_hash_expect
+#print axioms DecisionFeedback.minMono_hash_bound
+#print axioms DecisionFeedback.finite_hash_guarantee
+#print axioms DecisionFeedback.pure_mixture_exact
+#print axioms DecisionFeedback.stochastic_upper
+#print axioms DecisionFeedback.stochastic_attained
+#print axioms DecisionFeedback.shared_upper
+#print axioms DecisionFeedback.context_encoder_attained
+#print axioms DecisionFeedback.context_oracle_count
+#print axioms DecisionFeedback.general_context_count_upper
+#print axioms DecisionFeedback.context_known_oracle
+#print axioms DecisionFeedback.uniformDecode_sum
+#print axioms DecisionFeedback.pair_fair_exact
+#print axioms DecisionFeedback.arbitrary_pair_family_reduction
+#print axioms DecisionFeedback.composed_seed_sum
+#print axioms DecisionFeedback.table_weight_sum
+#print axioms DecisionFeedback.table_weight_marginal
+#print axioms DecisionFeedback.table_expect
+#print axioms DecisionFeedback.triple_subset_bad
+#print axioms DecisionFeedback.triple_stochastic_subset_gap
+#print axioms DecisionFeedback.triple_shared_robust_gap
+#print axioms DecisionFeedback.minMono_zero_iff
+#print axioms DecisionFeedback.sharp_binary_saturation
+#print axioms DecisionFeedback.pair_full_feedback_threshold
+#print axioms DecisionFeedback.incidence_transitive
+#print axioms DecisionFeedback.actual_uniform_seed
+#print axioms DecisionFeedback.inc_sum_context
+#print axioms DecisionFeedback.incidence_card
+#print axioms DecisionFeedback.triple_unique
+#print axioms DecisionFeedback.triple_capacity_upper
+#print axioms DecisionFeedback.triple_capacity_attained
+#print axioms DecisionFeedback.triple_context_iff
+#print axioms DecisionFeedback.general_shared_upper
+#print axioms DecisionFeedback.general_stochastic_attained
+#print axioms DecisionFeedback.general_value_closed
+#print axioms DecisionFeedback.value_one_iff_perfect_family
+#print axioms DecisionFeedback.two_feedback_triples_full
+#print axioms DecisionFeedback.weighted_pair_fair
+#print axioms DecisionFeedback.protocol_weight_sum
+#print axioms DecisionFeedback.stochastic_uniform_mixture
