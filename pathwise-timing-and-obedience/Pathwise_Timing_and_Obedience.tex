@@ -1,0 +1,196 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.74in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\G}{\mathcal G}
+\title{Pathwise Timing and the Price of Obedience\\\large Exact Date-Commitment Bounds with Random Fees and Public Information}
+\author{Maximilien Laval-Mullen (project lead)\\AI-assisted research and formalization by Dotshund}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We compare the value of selecting a terminal decision date adaptively with committing to an independent date before observing any information. For an unrestricted terminal action, a single blind minimax-regret lottery transforms an adaptive policy into a precommitted-date policy with a trajectorywise loss bound. It applies to arbitrary ambiguity sets, including nonconvex ones, and random cumulative fees. For any finite fee catalog the universal loss is exactly a finite zero-sum matrix-game value, attained by a state-revelation experiment. For fees bounded by $C$ and blind regret $L$, the sharp loss on $n+1$ dates is $C(1-1/\sum_{j=0}^n(L/C)^j)$. We then distinguish action feasibility from information: under public obedience, the sender's blind regret may vanish even as the timing loss approaches one. For conditional feasible welfare with upward variation at most $a$ and downward variation at most $b$, the same matrix mechanism gives an exact sharp loss with $L=a$ and $C=b+C_{\rm fee}$. All parameters $a,b\in[0,1]$ are realized by a seven-action, four-state public-information game with unique receiver best responses. We provide reproducible Lean 4 verification of the central operational bounds and constructions.
+\end{abstract}
+
+\section{Introduction}
+The value of a signal in a standard decision problem is different from its value to someone who cannot choose the terminal action. Under Blackwell's comparison \cite{Blackwell}, more information cannot reduce the single decision-maker's optimal value. Public information in a game, however, can change the feasible obedient outcomes \cite{BM}. We ask a quantitative question at this boundary: what is lost if the date of the decision must be selected before any information arrives?
+
+The comparison here is between \emph{adaptive} stopping and independently randomized date commitment, not the usual prophet versus stopping comparison. The precommitted date still permits the terminal action to depend on every observation up to it. The contrast with stochastic probing \cite{Probing,Cover} is also important: our decisions concern the time to take one action under exogenous information arrival, not the adaptive selection of which items to probe. The fee literature studies the design of information prices and the resulting stopping behavior \cite{LW}; we fix the model's realized schedule and compare feasible timing policies. A preceding study \cite{Prior} gave a sharp deterministic-fee comparison for convex ambiguity sets. The pointwise construction below strengthens that comparison, permits random fees, and isolates why the bound breaks when incentives constrain terminal actions.
+
+\section{A pathwise transfer}
+Let $S,A$ be finite nonempty state and action sets, $u(s,z)$ a real payoff table, and $M(s)=\max_z u(s,z)$. We observe nested histories $h_0,\ldots,h_n$ on a common trajectory space $X$ containing a state $s(x)$ and a cumulative fee path $c_0(x),\ldots,c_n(x)$. The paths are exogenous: observing longer does not change an earlier signal or its fee. The same full paths and histories are used by both policy classes. We write $u(x,z)$ and $M(x)$ for their evaluation at $s(x)$. The distribution of $X$ is a member of an arbitrary nonempty family $\calK$, not necessarily convex. All expectations used below are integrable; on arbitrary probability spaces assume the relevant functions are measurable.
+
+Define the payoff-specific cap
+\[
+ L=\min_{d\in\Delta(A)}\max_s \left[M(s)-\sum_z d_z u(s,z)\right].
+\]
+Finite minimax gives
+\[
+ L=\max_{p\in\Delta(S)}\min_z \sum_s p_s[M(s)-u(s,z)],
+\]
+with both optima attained. Let $d$ be a minimizing blind lottery. In particular $\sum_z d_z u(x,z)\ge M(x)-L$ on every trajectory.
+
+An adaptive policy is a collection $W_{i,z}(x)\ge0$ measurable at $h_i$, with $w_i=\sum_z W_{i,z}$ and $\sum_i w_i=1$. These weights can be implemented by conditional stopping hazards and terminal action probabilities. Its conditional-over-randomization net reward on path $x$ is
+\[
+ R_W(x)=\sum_{i,z}W_{i,z}(x)u(x,z)-\sum_i w_i(x)c_i(x).
+\]
+For a prescribed date $j$, define the action weights
+\begin{equation}\label{rule}
+ Q_{j,z}(x)=\sum_{i\le j} W_{i,z}(x)+\left(1-\sum_{i\le j}w_i(x)\right)d_z.
+\end{equation}
+Thus we emulate any action the adaptive policy would already have taken, and use the blind lottery on its remaining probability mass. These are nonnegative, sum to one, and use only $h_j$. Let $T_j(x)=\sum_z Q_{j,z}(x)u(x,z)-c_j(x)$.
+
+\begin{lemma}[Common pointwise comparison]\label{transfer}
+For every trajectory and date,
+\[
+ R_W(x)-T_j(x)\le\sum_i w_i(x)m(j,c(x),i),\qquad
+ m(j,c,i)=L\ind_{j<i}+c_j-c_i.
+\]
+If a date distribution $\alpha$ satisfies $\sum_j\alpha_j m(j,c(x),i)\le g$ for every $x,i$, then
+\[
+ R_W(x)-\sum_j\alpha_j T_j(x)\le g.
+\]
+In particular the same history-adapted action rules and independent date distribution transfer any robust guarantee with additive loss at most $g$ under \emph{every} probability law in $\calK$.
+\end{lemma}
+\begin{proof}
+For $i\le j$, the $W_{i,z}$ contribution to gross reward is identical under both policies. For $i>j$, its gross reward cannot exceed $w_i M(x)$, while the replacement contributes at least $w_i(M(x)-L)$. Fee difference is $\sum_iw_i(c_j-c_i)$ because the weights sum to one. This proves the first inequality. Multiply by $\alpha_j\ge0$, sum and use the column bounds and $\sum_i w_i=1$. Integrate under any law. Since the policy itself is law independent, taking the infimum over laws preserves the bound.
+\end{proof}
+
+The construction does not require conditional posterior optimization or assume the robust horizon-value functions have a common least-favorable law. In particular it gives the robust value comparison directly for nonconvex ambiguity. It does not assert a minimax interchange for the separate fixed-date optimization under such ambiguity. The ability to replay an earlier action and to use a common blind fallback are the essential feasibility assumptions.
+
+\section{An exact finite matrix representation}
+For a nonempty finite catalog $\mathcal C$ of possible fee vectors, take columns indexed by $(c,k)\in\mathcal C\times\{0,\ldots,n\}$, with entries $m(j,c,k)$ of Lemma~\ref{transfer}. Let
+\[
+ g_* = \min_{\alpha\in\Delta(\{0,\ldots,n\})}\max_{c,k}\sum_j\alpha_j m(j,c,k).
+\]
+The diagonal fee difference vanishes; the matrix is not required to have nonnegative entries.
+
+\begin{theorem}[Exact timing comparison]\label{catalog}
+For every admissible model with fee paths in $\mathcal C$, the robust adaptive value exceeds the robust independent-date value by at most $g_*$. For every fixed payoff table and every such catalog there exists a finite known-law information model attaining the gap $g_*$. The sharpness model can even make the complete fee schedule public at date zero, after the independent date has been committed.
+\end{theorem}
+\begin{proof}
+The upper bound is Lemma~\ref{transfer} with a minimizing date distribution. For sharpness, finite matrix minimax supplies a distribution $q$ on columns such that for each $j$, $\E_q m(j,c,k)\ge g_*$. Draw the column as a public type at date zero independently of the payoff state, drawn from the maximizing regret prior $p^*$. Prior to date $k$ the signal is an erasure; at $k$ and thereafter the state is revealed. Write $F=\sum_s p_s^* M(s)$. Every blind action's prior payoff is at most $F-L$, and an oracle action has payoff $F$ after revelation. The adaptive policy stopping at $k$ obtains $F-\E_q c_k$. Any fixed-date rule using all available public history has gross expectation at most $F-L\Pr_q(k>j)$, with net expectation at most that minus $\E_q c_j$. Their gap is at least $\E_q m(j,c,k)\ge g_*$, and hence also for any mixture of dates. The upper bound forces equality. The benchmark cannot condition its chosen date on the public type; the action at that date can. Changing that order would change the problem.
+\end{proof}
+
+For deterministic nondecreasing fees with $c_0=0$ and $L>0$, put $b_i=(1-c_i/L)_+$, $b_{n+1}=0$, $\alpha_i=b_i-b_{i+1}$. Then
+\[
+ \sum_j\alpha_jm(j,c,k)=\E c_J+L\Pr(J<k)-c_k
+ =\E c_J+\min(c_k,L)-c_k\le\E c_J.
+\]
+The earlier sharp deterministic-fee guarantee \cite{Prior} is $\Gamma=\E c_J=\sum_{i=1}^n b_i(c_i-c_{i-1})$. Its matching example used a single law in an erasure experiment; therefore the new pointwise upper bound extends the same sharp value to arbitrary ambiguity. The bound $\Gamma\le L/2$ follows by comparison of the sum with the integral of the decreasing ramp $(1-t/L)_+$ over $t\ge0$.
+
+\section{Random bounded fees: a geometric saddle}
+Consider arbitrary monotone cumulative paths $0=c_0\le\cdots\le c_n\le C$ with $C\ge0$. For nonnegative $L,C$, introduce the matrix
+\[
+ D_{jk}(L,C)=\begin{cases}L&j<k,\\0&j=k,\\C&j>k.\end{cases}
+\]
+Then $m(j,c,k)\le D_{jk}(L,C)$. The entire column is attained simultaneously by the step fee $c_j=C\ind_{k<j}$.
+
+For $C>0$ write $r=L/C$, $Z_n(r)=\sum_{j=0}^n r^j$ and
+\[
+  \G_n(L,C)= C\left(1-\frac{1}{Z_n(r)}\right).
+\]
+Extend the definition by $\G_n(L,0)=0$. It also equals zero when $L=0$. The following exact saddle is elementary but drives both domains.
+\begin{lemma}[Geometric date game]\label{saddle}
+If $C>0$, choose $\alpha_j=r^j/Z_n(r)$ and $q_k=\alpha_{n-k}$. Then every column under $\alpha$ and every row under $q$ has expectation $\G_n(L,C)$.
+\end{lemma}
+\begin{proof}
+For column $k$ the expectation is $L\sum_{j<k}\alpha_j+C\sum_{j>k}\alpha_j$. Its change on moving from $k$ to $k+1$ is $L\alpha_k-C\alpha_{k+1}=0$. At column zero it equals $C(1-\alpha_0)$. Reversing the indices interchanges the role of row and column and yields the dual identity. These identities prove optimality in both directions independently of a minimax theorem.
+\end{proof}
+
+\begin{theorem}[Sharp random-fee bound]\label{random}
+For any positive fee bound $C$, the maximum adaptive premium over all information and admissible fee processes with this fixed payoff table is $\G_n(L,C)$. This remains the universal bound under arbitrary ambiguity and is attained already under a single known law. Zero fee bound or zero blind regret gives zero gap.
+\end{theorem}
+\begin{proof}
+Apply the pointwise transfer with $\alpha$ from Lemma~\ref{saddle} and the dominating matrix. For lower sharpness use the public type $k$ with law $q$ from Lemma~\ref{saddle}, step cost $c_j=C\ind_{k<j}$, and the prior and erasure construction of Theorem~\ref{catalog}. The adaptive policy stops exactly at revelation, before the fee jumps. Every fixed date has gap exactly $\G_n(L,C)$ when paired with the corresponding optimal blind or oracle action. For $C=0$ emulate the adaptive action at the last date; for $L=0$ take the common oracle immediately.
+\end{proof}
+For $C=L>0$ the bound is $L n/(n+1)$, compared with at most $L/2$ under deterministic nondecreasing fees. At $n=1$ it is $LC/(L+C)$; as $n$ grows it tends to $\min(L,C)$. Thus unpredictability of the fee vector at the commitment time changes the achievable value even if all fees are learned before adaptive stopping begins.
+
+\section{Feasibility as a two-sided variation bound}
+An unrestricted agent may emulate a previously chosen action at a later history; a strategic principal need not be able to do so. Consider instead an adapted process $v_i(x)$ giving the conditional value of the feasible terminal choice at each date, e.g., the largest sender payoff among receiver best responses to the public posterior. For such a process the adapted stopping weights yield terminal expectation at most $\E\sum_i w_i v_i$; a fixed date attains $\E v_j$ if its feasible conditional maximizing choice exists. This section assumes a known law for this operational interpretation, so no common optimal response across different priors is presumed.
+
+Suppose the upward and downward path variations are bounded:
+\begin{equation}\label{dir}
+  v_i-v_j\le a\quad(j<i),\qquad v_i-v_j\le b\quad(i<j),
+\end{equation}
+where $a,b\ge0$ are global, not bounds on successive increments. These restrictions may hold almost surely. They measure the gain from waiting and the loss from waiting separately. Assume again cumulative fees in $[0,C]$. For net welfare $z_i=v_i-c_i$, the pathwise inequality $z_i-z_j\le D_{ji}(a,b+C)$ follows from fee monotonicity and \eqref{dir}.
+
+\begin{theorem}[Variation and fees]\label{variation}
+For any such process with integrable payoffs, the adaptive premium over the independent-date benchmark is at most $\G_n(a,b+C)$. The geometric date distribution with ratio $a/(b+C)$ works for every trajectory when $b+C>0$. Zero $a$ or zero $b+C$ gives zero gap. For $a,b\in[0,1]$, $C\ge0$, the bound is attained even by a finite public-obedience model with a state-independent sender payoff and unique receiver best response at every history.
+\end{theorem}
+\begin{proof}[Upper bound]
+For $B=b+C>0$, choose $\alpha$ from Lemma~\ref{saddle} with parameters $(a,B)$. As both sets of weights sum to one, pathwise
+\[
+   \sum_i w_i z_i-\sum_j\alpha_j z_j
+   =\sum_i w_i\sum_j\alpha_j(z_i-z_j)
+   \le\sum_i w_i\sum_j\alpha_jD_{ji}(a,B)=\G_n(a,B).
+\]
+Integrating proves the assertion. When $a=0$ the net process cannot increase, so date zero dominates; if $b+C=0$ the process cannot decrease, so the last date dominates. In cases where the same feasible selections are valid for all candidate laws, the integrated bound also transfers across any family of such laws. Without common feasibility, a law-specific conditional maximum alone does not imply a robust common-policy guarantee.
+\end{proof}
+
+\subsection{A public-obedience construction}
+Fix $a,b\in[0,1]$ and $C\ge0$. Let the public type $k\in\{0,\ldots,n\}$ follow the reversed geometric law for parameters $(a,b+C)$, independently of two fair bits $x,y$. Type $k$ is announced at date zero, the first bit at date $k$ and the second bit at dates strictly after $k$. The sender may choose when to terminate but cannot conceal or change signals, nor instruct the receiver to take a suboptimal action. At termination the receiver chooses a best response to the public posterior. There is no other private information or payoff from waiting for the receiver; timing based solely on public history, possibly with independent randomization, conveys no extra state information.
+
+Give the receiver seven actions: an outside option, two guesses of $x$, and four guesses of the pair $(x,y)$. Payoffs, normalized by ten, and the corresponding state-independent sender payoffs are
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Action& Receiver & Sender\\
+\midrule
+Outside & $0.8$ always & $1-a$\\
+Guess first bit & $0.9$ if correct; $0$ otherwise & $1$\\
+Guess pair & $1$ if correct; $0$ otherwise & $1-b$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The posterior fibers are, respectively, the full four-state set before $k$, the two states with the revealed first bit at $k$, and a singleton afterwards. Before $k$ the outside option strictly beats the expected payoffs of guessing ($0.45$ and $0.25$); at $k$ the correct first-bit guess gives $0.9$ and strictly beats both $0.8$ and the best pair guess $0.5$. After $k$ the correct pair guess gives $1$, strictly exceeding other options. Thus all obedient randomized choices are concentrated on the same unique best response. The sender's conditional feasible welfare is
+\[
+ v_j(k)=1-D_{jk}(a,b).
+\]
+This satisfies \eqref{dir} for every possible type. For instance an increase is at most $a$ when the later date is the peak, and crossing from before to after the peak changes the value by $a-b\le a$. The analogous decrease is at most $b$. Add the fee $c_j(k)=C\ind_{k<j}$. Now $v_j(k)-c_j(k)=1-D_{jk}(a,b+C)$. Choosing date $k$ adaptively obtains welfare one, the largest possible net value. By the row identity in Lemma~\ref{saddle}, every precommitted date obtains exactly $1-\G_n(a,b+C)$, and all mixtures do as well. When $a=0$ or $b+C=0$, an endpoint date attains the same peak on the corresponding limiting degenerate type; sharpness of zero is immediate. This completes Theorem~\ref{variation}.
+
+\subsection{A failure of unconstrained regret as a strategic measure}
+A sender who could choose the receiver's action would always choose a first-bit guess, receiving one independently of the state. The sender's unconstrained blind minimax regret is therefore zero, for all parameters. Yet if $a=b=1$, $C=0$, the exact timing premium is $n/(n+1)$, approaching one despite zero information fees. Setting $b=0$ removes all downward variation, reducing the zero-fee gap to zero. For intermediate $a,b,C$, the effect of incentive feasibility and fees appears in the combined late loss $b+C$, not an independent product of two retention factors.
+
+This is a particular public-obedience endpoint characterization, not a theorem concerning all Bayes correlated equilibria: the receiver has one terminal choice, the sender has only timing authority, and no additional private recommendations or disclosure choices are allowed. Unlike the information-design problem of \cite{KG}, the public signal law here is exogenous. Existing dynamic persuasion and strategic communication work \cite{Honryo,Frug} considers endogenous transmission, incentives and strategic delay. Our narrower timing comparison identifies what costs and feasibility do even without those strategic channels. A direction for future work is a common-policy quantitative extension to private information constraints and dynamic games with strategic continuation.
+
+\section{Verification and scope}
+The accompanying Lean 4 project uses a pinned Lean/Mathlib environment. The final audit root is \texttt{DecisionStoppingPathwiseStrategicFinal}; its exact dependency closure contains 58 source modules and 61 final statements. Key correspondence is listed below. The source verifies pointwise transfer, history feasibility, matrix saddle, explicit erasure and public-obedience constructions, their exact welfare, and probability integration. It uses only the standard axioms of propositional extensionality, classical choice and quotient soundness. The identification of conditional welfare with expected stopped welfare uses the ordinary conditional-expectation identity for adapted weights; the concrete finite posterior fibers and the conditional receiver averages are checked explicitly. No claim of a general equilibrium comparison or exhaustive priority is made.
+
+\begin{center}
+\small
+\begin{tabular}{p{.30\linewidth}p{.60\linewidth}}
+\toprule
+Mathematical step & Lean statement (short names)\\
+\midrule
+Common transfer & \texttt{dateRule\_feasible}, \texttt{dateRule\_history}, \texttt{pointwise\_transfer}, \texttt{lottery\_transfer}\\
+Catalog sharpness & \texttt{cost\_matrix\_saddle}, \texttt{schedule\_family\_transfer}, \texttt{erasure\_exact\_gap}\\
+Random fees & \texttt{geometric\_date\_saddle}, \texttt{bounded\_fee\_transfer}, \texttt{bounded\_fee\_sharp}\\
+Two-sided variation & \texttt{reward\_variation\_transfer}, \texttt{reward\_fee\_transfer}, \texttt{peakProfile\_directional}\\
+Public obedience & \texttt{phaseReceiver\_is\_conditional\_average},\newline \texttt{phaseBest\_unique}, \texttt{obedient\_mixture\_exact}\\
+Actual sharpness & \texttt{joint\_fixed\_exact}, \texttt{joint\_adaptive\_exact}, \texttt{senderParam\_oracle}\\
+Integration & \texttt{integrated\_bounded\_fee\_transfer},\newline \texttt{integrated\_reward\_fee\_transfer}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{0pt}
+\bibitem{Blackwell} D. Blackwell (1953). Equivalent comparisons of experiments. \emph{Annals of Mathematical Statistics} 24, 265--272. \href{https://doi.org/10.1214/aoms/1177729032}{doi:10.1214/aoms/1177729032}.
+\bibitem{BM} D. Bergemann and S. Morris (2016). Bayes correlated equilibrium and the comparison of information structures in games. \emph{Theoretical Economics} 11, 487--522. \href{https://doi.org/10.3982/TE1808}{doi:10.3982/TE1808}.
+\bibitem{Probing} A. Gupta, V. Nagarajan and S. Singla (2017). Adaptivity gaps for stochastic probing: submodular and XOS functions. \emph{SODA}, 1688--1702. \href{https://doi.org/10.1137/1.9781611974782.111}{doi:10.1137/1.9781611974782.111}.
+\bibitem{Cover} R. Ghuge, A. Gupta and V. Nagarajan (2021). The power of adaptivity for stochastic submodular cover. \emph{ICML}. \href{https://proceedings.mlr.press/v139/ghuge21a.html}{PMLR 139}.
+\bibitem{LW} E. Lehrer and T. Wang (2024). The value of information in stopping problems. \emph{Economic Theory} 78. \href{https://doi.org/10.1007/s00199-023-01543-8}{doi:10.1007/s00199-023-01543-8}.
+\bibitem{KG} E. Kamenica and M. Gentzkow (2011). Bayesian persuasion. \emph{American Economic Review} 101, 2590--2615. \href{https://doi.org/10.1257/aer.101.6.2590}{doi:10.1257/aer.101.6.2590}.
+\bibitem{Honryo} T. Honryo (2018). Dynamic persuasion. \emph{Journal of Economic Theory} 178, 36--58. \href{https://doi.org/10.1016/j.jet.2018.08.007}{doi:10.1016/j.jet.2018.08.007}.
+\bibitem{Frug} A. Frug (2018). Strategic gradual learning and information transmission. \emph{Journal of Economic Theory} 177, 594--615. \href{https://doi.org/10.1016/j.jet.2018.07.006}{doi:10.1016/j.jet.2018.07.006}.
+\bibitem{Prior} M. Laval-Mullen (project lead), AI-assisted research and formalization by Dotshund (2026). Adaptive information and the price of timing. \href{https://github.com/max-lavalmullen/math/tree/171751d88142285a2b8cfbe8752a5baf7248536f/adaptive-information-price-of-timing}{Research repository}.
+\end{thebibliography}
+\end{document}

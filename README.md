@@ -106,6 +106,7 @@ Welcome to my collection of mathematical proofs and research notes. Each problem
 
 ### Economics, learning and decision theory
 
+- **[Pathwise timing and the price of obedience (random fees and strategic feasibility)](./pathwise-timing-and-obedience/)** — [PDF](./pathwise-timing-and-obedience/Pathwise_Timing_and_Obedience.pdf) · [LaTeX](./pathwise-timing-and-obedience/Pathwise_Timing_and_Obedience.tex) · [Lean](./pathwise-timing-and-obedience/Lean/)
 - **[Adaptive information and the price of timing (sharp general decision-table theorem)](./adaptive-information-price-of-timing/)** — [PDF](./adaptive-information-price-of-timing/Adaptive_Information_and_the_Price_of_Timing.pdf) · [LaTeX](./adaptive-information-price-of-timing/Adaptive_Information_and_the_Price_of_Timing.tex) · [Lean](./adaptive-information-price-of-timing/Lean/)
 - **[Sharp dynamic incompatibility of static least-favorable laws](./sharp-dynamic-incompatibility/)** — [PDF](./sharp-dynamic-incompatibility/Sharp_Dynamic_Incompatibility.pdf) · [LaTeX](./sharp-dynamic-incompatibility/Sharp_Dynamic_Incompatibility.tex) · [Lean](./sharp-dynamic-incompatibility/Lean/)
 - **[Sharp mean-profile stopping and prefix compatibility](./sharp-mean-profile-stopping-and-prefix-compatibility/)** — [PDF](./sharp-mean-profile-stopping-and-prefix-compatibility/Sharp_Mean_Profile_Stopping.pdf) · [LaTeX](./sharp-mean-profile-stopping-and-prefix-compatibility/Sharp_Mean_Profile_Stopping.tex) · [Lean](./sharp-mean-profile-stopping-and-prefix-compatibility/Lean/)
