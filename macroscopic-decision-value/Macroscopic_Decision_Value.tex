@@ -1,0 +1,112 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\conv}{\operatorname{conv}}
+\title{Macroscopic Decision Value under Limited Independence:\\Sharp Tail Regions and Noisy Feedback}
+\author{Maximilien Laval-Mullen}
+\date{January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+Finite marginal information is compatible with rare macroscopic dependence that can be exploited by an informed decision maker. For fair binary facts with fixed $k$-wise independence, write $s=\lfloor k/2\rfloor\ge1$ and $Z_n=|\sum_{i=1}^n X_i|/n$. We characterize the entire limiting feasible region of scaled expected continuous payoffs supported away from zero. Its sharp support function in direction $f$ is $s!\max(0,\max_{0<t\le1} f(t)/t^{2s})$. Every finite admissible macroscopic atomic tail measure is approximated by exactly marginal-uniform finite laws in every sufficiently large dimension. The construction combines adjacent finite Hermite Jacobi spectra and a positive moment interpolation on the binary parity lattice. Applied to a noisy one-bit dispatch game, this yields the sharp asymptotic excess over the robust decision value for both $2s$ and $2s+1$-wise independence. We distinguish the moment-theoretic result from previously known all-ones extremal probabilities.
+\end{abstract}
+\section{Setup and relation to prior work}
+Let $\mathcal P_{n,k}$ be the laws of $X\in\{-1,1\}^n$ for which every subset of at most $k$ coordinates has its fair independent law. No exchangeability or other independence is assumed. Put $Z_n=|\sum X_i|/n$. A localized payoff is a continuous $f:[0,1]\to\R$ with $f=0$ on $[0,c)$ for some $0<c\le1$. For finitely many payoffs we take a common cutoff. The quantity of interest is $n^s\E f(Z_n)$, not a central-limit statistic. 
+Classical moment reduction of limited-independent bits is developed by Benjamini, Gurel-Gurevich and Peled \cite{bgp}; Peled, Yadin and Yehudayoff \cite{pyy} obtain sharp fixed-order all-ones probability asymptotics. The latter is a specific macroscopic atom, not a joint payoff characterization. Berend and collaborators \cite{exact} study finite-$n$ extremal all-ones probabilities, including exact formulas near the endpoints of the common Bernoulli marginal. Sharp moment estimates and limited-independent concentration appear in \cite{tight}; Krawtchouk recurrences and the Hermite spectral machinery are classical \cite{dlmf}. We do not claim novelty for the moment method or Gaussian quadrature, nor do we claim to settle the finite-$n$ all-ones problem. Our contribution is the simultaneous limiting feasible region, an exact discrete construction with prescribed macroscopic masses, and the associated informational decision-value consequence.
+\newpage
+\section{The limiting region}
+\begin{theorem}[Sharp support and simultaneous region]\label{thm:region}
+Fix $s\ge1$, $k\in\{2s,2s+1\}$, and a finite vector $F=(f_1,\ldots,f_m)$ of localized payoffs. Then the compact convex sets
+\[
+ \mathcal R_n=\{n^s\E_P F(Z_n):P\in\mathcal P_{n,k}\}
+\]
+converge in Hausdorff distance to
+\[
+ \mathcal R=\conv\left(\{0\}\cup\left\{\frac{s!F(t)}{t^{2s}}:c\le t\le1\right\}\right).
+\]
+In particular for each signed localized $f$,
+\[
+ \lim_{n\to\infty}\sup_{P\in\mathcal P_{n,k}} n^s\E_P f(Z_n)
+ =s!\max\left(0,\max_{c\le t\le1}\frac{f(t)}{t^{2s}}\right).
+\]
+The upper bound holds also if the marginal order is at least $2s$.
+\end{theorem}
+\subsection{Uniform polynomial upper bound}
+For a configuration of signs write $A=\sum_i X_i$ and
+\[
+ W_j=\sum_{|S|=j}\prod_{i\in S}X_i,\qquad P_j=j!W_j.
+\]
+On multiplying by $A$, terms indexed by a new coordinate and by one already in the subset give
+\[
+ P_{j+1}=A P_j-j(n-j+1)P_{j-1},\quad P_0=1,\quad P_1=A.
+\]
+For fixed $s$ and sufficiently large $n$, induction in this recurrence on $|A|\ge cn$ gives $P_s/A^s=1+O_s(1/(c^2 n))$ uniformly. Explicitly the errors satisfy $e_0=e_1=0$ and $e_{j+2}=e_{j+1}+(j+1)(1+e_j)$ when $n/A^2\le1$. Each squared Walsh term is one; distinct subsets produce a nonempty symmetric difference of size at most $2s$, hence
+\[
+ \E P_s^2=(s!)^2\binom ns.
+\]
+If $C=\max(0,\max_{t\in[c,1]} f(t)/t^{2s})$, the pointwise inequality $f(Z_n)\le C P_s^2/[n^{2s}(1-e_s/(c^2n))^2]$ holds on the macroscopic set by the recurrence and off it by localization. Thus uniformly
+\[
+ n^s\E f(Z_n)\le
+ \frac{C s!}{(1-e_s/(c^2n))^2}.
+\]
+This proof is valid for signed payoffs and does not assume a fixed underlying law across dimensions.
+\subsection{Prescribed tail atoms and positive residual laws}
+\begin{lemma}[Exact lattice realization]\label{lem:exact}
+Let finitely many $t_i\in(0,1]$ have weights $w_i\ge0$ with
+$0<b=\sum_iw_it_i^{2s}<s!$. For all sufficiently large $n$ there is a law on the magnitude grid $\{0\le m\le n:m\equiv n\pmod2\}$ with mass $w_i/n^s$ at the respective parity-rounded points $m_i=t_i n+O(1)$ (coincident points are combined), all remaining mass at points of magnitude $O(\sqrt n)$, and precisely the even moments of $|\sum X_i|$ under the fair IID law through order $2s$.
+\end{lemma}
+\begin{proof}
+Normalize squared magnitudes by $n$. Under the IID law their moments through degree $s$ tend to the even standard normal moments $M_j$. One direct finite proof uses $A/\sqrt n$ and the normalized monic Walsh recurrence above, whose downward coefficient $j(1-(j-1)/n)$ tends to $j$. Expected products of powers with these polynomials satisfy the transpose weighted path recursion, with initial sequence $1,0,\dots$. A return walk of fixed length $2j$ cannot visit level $j+1$ and return, so coefficient convergence at fixed finite size suffices. This identifies $M_j=(J_{s+1}^{2j})_{00}$, where $J_m$ has diagonal zero and off-diagonal entries $\sqrt{1},\ldots,\sqrt{m-1}$.
+The required normalized residual moments after the specified tail mass is removed converge to $M_j$ for $j<s$ and $M_s-b$ for $j=s$. This follows because the tail contribution at moment $j$ is $\sum_i w_i(m_i/n)^{2j}n^{j-s}$, and the remaining mass tends to one.
+The spectral probability measure of $J_m$ at the first coordinate has weights $|v_{\ell,0}|^2$ at eigenvalues $\lambda_\ell$. Its moments are $(J_m^p)_{00}$. In the adjacent size $s$ and $s+1$ matrices, return paths agree at lengths $p<2s$. The only additional return path at $2s$ climbs from $0$ to $s$ and descends; its weight is $\prod_{j=1}^s j=s!$. Thus a mixture of the squared spectral measures of $J_s,J_{s+1}$, with respective weights $b/s!,1-b/s!$, has precisely the desired limiting residual moments.
+All indexed spectral weights are positive: the first eigenvector coordinate determines all others by the tridiagonal equation, and cannot be zero for a nonzero eigenvector. The same argument gives simple eigenvalues. Boundary polynomials obey $H_{j+1}(x)=xH_j(x)-jH_{j-1}(x)$, $H_0=1,H_1=x$. Consecutive polynomials have no common root by backward recursion, and parity shows their squared spectra are disjoint. The union of the $2s+1$ signed eigenvalues accordingly has at least $s+1$ distinct squares, since the map $x\mapsto x^2$ has fibers of size at most two. All limiting weights are positive because $0<b<s!$.
+Choose $s+1$ indices with distinct squared nodes $x_j$. For each spectral node, round $\sqrt{nx_j}$ to the magnitude parity grid; the normalized squared nodes tend to $x_j$. Keep all unselected weights fixed and solve the $s+1$ moment equations for the selected weights. The limiting Vandermonde matrix is nonsingular; the inverse and solution are continuous. Therefore for all sufficiently large $n$ the adjusted weights are positive and have exactly the required normalized residual moments. Multiply by the remaining mass and append the tail atoms. The degree-zero equation normalizes the law, and multiplying moments by powers of $n$ gives precisely the raw even IID moments.
+\end{proof}
+To turn the magnitude law into a fact law, for each grid atom use any sign configuration of that magnitude, uniformly permute the coordinates, and independently apply a uniform global sign. Odd Walsh moments vanish. For even Walsh moments of degree $2j$, permutation averaging makes the moments constant at a given degree; the even power of the sum has a nonzero coefficient of the highest degree, and terms of lower degree. Induction on $j$ using the matched even raw moments gives zero for every nonempty even subset of size at most $2s$. Consequently the law lies in $\mathcal P_{n,k}$; every magnitude payoff is preserved. 
+For localized $F$, residual atoms make zero contribution eventually, whereas rounding the macroscopic atoms gives $n^s\E F(Z_n)\to\sum_iw_iF(t_i)$. The boundary $b=s!$ and $b=0$ are obtained to arbitrary tolerance by contracting the original weights slightly and placing a positive auxiliary mass below $c$, preserving a strictly positive subcritical budget. In particular every point of $\mathcal R$ is approached for every sufficiently large $n$. Conversely, the same polynomial bound applied to $g(t)=t^{2s}\mathbf 1_{t\ge c}$ gives the uniform budget $a_n=n^s\E g(Z_n)\le s!+o(1)$. This use of the bound needs no continuity of $g$. For each law place weight $n^sP(Z_n=t)$ at its finitely many macroscopic grid points $t\ge c$. For any $\delta>0$, eventually contracting those weights by $s!/(s!+\delta)$ yields a closed-budget atomic law. The error in each payoff is at most $\delta\sup_{[c,1]} |f_\ell(t)|/t^{2s}$, uniformly in the law. The resulting vector is a convex combination of $0$ and $s!F(t)/t^{2s}$. Thus every point of $\mathcal R_n$ approaches $\mathcal R$ uniformly. Compactness of $\mathcal R$ and a finite net turn the pointwise lower construction into uniform distance to $\mathcal R_n$. This proves Theorem~\ref{thm:region}.
+\section{Noisy one-bit dispatch}
+Consider a uniformly sampled true query $i\in[n]$, independent of the facts, and a dispatcher who sees the facts and a noisy query $y$. Conditional on $i$, $y=i$ with probability $q\in(0,1/2)$, otherwise uniformly among remaining indices. The dispatcher sends one bit to the receiver who knows $i$ but not the facts. The receiver guesses $X_i$. Let $r_n=(1-q)/(n-1)$ and $d_n=q-r_n$. Then the channel is $r_n+d_n\mathbf 1_{y=i}$. For large $n$, both parameters are nonnegative.
+For any admissible fact law and fixed choice of opposite-sign decoder outputs at each query, a deterministic encoder maximizes the expected signed success by choosing the sign of the conditional weighted sum. Decoder outputs constant in a query contribute no signed success by fair marginals and are dominated by opposite outputs in the sign-envelope maximization. The normalized signed value for a sign pattern $s_i\in\{-1,1\}$ is $\E g_n(|\sum s_iX_i|)$ where
+\[
+ g_n(K)=\max\{K/n,\ d_n+r_nK^2/n\}
+ =d_n+r_nK^2/n+(1-K/n)(r_nK-d_n)_+.
+\]
+The formula follows by summing the absolute weighted sums over $y$; the two cases are determined by $r_nK\ge d_n$. Marginal independence is unchanged by sign flips and $\E|\sum s_iX_i|^2=n$. Consequently the optimal favorable-law signed excess beyond $q=d_n+r_n$ is the supremum of $\E H_n(Z_n)$, where
+\[
+ H_n(t)=(1-t)(nr_n t-d_n)_+,\qquad H(t)=(1-t)((1-q)t-q)_+.
+\]
+The expression for a given law is maximized over sign patterns; it need not be its identity-sign value. Randomized policies are convex mixtures of deterministic tables, so they cannot increase the favorable optimum. The robust value is $(1+\E_{\rm iid}g_n)/2$: independent uniform sign masks attain the IID score on any law (shared randomness), while an IID adversary bounds every signed pattern and policy. Hence the worst-law robust value is precisely the IID score.
+\begin{theorem}[Sharp price of marginal dependence]\label{thm:dispatch}
+Writing $V^{\rm fav}_{n,k}(q)$ for the supremum of success over admissible laws and protocols, and $V^{\rm rob}_n(q)$ for the maximum worst-law success of a protocol chosen in advance with shared randomness, for fixed $k=2s$ or $2s+1$,
+\[
+ \lim_{n\to\infty} n^s\bigl(V^{\rm fav}_{n,k}(q)-V^{\rm rob}_n(q)\bigr)
+ =\frac{s!}{2}\max_{q/(1-q)\le t\le1}\frac{(1-t)((1-q)t-q)}{t^{2s}}.
+\]
+The maximum is strictly positive. For $s=1$ its unique maximizer is $2q$; for $s>1$ it is the unique root in $(q/(1-q),1)$ of
+$(2s-2)(1-q)t^2-(2s-1)t+2s q=0$.
+\end{theorem}
+\begin{proof}
+For large $n$ the payoffs $H_n,H$ vanish for $t<q/4$. The positive-part map is one-Lipschitz, so $\sup_{0\le t\le1}|H_n(t)-H(t)|\le|nr_n-(1-q)|+|d_n-q|=o(1)$. On their common support bounded away from zero this also gives $|H_n-H|\le o(1)t^{2s}$. The uniform tail upper bound applied to $g(t)=\mathbf 1_{t\ge q/4}t^{2s}$ shows $n^s\E g(Z_n)$ uniformly bounded; hence the replacement error at scale $n^s$ is uniformly $o(1)$. The IID law meets order $2(s+1)$, so the same argument and upper bound at order $s+1$ give $n^s\E_{\rm iid}H_n(Z_n)\to0$. The quadratic baseline cancels. Theorem~\ref{thm:region} yields the formula. The numerator is $-(1-q)t^2+t-q$ in the active interval, positive in its interior and zero at both ends. Put $a=q/(1-q)$ and write $N(t)=-(1-q)t^2+t-q$. The polynomial $P(t)=(2s-2)(1-q)t^2-(2s-1)t+2sq$ satisfies $P(a)=a(1-2q)>0$ and $P(1)=2q-1<0$. Thus there is a root $u\in(a,1)$. Its equation is $uN'(u)=2sN(u)$. With $C=N(u)/u^{2s}>0$, the tangent inequality for the convex power gives
+\[
+ Ct^{2s}\ge N(u)+N'(u)(t-u)=N(t)+(1-q)(t-u)^2 .
+\]
+For $t$ in the active interval this proves strict optimality at $u$; outside it the limiting payoff is zero. In particular the active root is unique. At $s=1$ it equals $2q$. In the pairwise or three-wise case the leading success gain is $(1-2q)^2/(8q)$; for example at $q=1/4$ the gap is asymptotic to $1/(8n)$. This shows that agreement on all low-order marginals does not eliminate the decision value of rare coordinated dependence, even though the robust optimum is attained by masking.
+\end{proof}
+\section{Formal verification and scope}
+The source artifact is a standalone Lean 4.22.0 project with a pinned Mathlib revision. It contains 129 repository-local source modules and 429 named statements in its final axiom audit. The exact formal core includes the Walsh norm and leading-coefficient error, adjacent Jacobi spectral moments, positive Vandermonde interpolation, parity-grid realization, preservation of all magnitude payoffs, uniform sharp signed-payoff support, simultaneous closed-budget approximation in both directions, and the abstract compact-to-Hausdorff transfer. The finite-dimensional identification of the budget set with the convex hull uses the ordinary convex-combination argument in Section 2.
+For Theorem~\ref{thm:dispatch}, the formal proof treats all finite hidden labels, stochastic encoder/decoder rows and shared randomization on the upper side, and constructs a deterministic attaining protocol to arbitrary asymptotic tolerance on the lower side. It proves the exact quadratic baseline, uniform feedback replacement, negligible IID excess, the operational gain, the unique root's sharp power majorant and the explicit pairwise constant. The support-max and finite law statements are exact, not floating-point certificates. The accompanying proof map identifies the statements and the audit records the standard Lean axioms only. The work is not externally peer reviewed. AI assistance: mathematical development, formalization and manuscript preparation were performed with ChatGPT under Maximilien Laval-Mullen's project direction.
+\begin{thebibliography}{9}
+\bibitem{pyy} R. Peled, A. Yadin and A. Yehudayoff, The maximal probability that $k$-wise independent bits are all 1, \emph{Random Structures \& Algorithms} 38 (2011), 502--525. \href{https://doi.org/10.1002/rsa.20329}{doi:10.1002/rsa.20329}.
+\bibitem{bgp} I. Benjamini, O. Gurel-Gurevich and R. Peled, On $k$-wise independent distributions and Boolean functions, \href{https://arxiv.org/abs/1201.3261}{arXiv:1201.3261}.
+\bibitem{tight} M. Skorski, Tight Chernoff-Like Bounds Under Limited Independence, APPROX/RANDOM (2022), \href{https://doi.org/10.4230/LIPIcs.APPROX/RANDOM.2022.15}{doi:10.4230/LIPIcs.APPROX/RANDOM.2022.15}.
+\bibitem{exact} D. Berend, P. A. Ernst, A. Kontorovich and R. Kumar, Exact Expressions for the Maximal Probability that all $k$-wise Independent Bits are 1, \emph{Journal of Theoretical Probability} (2026), \href{https://doi.org/10.1007/s10959-026-01487-4}{doi:10.1007/s10959-026-01487-4}.
+\bibitem{dlmf} NIST Digital Library of Mathematical Functions, Chapter 18, \href{https://dlmf.nist.gov/18}{Orthogonal Polynomials}, especially Sections 18.19 and 18.22.
+\end{thebibliography}
+\end{document}

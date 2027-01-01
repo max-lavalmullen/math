@@ -1,0 +1,557 @@
+import MathProofs.DecisionDispatchBaselineDegree
+import MathProofs.DecisionDispatchBinaryFormula
+import MathProofs.DecisionDispatchClosedTailRegion
+import MathProofs.DecisionDispatchClosedTailUpper
+import MathProofs.DecisionDispatchCompactTailTransfer
+import MathProofs.DecisionDispatchContact
+import MathProofs.DecisionDispatchEvenComplete
+import MathProofs.DecisionDispatchEvenOperationalPhase
+import MathProofs.DecisionDispatchEvenPhase
+import MathProofs.DecisionDispatchEvenReadout
+import MathProofs.DecisionDispatchExactDual
+import MathProofs.DecisionDispatchExactValue
+import MathProofs.DecisionDispatchExchangeable
+import MathProofs.DecisionDispatchFeedbackApprox
+import MathProofs.DecisionDispatchFeedbackBaseline
+import MathProofs.DecisionDispatchFeedbackExpectation
+import MathProofs.DecisionDispatchFeedbackIIDGeneral
+import MathProofs.DecisionDispatchFeedbackPeakBridge
+import MathProofs.DecisionDispatchFeedbackSharpGeneral
+import MathProofs.DecisionDispatchFourierCriterion
+import MathProofs.DecisionDispatchFourthAsymptotic
+import MathProofs.DecisionDispatchFourthAsymptoticLower
+import MathProofs.DecisionDispatchFourthBound
+import MathProofs.DecisionDispatchFourthIIDLimit
+import MathProofs.DecisionDispatchFourthLower
+import MathProofs.DecisionDispatchFourthMoment
+import MathProofs.DecisionDispatchFourthScalar
+import MathProofs.DecisionDispatchFourthTailLimits
+import MathProofs.DecisionDispatchFourthTailMixture
+import MathProofs.DecisionDispatchFourthTailSupport
+import MathProofs.DecisionDispatchFourthUpperLimit
+import MathProofs.DecisionDispatchFullRobust
+import MathProofs.DecisionDispatchGeneralOperational
+import MathProofs.DecisionDispatchGeneralResidualLaw
+import MathProofs.DecisionDispatchGeneralResidualTarget
+import MathProofs.DecisionDispatchGeneralScalarPeak
+import MathProofs.DecisionDispatchGeneralSupport
+import MathProofs.DecisionDispatchGeneralTailLaw
+import MathProofs.DecisionDispatchGeneralTailRealization
+import MathProofs.DecisionDispatchGridLimits
+import MathProofs.DecisionDispatchHermiteBridge
+import MathProofs.DecisionDispatchHermiteEigen
+import MathProofs.DecisionDispatchHermiteNodeCount
+import MathProofs.DecisionDispatchHermitePoly
+import MathProofs.DecisionDispatchHermiteSimple
+import MathProofs.DecisionDispatchHermiteSpectralSupport
+import MathProofs.DecisionDispatchHermiteSquaredMixture
+import MathProofs.DecisionDispatchHermiteWalk
+import MathProofs.DecisionDispatchHighOrder
+import MathProofs.DecisionDispatchHullExact
+import MathProofs.DecisionDispatchIIDBinary
+import MathProofs.DecisionDispatchIIDWalk
+import MathProofs.DecisionDispatchIntegrated
+import MathProofs.DecisionDispatchJacobiSpectral
+import MathProofs.DecisionDispatchKnownPrior
+import MathProofs.DecisionDispatchKnownRandom
+import MathProofs.DecisionDispatchKrawtchoukMajorant
+import MathProofs.DecisionDispatchKrawtchoukNorm
+import MathProofs.DecisionDispatchKrawtchoukRecurrence
+import MathProofs.DecisionDispatchKrawtchoukScaled
+import MathProofs.DecisionDispatchKrawtchoukSharpUpper
+import MathProofs.DecisionDispatchMagnitudeGrid
+import MathProofs.DecisionDispatchMarginals
+import MathProofs.DecisionDispatchMomentCompact
+import MathProofs.DecisionDispatchMomentConverse
+import MathProofs.DecisionDispatchMomentDecay
+import MathProofs.DecisionDispatchMomentDual
+import MathProofs.DecisionDispatchMomentHull
+import MathProofs.DecisionDispatchMomentLP
+import MathProofs.DecisionDispatchMomentLattice
+import MathProofs.DecisionDispatchMomentMajorant
+import MathProofs.DecisionDispatchMomentSynthesis
+import MathProofs.DecisionDispatchNoisySlice
+import MathProofs.DecisionDispatchNormalizedIID
+import MathProofs.DecisionDispatchOddCertificate
+import MathProofs.DecisionDispatchOddClosedTail
+import MathProofs.DecisionDispatchOddCompletePhase
+import MathProofs.DecisionDispatchOddDensity
+import MathProofs.DecisionDispatchOddEnvelope
+import MathProofs.DecisionDispatchOddOperational
+import MathProofs.DecisionDispatchOddOperationalPhase
+import MathProofs.DecisionDispatchOddPhase
+import MathProofs.DecisionDispatchOddReadout
+import MathProofs.DecisionDispatchOddTail
+import MathProofs.DecisionDispatchOddTailRatios
+import MathProofs.DecisionDispatchOperational
+import MathProofs.DecisionDispatchOperationalDecay
+import MathProofs.DecisionDispatchOrbitMoments
+import MathProofs.DecisionDispatchOrbitRealization
+import MathProofs.DecisionDispatchPairwiseMoment
+import MathProofs.DecisionDispatchParity
+import MathProofs.DecisionDispatchParityBinomial
+import MathProofs.DecisionDispatchParityLaw
+import MathProofs.DecisionDispatchParityOperational
+import MathProofs.DecisionDispatchParityPhase
+import MathProofs.DecisionDispatchParityReadout
+import MathProofs.DecisionDispatchParityReflection
+import MathProofs.DecisionDispatchParityTail
+import MathProofs.DecisionDispatchPenultimatePhase
+import MathProofs.DecisionDispatchPhaseGrid
+import MathProofs.DecisionDispatchPolynomialMajorant
+import MathProofs.DecisionDispatchPowerMoments
+import MathProofs.DecisionDispatchRealization
+import MathProofs.DecisionDispatchRectangularPerturbation
+import MathProofs.DecisionDispatchResidualLimits
+import MathProofs.DecisionDispatchRobust
+import MathProofs.DecisionDispatchSharpTail
+import MathProofs.DecisionDispatchSignCompletion
+import MathProofs.DecisionDispatchSixthMoment
+import MathProofs.DecisionDispatchSliceReduction
+import MathProofs.DecisionDispatchSmallDimension
+import MathProofs.DecisionDispatchStrictBend
+import MathProofs.DecisionDispatchStrictGain
+import MathProofs.DecisionDispatchStrictHull
+import MathProofs.DecisionDispatchSubsetTilt
+import MathProofs.DecisionDispatchSupportBound
+import MathProofs.DecisionDispatchSymmetrization
+import MathProofs.DecisionDispatchTailMoment
+import MathProofs.DecisionDispatchTailOperationalRegion
+import MathProofs.DecisionDispatchTailPayoffAttainment
+import MathProofs.DecisionDispatchTailRegionUpper
+import MathProofs.DecisionDispatchThirdMoment
+import MathProofs.DecisionDispatchVandermondePerturbation
+import MathProofs.DecisionDispatchWalsh
+import MathProofs.DecisionDispatchWeightedWalkCutoff
+import MathProofs.DecisionDispatchWeightedWalkLimit
+import MathProofs.DecisionInvariantOrbit
+
+#print axioms DecisionDispatch.coeff_uniform_expect
+#print axioms DecisionDispatch.square_high_walsh_zero
+#print axioms DecisionDispatch.quadratic_baseline_high_zero
+#print axioms DecisionDispatch.dispatch_success_corr
+#print axioms DecisionDispatch.pure_formula_dominance
+#print axioms DecisionDispatch.sign_formula_attained
+#print axioms DecisionDispatch.general_operational_closed_tail_region
+#print axioms DecisionDispatch.general_operational_closed_tail_upper
+#print axioms DecisionDispatch.compact_tail_hausdorff_transfer
+#print axioms DecisionDispatch.finite_moment_contact_iff
+#print axioms DecisionDispatch.even_coefficient_zero_of_cutoff
+#print axioms DecisionDispatch.even_tail_zero_general
+#print axioms DecisionDispatch.even_root_cutoff
+#print axioms DecisionDispatch.even_top_coefficient_zero_iff
+#print axioms DecisionDispatch.even_high_order_operational_phase
+#print axioms DecisionDispatch.active_tail_exists
+#print axioms DecisionDispatch.even_tail_zero_iff
+#print axioms DecisionDispatch.fact_magnitude_bounds
+#print axioms DecisionDispatch.even_top_coefficient_tail
+#print axioms DecisionDispatch.majorant_mean
+#print axioms DecisionDispatch.finite_moment_exact_dual
+#print axioms DecisionDispatch.orbit_magnitude_preserved
+#print axioms DecisionDispatch.orbit_score_preserved
+#print axioms DecisionDispatch.attain_fact_chord
+#print axioms DecisionDispatch.bound_fact_chord
+#print axioms DecisionDispatch.magnitude_of_subset
+#print axioms DecisionDispatch.fact_chord_nonempty
+#print axioms DecisionDispatch.exact_pairwise_chord
+#print axioms DecisionDispatch.exchangeable_second_moment
+#print axioms DecisionDispatch.exchangeable_pair_moment
+#print axioms DecisionDispatch.limiting_feedback_continuous
+#print axioms DecisionDispatch.limiting_feedback_zero
+#print axioms DecisionDispatch.finite_feedback_slice
+#print axioms DecisionDispatch.feedback_payoff_weighted_approx
+#print axioms DecisionDispatch.finite_magnitude_score_attained
+#print axioms DecisionDispatch.magnitude_score_baseline
+#print axioms DecisionDispatch.finite_feedback_baseline
+#print axioms DecisionDispatch.finite_feedback_attained
+#print axioms DecisionDispatch.feedback_expectation_transfer
+#print axioms DecisionDispatch.iid_all_marginals
+#print axioms DecisionDispatch.limiting_feedback_power_majorant
+#print axioms DecisionDispatch.finite_feedback_nonnegative
+#print axioms DecisionDispatch.iid_feedback_excess_scaled_zero
+#print axioms DecisionDispatch.general_robust_deficit_zero
+#print axioms DecisionDispatch.general_feedback_constant_identification
+#print axioms DecisionDispatch.pairwise_peak_explicit
+#print axioms DecisionDispatch.pairwise_peak_gain
+#print axioms DecisionDispatch.general_feedback_sharp_gain
+#print axioms DecisionDispatch.low_family_membership
+#print axioms DecisionDispatch.low_class_iff
+#print axioms DecisionDispatch.low_degree_expectation
+#print axioms DecisionDispatch.high_degree_witness
+#print axioms DecisionDispatch.dispatch_fourier_degree_criterion
+#print axioms DecisionDispatch.dispatch_marginal_degree_criterion
+#print axioms DecisionDispatch.fourth_robust_deficit_zero
+#print axioms DecisionDispatch.fourth_peak_positive
+#print axioms DecisionDispatch.fourth_gain_upper
+#print axioms DecisionDispatch.fourth_gain_lower
+#print axioms DecisionDispatch.eventually_fourth_operational_lower
+#print axioms DecisionDispatch.feedback_r_zero
+#print axioms DecisionDispatch.feedback_d_limit
+#print axioms DecisionDispatch.feedback_mass_eventual
+#print axioms DecisionDispatch.feedback_nr_limit
+#print axioms DecisionDispatch.tail_excess_limit
+#print axioms DecisionDispatch.scaled_tail_lower_limit
+#print axioms DecisionDispatch.slice_excess_nonneg
+#print axioms DecisionDispatch.four_atom_score_lower
+#print axioms DecisionDispatch.fourth_normalized_moment
+#print axioms DecisionDispatch.iid_slice_sixth_correction
+#print axioms DecisionDispatch.iid_fourth_scaled_zero
+#print axioms DecisionDispatch.four_atom_operational_attainment
+#print axioms DecisionDispatch.four_atom_residual_law
+#print axioms DecisionDispatch.iid_magnitude_fourth
+#print axioms DecisionDispatch.residual_three_node
+#print axioms DecisionDispatch.residual_positive_at_target
+#print axioms DecisionDispatch.fourth_channel_majorant
+#print axioms DecisionDispatch.fourth_peak_equation
+#print axioms DecisionDispatch.fourth_peak_inside
+#print axioms DecisionDispatch.fourth_constant_pos
+#print axioms DecisionDispatch.fourth_scalar_sharp
+#print axioms DecisionDispatch.mixture_mass_zero
+#print axioms DecisionDispatch.mixture_moment_limit
+#print axioms DecisionDispatch.mixture_mean_limit
+#print axioms DecisionDispatch.mixture_second_limit
+#print axioms DecisionDispatch.mixture_positive_eventually
+#print axioms DecisionDispatch.mixture_eventual_exact_moments
+#print axioms DecisionDispatch.residual_positive_full_range
+#print axioms DecisionDispatch.finite_tail_residual_law
+#print axioms DecisionDispatch.localized_fourth_support_max
+#print axioms DecisionDispatch.localized_fourth_sharp_support
+#print axioms DecisionDispatch.fourth_eta_zero
+#print axioms DecisionDispatch.fourth_a_limit
+#print axioms DecisionDispatch.fourth_upper_coefficient_limit
+#print axioms DecisionDispatch.fourth_eventual_channel_bounds
+#print axioms DecisionDispatch.fourth_eventual_operational_upper
+#print axioms DecisionDispatch.random_pass_to_pure
+#print axioms DecisionDispatch.pure_pass_to_random
+#print axioms DecisionDispatch.full_robust_iid_threshold
+#print axioms DecisionDispatch.residual_eventual_grid
+#print axioms DecisionDispatch.tail_grid
+#print axioms DecisionDispatch.general_tail_payoffs_attain
+#print axioms DecisionDispatch.general_operational_tail_region_attain
+#print axioms DecisionDispatch.mixed_spanning_subset
+#print axioms DecisionDispatch.general_residual_law
+#print axioms DecisionDispatch.general_tail_mass_zero
+#print axioms DecisionDispatch.normalized_iid_moment_limit
+#print axioms DecisionDispatch.general_residual_target_limit
+#print axioms DecisionDispatch.positive_power_tangent
+#print axioms DecisionDispatch.general_peak_exists
+#print axioms DecisionDispatch.general_peak_sharp
+#print axioms DecisionDispatch.localized_general_support_max
+#print axioms DecisionDispatch.localized_general_sharp_support
+#print axioms DecisionDispatch.general_tail_normalized_identity
+#print axioms DecisionDispatch.general_tail_exact_normalized
+#print axioms DecisionDispatch.normalized_iid_even_raw
+#print axioms DecisionDispatch.general_tail_exact_moments
+#print axioms DecisionDispatch.round_magnitude_bounds
+#print axioms DecisionDispatch.nat_real_inv_zero
+#print axioms DecisionDispatch.tail_round_limit
+#print axioms DecisionDispatch.residual_round_limit
+#print axioms DecisionDispatch.hermite_jacobi_mul_col
+#print axioms DecisionDispatch.hermite_matrix_walk
+#print axioms DecisionDispatch.hermite_spectral_first_deficit
+#print axioms DecisionDispatch.sqrt_factorial_succ
+#print axioms DecisionDispatch.hermite_eigen_scaled_step
+#print axioms DecisionDispatch.hermite_eigen_scaled_value
+#print axioms DecisionDispatch.hermite_eigen_first_nonzero
+#print axioms DecisionDispatch.hermite_eigen_boundary
+#print axioms DecisionDispatch.hermite_eigen_squared_disjoint
+#print axioms DecisionDispatch.mixed_node_square
+#print axioms DecisionDispatch.mixed_eigenvalue_injective
+#print axioms DecisionDispatch.mixed_distinct_nodes
+#print axioms DecisionDispatch.hermite_value_recurrence
+#print axioms DecisionDispatch.hermite_value_parity
+#print axioms DecisionDispatch.hermite_value_no_common
+#print axioms DecisionDispatch.hermite_value_no_squared_common
+#print axioms DecisionDispatch.hermite_value_even_zero_nonzero
+#print axioms DecisionDispatch.hermite_value_odd_zero
+#print axioms DecisionDispatch.hermite_spectrum_injective
+#print axioms DecisionDispatch.hermite_eigen_proportional
+#print axioms DecisionDispatch.hermite_spectral_positive_boundary
+#print axioms DecisionDispatch.hermite_spectral_squared_disjoint
+#print axioms DecisionDispatch.spectral_weight_pos
+#print axioms DecisionDispatch.spectral_squared_moments
+#print axioms DecisionDispatch.mixed_weight_pos
+#print axioms DecisionDispatch.mixed_node_nonneg
+#print axioms DecisionDispatch.mixed_squared_moments
+#print axioms DecisionDispatch.hermite_walk_above_time
+#print axioms DecisionDispatch.hermite_walk_diagonal
+#print axioms DecisionDispatch.hermite_walk_outside
+#print axioms DecisionDispatch.hermite_walk_agree
+#print axioms DecisionDispatch.hermite_walk_first_difference
+#print axioms DecisionDispatch.hermite_walk_first_even_deficit
+#print axioms DecisionDispatch.even_high_order_marginal_upper
+#print axioms DecisionDispatch.even_high_order_marginal_attained
+#print axioms DecisionDispatch.chord_threshold
+#print axioms DecisionDispatch.maximum_chord
+#print axioms DecisionDispatch.chord_two_weights
+#print axioms DecisionDispatch.uniform_facts_sum
+#print axioms DecisionDispatch.uniform_facts_fair
+#print axioms DecisionDispatch.uniform_facts_pair
+#print axioms DecisionDispatch.iid_envelope_constant
+#print axioms DecisionDispatch.iid_binary_optimum
+#print axioms DecisionDispatch.iid_value_relabel
+#print axioms DecisionDispatch.robust_binary_iid_value
+#print axioms DecisionDispatch.normalized_iid_mixed_walk
+#print axioms DecisionDispatch.normalized_iid_return
+#print axioms DecisionDispatch.normalized_iid_even_limit
+#print axioms DecisionDispatch.signed_gap
+#print axioms DecisionDispatch.signed_second
+#print axioms DecisionDispatch.pairwise_tail_success_upper
+#print axioms DecisionDispatch.pairwise_high_feedback
+#print axioms DecisionDispatch.matrix_diagonal_moment_law
+#print axioms DecisionDispatch.hermite_jacobi_symmetric
+#print axioms DecisionDispatch.hermite_jacobi_moment_law
+#print axioms DecisionDispatch.iid_prior_value
+#print axioms DecisionDispatch.known_prior_robust_equivalence
+#print axioms DecisionDispatch.known_table_mass
+#print axioms DecisionDispatch.known_row_expectation
+#print axioms DecisionDispatch.known_random_mixture
+#print axioms DecisionDispatch.known_shared_upper
+#print axioms DecisionDispatch.operational_level_walsh_majorant
+#print axioms DecisionDispatch.xor_subset_card
+#print axioms DecisionDispatch.xor_subset_empty
+#print axioms DecisionDispatch.walsh_xor_product
+#print axioms DecisionDispatch.low_marginal_walsh_orthogonal
+#print axioms DecisionDispatch.level_walsh_norm
+#print axioms DecisionDispatch.in_pairs_mem
+#print axioms DecisionDispatch.out_pairs_mem
+#print axioms DecisionDispatch.level_walsh_zero
+#print axioms DecisionDispatch.level_walsh_one
+#print axioms DecisionDispatch.out_pair_insertion
+#print axioms DecisionDispatch.in_pair_erasure
+#print axioms DecisionDispatch.in_pair_sum
+#print axioms DecisionDispatch.out_pair_sum
+#print axioms DecisionDispatch.level_walsh_recurrence
+#print axioms DecisionDispatch.scaled_walsh_zero
+#print axioms DecisionDispatch.scaled_walsh_one
+#print axioms DecisionDispatch.scaled_walsh_recurrence
+#print axioms DecisionDispatch.walsh_err_nonneg
+#print axioms DecisionDispatch.scaled_walsh_relative
+#print axioms DecisionDispatch.operational_sharp_level_upper
+#print axioms DecisionDispatch.sharp_level_majorant
+#print axioms DecisionDispatch.fact_magnitude_lattice
+#print axioms DecisionDispatch.marginal_match_indicator
+#print axioms DecisionDispatch.marginal_kernel
+#print axioms DecisionDispatch.marginal_expansion
+#print axioms DecisionDispatch.moments_imply_marginals
+#print axioms DecisionDispatch.marginals_imply_moments
+#print axioms DecisionDispatch.marginal_moment_equivalence
+#print axioms DecisionDispatch.finite_moment_closed
+#print axioms DecisionDispatch.finite_moment_compact
+#print axioms DecisionDispatch.finite_moment_max
+#print axioms DecisionDispatch.tuple_parity_injective_image
+#print axioms DecisionDispatch.tuple_parity_injective_card
+#print axioms DecisionDispatch.exchangeable_power_converse
+#print axioms DecisionDispatch.sharp_hinge_power
+#print axioms DecisionDispatch.higher_moment_slice_bound
+#print axioms DecisionDispatch.moment_linear_continuous
+#print axioms DecisionDispatch.finite_moment_approx_dual
+#print axioms DecisionDispatch.mean_hull_bound
+#print axioms DecisionDispatch.push_facts_expect
+#print axioms DecisionDispatch.push_facts_class
+#print axioms DecisionDispatch.signed_facts_class
+#print axioms DecisionDispatch.moment_LP_upper
+#print axioms DecisionDispatch.moment_LP_attained
+#print axioms DecisionDispatch.attain_magnitude_moments
+#print axioms DecisionDispatch.bound_by_magnitude_moments
+#print axioms DecisionDispatch.moment_functional_coordinates
+#print axioms DecisionDispatch.finite_moment_linear_majorant
+#print axioms DecisionDispatch.finite_moment_majorant_weak
+#print axioms DecisionDispatch.dispatch_moment_exact_certificate
+#print axioms DecisionDispatch.dispatch_moment_random_upper
+#print axioms DecisionDispatch.moment_rows_equiv
+#print axioms DecisionDispatch.uniform_facts_feasible
+#print axioms DecisionDispatch.dispatch_moment_duality
+#print axioms DecisionDispatch.slice_score_identity
+#print axioms DecisionDispatch.slice_excess
+#print axioms DecisionDispatch.high_feedback_slice
+#print axioms DecisionDispatch.high_feedback_law
+#print axioms DecisionDispatch.normalized_walsh_zero
+#print axioms DecisionDispatch.normalized_walsh_one
+#print axioms DecisionDispatch.normalized_walsh_outside
+#print axioms DecisionDispatch.normalized_walsh_recurrence
+#print axioms DecisionDispatch.normalized_walsh_expect
+#print axioms DecisionDispatch.omit_coeff_symmetric
+#print axioms DecisionDispatch.odd_tilt_moment
+#print axioms DecisionDispatch.odd_tilt_positive
+#print axioms DecisionDispatch.odd_tilt_low_moments
+#print axioms DecisionDispatch.odd_tilt_payoff
+#print axioms DecisionDispatch.alt_second_ratio
+#print axioms DecisionDispatch.alt_third_ratio
+#print axioms DecisionDispatch.alt_moments_closed
+#print axioms DecisionDispatch.odd_top_coefficient_zero_iff
+#print axioms DecisionDispatch.odd_coefficient_zero_of_cutoff
+#print axioms DecisionDispatch.odd_tail_q_expression
+#print axioms DecisionDispatch.odd_tail_zero_general
+#print axioms DecisionDispatch.odd_tail_one
+#print axioms DecisionDispatch.odd_root_cutoff
+#print axioms DecisionDispatch.omit_set_injective
+#print axioms DecisionDispatch.omit_set_card
+#print axioms DecisionDispatch.omit_set_of_card
+#print axioms DecisionDispatch.even_density_nonneg
+#print axioms DecisionDispatch.odd_high_density_positive
+#print axioms DecisionDispatch.omit_char_formula
+#print axioms DecisionDispatch.omit_char_all_true
+#print axioms DecisionDispatch.omit_char_single_false
+#print axioms DecisionDispatch.omit_char_has_positive
+#print axioms DecisionDispatch.omit_sum_bounds
+#print axioms DecisionDispatch.odd_envelope_from_positive
+#print axioms DecisionDispatch.odd_high_order_random_upper
+#print axioms DecisionDispatch.odd_high_order_marginal_attained
+#print axioms DecisionDispatch.odd_score_expectation
+#print axioms DecisionDispatch.odd_known_score_upper
+#print axioms DecisionDispatch.odd_known_score_attained
+#print axioms DecisionDispatch.odd_high_order_operational_phase
+#print axioms DecisionDispatch.odd_root_inside_cell
+#print axioms DecisionDispatch.odd_cell_residual_factor
+#print axioms DecisionDispatch.odd_cell_residual_strict
+#print axioms DecisionDispatch.odd_interior_cell_root
+#print axioms DecisionDispatch.odd_last_cell_nonzero
+#print axioms DecisionDispatch.omit_sum_radial
+#print axioms DecisionDispatch.subset_signed_sum
+#print axioms DecisionDispatch.omit_coeff_sum_readout
+#print axioms DecisionDispatch.symmetric_odd_tail_sum
+#print axioms DecisionDispatch.odd_excess_reflect
+#print axioms DecisionDispatch.odd_excess_lower
+#print axioms DecisionDispatch.odd_excess_active_sum
+#print axioms DecisionDispatch.odd_top_coefficient_tail
+#print axioms DecisionDispatch.alt_base_ne
+#print axioms DecisionDispatch.alt_first_general
+#print axioms DecisionDispatch.odd_tail_raw_moments
+#print axioms DecisionDispatch.raw_from_falling
+#print axioms DecisionDispatch.dispatch_table_weight_sum
+#print axioms DecisionDispatch.dispatch_mixture_exact
+#print axioms DecisionDispatch.iid_magnitude_second
+#print axioms DecisionDispatch.magnitude_moment_match
+#print axioms DecisionDispatch.operational_higher_moment_decay
+#print axioms DecisionDispatch.subset_permutation
+#print axioms DecisionDispatch.orbit_walsh_invariance
+#print axioms DecisionDispatch.orbit_odd_moment_zero
+#print axioms DecisionDispatch.orbit_even_power_preserved
+#print axioms DecisionDispatch.orbit_odd_power_zero
+#print axioms DecisionDispatch.iid_odd_power_zero
+#print axioms DecisionDispatch.realize_matching_even_moments
+#print axioms DecisionDispatch.gap_chord
+#print axioms DecisionDispatch.finite_gap_bound
+#print axioms DecisionDispatch.pairwise_sum_second
+#print axioms DecisionDispatch.exact_two_magnitude
+#print axioms DecisionDispatch.even_payoff_top_parity
+#print axioms DecisionDispatch.top_parity_moment_bound
+#print axioms DecisionDispatch.even_payoff_parity_upper
+#print axioms DecisionDispatch.alternating_first_moment
+#print axioms DecisionDispatch.alternating_second_falling
+#print axioms DecisionDispatch.walsh_uniform_zero
+#print axioms DecisionDispatch.walsh_complement_product
+#print axioms DecisionDispatch.parity_law_nonneg
+#print axioms DecisionDispatch.parity_law_mass
+#print axioms DecisionDispatch.parity_law_proper_moment
+#print axioms DecisionDispatch.parity_law_payoff
+#print axioms DecisionDispatch.parity_law_attains
+#print axioms DecisionDispatch.fact_score_even
+#print axioms DecisionDispatch.walsh_signed_facts
+#print axioms DecisionDispatch.fact_score_constant_coeff
+#print axioms DecisionDispatch.high_order_dispatch_upper
+#print axioms DecisionDispatch.high_order_dispatch_attained
+#print axioms DecisionDispatch.partial_alt_choose
+#print axioms DecisionDispatch.parity_cell_root
+#print axioms DecisionDispatch.parity_root_inside_cell
+#print axioms DecisionDispatch.parity_coefficient_radial
+#print axioms DecisionDispatch.subset_fact_magnitude
+#print axioms DecisionDispatch.subset_fact_parity
+#print axioms DecisionDispatch.parity_coefficient_binomial
+#print axioms DecisionDispatch.symmetric_even_tail_sum
+#print axioms DecisionDispatch.parity_excess_reflect
+#print axioms DecisionDispatch.parity_excess_mid
+#print axioms DecisionDispatch.parity_excess_lower_formula
+#print axioms DecisionDispatch.parity_excess_active_sum
+#print axioms DecisionDispatch.altTail_one
+#print axioms DecisionDispatch.alternating_falling_shift
+#print axioms DecisionDispatch.altTail_closed_succ
+#print axioms DecisionDispatch.penultimate_residual_factor
+#print axioms DecisionDispatch.penultimate_residual_nonzero
+#print axioms DecisionDispatch.grid_mass_unit
+#print axioms DecisionDispatch.grid_plateau_deficit
+#print axioms DecisionDispatch.grid_high_deficit
+#print axioms DecisionDispatch.operational_even_polynomial_majorant
+#print axioms DecisionDispatch.toggle_card
+#print axioms DecisionDispatch.walsh_toggle
+#print axioms DecisionDispatch.tuple_parity_card
+#print axioms DecisionDispatch.tuple_parity_value
+#print axioms DecisionDispatch.sum_sign_power
+#print axioms DecisionDispatch.low_marginal_power_match
+#print axioms DecisionDispatch.ordered_pair_permutation
+#print axioms DecisionDispatch.orbit_mass_sum
+#print axioms DecisionDispatch.orbit_sign_fair
+#print axioms DecisionDispatch.orbit_second_preserved
+#print axioms DecisionDispatch.orbit_pair_invariant
+#print axioms DecisionDispatch.realize_pairwise_law
+#print axioms DecisionDispatch.positive_spanning_moment_perturbation
+#print axioms DecisionDispatch.tail_mass_zero
+#print axioms DecisionDispatch.residual_mean_limit
+#print axioms DecisionDispatch.residual_second_limit
+#print axioms DecisionDispatch.residual_weight_limit
+#print axioms DecisionDispatch.residual_eventually_positive
+#print axioms DecisionDispatch.robust_iid_threshold
+#print axioms DecisionDispatch.tail_quadratic_identity
+#print axioms DecisionDispatch.tail_excess_bound
+#print axioms DecisionDispatch.tail_law_bound
+#print axioms DecisionDispatch.tail_point_equality
+#print axioms DecisionDispatch.sign_completion
+#print axioms DecisionDispatch.iid_magnitude_sixth_bound
+#print axioms DecisionDispatch.sign_slice_sum
+#print axioms DecisionDispatch.symmetric_query_sum
+#print axioms DecisionDispatch.symmetric_envelope_slice
+#print axioms DecisionDispatch.small_even_moment
+#print axioms DecisionDispatch.small_pairwise_iid_bound
+#print axioms DecisionDispatch.low_feedback_strict_bend
+#print axioms DecisionDispatch.facts_not_affine
+#print axioms DecisionDispatch.strict_dependence_gain
+#print axioms DecisionDispatch.chord_supporting_line
+#print axioms DecisionDispatch.strict_chord_unless_affine
+#print axioms DecisionDispatch.walsh_coordinate_flip_in
+#print axioms DecisionDispatch.walsh_coordinate_flip_out
+#print axioms DecisionDispatch.walsh_cross_zero
+#print axioms DecisionDispatch.walsh_uniform_orthogonal
+#print axioms DecisionDispatch.subset_tilt_nonneg
+#print axioms DecisionDispatch.subset_tilt_moment
+#print axioms DecisionDispatch.subset_tilt_mass
+#print axioms DecisionDispatch.subset_tilt_payoff
+#print axioms DecisionDispatch.subset_tilt_witness
+#print axioms DecisionDispatch.localized_general_sharp_support_with_bound
+#print axioms DecisionDispatch.shift_pay_exact
+#print axioms DecisionDispatch.shift_pay_average
+#print axioms DecisionDispatch.shift_pay_independent
+#print axioms DecisionDispatch.joint_prior_invariance
+#print axioms DecisionDispatch.excess_moment_bound
+#print axioms DecisionDispatch.two_magnitude_excess_value
+#print axioms DecisionDispatch.orbit_any_payoff_preserved
+#print axioms DecisionDispatch.realize_full_magnitude_law
+#print axioms DecisionDispatch.fourth_operational_tail_region_attain
+#print axioms DecisionDispatch.residual_normalized_zero
+#print axioms DecisionDispatch.fourth_tail_payoffs_attain
+#print axioms DecisionDispatch.tail_region_pointwise
+#print axioms DecisionDispatch.tail_region_expectation
+#print axioms DecisionDispatch.tail_region_eventual_upper
+#print axioms DecisionDispatch.alternating_third_falling
+#print axioms DecisionDispatch.third_falling_shift
+#print axioms DecisionDispatch.momentMatrix_det_nonzero
+#print axioms DecisionDispatch.momentMatrix_apply
+#print axioms DecisionDispatch.positive_vandermonde_perturbation
+#print axioms DecisionDispatch.walsh_sign
+#print axioms DecisionDispatch.walsh_global_flip
+#print axioms DecisionDispatch.odd_walsh_zero
+#print axioms DecisionDispatch.walsh_kernel
+#print axioms DecisionDispatch.walsh_expansion
+#print axioms DecisionDispatch.walsh_expect
+#print axioms DecisionDispatch.real_weighted_walk_above
+#print axioms DecisionDispatch.real_weighted_walk_outside
+#print axioms DecisionDispatch.real_weighted_walk_cutoff
+#print axioms DecisionDispatch.step_product_succ
+#print axioms DecisionDispatch.real_backward_forward
+#print axioms DecisionDispatch.real_backward_return
+#print axioms DecisionDispatch.real_weighted_walk_limit
+#print axioms DecisionDispatch.real_weighted_hermite
+#print axioms DecisionDispatch.normalized_kraw_weight_limit
+#print axioms DecisionDispatch.normalized_kraw_walk_limit
+#print axioms DecisionInvariant.orbit_average_constant
+#print axioms DecisionInvariant.conditional_prior_invariance
