@@ -106,6 +106,7 @@ Welcome to my collection of mathematical proofs and research notes. Each problem
 
 ### Economics, learning and decision theory
 
+- **[Signed Macroscopic Decision Value under Biased Limited Independence](./signed-macroscopic-decision-value/)** — [PDF](./signed-macroscopic-decision-value/Signed_Macroscopic_Decision_Value.pdf) · [LaTeX](./signed-macroscopic-decision-value/Signed_Macroscopic_Decision_Value.tex) · [Lean](./signed-macroscopic-decision-value/Lean/)
 - **[Macroscopic decision value under limited independence (sharp tail regions and noisy feedback)](./macroscopic-decision-value/)** — [PDF](./macroscopic-decision-value/Macroscopic_Decision_Value.pdf) · [LaTeX](./macroscopic-decision-value/Macroscopic_Decision_Value.tex) · [Lean](./macroscopic-decision-value/Lean/)
 - **[Directed incidences and limits of edge-averaged information value (exact wheel separation)](./directed-incidences-edge-relaxation/)** — [PDF](./directed-incidences-edge-relaxation/Graph_Contextual_Decisions.pdf) · [LaTeX](./directed-incidences-edge-relaxation/Graph_Contextual_Decisions.tex) · [Lean](./directed-incidences-edge-relaxation/Lean/)
 - **[Decision value under noisy contextual feedback (exact binary-channel comparison)](./noisy-contextual-feedback/)** — [PDF](./noisy-contextual-feedback/Noisy_Contextual_Feedback.pdf) · [LaTeX](./noisy-contextual-feedback/Noisy_Contextual_Feedback.tex) · [Lean](./noisy-contextual-feedback/Lean/)

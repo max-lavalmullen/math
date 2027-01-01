@@ -1,0 +1,141 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\conv}{\operatorname{conv}}
+\title{Signed Macroscopic Decision Value under Biased Limited Independence}
+\author{Maximilien Laval-Mullen}
+\date{January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $X_1,\ldots,X_n$ be Bernoulli facts with common bias $p$ and exactly prescribed independent marginals of fixed order $k$. We determine the joint asymptotic region of scaled localized payoffs of the signed empirical excess $T_n=n^{-1}\sum_i(X_i-p)$. With $s=\lfloor k/2\rfloor\ge1$, the limiting spectral-weight budget is $B=s![p(1-p)]^s$. Even order permits arbitrary finite nonnegative macroscopic weights within that budget; odd order requires their signed first moment to vanish. The same approximating law works uniformly for every bounded payoff profile vanishing near zero, and conversely every strictly subcritical admissible atomic weight system is realized asymptotically by genuine Bernoulli laws with the exact marginals. The signed balance constraint changes the value of a one-sided exercise option: we obtain sharp variational constants and show that adaptive inspection of fewer than $k$ coordinates cannot capture any of that value for all sufficiently large $n$. This extends the absolute-value, fair-coin region to arbitrary bias and signed payoffs.
+\end{abstract}
+
+\section{Model and result}
+Write $v=p(1-p)$, with $0<p<1$, and $I=[-p,1-p]$. A law in $\mathcal P_{n,k}(p)$ gives every subset of at most $k$ distinct coordinates its product Bernoulli$(p)$ law. No independence above this order is assumed. Let
+\[
+ A_n=\sum_{i=1}^n(X_i-p),\qquad T_n=A_n/n,\qquad B=s!v^s,quad k=2s+b,\quad b\in\{0,1\}.
+\]
+For $t\in I$ let $g=(g_1,\ldots,g_m)$ be a continuous vector function that vanishes for $|t|<c$ for some $c>0$. The payoff vector is $f(t)=t^{2s}g(t)$. Equivalently, every continuous localized $f$ has this form by assigning the quotient $f(t)/t^{2s}$ to be zero at $0$.
+Define the admissible weighted laws $\zeta=\sum_j w_j\delta_{t_j}$ by
+\[
+ w_j\ge0,\quad t_j\in I,\quad \sum_j w_j\le B,\qquad
+ b=1\Longrightarrow\sum_j w_jt_j=0.
+\]
+Only the highest-order spectral budget is imposed; $\zeta$ is not the law of the empirical excess.
+
+\begin{theorem}[Uniform upper comparison and exact realizability]\label{thm:region}
+Fix $p,s,b$. For every $c,\epsilon>0$, for all sufficiently large $n$ and every $P\in\mathcal P_{n,k}(p)$, there is one admissible finite weighted law $\zeta$ such that, simultaneously for every $g:I\to\R$ with $|g|\le1$ and $g=0$ on $|t|<c$,
+\[
+ \left|n^s\E_P[T_n^{2s}g(T_n)]-\int g\,d\zeta\right|\le\epsilon .
+\]
+Continuity of $g$ is not required in this upper comparison.
+
+Conversely, for every admissible finite weighted law with strictly subcritical total budget and positive weight away from zero, there is a sequence of genuine laws $P_n\in\mathcal P_{n,k}(p)$, for all sufficiently large $n$, such that for every continuous localized $g$,
+\[
+ n^s\E_{P_n}[T_n^{2s}g(T_n)]\longrightarrow\int g\,d\zeta.
+\]
+Every closed-budget law, including the zero law, is approachable to arbitrary tolerance for any finite family of such payoffs.
+\end{theorem}
+
+This paper builds on the fair absolute-value region in our preceding note \cite{fair}. The distinction between $k=2s$ and $k=2s+1$ matters for signed, one-sided payoffs even at $p=1/2$. Taking only absolute values can hide it. The classical all-ones probability is a particular endpoint problem, treated by Peled, Yadin and Yehudayoff \cite{pyy}; the discrete moment framework appears in \cite{bgp}, with further finite-dimensional endpoint results in \cite{exact}. Moment bounds and limited-independent concentration also appear in \cite{tight}. Our claim is the joint signed localized region and the exact marginal construction with its decision-theoretic consequence, not priority for classical moment reduction, orthogonal polynomials, or Gaussian quadrature.
+
+\section{Spectral budget and uniform approximation}
+Put $Y_i=X_i-p$, $W_j=\sum_{|S|=j}\prod_{i\in S}Y_i$, and $P_j=j!W_j$. The identity $Y_i^2=(1-2p)Y_i+v$ gives the monic recurrence
+\[
+ P_{j+1}=(A_n-(1-2p)j)P_j-j(n-j+1)vP_{j-1},
+ \quad P_0=1,\quad P_1=A_n .
+\]
+The products of centered variables have vanishing expected cross terms when their union has cardinality at most the prescribed marginal order. Thus for $k\ge2s$,
+\[
+ \E P_s^2=(s!)^2\binom ns v^s.
+\]
+At odd order, multiplying the recurrence by $P_s$ and using orthogonality yields the additional identity
+\[
+ \E[A_nP_s^2]=(1-2p)s\E P_s^2.
+\]
+For each fixed $s,c$ the recurrence implies $P_s/A_n^s=1+O(1/n)$ uniformly on $|T_n|\ge c$. Explicitly, one may set $\eta=(1/c+1/c^2)/n$ and use the nonnegative errors $e_0=e_1=0$,
+\[
+ e_{j+2}=e_{j+1}+(j+1)(1+e_{j+1})+(j+1)(1+e_j).
+\]
+When $\eta\le1$ we have $|P_s/A_n^s-1|\le e_s\eta$ there. If $e=e_s\eta<1$ this entails
+\[
+ |P_s^2-A_n^{2s}|\le\frac{e(2+e)}{(1-e)^2}P_s^2.
+\]
+Choose the finite positive spectral law assigning weight $P(\omega)P_s(A_n(\omega))^2/n^s$ to $T_n(\omega)$. Its total is
+\[
+ B_n=(s!)^2\binom ns v^s/n^s\le B .
+\]
+The displayed relative error and localization show its integral of every normalized $g$ is within $B e(2+e)/(1-e)^2$ of the scaled actual payoff. This controls signed profiles directly; applying a scalar nonnegative majorant separately would not automatically produce a common witness.
+
+At odd order the same spectral law has signed moment $m=(1-2p)sB_n/n$. Add weights $\max(0,-m)/(1-p)$ at $1-p$ and $\max(0,m)/p$ at $-p$. The new signed moment is exactly zero. If $d$ is the added total, multiply all weights by $B/(B+d)$. The mass is now at most $B$, the moment remains zero, and every $|g|\le1$ integral moves by at most $2d\le2|m|(1/p+1/(1-p))$. Both errors vanish uniformly in $P$ and $g$. This proves the upper statement.
+
+\section{Exact marginal construction}
+For the converse, discard weight at $0$ and write raw macroscopic masses $u_j=w_j/t_j^{2s}$ at the remaining points. The constraints become
+\[
+ 0<\sum_j u_jt_j^{2s}<B,\qquad
+ b=1\Longrightarrow\sum_j u_jt_j^{2s+1}=0.
+\]
+Set $q_j=\lfloor n(p+t_j)\rfloor$ and place probability $u_j/n^s$ on the corresponding count of ones. The rounding error in $q_j-np$ is bounded by one. The remaining distribution can be supported at central counts $np+O(\sqrt n)$ so that all raw centered moments through degree $k$ equal those of the IID Bernoulli sum. We detail the positive residual argument.
+
+Normalize $A_n$ by $\sqrt n$. The IID moments through fixed degree converge to the Gaussian moments of variance $v$: the monic recurrence gives a finite weighted walk recurrence with diagonal tending to zero and downward coefficient tending to $jv$. For moments through $2s+1$, the relevant limiting Jacobi matrix $J_m$ has zero diagonal and off-diagonals $\sqrt{jv}$ for $1\le j<m$. Summing paths returning to the first coordinate gives the corresponding limiting moments, independently of any convergence of distributions.
+
+Let $d=\sum_j u_jt_j^{2s}$ and $r=d/B\in(0,1)$. The limiting central residual moments, after subtracting the macro atoms, equal the Gaussian moments except at degree $2s$, where $d$ is subtracted. At degree $2s+1$ the odd balance constraint cancels the potentially divergent term of order $\sqrt n$; the bounded lattice rounding leaves $O(n^{-1/2})$. If $b=0$ the odd coordinate is not prescribed, and we may impose a synthetic zero limiting coordinate there.
+
+The spectral law of $J_m$ at its first coordinate has positive weights and moments $(J_m^j)_{00}$. The order-$s$ and order-$(s+1)$ spectra have identical return-path moments below degree $2s$, and differ there by the unique additional up-and-down path of weight $B$. Their odd moments are zero. Hence the mixture of spectral laws of $J_s,J_{s+1},J_{s+2}$ with weights $r,(1-r)/2,(1-r)/2$ has exactly the limiting residual moments through degree $2s+1$. Each spectral weight is positive, because a tridiagonal eigenvector is determined by its first coordinate. Adjacent characteristic polynomials have no common root by the three-term recurrence, so the union of the last two spectra alone has $2s+3$ distinct nodes. In particular at least $2s+2$ nodes are available for a nonsingular Vandermonde system. Scale the nodes by $\sqrt n$, round to centered counts, and adjust $2s+2$ selected weights by the inverse moment matrix. Its inverse converges to the nonsingular limiting inverse, so all weights stay positive and solve the required equations exactly for all sufficiently large $n$. This also enforces total probability one. For even order, the extra synthetic moment is only used to obtain the positive solution.
+
+For each count, uniformly permute a configuration with that count of ones. Then the expectation of a product of any $j$ distinct bits is a falling-factorial moment of the count divided by the corresponding falling factorial of $n$. Thus matching centered powers through $k$ matches all joint all-ones probabilities through $k$; inclusion--exclusion gives all binary patterns. The resulting genuine finite law has the required independent biased marginals. No global bit flip is used, which would destroy the bias. Every localized payoff vanishes on the central nodes eventually, and the macroscopic rounded nodes yield the asserted limit for the same sequence of laws.
+
+For completeness, closed-budget or trivial laws are handled by multiplying all weights by any $r_0\in(0,1)$ and then adding weights $(1-r_0)B/4$ at each of $a_0,-a_0$, where $0<a_0<\min(c,p,1-p)$. This preserves balance if required, introduces positive nonzero budget below $B$, and adds zero payoff. Taking $r_0\uparrow1$ proves the remaining assertion of Theorem~\ref{thm:region}.
+
+\section{Geometry of the signed region}
+For even order the possible vector values are the convex hull of $0$ and $Bg(t)$, $t\in I$. For odd order, a balanced law can be decomposed into two-point balanced pairs. If $x_i<0<y_j$ have respective weights $u_i,v_j$, write $M=\sum_i u_i(-x_i)=\sum_jv_jy_j$. If $M>0$, allocate to pair $(x_i,y_j)$ total weight
+\[
+ \frac{u_iv_j(y_j-x_i)}{M}.
+\]
+The corresponding normalized pair has weights $y_j/(y_j-x_i)$ at $x_i$ and $-x_i/(y_j-x_i)$ at $y_j$. Summation reproduces both original sets of weights. The zero atom contributes no payoff, and when $M=0$ all nonzero atoms have zero weight. Thus the odd-order feasible vectors are precisely the convex hull of $0$ and
+\[
+ B\frac{y g(x)-x g(y)}{y-x},\qquad -p\le x<0<y\le1-p .
+\]
+The pair formula extends by zero at the boundaries $x=0$ or $y=0$ since $g$ vanishes near zero. The resulting generating set is compact, as is its finite-dimensional convex hull. Theorem~\ref{thm:region} therefore gives Hausdorff convergence of the scaled payoff regions to these convex hulls: the upper is uniform and the converse at each limit vector extends to a uniform bound by a finite net. Compactness is a standard consequence here rather than a new moment-theory assumption.
+
+For a scalar profile $g$ the odd-order support function is $B$ times the maximum of zero and the largest pair value. Equivalently any $C\ge g(0)$ dominates all pair values if and only if there exists $D\in\R$ for which $g(t)\le C+Dt$ on $I$. Indeed the pair inequalities are exactly
+\[
+ \frac{g(y)-C}{y}\le\frac{g(x)-C}{x},\qquad x<0<y ;
+\]
+the supremum of the left ratios is finite and is an admissible slope. The converse follows by cancellation of the linear term. This dual form avoids treating all odd-order payoff upper bounds as if they required a nonnegative affine function outside the activated region.
+
+\section{An option that information cannot reach}
+The investor may decline exercise (payoff zero) or exercise for payoff $T_n-a$ with $0<a<1-p$. Full information gives $f(t)=(t-a)_+$. A policy with adaptive access to fewer than $k$ distinct coordinate facts along every terminal branch has zero maximal expected surplus once $na\ge(k-1)(1-p)$: condition on any terminal cylinder. Each uninspected coordinate has conditional mean $p$, by the marginal law of the inspected set augmented by that coordinate. The conditional centered sum of inspected bits is at most $(k-1)(1-p)$. Therefore exercise cannot improve the expected payoff on any terminal cylinder, including after arbitrary finite randomization over query trees. The same assertion holds without division by conditional probabilities on zero-probability cylinders.
+
+\begin{corollary}[Sharp information-option gap]\label{cor:option}
+For each fixed $p,s,a$ as above, let $V_{n,k}$ be the supremum, over admissible fact laws, of the difference of the full-information value and the optimal value with fewer than $k$ adaptive coordinate inspections. Then
+\[
+ \begin{aligned}
+ \lim_{n\to\infty}n^sV_{n,2s}&=B\max_{a\le y\le1-p}\frac{y-a}{y^{2s}},\\
+ \lim_{n\to\infty}n^sV_{n,2s+1}&=B\max_{a\le y\le1-p}\frac{p(y-a)}{(p+y)y^{2s}} .
+ \end{aligned}
+\]
+Both maxima exist and are positive. The odd bound is strictly smaller than the even bound: the ratio multiplier $p/(p+y)$ is at most $p/(p+a)<1$.
+\end{corollary}
+In even order a single weighted atom at an optimizing $y$ achieves the limiting budget. In odd order, a weighted pair with atoms $-p$ and $y$ and weights $By/(p+y)$ and $Bp/(p+y)$ achieves its pair value. To see that these are optimal, let $C$ be the maximum odd ratio in the display. The nonnegative affine function $C(1+t/p)$ dominates the normalized payoff $(t-a)_+/t^{2s}$ on $I$ (value at $0$ defined as zero), and integration of the slope vanishes. The even case uses constant $C$. Section 3 constructs laws attaining every strict fraction of these witnesses asymptotically. In particular the information gap is not a difference between two isolated priors under a common decision rule: it is a sharp bound on the best information-enabled value under a specified class of marginal constraints.
+
+\section{Scope and reproducibility}
+This result concerns fixed order and fixed common bias bounded strictly between zero and one; it does not claim uniform control when $k$ grows with $n$ or $p$ tends to an endpoint. It is a result about optimal individual exercise, not a general equilibrium theorem. A future direction is to identify what analogous signed balance constraints imply for incentive-compatible allocations when information is dispersed across agents.
+
+The companion Lean 4.22 development verifies the exact finite marginal identities, recurrence, central residual construction, orbit construction, simultaneous upper and lower operational comparisons, interior approximation, pair decomposition and affine dual, and the sharp option upper/lower constructions and adaptive query bound. The compact convex geometry, finite-net limit argument and interpretation are given in the text. The Lean root audit and source manifest list precise theorem names; only standard Lean axioms are used. The author used AI-assisted mathematical research and proof formalization; the work is not represented as peer reviewed.
+
+\begin{thebibliography}{9}
+\bibitem{fair} M. Laval-Mullen, Macroscopic Decision Value under Limited Independence: Sharp Tail Regions and Noisy Feedback (2027), \href{https://github.com/max-lavalmullen/math/tree/b0fa542c6c7f6b40033f05a727fd6959cd51f210/macroscopic-decision-value}{repository and proof files}.
+\bibitem{bgp} I. Benjamini, O. Gurel-Gurevich and R. Peled, On $k$-wise independent distributions and Boolean functions, \emph{arXiv:1201.3261}.
+\bibitem{pyy} R. Peled, A. Yadin and A. Yehudayoff, The maximal probability that $k$-wise independent bits are all 1, \emph{Random Structures \& Algorithms} 38 (2011), DOI: \href{https://doi.org/10.1002/rsa.20329}{10.1002/rsa.20329}.
+\bibitem{exact} D. Berend, P. A. Ernst, A. Kontorovich and R. Kumar, Exact expressions for the maximal probability that all $k$-wise independent bits are 1, \emph{arXiv:2407.18688}.
+\bibitem{tight} M. Skorski, Tight Chernoff-like bounds under limited independence, \emph{APPROX/RANDOM 2022}, DOI: \href{https://doi.org/10.4230/LIPIcs.APPROX/RANDOM.2022.15}{10.4230/LIPIcs.APPROX/RANDOM.2022.15}.
+\end{thebibliography}
+\end{document}
