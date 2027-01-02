@@ -1,0 +1,215 @@
+\documentclass[11pt]{article}
+\usepackage[OT1]{fontenc}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\pii}{\pi}
+\title{Public Histories and Spectral Capacity under Limited Independence}
+\author{Maximilien Laval-Mullen}
+\date{January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We characterize simultaneous rare posterior demands after observing a fixed finite set of publicly disclosed Bernoulli facts, when the public and private facts are jointly $k$-wise independent. For even independence order, a single common spectral resource governs all histories. At odd order, each one-coordinate public slice acquires its own capacity, and a pooled signed moment imposes an additional constraint. These constraints are sufficient: we construct a single exact finite joint law realizing all demands, not independent optimal laws for different histories. The dual prices are additive across public coordinates, even though the allowable histories may be highly non-product. For fair facts and symmetric paired posterior demands, we derive an exact weighted adoption-potential formula in terms of the smallest attainable coordinate imbalance on the permissible histories. Concentrating all capacity on a single history costs a factor of two at odd order, regardless of the number of public bits, rather than an exponential factor. This yields a quantitative distinction between conditioning on observable facts and imposing independence within each posterior history.
+\end{abstract}
+
+\section{Model and scope}
+Fix $p\in(0,1)$, $q=1-p$, $s\ge1$, and write $m=2s$, $B=s!(pq)^s$, $I=[-p,q]$. There are $n$ private Bernoulli facts $X_i$ and $r$ public facts $Z_i$, with $r$ fixed as $n\to\infty$. All $n+r$ facts are jointly $k$-wise independent with marginal $p$, where $k=m$ or $m+1$. In addition the entire public vector has its product law, even if $r>k$. Let $\mathcal Z=\{0,1\}^r$, $\pi_z=\prod_i p^{z_i}q^{1-z_i}$, and $\pi_i(1)=p$, $\pi_i(0)=q$. The payoff-relevant state is
+\[
+ T_n=\frac1n\sum_{i=1}^n(X_i-p)\in I .
+\]
+For a fixed finite set $J$ of labels, a conditional signal at history $z$ is specified by joint subprobabilities $w_{nzj}(\omega)$ on a finite conditional state space with law $\mu_{nz}(\omega)$. They satisfy $w_{nzj}\ge0$, $\sum_j w_{nzj}\le\mu_{nz}$. Extra finite randomness in the state space can be implemented by conditioning it on the private and public facts. Thus no observable signal is assumed to be an additional independent bit.
+
+Write $\alpha_{nzj}=\sum_\omega w_{nzj}(\omega)$ and $y_{nzj}=\E[T_n\mid z,j]$ when the mass is positive. We call an array $(b_{zj},y_{zj})$ attainable if $n^s\alpha_{nzj}\to b_{zj}\ge0$ and $y_{nzj}\to y_{zj}\in I$ on positive target rows. Zero target rows may be erased (set their masses to zero and their formal mean equal to the target). The mass $b$ is conditional; unconditional scaled mass is $\pi_z b_{zj}$. We optimize jointly over priors and experiments, not against a fixed or adversarial prior. All asymptotics have fixed $p,s,r,J$.
+
+\section{Exact joint posterior region}
+For each history and label choose a finite probability measure $\nu_{zj}$ on $I$ of mean $y_{zj}$. Define the conditional charges
+\[
+ A_z=\sum_j b_{zj}\int t^m d\nu_{zj},\qquad
+ H_z=\sum_j b_{zj}\int t^{m+1}d\nu_{zj},
+\]
+and $A=\sum_z\pi_z A_z$, $H=\sum_z\pi_z H_z$. Use $R(H)=\max(H/p,-H/q)$.
+\begin{theorem}[Joint history frontier]\label{thm:frontier}
+For even order, an array is attainable precisely when
+\[
+ \sum_{z,j}\pi_z b_{zj}y_{zj}^{m}\le B.
+\]
+For odd order, it is attainable precisely when there exist the measures above such that
+\begin{align}
+ \sum_{z:z_i=e}\pi_z A_z &\le B\pi_i(e)\quad(i=1,\ldots,r;\ e=0,1),\label{eq:slice}\\
+ A+R(H)&\le B.\label{eq:pool}
+\end{align}
+If all applicable inequalities are strict, exact scaled masses and convergent posterior means can be realized at every sufficiently large horizon. Every closed-budget demand is achieved to arbitrary simultaneous tolerance at every sufficiently large horizon.
+\end{theorem}
+When $r=0$, the odd condition reduces to the signed budget without public information \cite{prior}. Crucially, for $r>1$ there is no separate budget $A_z\le B$ per full history. Such a budget would incorrectly impose a conditional independence order not implied by the joint law.
+
+\subsection{Certificate of infeasibility}
+For arbitrary real $C,D$ with $C+Dt\ge0$ on $I$, and nonnegative prices $\gamma_{i,e}$ define
+\[
+ f_z(t)=\big(C+Dt+\sum_i\gamma_{i,z_i}\big)t^m,\qquad
+ K=B\big(C+\sum_{i,e}\pi_i(e)\gamma_{i,e}\big).
+\]
+\begin{theorem}[A complete family of prices]\label{thm:dual}
+At odd order an array violates the budget region exactly when there exist $C,D,\gamma$ as above and affine functions $\ell_{zj}\le f_z$ on $I$ such that
+\[
+ \sum_{z,j}\pi_z b_{zj}\ell_{zj}(y_{zj})>K .
+\]
+Equivalently, replacing each affine function by the lower convex envelope of its $f_z$ at the specified mean yields the same tests with weak inequality for every feasible array.
+\end{theorem}
+\begin{proof}
+Take the compact convex hull of $(t,t^{m+1},t^m)$ over $I$ and its sections at each fixed $y_{zj}$. The weighted Minkowski sums across labels, separately for each history, are compact convex sets of $(H_z,A_z)$; four atoms per conditional measure suffice by Carath\'eodory. Feasibility is the intersection of their product with the polyhedron \eqref{eq:slice}--\eqref{eq:pool}. If disjoint, the vector of linear constraint violations over the compact product is a compact convex set disjoint from the nonpositive orthant. Strong separation yields nonnegative multipliers for all constraints, including the two inequalities $A+H/p\le B$ and $A-H/q\le B$. If these last multipliers are $u,v\ge0$, set $C=u+v$, $D=u/p-v/q$. The remaining multipliers are $\gamma_{i,e}$. Conversely $C+Dt\ge0$ on $I$ is equivalent to $-C/q\le D\le C/p$, so this is exactly that multiplier cone. The minimum of the corresponding linear form over the product strictly exceeds $K$.
+
+Each row minimum is the lower convex envelope of $f_z$ at $y_{zj}$. Affine minorants approximate this minimum from below: separate $(y_{zj},c-\eta)$ from the compact convex hull of $(t,f_z(t))$, where $c$ is the row minimum and $\eta>0$. The vertical coefficient is positive by comparison with $(y_{zj},c)$ in the hull. Normalize, giving the affine minorant even at an endpoint. Choose $\eta$ small enough to preserve the strict total gap. Conversely integrate each affine minorant under the candidate row measure. The integrated price is at most $C A+D H+\sum_{i,e}\gamma_{i,e}\sum_{z:z_i=e}\pi_z A_z\le K$, proving necessity of all tests.
+\end{proof}
+
+\section{Proof of the upper bound}
+Put $Y_i=X_i-p$, $S_n=nT_n$, and
+\[
+ P_s=s!\sum_{|L|=s}\prod_{i\in L}Y_i.
+\]
+As in \cite{prior,signed}, the centered symmetric polynomials obey
+\[
+ P_{j+1}=(S_n-(1-2p)j)P_j-j(n-j+1)pqP_{j-1}.
+\]
+Orthogonality of the products yields
+\[
+ \E P_s^2=(s!)^2\binom ns(pq)^s,
+ \qquad \E[S_nP_s^2]=(1-2p)s\E P_s^2
+\]
+with the second identity requiring odd order. At odd order, $\E[1_{Z_i=e}P_s^2]=\pi_i(e)\E P_s^2$, since each term uses at most $2s$ private coordinates. The recurrence implies $P_s/(nT_n)^s\to1$ uniformly on any $|T_n|\ge c>0$. Consequently scaled even-power expectations on that set are asymptotically equal to $\E[P_s^2/n^s]$ with the same bounded multiplier, uniformly in the law. Indeed the uniform relative error can be bounded by a vanishing constant times $\E P_s^2/n^s$, which stays bounded.
+
+Use an arbitrary certificate from Theorem~\ref{thm:dual}. For any $\delta>0$ put $h_{zj}=(\ell_{zj}-\delta)_+$. Since $\ell_{zj}(0)\le0$, all these functions vanish in one common neighborhood of zero, and $0\le h_{zj}\le f_z$. By convexity of $h_{zj}$ and the subprobability condition,
+\[
+ \sum_{z,j}\pi_z n^s\alpha_{nzj}(\ell_{zj}(y_{nzj})-\delta)
+ \le n^s\E[f_Z(T_n)1_{|T_n|\ge c}]
+\]
+for some $c>0$. The spectral comparison and nonnegativity bound the right side by
+\[
+ \E\left[\frac{P_s^2}{n^s}
+ (C+DT_n+\sum_i\gamma_{i,Z_i})\right]+o(1)\longrightarrow K .
+\]
+Pass to the limit and then $\delta\downarrow0$. Theorem~\ref{thm:dual} proves necessity at odd order. At even order take $C=1,D=0,\gamma=0$ and tangent minorants of the convex $t^m$ at each target. Jensen shows those point masses also minimize the even charge, giving the claimed inequality. This proof does not assume that conditional signal distributions are localized away from the central scale.
+
+\section{A common-law constructive converse}
+The main obstruction to a naive converse is that a branch's residual central distribution can have more, not less, top even moment than an independent branch. We first allocate this excess jointly and then complete the exact finite moments.
+
+\subsection{Allocation of residual capacity}
+Take strict feasible raw labeled atomic weights in every branch. In odd order let $d_i(e)=B\pi_i(e)-\sum_{z:z_i=e}\pi_z A_z>0$ and $T=B-A>R(H)$. Their coordinate totals are all $T$. Define
+\[
+ L_z=T\prod_i\frac{d_i(z_i)}{T}.
+\]
+The $L_z$ are strictly positive, sum to $T$, and have one-coordinate marginals $d_i(e)$. This is an allocation of unused even capacity, not a change to the public law $\pi$. To cancel the pooled odd moment, put an unselected atom at $-p$ if $H>0$ (or $q$ if $H<0$), allocating even cost $R(H)L_z/T$ to branch $z$ in unconditional units. Divide by $\pi_z$ and by the endpoint's $m$th power to obtain its conditional raw mass. No atom is needed for $H=0$. Write $A'_z$ for resulting even charges and $L'_z=(1-R(H)/T)L_z$. The signed moment now vanishes in the pool.
+
+Choose central deficit $\beta_z=B-L'_z/\pi_z<B$. Directly,
+\[
+ \sum_{z:z_i=e}\pi_z(A'_z-\beta_z)=0,
+ \qquad \sum_z\pi_z(A'_z-\beta_z)=0 .
+\]
+The pooled equality also holds for $r=0$ by direct summation. In even order no endpoint compensator is needed and one may use the constant deficit $\beta_z=A<B$; only the pooled equality is required. Note that $\beta_z$ in the odd construction can be arbitrarily negative.
+
+\subsection{Positive central completion for arbitrary deficits}
+Let $G_j$ be the $j$th moment of a centered Gaussian of variance $pq$. For every $\beta<B$, the moment vector through degree $m+1$ given by $G_j-1_{j=m}\beta$ admits a finite positive atomic representation with at least $m+2$ distinct spanning nodes. To see this first take $0<\beta_0<B$. The first-coordinate spectral distributions of the Gaussian Jacobi matrices of sizes $s,s+1,s+2$ have off-diagonals $\sqrt{jpq}$ and zero diagonals. Up to degree $2s+1$ the first differs from the other two only by $B$ at degree $2s$, from the single missing return path; the latter two agree with $G_j$. A mixture with weights $\beta_0/B,(1-\beta_0/B)/2,(1-\beta_0/B)/2$ therefore gives the required moments, and interlacing gives distinct nodes in the two adjacent larger spectra. All their weights are positive. The Vandermonde matrix on $m+2$ spanning nodes is invertible, so all sufficiently small perturbations of this vector retain a positive representation on the same nodes.
+
+For general $\beta<B$ choose $\max(0,\beta)<\beta_0<B$. Add equal atoms at $\pm M$ of weights $(\beta_0-\beta)/(2M^m)$. Their moments through degree $m+1$ converge as $M\to\infty$ to zero except at degree $m$, where their sum is $\beta_0-\beta$. The desired residual vector after removing these atoms converges to the strictly positive representation for $\beta_0$. For sufficiently large finite $M$ the invertible subsystem admits a positive perturbation exactly realizing that residual. Add the two atoms back. This establishes the claim, including negative deficits. The spanning subset makes the construction stable under small changes in nodes and moment targets.
+
+\subsection{Exact moment matching on the integer grid}
+In each branch put each labeled raw atom of weight $u$ and center $t$ at $\lfloor n(p+t)\rfloor$ ones with probability $u/n^s$. This includes any unselected compensating atoms. Normalize the centered count by $\sqrt n$. Its IID moments converge to $G_j$. The designated atoms contribute vanishing normalized moments below degree $m$, converge to $A'_z$ at degree $m$, and have pooled degree $m+1$ contribution tending to zero in odd order (the $\sqrt n$ term cancels and rounding has error $O(n^{-1/2})$).
+
+Let $D_{zj}(n)$ be the designated normalized moment in branch $z$, and $G_j(n)$ the exact IID normalized count moment. Prescribe central moments
+\[
+ Q_{zj}(n)=
+ \begin{cases}
+ G_j(n)-D_{zj}(n),& j<m,\\
+ G_m(n)-D_{zm}(n)+A'_z-\beta_z,&j=m,\\
+ G_{m+1}(n)-\sum_b\pi_b D_{b,m+1}(n),& j=m+1,\ k=m+1,\\
+ G_{m+1}(n),&j=m+1,\ k=m.
+ \end{cases}
+\]
+They converge to $G_j-1_{j=m}\beta_z$. By the positive spanning representation, round its finitely many central nodes to the grid of normalized counts and solve the Vandermonde subsystem against these targets; weights remain positive for all sufficiently large $n$. In particular degree zero realizes the residual probability exactly.
+
+Now every branch has the exact IID count moments through $m-1$. Degree $m$ has shift $A'_z-\beta_z$, whose unconditional mean is zero and, in the odd case, whose average on each one-coordinate slice is zero. Degree $m+1$ has the exact pooled moment when required. Uniformly permute each count configuration across the private coordinates. To check an all-ones event involving $a$ private and $b$ public coordinates with $a+b\le k$, use the degree-$a$ falling factorial count polynomial. If $a<m$, moments are correct in every full branch; for $a=m$, either pool all branches or condition on one public coordinate; for $a=m+1$ only the pooled case occurs. Summing the product probabilities of the required public pattern and applying inclusion--exclusion gives exact joint $k$-wise independence. The public law itself remains exactly $\pi$. This is a single common law for all histories.
+
+The raw label weights give exact scaled masses and posterior means converging to the prescribed targets. At a closed boundary contract all selected masses by a common $\lambda\in(0,1)$, making every budget strictly slack since $B>0$ and every $\pi_i(e)>0$. Given any positive tolerance, choose $\lambda$ sufficiently near one and implement the contracted problem at all sufficiently large horizons. Diagonalizing over tolerances gives attainability. This proves Theorem~\ref{thm:frontier}.
+
+\section{Strict outward incentives}
+The same closed region governs recommendations of nonzero interior thresholds, with actual strict obedience rather than exact limiting posterior equality.
+\begin{theorem}[Outward obedience]\label{thm:outward}
+Suppose $-p<y_{zj}<q$ and $y_{zj}\ne0$. If a sequence of selected recommendations has limiting scaled mass $b_{zj}$ and satisfies
+\[
+ y_{zj}(y_{nzj}-y_{zj})\ge0
+\]
+at every positive-mass row, the array satisfies Theorem~\ref{thm:frontier}, even without convergence of posterior means. Conversely every strictly feasible array admits exact scaled masses and strict outward inequalities on positive rows at every sufficiently large horizon. Every closed-budget array is approximable to arbitrary simultaneous mass tolerance with the same strict inequalities.
+\end{theorem}
+\begin{proof}
+For every affine certificate of Theorem~\ref{thm:dual}, replace a row minorant by zero whenever its value at the prescribed threshold is nonpositive. This is permitted since the price function is nonnegative, and increases the weighted certificate. Otherwise its intercept is nonpositive (evaluate at zero) and its slope has the sign of the nonzero threshold. Its value at an outward-obedient posterior is thus no smaller than its value at the threshold. The localized upper-bound argument applies with these modified minorants and convergence of masses alone. For even order the supporting tangent of $t^m$ at the threshold already has the correct slope, and the same argument applies with the single pooled price.
+
+For sufficiency, mix each chosen conditional row law with a common small positive probability $\eta$ at its outward endpoint ($q$ for a positive threshold, $-p$ otherwise). Its mean moves strictly outward. All finitely many constraints are continuous in $\eta$, and by strict budget slack they remain strict for sufficiently small $\eta>0$. Apply the exact strict realization of Theorem~\ref{thm:frontier} to those displaced means; convergence gives the strict inequalities eventually. Contract masses first for a closed-boundary array. Zero rows can be erased. This proves the result.
+\end{proof}
+
+\section{The economic value of selective histories}
+Consider two disjoint recommendation labels with means $\pm a_z$ in each history, where $0<a_z\le\min(p,q)$. Their total conditional scaled mass is $M_z$, divided equally between the two labels. Let $S\subseteq\mathcal Z$ be nonempty, and allow $M_z>0$ only on $S$. Suppose a unit of scaled mass has value $v_z\ge0$ (the same for both labels). The objective is $V=\sum_z\pi_z M_z v_z$. It is a sender adoption value, not the receiver's incremental welfare. This is the value of an attainable posterior menu: for instance, conditional incremental expected benefits $T_n-a_z$ and $-T_n-a_z$ have limiting expectation zero at the two target means. For interior thresholds, Theorem~\ref{thm:outward} supplies strict outward obedience for the two recommendations. The outside recommendation is also strictly obedient for all sufficiently large horizons, as established below. This is not a multi-receiver equilibrium result.
+
+\paragraph{Actual three-action mechanism.}
+For $0<a_z<\min(p,q)$, give a receiver the actions $+$, $-$ and $0$, with respective payoffs $T_n-a_z$, $-T_n-a_z$, and zero. A strictly outward $+$ or $-$ posterior makes its recommended action strictly better than both alternatives. Pool all unselected probability into one outside signal in each history. Joint pairwise independence implies the exact pooled second moment $\E T_n^2=pq/n$, by expansion of the square. Since the public law is fixed and positive,
+\[
+ \E[T_n^2\mid Z=z]\le pq/(n\pi_z).
+\]
+The total selected conditional mass is $O(n^{-s})$ simultaneously in all histories, by the scaled-mass tolerance. Thus the remainder mass $R_z$ is at least $1/2$ eventually and its conditional second moment is at most $2pq/(n\pi_z)$. For sufficiently large $n$ this is strictly less than $a_z^2$ in every history. The remainder mean has absolute value less than $a_z$ (by Jensen, or $|t|\le a_z/2+t^2/(2a_z)$), so the outside action is also strictly preferred. Zero target labels may be omitted; the constructive contraction assigns zero mass to them exactly. This proves asymptotic attainability of the welfare frontier with actual strictly obedient three-action mechanisms at interior thresholds. At endpoint thresholds the result is a closed posterior frontier, without a claim of strict obedience there.
+
+\begin{theorem}[Exact packing and welfare]\label{thm:welfare}
+Put $w_z=\pi_z M_z a_z^m$, $c_z=v_z/a_z^m$. The symmetric demands are attainable iff $w_z\ge0$, $w_z=0$ off $S$, and
+\[
+ \sum_z w_z\le B,\qquad
+ k=m+1\Longrightarrow\sum_{z:z_i=e}w_z\le B\pi_i(e)\quad\text{for every }i,e.
+\]
+At even order the maximal $V$ is $B\max_{z\in S}c_z$.
+For fair facts $p=1/2$ and at least one public bit, let $\Delta(S)$ be the set of probability vectors supported on $S$ and
+\[
+ \delta(d)=\max_{i,e}\sum_{z:z_i=e}d_z .
+\]
+At odd order the exact maximum is
+\[
+ V^*=B\max_{d\in\Delta(S)}
+ \frac{\sum_z c_z d_z}{2\delta(d)} .
+\]
+In particular the maximum total charge equals $B/(2\min_{d\in\Delta(S)}\delta(d))$.
+\end{theorem}
+\begin{proof}
+Jensen gives $A_z\ge M_z a_z^m$. Point masses at $\pm a_z$ attain these lower bounds and cancel odd charges within every branch. The exact posterior theorem proves both directions of the packing characterization. In even order all resource can go to a maximizing history. In fair odd order the slice inequalities imply the pooled inequality by summing the two slices of any coordinate. Every nonzero packing has total $h>0$ and normalized distribution $d=w/h$. Its slice constraints are exactly $h\delta(d)\le B/2$. Since $1/2\le\delta(d)\le1$, compactness of the finite simplex and continuity give an optimizer of the displayed ratio. Taking $w_z=Bd_z/(2\delta(d))$ realizes it. Taking $c_z=1$ gives the total-charge statement. Zero packings cause no exception because values are nonnegative.
+\end{proof}
+
+\paragraph{Concentration.} For a singleton history $S=\{z\}$, the fair odd capacity is $B/2$ and the even capacity $B$. At common threshold $a$, the maximal conditional scaled mass in this history is thus
+\[
+ \frac{2^{r-1}B}{a^m}\quad(k=m+1),\qquad
+ \frac{2^rB}{a^m}\quad(k=m).
+\]
+The relative price of odd order is exactly one half even with arbitrarily many fixed public bits. Treating each full history as conditionally $m$-wise independent would instead bound its conditional mass by $B/a^m$, which is smaller by $2^{r-1}$ in odd order. The exact conditional law is therefore essential.
+
+\paragraph{Balanced selective histories.} Full fair odd charge $B$ is achievable iff $S$ supports a distribution with each bit marginal $1/2$, by the criterion $\min\delta=1/2$. This does not require that all histories be permitted or that their distribution be a product. For example the four even-parity vertices of the three-dimensional cube support the uniform distribution with all bit marginals $1/2$, although no pair of them is complementary. The criterion concerns the geometry of allowed histories rather than their number or their prior probability.
+
+\section{Relation to existing theory and limitations}
+The analysis of limited independence by Peled, Yadin and Yehudayoff \cite{pyy} and Benjamini, Gurel-Gurevich and Peled \cite{bgp} relates probability extremization to discrete moments, polynomial duality, and endpoint events. Tight concentration results \cite{skorski} concern bounds on deviations under prescribed moments. We build on this machinery and the earlier signed-budget paper \cite{prior}; the contribution here is the simultaneous conditional frontier with a single joint law and exact slice capacities, not a new claim about classical endpoint probability.
+
+Bayes plausibility under a given prior is foundational in Bayesian persuasion \cite{kg}. Dworczak and Kolotilin \cite{dk} establish state and moment price-function duality for persuasion; finite linear constraints naturally admit additional multipliers. Long information design \cite{long} studies sequential competing designers under restrictions on disclosure. The duality argument here is standard convex separation; its substantive content is the sharp resource cone imposed by actual joint finite-order independence and the positive exact realization of this cone. A finite-horizon linear program for a fixed prior or a general constrained-splitting theorem does not alone identify that asymptotic resource cone.
+
+We do not establish a universal value of extra public information for a fixed prior, monotonicity of equilibrium payoffs, rates uniform in growing $r$ or $s$, or new discoveries about empirical behavior. The frontier is an envelope over allowed priors, with a specified product law for the public facts. Extending it to multistage observation and incentive-compatible dynamic choices is a separate problem.
+
+\paragraph{Reproducibility.}
+This is AI-assisted mathematical research and formalization, directed by Maximilien Laval-Mullen. It is not peer reviewed. The Lean 4 proof map records the precise theorem correspondence and pinned source closure for the constructive joint law, posterior necessity, affine certificates, welfare optimization, strict outward constraints, and the outside-action bound. The prose includes standard compactness, diagonalization and explanatory interpretations; these are distinguished from the actual checked statements in the proof map.
+
+\begin{thebibliography}{9}
+\bibitem{prior} M. Laval-Mullen, Signed Spectral Budgets for Bayesian Persuasion under Limited Independence (2027), \href{https://github.com/max-lavalmullen/math/tree/205fa93f066ac16e827c996b0b5b71a9b9eb8f59/signed-spectral-budgets-for-bayesian-persuasion}{paper and proofs}.
+\bibitem{signed} M. Laval-Mullen, Signed Macroscopic Decision Value under Biased Limited Independence (2027), \href{https://github.com/max-lavalmullen/math/tree/f3558c613aeb0c092c25d9533e44613e68946df3/signed-macroscopic-decision-value}{paper and proofs}.
+\bibitem{pyy} R. Peled, A. Yadin and A. Yehudayoff, The maximal probability that $k$-wise independent bits are all 1, \emph{Random Structures \& Algorithms} 38 (2011), \href{https://arxiv.org/abs/0801.0059}{arXiv:0801.0059}.
+\bibitem{bgp} I. Benjamini, O. Gurel-Gurevich and R. Peled, On $k$-wise independent distributions and Boolean functions, \href{https://arxiv.org/abs/1201.3261}{arXiv:1201.3261}.
+\bibitem{skorski} M. Skorski, Tight Chernoff-like bounds under limited independence, \emph{APPROX/RANDOM} (2022), \href{https://doi.org/10.4230/LIPIcs.APPROX-RANDOM.2022.15}{DOI}.
+\bibitem{kg} E. Kamenica and M. Gentzkow, Bayesian persuasion, \emph{American Economic Review} 101 (2011), \href{https://doi.org/10.1257/aer.101.6.2590}{DOI}.
+\bibitem{dk} P. Dworczak and A. Kolotilin, The persuasion duality, \emph{Theoretical Economics} (2024), \href{https://doi.org/10.3982/TE5900}{DOI}.
+\bibitem{long} F. Koessler, M. Laclau, J. Renault and T. Tomala, Long information design, \emph{Theoretical Economics} (2022), \href{https://doi.org/10.3982/TE4557}{DOI}.
+\end{thebibliography}
+\end{document}
