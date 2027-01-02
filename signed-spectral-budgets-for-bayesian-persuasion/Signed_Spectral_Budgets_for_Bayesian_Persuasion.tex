@@ -1,0 +1,234 @@
+\documentclass[11pt]{article}
+\usepackage[OT1]{fontenc}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\conv}{\operatorname{conv}}
+\title{Signed Spectral Budgets for Bayesian Persuasion under Limited Independence}
+\author{Maximilien Laval-Mullen}
+\date{January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+A sender observing many Bernoulli facts may persuade a receiver to take an action even when every small subset of facts has a prescribed independent law. We determine the exact asymptotic feasibility region of disjoint, rare recommendations with prescribed posterior means, optimizing jointly over priors consistent with the marginal restrictions and information structures. For fixed even order $2s$, the limiting constraint is a single even-moment budget $B=s![p(1-p)]^s$. At odd order $2s+1$, each recommendation may pool different underlying states, but their collective odd-moment imbalance must be offset elsewhere. We identify the exact cost of that offset and an equivalent dual with one common signed price and affine posterior minorants. The same boundary characterizes strictly obedient outward recommendations at interior thresholds. For pairwise versus three-wise independent fair facts, an explicit two-action frontier exhibits recommendations that are free at the margin and a subsequent selective-pooling regime. These are exact feasibility results, not bounds for a chosen parametric prior.
+\end{abstract}
+
+\section{Model}
+Fix $p\in(0,1)$, write $q=1-p$, $I=[-p,q]$, and take $s\ge1$ an integer. The sender observes $X=(X_1,\ldots,X_n)\in\{0,1\}^n$. A feasible prior has product Bernoulli$(p)$ marginals on every subset of at most $k$ distinct coordinates, where $k=2s$ or $2s+1$. Define
+\[
+ T_n=\frac1n\sum_{i=1}^n(X_i-p),\qquad
+ m=2s,\qquad B=s![pq]^s.
+\]
+A finite experiment has state space $\Omega_n$ with probabilities $\mu_n(\omega)$ and a map to $X$. A selected signal $j\in J$, where $J$ is fixed and finite, is represented by nonnegative joint masses $w_{nj}(\omega)$ with
+\[
+ \sum_{j\in J}w_{nj}(\omega)\le \mu_n(\omega).
+\]
+The remainder comprises unselected signals. Put
+\[
+ \alpha_{nj}=\sum_\omega w_{nj}(\omega),\qquad
+ z_{nj}=\frac{\sum_\omega w_{nj}(\omega)T_n(\omega)}{\alpha_{nj}}
+\]
+when $\alpha_{nj}>0$. Extra finite randomness in $\Omega_n$ is innocuous: conditional on $X$, the sender can draw that randomness as part of the experiment. Thus these joint masses describe ordinary randomized signals.
+
+For prescribed $b_j>0$ and $y_j\in I\setminus\{0\}$, we ask when $n^s\alpha_{nj}\to b_j$ and $z_{nj}\to y_j$. All conclusions concern a fixed finite list of distinct recommendation labels (means need not be distinct). Zero masses can be omitted. The zero posterior case has a different central-scale interpretation; we do not require it here.
+
+The prior is a choice variable, not an unknown adversarial state. Thus our result concerns the envelope of what can be achieved by an information designer under marginal restrictions, not the value for each feasible prior. In particular, a product prior generally does not attain the envelope.
+
+\section{Exact posterior region}
+For a finite probability distribution $\nu_j$ on $I$ with mean $y_j$, set
+\[
+ A=\sum_j b_j\int t^m\,d\nu_j(t),\qquad
+ H=\sum_j b_j\int t^{m+1}\,d\nu_j(t).
+\]
+Define the odd residual cost
+\[
+ R(H)=\max\{H/p,-H/q\}.
+\]
+The cost is positive if $H\ne0$; a positive excess requires counterweight on the negative side of $I$.
+For $d\in[-1/q,1/p]$ let
+\[
+ f_d(t)=t^m(1+dt),\qquad
+ c_d(y)=\min_{\nu:\int t\,d\nu=y}\int f_d(t)\,d\nu(t).
+\]
+The minimum can be restricted to finite distributions. This is the lower convex envelope evaluated at $y$.
+
+\begin{theorem}[Exact asymptotic region]\label{thm:region}
+For $k=2s$, the demands $(b,y)$ are attainable if and only if
+\begin{equation}\label{eq:even}
+ \sum_j b_j y_j^m\le B.
+\end{equation}
+For $k=2s+1$, they are attainable if and only if
+\begin{equation}\label{eq:odd}
+ C(b,y):=\min_{(\nu_j)}\{A+R(H)\}\le B.
+\end{equation}
+The odd condition is equivalent to
+\begin{equation}\label{eq:dual}
+ \sup_{-1/q\le d\le1/p}\sum_j b_j c_d(y_j)\le B.
+\end{equation}
+Equivalently, infeasibility has a finite certificate: one admissible $d$ and affine functions $\ell_j(t)=a_jt+e_j\le f_d(t)$ on $I$ such that
+\[
+ \sum_j b_j\ell_j(y_j)>B.
+\]
+If the appropriate budget is strict, exact scaled masses $n^s\alpha_{nj}=b_j$ are achieved for all sufficiently large $n$ with convergent posterior means. At the boundary every positive tolerance is achieved at every sufficiently large $n$.
+\end{theorem}
+
+The odd primal cost is not generally $\sum b_j f_d(y_j)$: optimizing over conditional laws is necessary. The common price is essential, since odd cancellation can occur across recommendations as well as through unselected states.
+
+\subsection{The cost of an unselected state}
+Suppose a finite positive raw measure $\rho$ balances $H$ via $\int t^{m+1}d\rho=-H$. Then $-p\le t\le q$ and $t^m\ge0$ imply
+\[
+ -p\int t^m d\rho\le-H\le q\int t^m d\rho.
+\]
+Consequently its even cost is at least $R(H)$. If $H>0$, a single atom at $-p$ with raw mass $H/p^{m+1}$ attains it; if $H<0$, use $q$ with mass $-H/q^{m+1}$. For $H=0$ no mass is needed. This justifies the residual term exactly, not merely a relaxation.
+
+\subsection{Compactness and a common price}
+Consider the compact convex hull in $\R^3$ of
+\[
+ t\longmapsto (t,t^{m+1},t^m),\qquad t\in I .
+\]
+By Carath\'eodory's theorem it is the image of a compact space of at most four atoms with simplex weights. Each section at a fixed first coordinate $y_j$ is nonempty and compact; the set $K$ of attainable pairs $(H,A)$ is their weighted Minkowski sum. Thus the minimum in \eqref{eq:odd} exists (and finite distributions suffice).
+
+For any $d\in[-1/q,1/p]$, $dH\le R(H)$, giving
+\[
+ \sum_j b_j c_d(y_j)=\min_{(H,A)\in K}(A+dH)\le C(b,y).
+\]
+Conversely, for any $D<C(b,y)$ the compact convex set $K$ is disjoint from the closed wedge
+\[
+ W_D=\{(H,A): A+H/p\le D,\ A-H/q\le D\}.
+\]
+Strong separation gives a linear functional $(H,A)\mapsto \gamma H+\beta A$ whose infimum on $K$ exceeds its supremum on $W_D$. Finiteness of the latter on the downward ray forces $\beta\ge0$; the two boundary rays force $-\beta/q\le\gamma\le\beta/p$. Nonzero separation then implies $\beta>0$. Normalize to $\beta=1$, giving $d=\gamma/\beta$. The supremum on the wedge is $D$, attained at $(0,D)$. Hence $\sum_j b_j c_d(y_j)>D$. Taking $D\uparrow C$ proves equality of the primal cost and the supremum.
+
+The lower envelope at each $y$ can be approximated from below by affine minorants: separate $(y,c_d(y)-\eta)$ from the compact convex hull of $(t,f_d(t))$. The coefficient on the vertical coordinate is strictly positive because $(y,c_d(y))$ belongs to this hull. Normalize it and obtain $\ell(y)>c_d(y)-\eta$, with $\ell\le f_d$ on $I$. This proof includes endpoints even when a supporting slope there might be unbounded. Choosing $\eta$ small enough obtains the stated strict certificate. Its converse follows by integrating each minorant and adding $dH\le R(H)$.
+
+\section{From the price to genuine experiments}
+The key step is that the cost calculation is not just an asymptotic moment relaxation. We prove the same constraint for arbitrary finite experiments and construct actual finite Bernoulli laws.
+
+\subsection{Upper bound with nonlocalized signals}
+Let $Y_i=X_i-p$, $A_n=nT_n$, and define the monic centered symmetric polynomials
+\[
+ P_j=j!\sum_{|S|=j}\prod_{i\in S}Y_i.
+\]
+The recurrence is
+\[
+ P_{j+1}=(A_n-(1-2p)j)P_j-j(n-j+1)pqP_{j-1}.
+\]
+By the prescribed marginals,
+\[
+ \E P_s^2=(s!)^2\binom ns(pq)^s,\qquad
+ \E[A_nP_s^2]=(1-2p)s\E P_s^2
+\]
+where the second identity uses odd order. They follow by expansion and orthogonality of the centered products. For each $c>0$, $P_s/A_n^s\to1$ uniformly on $|T_n|\ge c$ (the recurrence has bounded coefficients after normalization there). Consequently, for any bounded $g$ vanishing on $|t|<c$,
+\[
+ n^s\E[T_n^m g(T_n)]
+ =\E\left[\frac{P_s^2}{n^s}g(T_n)\right]+o(1)
+\]
+uniformly over feasible priors and normalized bounded $g$. This spectral comparison was proved in \cite{signed}, including its quantitative localization estimate.
+
+The charge $f_d$ itself does not vanish near zero in normalized coordinates. Applying the spectral comparison to $g=1+dt$ without localization would be incorrect. Instead, for each affine minorant $\ell_j\le f_d$ and $\delta>0$ use
+\[
+ h_j(t)=(\ell_j(t)-\delta)_+.
+\]
+Since $\ell_j(0)\le0$, each $h_j$ vanishes on a common neighborhood of zero; $0\le h_j\le f_d$ everywhere. Jensen's inequality applied to each selected signal gives
+\[
+ \sum_j n^s\alpha_{nj}(\ell_j(z_{nj})-\delta)
+ \le n^s\sum_{j,\omega} w_{nj}(\omega)h_j(T_n(\omega)).
+\]
+The right side is bounded by the scaled expectation of $f_d$ restricted to the complement of the common neighborhood. Its spectral comparison is bounded above by the full positive spectral charge, since $1+dt\ge0$. At odd order that full charge is
+\[
+ \frac{\E P_s^2}{n^s}
+ \left(1+d\frac{(1-2p)s}{n}\right)\longrightarrow B .
+\]
+In the even case take $d=0$. Passing to the limit and then letting $\delta\downarrow0$ proves every affine certificate inequality. The odd dual proves necessity. For even order take the supporting tangent of $t^m$ at each $y_j$, obtaining \eqref{eq:even} directly. No assumption about localization of conditional signal laws is needed.
+
+\subsection{Lower bound by positive exact moment completion}
+In the odd case choose finite conditional distributions attaining $C<B$, assign raw mass $b_j\nu_j(\{t\})$ to each labeled atom $t$ and append the single balancing atom as above. In the even case take one atom at each target. The raw masses $u_i\ge0$ and centers $t_i$ satisfy
+\[
+ 0<\sum_i u_it_i^m<B,\qquad k=m+1\Longrightarrow
+ \sum_i u_it_i^{m+1}=0.
+\]
+Positive cost follows from at least one positive demand with nonzero mean. Atoms at zero are allowed here: they spend no even or odd budget but can carry a positive labeled mass.
+
+Place probability $u_i/n^s$ on a labeled configuration of $\lfloor n(p+t_i)\rfloor$ ones. The remaining probability is allocated to a finite collection of central counts, with centered values $O(\sqrt n)$, so that the raw centered moments through $k$ equal those of the independent Bernoulli sum. For clarity, the existence argument in \cite{signed} is recalled. Normalize the centered count by $\sqrt n$. The IID moments tend to Gaussian moments of variance $pq$; subtracting the designated tail atoms changes the limiting moment at degree $2s$ by $D=\sum u_it_i^{2s}$. The odd balance cancels the possible $\sqrt n$ divergence at degree $2s+1$; rounding contributes $O(n^{-1/2})$. For even order that extra moment is not prescribed.
+
+The tridiagonal Gaussian Jacobi matrices of sizes $s,s+1,s+2$ have zero diagonals and successive off-diagonals $\sqrt{jpq}$. Their first-coordinate spectral distributions have positive weights, same moments below order $2s$, and the first has even moment smaller by $B$ than the latter two (the missing length-$2s$ return path). Their odd moments vanish. Mixing the three laws with weights $D/B,(1-D/B)/2,(1-D/B)/2$ realizes the residual limit through degree $2s+1$. The adjacent spectra are disjoint by their three-term recurrence, so the last two provide $2s+3$ distinct nodes. Rounding the central nodes to counts and adjusting a nonsingular Vandermonde subsystem gives strictly positive weights for every sufficiently large $n$. In even order the added coordinate can be prescribed by the synthetic residual limit. This matches the exact desired moments, including mass one.
+
+Uniformly permute each count configuration. Falling factorial count moments then imply the correct joint all-ones probabilities; inclusion--exclusion gives all binary patterns through order $k$. The label of each designated atom can be recovered as randomization conditional on the observed configuration, so combining equal rounded counts does not erase the signal. The construction assigns exactly $b_j/n^s$ to signal $j$ and its posterior mean converges to $y_j$. Central and balancing atoms are not selected. This realizes every strict feasible demand. At a boundary multiply all $b_j$ by a common factor $r<1$, so the cost is strictly subcritical by homogeneity. Letting $r\uparrow1$ achieves any positive tolerance for all sufficiently large $n$. A diagonal choice of decreasing tolerances $1/\ell$ (with increasing horizon cutoffs) supplies a single realizing sequence. This proves Theorem~\ref{thm:region}.
+
+\section{Strategic recommendations}
+Let $y_j$ be nonzero and strictly inside $I$, and suppose the selected recommendation is obedient when
+\[
+ y_j(z_{nj}-y_j)\ge0 .
+\]
+For example a receiver who takes action $j$ rather than an outside option obtains incremental payoff $T_n-y_j$ if $y_j>0$, and $y_j-T_n$ if $y_j<0$. The signals are disjoint recommendation events. This describes comparisons against the specified outside option; when other competing actions are available their incentive constraints must be imposed separately.
+
+\begin{theorem}[Sharp outward adoption frontier]\label{thm:adopt}
+At odd marginal order $2s+1$, if disjoint selected recommendations satisfy outward obedience and $n^s\alpha_{nj}\to b_j>0$, then $C(b,y)\le B$ even when their posterior means do not converge. Conversely every demand with $C(b,y)<B$ is achieved with exact scaled masses and strict outward obedience for all sufficiently large $n$. Every closed-budget demand is approximated to arbitrary tolerance in scaled mass at all sufficiently large horizons, with strict obedience.
+\end{theorem}
+\begin{proof}
+For each admissible price and affine minorant, if $\ell_j(y_j)\le0$, replace it by the zero function (valid since $f_d\ge0$). Otherwise $\ell_j(0)\le0$ forces the slope to point outward: $a_j y_j>0$. Thus under obedience $\ell_j(z_{nj})\ge\ell_j(y_j)$ for the retained minorant. Apply the localized upper proof with these affine functions and pass to the limit in the masses only. Any strictly separating certificate would violate the resulting bound. For the lower bound, starting with finite distributions meeting a strict budget, mix each conditional distribution with a small positive probability of its corresponding outward endpoint. The means move strictly in the required direction, and continuity of $A+R(H)$ preserves strict feasibility for a sufficiently small perturbation. Realize these new means with convergent posterior means and exact scaled masses. The strict inequality remains true eventually. Finally contract masses to handle the closed boundary as in Theorem~\ref{thm:region}.
+\end{proof}
+
+The receiver's obedience can therefore be enforced with strict slack without reducing the closed limiting frontier. This is a bridge from spectral constraints on dependence to incentive feasibility. It is not an equilibrium existence result for multiple strategic agents.
+
+\section{A fully explicit two-recommendation frontier}
+Take fair facts, $p=q=L=1/2$, and $s=1$ (three-wise independence). Consider demands of means $+a$ and $-a$ with $0<a<L$, scaled masses $U\ge V>0$, and $R=V/U$. The even cost would be $(U+V)a^2$. In odd order, the exact frontier has the following two regimes.
+
+\begin{theorem}[Free counter-demand and selective pooling]\label{thm:cubic}
+The minimal odd cost is $U F_a(R)$, where
+\[
+ F_a(R)=
+ \begin{cases}
+ a^2(1+a/L),&0<R\le a^2/L^2,\\
+ a^2+R[aL-(L-a)r],&a^2/L^2<R\le1,
+ \end{cases}
+\]
+and $r\in[0,a]$ in the second line is the unique solution of
+\[
+ R\{aL^2-(L-a)(Lr+r^2)\}=a^3.
+\]
+The exact asymptotic adoption region at thresholds $\pm a$ is $U F_a(R)\le 1/4$.
+\end{theorem}
+\begin{proof}
+Divide all raw weights by $U$ and reverse the state sign ($x=-t$). The heavier signal has mean $-a$, unit mass; the other has mean $+a$, mass $R$. The price cost is $g_d(x)=x^2(1-dx)$, $0\le d\le1/L$. Its tangent at $z$ obeys the exact identity
+\[
+ g_d(x)-g_d(z)-g'_d(z)(x-z)=(x-z)^2[1-d(x+2z)].
+\]
+In the first regime choose the heavier signal at $-a$. Assign mass $Ra/L$ at $L$ and mass $R(1-a/L)$ at zero to the other signal. Add residual mass $a^3/L^3-Ra/L\ge0$ at $L$. Their signed cubic moment vanishes and total second moment is $a^2+a^3/L$. Price $d=1/L$ yields a global tangent at $-a$ with value $a^2(1+a/L)$; the zero function is a global minorant for the other signal. Hence this cost cannot be improved. The extra demand is free up to the regime threshold.
+
+For the second regime put the heavier signal at $-a$ and split the lighter signal between $r$ and $L$, with conditional weights $(L-a)/(L-r)$ and $(a-r)/(L-r)$ respectively. The second and third conditional moments are
+\[
+ aL-(L-a)r,\qquad aL^2-(L-a)(Lr+r^2).
+\]
+The latter decreases strictly on $[0,a]$, from $aL^2$ to $a^3$, proving existence and uniqueness of $r$. Its defining equation balances the cubic moment with no residual. For $d=1/(L+2r)$, the displayed tangent identity shows the tangent at $r$ is global on $[-L,L]$ and also touches at $L$. The tangent at $-a$ is likewise global. These minorants attain their expectation on the constructed signal atoms; cancellation of the cubic moment makes their summed price value exactly the constructed even cost. The dual lower bound certifies optimality over arbitrary finite raw laws and arbitrary unselected mass. Theorem~\ref{thm:adopt} transfers this exact frontier to strict strategic obedience.
+\end{proof}
+
+For example, for $a=1/4$ and $R=1/2$, $r=(\sqrt3-1)/4$ and
+\[
+ F_{1/4}(1/2)=\frac{5-\sqrt3}{32}\approx0.1021234.
+\]
+The larger scaled recommendation mass may approach $8/(5-\sqrt3)\approx2.448$. A restricted mechanism revealing precisely the two target states and balancing the rest pays $7/64$, allowing only $16/7\approx2.286$. Selective pooling strictly improves the frontier relative to that benchmark. Without the cubic restriction the cost is $3/32$. The remaining gap is the genuine cost of odd dependence constraints, not a failure to optimize the signal design.
+
+\section{Relation to persuasion and scope}
+Standard Bayesian persuasion \cite{kg,gk} characterizes feasible posterior distributions through Bayes plausibility for a given prior; convex duality for persuasion is developed in \cite{dk}. We use those ideas in a different constraint class, where only fixed-order marginals of facts are prescribed and the prior itself varies. The novelty claimed here is the specific asymptotically exact spectral price with its simultaneous odd balancing cost and explicit adoption frontier, not convex-envelope duality in general. The classical endpoint limited-independence literature \cite{pyy,bgp,exact,tight} and our signed-region construction \cite{signed} provide the probabilistic foundations. The present result extends from localized individual payoffs to arbitrary (not necessarily localized) posterior signal laws and disjoint strategic comparisons.
+
+There is no claim of uniformity for increasing $s$, vanishing bias, a growing number of recommendation labels, or arbitrary equilibrium incentives. The exact positive moment completion is essential: a putative odd spectral budget without its constructive converse would give only an outer bound. The explicit frontier demonstrates why a single scalar even-moment constraint may miss incentive-relevant possibilities under an additional order of independence.
+
+\paragraph{Reproducibility.}
+The accompanying Lean 4 development checks the finite marginal construction and operational upper bounds, compact moment slices and signed-price separation, strict and boundary posterior realizations, outward incentive inequalities, and cubic optimality certificates. The proof map identifies the precise statements. Conventional diagonal passage to a sequence, the short integration converse in duality, and the economic interpretation are presented in the text. This is AI-assisted mathematical research and formalization; it has not been peer reviewed.
+
+\begin{thebibliography}{9}
+\bibitem{signed} M. Laval-Mullen, Signed Macroscopic Decision Value under Biased Limited Independence (2027), \href{https://github.com/max-lavalmullen/math/tree/f3558c613aeb0c092c25d9533e44613e68946df3/signed-macroscopic-decision-value}{paper and proofs}.
+\bibitem{kg} E. Kamenica and M. Gentzkow, Bayesian Persuasion, \emph{American Economic Review} 101 (2011), \href{https://doi.org/10.1257/aer.101.6.2590}{10.1257/aer.101.6.2590}.
+\bibitem{gk} M. Gentzkow and E. Kamenica, A Rothschild--Stiglitz Approach to Bayesian Persuasion, \emph{American Economic Review} 106 (2016), \href{https://doi.org/10.1257/aer.p20161049}{10.1257/aer.p20161049}.
+\bibitem{dk} P. Dworczak and A. Kolotilin, The Persuasion Duality, \emph{Theoretical Economics} (2024), \href{https://doi.org/10.3982/TE5900}{10.3982/TE5900}.
+\bibitem{pyy} R. Peled, A. Yadin and A. Yehudayoff, The maximal probability that $k$-wise independent bits are all 1, \emph{Random Structures \& Algorithms} 38 (2011), \href{https://doi.org/10.1002/rsa.20329}{10.1002/rsa.20329}.
+\bibitem{bgp} I. Benjamini, O. Gurel-Gurevich and R. Peled, On $k$-wise independent distributions and Boolean functions, arXiv:1201.3261.
+\bibitem{exact} D. Berend, P. A. Ernst, A. Kontorovich and R. Kumar, Exact expressions for the maximal probability that all $k$-wise independent bits are 1, arXiv:2407.18688.
+\bibitem{tight} M. Skorski, Tight Chernoff-like bounds under limited independence, \emph{APPROX/RANDOM 2022}, \href{https://doi.org/10.4230/LIPIcs.APPROX/RANDOM.2022.15}{10.4230/LIPIcs.APPROX/RANDOM.2022.15}.
+\end{thebibliography}
+\end{document}
